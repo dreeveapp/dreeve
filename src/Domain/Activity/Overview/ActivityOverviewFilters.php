@@ -18,7 +18,8 @@ final readonly class ActivityOverviewFilters extends Filters
             && !$this->getGearId() instanceof GearId
             && null === $this->getDevice()
             && !$this->getImportSource() instanceof ImportSource
-            && !$this->getExcludedFrom() instanceof ActivityExclusion;
+            && !$this->getExcludedFrom() instanceof ActivityExclusion
+            && null === $this->hasImages();
     }
 
     public function getSportType(): ?SportType
@@ -64,5 +65,14 @@ final readonly class ActivityOverviewFilters extends Filters
         }
 
         return ActivityExclusion::tryFrom($excludedFrom);
+    }
+
+    public function hasImages(): ?bool
+    {
+        return match ($this->getString('hasImages')) {
+            'true' => true,
+            'false' => false,
+            default => null,
+        };
     }
 }

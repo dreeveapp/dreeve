@@ -24,6 +24,7 @@ class ActivityOverviewFiltersTest extends TestCase
         $this->assertNull($filters->getDevice());
         $this->assertNull($filters->getImportSource());
         $this->assertNull($filters->getExcludedFrom());
+        $this->assertNull($filters->hasImages());
         $this->assertTrue($filters->isEmpty());
     }
 
@@ -36,6 +37,7 @@ class ActivityOverviewFiltersTest extends TestCase
                 'device' => 'Garmin Forerunner',
                 'importSource' => 'fitFile',
                 'excludedFrom' => 'bestEfforts',
+                'hasImages' => 'true',
             ],
         ]));
 
@@ -44,6 +46,7 @@ class ActivityOverviewFiltersTest extends TestCase
         $this->assertSame('Garmin Forerunner', $filters->getDevice());
         $this->assertEquals(ImportSource::FIT_FILE, $filters->getImportSource());
         $this->assertSame(ActivityExclusion::BEST_EFFORTS, $filters->getExcludedFrom());
+        $this->assertTrue($filters->hasImages());
         $this->assertFalse($filters->isEmpty());
     }
 
@@ -64,6 +67,9 @@ class ActivityOverviewFiltersTest extends TestCase
         $this->assertFalse(ActivityOverviewFilters::fromRequest(new Request(query: [
             'filters' => ['excludedFrom' => 'peakPowerOutputs'],
         ]))->isEmpty());
+        $this->assertFalse(ActivityOverviewFilters::fromRequest(new Request(query: [
+            'filters' => ['hasImages' => 'false'],
+        ]))->isEmpty());
     }
 
     /**
@@ -79,6 +85,7 @@ class ActivityOverviewFiltersTest extends TestCase
         $this->assertNull($filters->getDevice());
         $this->assertNull($filters->getImportSource());
         $this->assertNull($filters->getExcludedFrom());
+        $this->assertNull($filters->hasImages());
         $this->assertTrue($filters->isEmpty());
     }
 
@@ -88,15 +95,15 @@ class ActivityOverviewFiltersTest extends TestCase
     public static function provideIgnoredFilterValues(): iterable
     {
         yield 'values that are not backed enum values or valid identifiers' => [
-            ['filters' => ['sportType' => 'bogus', 'gear' => 'not-a-gear-id', 'importSource' => 'bogus', 'excludedFrom' => 'bogus']],
+            ['filters' => ['sportType' => 'bogus', 'gear' => 'not-a-gear-id', 'importSource' => 'bogus', 'excludedFrom' => 'bogus', 'hasImages' => 'bogus']],
         ];
 
         yield 'empty strings, as submitted by the "All" options' => [
-            ['filters' => ['sportType' => '', 'gear' => '', 'device' => '', 'importSource' => '', 'excludedFrom' => '']],
+            ['filters' => ['sportType' => '', 'gear' => '', 'device' => '', 'importSource' => '', 'excludedFrom' => '', 'hasImages' => '']],
         ];
 
         yield 'nested arrays instead of scalar values' => [
-            ['filters' => ['sportType' => ['Run'], 'gear' => ['gear-99'], 'device' => ['x'], 'importSource' => ['fitFile'], 'excludedFrom' => ['bestEfforts']]],
+            ['filters' => ['sportType' => ['Run'], 'gear' => ['gear-99'], 'device' => ['x'], 'importSource' => ['fitFile'], 'excludedFrom' => ['bestEfforts'], 'hasImages' => ['true']]],
         ];
 
         yield 'unrelated filter names' => [
