@@ -422,6 +422,20 @@ class DbalActivityOverviewRepositoryTest extends ContainerTestCase
             0,
         ];
 
+        yield 'a has images filter narrows the items to activities with images' => [
+            ['hasImages' => 'true'],
+            Pagination::fromOffsetAndLimit(0, 10),
+            ['Middle'],
+            1,
+        ];
+
+        yield 'a has no images filter narrows the items to activities without images' => [
+            ['hasImages' => 'false'],
+            Pagination::fromOffsetAndLimit(0, 10),
+            ['Newest', 'Oldest'],
+            2,
+        ];
+
         yield 'filters combine' => [
             ['sportType' => 'Run', 'importSource' => 'gpxFile'],
             Pagination::fromOffsetAndLimit(0, 10),
@@ -468,6 +482,7 @@ class DbalActivityOverviewRepositoryTest extends ContainerTestCase
                 ->withImportSource(ImportSource::FIT_FILE)
                 ->withStartDateTime(SerializableDateTime::fromString('2026-06-02 08:00:00'))
                 ->withExcludedFrom(ActivityExclusion::PEAK_POWER_OUTPUTS)
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('1'))
                 ->build(),
             [],
         ));
