@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Geography\Grid;
 
+use App\Infrastructure\ValueObject\Geography\GeoMath;
+
 final readonly class RouteWaypoints
 {
     /**
@@ -50,7 +52,12 @@ final readonly class RouteWaypoints
         $distances = [];
         $counter = count($this->waypoints);
         for ($i = 0; $i < $counter; $i += 2) {
-            $distances[] = $this->distanceInMeter($this->waypoints[$i], $this->waypoints[$i + 1], $theirs[$i], $theirs[$i + 1]);
+            $distances[] = GeoMath::haversineDistance(
+                lat1: $this->waypoints[$i] / 100_000,
+                lon1: $this->waypoints[$i + 1] / 100_000,
+                lat2: $theirs[$i] / 100_000,
+                lon2: $theirs[$i + 1] / 100_000,
+            );
         }
 
         if ([] === $distances) {
@@ -58,13 +65,5 @@ final readonly class RouteWaypoints
         }
 
         return max($distances);
-    }
-
-    private function distanceInMeter(int $latitudeA, int $longitudeA, int $latitudeB, int $longitudeB): float
-    {
-        $latitudeDelta = ($latitudeA - $latitudeB) / 100_000;
-        $longitudeDelta = ($longitudeA - $longitudeB) / 100_000 * cos(deg2rad($latitudeA / 100_000));
-
-        return 111_320 * sqrt($latitudeDelta ** 2 + $longitudeDelta ** 2);
     }
 }
