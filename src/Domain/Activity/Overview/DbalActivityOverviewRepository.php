@@ -18,6 +18,8 @@ use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class DbalActivityOverviewRepository extends DbalRepository implements ActivityOverviewRepository
 {
+    private const string HAS_IMAGES_EXPRESSION = 'COALESCE(JSON_ARRAY_LENGTH(a.mediaItemIds), 0) > 0';
+
     public function find(Pagination $pagination, ActivityOverviewFilters $filters): Overview
     {
         $queryBuilder = $this->connection->createQueryBuilder()
@@ -76,6 +78,9 @@ final readonly class DbalActivityOverviewRepository extends DbalRepository imple
                 $builder
                     ->andWhere('EXISTS (SELECT 1 FROM json_each(a.excludedFrom) WHERE json_each.value = :excludedFrom)')
                     ->setParameter('excludedFrom', $excludedFrom->value);
+            }
+            if (null !== $hasImages = $filters->hasImages()) {
+                $builder->andWhere($hasImages ? self::HAS_IMAGES_EXPRESSION : 'NOT ('.self::HAS_IMAGES_EXPRESSION.')');
             }
         }
 
