@@ -86,6 +86,14 @@
                         {% endfor %}
                     </select>
                 </div>
+                <div>
+                    <label for="filter-has-images" class="mt-0! text-xs text-gray-500">{{ "Has images"|trans({}, 'admin') }}</label>
+                    <select id="filter-has-images" name="filters[hasImages]">
+                        <option value="">{{ "All"|trans }}</option>
+                        <option value="true" {{ filters.hasImages() is same as(true) ? 'selected' }}>{{ "Yes"|trans }}</option>
+                        <option value="false" {{ filters.hasImages() is same as(false) ? 'selected' }}>{{ "No"|trans }}</option>
+                    </select>
+                </div>
                 <button type="submit" class="btn--primary">{{ "Apply"|trans({}, 'admin') }}</button>
                 {% if not filters.isEmpty() %}
                     <a href="{{ relativeUrl(path('admin_manage_activity_overview')) }}" type="button" class="btn--secondary">
