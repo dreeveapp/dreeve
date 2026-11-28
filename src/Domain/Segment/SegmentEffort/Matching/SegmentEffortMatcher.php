@@ -186,7 +186,14 @@ final readonly class SegmentEffortMatcher
     {
         $index = $startIndex;
         foreach ($checkpoints as $checkpoint) {
-            while ($this->distanceToTrack($checkpoint, $latLng[$index], $latLng[min($index + 1, $endIndex)]) > self::CHECKPOINT_RADIUS_IN_METERS) {
+            while (GeoMath::distanceToSegment(
+                latitude: $checkpoint[0],
+                longitude: $checkpoint[1],
+                fromLatitude: $latLng[$index][0],
+                fromLongitude: $latLng[$index][1],
+                toLatitude: $latLng[min($index + 1, $endIndex)][0],
+                toLongitude: $latLng[min($index + 1, $endIndex)][1],
+            ) > self::CHECKPOINT_RADIUS_IN_METERS) {
                 if (++$index >= $endIndex) {
                     return false;
                 }
@@ -194,29 +201,6 @@ final readonly class SegmentEffortMatcher
         }
 
         return true;
-    }
-
-    /**
-     * @param array{float, float} $point
-     * @param array{float, float} $trackFrom
-     * @param array{float, float} $trackTo
-     */
-    private function distanceToTrack(array $point, array $trackFrom, array $trackTo): float
-    {
-        $metersPerDegreeLatitude = 111_320.0;
-        $metersPerDegreeLongitude = $metersPerDegreeLatitude * cos(deg2rad($point[0]));
-
-        $fromX = ($trackFrom[1] - $point[1]) * $metersPerDegreeLongitude;
-        $fromY = ($trackFrom[0] - $point[0]) * $metersPerDegreeLatitude;
-        $toX = ($trackTo[1] - $point[1]) * $metersPerDegreeLongitude;
-        $toY = ($trackTo[0] - $point[0]) * $metersPerDegreeLatitude;
-
-        $deltaX = $toX - $fromX;
-        $deltaY = $toY - $fromY;
-        $lengthSquared = $deltaX ** 2 + $deltaY ** 2;
-        $projection = $lengthSquared > 0.0 ? clamp(-($fromX * $deltaX + $fromY * $deltaY) / $lengthSquared, 0.0, 1.0) : 0.0;
-
-        return hypot($fromX + $projection * $deltaX, $fromY + $projection * $deltaY);
     }
 
     /**
