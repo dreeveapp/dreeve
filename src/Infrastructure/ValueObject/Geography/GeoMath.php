@@ -19,6 +19,30 @@ final readonly class GeoMath
         return self::EARTH_RADIUS_IN_METERS * 2.0 * atan2(sqrt($a), sqrt(1.0 - clamp($a, 0.0, 1.0)));
     }
 
+    public static function distanceToSegment(
+        float $latitude,
+        float $longitude,
+        float $fromLatitude,
+        float $fromLongitude,
+        float $toLatitude,
+        float $toLongitude,
+    ): float {
+        $longitudeScale = cos(deg2rad($latitude));
+        $deltaX = ($toLongitude - $fromLongitude) * $longitudeScale;
+        $deltaY = $toLatitude - $fromLatitude;
+        $lengthSquared = $deltaX ** 2 + $deltaY ** 2;
+        $projection = $lengthSquared > 0.0
+            ? clamp(((($longitude - $fromLongitude) * $longitudeScale) * $deltaX + ($latitude - $fromLatitude) * $deltaY) / $lengthSquared, 0.0, 1.0)
+            : 0.0;
+
+        return self::haversineDistance(
+            lat1: $latitude,
+            lon1: $longitude,
+            lat2: $fromLatitude + $projection * ($toLatitude - $fromLatitude),
+            lon2: $fromLongitude + $projection * ($toLongitude - $fromLongitude),
+        );
+    }
+
     public static function semicirclesToDegrees(float $semicircles): float
     {
         return $semicircles * 180 / 2 ** 31;
