@@ -10,6 +10,7 @@ use App\Domain\Activity\SportType\SportType;
 use App\Domain\Gear\GearId;
 use App\Domain\Gear\GearRepository;
 use App\Domain\Import\ImportMode;
+use App\Domain\Media\MediaItemId;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -64,6 +65,7 @@ class ManageActivityOverviewRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $form->filter('select[name="filters[gear]"]'));
         $this->assertCount(1, $form->filter('select[name="filters[device]"]'));
         $this->assertCount(1, $form->filter('select[name="filters[importSource]"]'));
+        $this->assertCount(1, $form->filter('select[name="filters[hasImages]"]'));
         $this->assertSame(
             ['peakPowerOutputs' => 'Peak power outputs', 'bestEfforts' => 'Best efforts'],
             array_combine(
@@ -158,6 +160,27 @@ class ManageActivityOverviewRequestHandlerTest extends AdminWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertCount(1, $crawler->filter('table.data-table tbody tr'));
         $this->assertSame('Run', $crawler->filter('select[name="filters[sportType]"] option[selected]')->attr('value'));
+        $this->assertCount(1, $crawler->filter('form[method="get"] a.btn--secondary'));
+    }
+
+    public function testFiltersTheTableOnHasImages(): void
+    {
+        $this->seedActivities(3);
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('99'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('1'))
+                ->withStartDateTime(SerializableDateTime::fromString('2026-07-01 08:00:00'))
+                ->build(),
+            [],
+        ));
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/activities?filters[hasImages]=true');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(1, $crawler->filter('table.data-table tbody tr'));
+        $this->assertSame('true', $crawler->filter('select[name="filters[hasImages]"] option[selected]')->attr('value'));
         $this->assertCount(1, $crawler->filter('form[method="get"] a.btn--secondary'));
     }
 
