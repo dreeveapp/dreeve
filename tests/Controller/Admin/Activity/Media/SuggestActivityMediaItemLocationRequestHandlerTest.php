@@ -130,12 +130,11 @@ class SuggestActivityMediaItemLocationRequestHandlerTest extends AdminWebTestCas
         $this->assertResponseStatusCodeSame(404);
     }
 
-    public function testRejectsWhatItCannotSuggest(): void
+    public function testRejectsWhenTheAIProviderCannotTellWhereThePhotoWasTaken(): void
     {
         $requestBodies = [];
         $responses = [
             new MockResponse((string) file_get_contents(__DIR__.'/../../../../Domain/Integration/AI/MediaLocation/fixtures/anthropic-response-without-suggestion.json')),
-            new MockResponse('{"type": "error", "error": {"type": "api_error", "message": "Overloaded"}}', ['http_code' => 500]),
         ];
         static::getContainer()->set(AIPlatformFactory::class, new AIPlatformFactory(
             settingsRepository: static::getContainer()->get(SettingsRepository::class),
@@ -181,23 +180,71 @@ class SuggestActivityMediaItemLocationRequestHandlerTest extends AdminWebTestCas
 
         $this->client->loginUser($this->adminUser());
         $csrfToken = (string) $this->client->request('GET', '/admin/upload')->filter('meta[name="csrf-token"]')->attr('content');
-        $url = '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location';
 
-        $this->client->request('POST', $url, ['takenOn' => 'not-a-date'], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
+        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location', ['takenOn' => 'not-a-date'], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
         $this->assertResponseStatusCodeSame(422);
         $this->assertSame(
             ['error' => 'Your AI provider could not tell where on the route this photo was taken.'],
             Json::decode((string) $this->client->getResponse()->getContent()),
         );
+        $this->assertCount(1, $requestBodies);
         $this->assertStringContainsString('Taken on: unknown', $requestBodies[0]['messages'][0]['content'][0]['text']);
+    }
 
-        $this->client->request('POST', $url, ['takenOn' => ''], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
+    public function testReportsAnAIProviderError(): void
+    {
+        $responses = [
+            new MockResponse('{"type": "error", "error": {"type": "api_error", "message": "Overloaded"}}', ['http_code' => 500]),
+        ];
+        static::getContainer()->set(AIPlatformFactory::class, new AIPlatformFactory(
+            settingsRepository: static::getContainer()->get(SettingsRepository::class),
+            httpClient: new MockHttpClient(static function () use (&$responses): MockResponse {
+                return array_shift($responses) ?? throw new \LogicException('Unexpected request to the AI provider');
+            }),
+        ));
+
+        static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
+            'ai' => [
+                'enabled' => true,
+                'provider' => 'anthropic',
+                'configuration' => ['model' => 'model'],
+                'mediaLocation' => ['enabled' => '1'],
+            ],
+        ]);
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('photo'))
+            ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
+            ->build());
+        static::getContainer()->get('file.storage')->write('activities/photo.jpg', (string) file_get_contents(__DIR__.'/../../../../Domain/Integration/AI/MediaLocation/fixtures/photo-with-orientation-6.jpg'));
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
+                ->build(),
+            [],
+        ));
+        $activityStreamRepository = static::getContainer()->get(ActivityStreamRepository::class);
+        foreach ([
+            StreamType::TIME->value => [0, 600, 1200],
+            StreamType::DISTANCE->value => [0, 4000, 8000],
+            StreamType::LAT_LNG->value => [[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]],
+        ] as $streamType => $data) {
+            $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withStreamType(StreamType::from($streamType))
+                ->withData($data)
+                ->build());
+        }
+
+        $this->client->loginUser($this->adminUser());
+        $csrfToken = (string) $this->client->request('GET', '/admin/upload')->filter('meta[name="csrf-token"]')->attr('content');
+
+        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location', ['takenOn' => ''], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
         $this->assertResponseStatusCodeSame(422);
         $this->assertStringStartsWith(
             'Your AI provider could not suggest a location: ',
             Json::decode((string) $this->client->getResponse()->getContent())['error'],
         );
-        $this->assertCount(2, $requestBodies);
     }
 
     public function testRejectsInvalidRequests(): void
