@@ -26,6 +26,7 @@ use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -101,9 +102,10 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
         $this->assertLessThan(50, imagecolorat($photo, 10, 10) >> 16 & 0xFF);
     }
 
-    public function testItReturnsNullWhenThereIsNoSuggestion(): void
+    #[DataProvider('provideResponsesWithoutSuggestion')]
+    public function testItReturnsNullWhenThereIsNoSuggestion(string $responseFixture): void
     {
-        $httpClient = new MockHttpClient(new MockResponse((string) file_get_contents(__DIR__.'/fixtures/anthropic-response-without-suggestion.json')));
+        $httpClient = new MockHttpClient(new MockResponse((string) file_get_contents(__DIR__.'/fixtures/'.$responseFixture)));
         $activityStreamRepository = $this->getContainer()->get(ActivityStreamRepository::class);
         $activity = ActivityBuilder::fromDefaults()->build();
         $this->givenRouteStreams(
@@ -139,9 +141,117 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
         ));
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideResponsesWithoutSuggestion(): iterable
+    {
+        yield 'no distance' => ['anthropic-response-without-suggestion.json'];
+        yield 'prose' => ['anthropic-response-with-prose.json'];
+        yield 'invalid json' => ['anthropic-response-with-invalid-json.json'];
+        yield 'beyond the route' => ['anthropic-response-with-suggestion-beyond-the-route.json'];
+    }
+
+    public function testItReturnsNullWithoutADistanceStream(): void
+    {
+        $settingsRepository = $this->createStub(SettingsRepository::class);
+        $settingsRepository->method('ai')->willReturn(AISettings::fromArray(['ai' => [
+            'enabled' => true,
+            'provider' => 'anthropic',
+            'configuration' => ['model' => 'model'],
+        ]]));
+        $activityStreamRepository = $this->getContainer()->get(ActivityStreamRepository::class);
+        $activity = ActivityBuilder::fromDefaults()->build();
+        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+            ->withActivityId($activity->getId())
+            ->withStreamType(StreamType::TIME)
+            ->withData([0, 10, 20])
+            ->build());
+
+        $this->assertNull(new MediaItemLocationSuggester(
+            platformFactory: new AIPlatformFactory(
+                settingsRepository: $settingsRepository,
+                httpClient: new MockHttpClient(),
+            ),
+            activityStreamRepository: $activityStreamRepository,
+            activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
+            mediaItemMetadataReader: new MediaItemMetadataReader(),
+            fileStorage: $this->getContainer()->get('file.storage'),
+        )->suggest(
+            activity: $activity,
+            mediaItem: MediaItemBuilder::fromDefaults()->build(),
+            takenOn: null,
+        ));
+    }
+
+    /**
+     * @param array{int, int} $expectedSize
+     * @param array{int, int} $redPixel
+     * @param array{int, int} $blackPixel
+     */
+    #[DataProvider('provideMirroredPhotos')]
+    public function testItAppliesTheExifOrientationOfMirroredPhotos(string $photoFixture, array $expectedSize, array $redPixel, array $blackPixel): void
+    {
+        $requestBodies = [];
+        $httpClient = new MockHttpClient(static function (string $method, string $url, array $options) use (&$requestBodies): MockResponse {
+            $requestBodies[] = Json::decode($options['body']);
+
+            return new MockResponse((string) file_get_contents(__DIR__.'/fixtures/anthropic-response-without-suggestion.json'));
+        });
+        $activityStreamRepository = $this->getContainer()->get(ActivityStreamRepository::class);
+        $activity = ActivityBuilder::fromDefaults()->build();
+        $this->givenRouteStreams(
+            activityStreamRepository: $activityStreamRepository,
+            activity: $activity,
+        );
+
+        $fileStorage = $this->getContainer()->get('file.storage');
+        $fileStorage->write('activities/photo.jpg', (string) file_get_contents(__DIR__.'/fixtures/'.$photoFixture));
+
+        $settingsRepository = $this->createStub(SettingsRepository::class);
+        $settingsRepository->method('ai')->willReturn(AISettings::fromArray(['ai' => [
+            'enabled' => true,
+            'provider' => 'anthropic',
+            'configuration' => ['model' => 'model'],
+        ]]));
+
+        new MediaItemLocationSuggester(
+            platformFactory: new AIPlatformFactory(
+                settingsRepository: $settingsRepository,
+                httpClient: $httpClient,
+            ),
+            activityStreamRepository: $activityStreamRepository,
+            activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
+            mediaItemMetadataReader: new MediaItemMetadataReader(),
+            fileStorage: $fileStorage,
+        )->suggest(
+            activity: $activity,
+            mediaItem: MediaItemBuilder::fromDefaults()
+                ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
+                ->build(),
+            takenOn: null,
+        );
+
+        $this->assertCount(1, $requestBodies);
+        $image = $requestBodies[0]['messages'][0]['content'][1];
+        $photo = imagecreatefromstring(base64_decode((string) $image['source']['data'], true) ?: '') ?: throw new \RuntimeException('The sent photo is not an image');
+        $this->assertSame($expectedSize, [imagesx($photo), imagesy($photo)]);
+        $this->assertGreaterThan(200, imagecolorat($photo, $redPixel[0], $redPixel[1]) >> 16 & 0xFF);
+        $this->assertLessThan(50, imagecolorat($photo, $blackPixel[0], $blackPixel[1]) >> 16 & 0xFF);
+    }
+
+    /**
+     * @return iterable<string, array{string, array{int, int}, array{int, int}, array{int, int}}>
+     */
+    public static function provideMirroredPhotos(): iterable
+    {
+        yield 'mirrored vertically' => ['photo-with-orientation-4.jpg', [1568, 784], [10, 774], [10, 10]];
+        yield 'transposed' => ['photo-with-orientation-5.jpg', [784, 1568], [10, 10], [770, 10]];
+    }
+
     private function givenRouteStreams(ActivityStreamRepository $activityStreamRepository, Activity $activity): void
     {
-        $indexes = range(0, 600);
+        $indexes = range(0, 601);
         foreach ([
             StreamType::TIME->value => array_map(static fn (int $i): int => $i * 5, $indexes),
             StreamType::DISTANCE->value => array_map(static fn (int $i): int => $i * 20, $indexes),
