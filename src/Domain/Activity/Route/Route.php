@@ -7,6 +7,7 @@ namespace App\Domain\Activity\Route;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\WorkoutType;
+use App\Domain\Gear\GearId;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\UnitSystem;
@@ -31,6 +32,7 @@ final readonly class Route implements \JsonSerializable
         private bool $isCommute,
         private bool $isGroupActivity,
         private ?WorkoutType $workoutType,
+        private ?GearId $gearId,
         private SerializableDateTime $on,
         private ?UnitSystem $unitSystem,
         private ?DateAndTimeFormat $dateAndTimeFormat,
@@ -51,6 +53,7 @@ final readonly class Route implements \JsonSerializable
         bool $isCommute,
         bool $isGroupActivity,
         ?WorkoutType $workoutType,
+        ?GearId $gearId,
         SerializableDateTime $on,
     ): self {
         return new self(
@@ -63,6 +66,7 @@ final readonly class Route implements \JsonSerializable
             isCommute: $isCommute,
             isGroupActivity: $isGroupActivity,
             workoutType: $workoutType,
+            gearId: $gearId,
             on: $on,
             unitSystem: null,
             dateAndTimeFormat: null,
@@ -174,6 +178,7 @@ final readonly class Route implements \JsonSerializable
                 'isCommute' => $this->isCommute() ? 'true' : 'false',
                 'isGroupActivity' => $this->isGroupActivity() ? 'true' : 'false',
                 'workoutType' => $this->getWorkoutType()?->value,
+                'gear' => $this->gearId ?? GearId::none(),
             ],
             'coordinates' => $this->getCoordinates(),
         ];

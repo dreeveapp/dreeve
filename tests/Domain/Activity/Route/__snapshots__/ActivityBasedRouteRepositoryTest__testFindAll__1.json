@@ -18,7 +18,8 @@
             "start-date": 1735809120000,
             "isCommute": "false",
             "isGroupActivity": "true",
-            "workoutType": null
+            "workoutType": null,
+            "gear": "gear-none"
         },
         "coordinates": [
             [
@@ -49,7 +50,8 @@
             "start-date": 1696946434000,
             "isCommute": "false",
             "isGroupActivity": "false",
-            "workoutType": null
+            "workoutType": null,
+            "gear": "gear-1"
         },
         "coordinates": [
             [
