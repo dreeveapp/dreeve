@@ -147,7 +147,7 @@ final readonly class MediaItemLocationSuggester
         }
 
         $coordinate = $this->activityRouteLocator->locateAtDistance(
-            activity: $activity,
+            streams: $streams,
             distance: Meter::from((float) $suggestion['distanceInKm'] * 1000),
         );
         if (!$coordinate instanceof Coordinate) {
