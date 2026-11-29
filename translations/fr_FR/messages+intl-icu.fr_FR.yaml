@@ -166,7 +166,6 @@ Feel: Feel
 'Filling up the bottles...': 'Remplissage des gourdes...'
 'Filter on KOM segments': 'Filtrer sur les segments KOM'
 'Filter on country': 'Filtrer par pays'
-'Filter on sport type': 'Filtrer par type de sport'
 'Filter on starred segments': 'Filtrer sur les segments favoris'
 'First activity in {countryName}': 'Première activité en {countryName}'
 'First-ever activity recorded': 'Première activité enregistrée'
@@ -441,6 +440,7 @@ Speed: Vitesse
 'Speed & cadence sensor': 'Capteur de vitesse et de cadence'
 'Speed sensor': 'Capteur de vitesse'
 Splits: Intermédiaires
+'Sport type': 'Sport type'
 'Sport variety': 'Variété de sports'
 Squash: Squash
 Stage: Stage
