@@ -87,10 +87,12 @@ final readonly class MediaItemLocationSuggester
         }
 
         $content = $this->fileStorage->read($mediaItem->getPath()->toString());
-        $source = imagecreatefromstring($content) ?: throw new \RuntimeException(sprintf('Could not read media item "%s" as an image', $mediaItem->getId()));
+        if (false === getimagesizefromstring($content) || !$source = imagecreatefromstring($content)) {
+            throw new CouldNotReadMediaItemImage(sprintf('Could not read media item "%s" as an image', $mediaItem->getId()));
+        }
         $exifOrientation = $this->mediaItemMetadataReader->read($content)->getExifOrientation();
         if (0 !== ($degrees = $exifOrientation->clockwiseRotationInDegrees())) {
-            $source = imagerotate($source, -$degrees, 0) ?: throw new \RuntimeException(sprintf('Could not rotate media item "%s"', $mediaItem->getId()));
+            $source = imagerotate($source, -$degrees, 0) ?: throw new CouldNotReadMediaItemImage(sprintf('Could not rotate media item "%s"', $mediaItem->getId()));
         }
         if ($exifOrientation->mirrorsHorizontally()) {
             imageflip($source, IMG_FLIP_HORIZONTAL);
@@ -99,7 +101,7 @@ final readonly class MediaItemLocationSuggester
             imageflip($source, IMG_FLIP_VERTICAL);
         }
         $scale = min(1, self::MAX_IMAGE_EDGE_IN_PIXELS / max(imagesx($source), imagesy($source)));
-        $image = imagescale($source, max(1, (int) round(imagesx($source) * $scale)), max(1, (int) round(imagesy($source) * $scale))) ?: throw new \RuntimeException(sprintf('Could not downscale media item "%s"', $mediaItem->getId()));
+        $image = imagescale($source, max(1, (int) round(imagesx($source) * $scale)), max(1, (int) round(imagesy($source) * $scale))) ?: throw new CouldNotReadMediaItemImage(sprintf('Could not downscale media item "%s"', $mediaItem->getId()));
         ob_start();
         imagejpeg($image);
         $jpeg = (string) ob_get_clean();

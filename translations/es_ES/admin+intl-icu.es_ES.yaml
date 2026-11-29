@@ -593,6 +593,7 @@ Tasks: Tareas
 'This component is fitted to multiple gears, pick the one you serviced.': 'Este componente está montado en múltiples equipamientos, elige al que le hiciste el mantenimiento.'
 'This only removes the import record, the imported activity is kept.': 'Esto solo elimina el registro de importación, la actividad importada se mantiene.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Esta página muestra una clave diferente cada vez que se abre, y solo se aplica la que está en tu archivo de entorno.'
+'This photo could not be read.': 'This photo could not be read.'
 "This value is imported from Strava and can't be edited here.": 'Este valor se importa de Strava y no se puede editar aquí.'
 'This widget still needs to be configured.': 'Este widget aún necesita ser configurado.'
 'This will discard your current dashboard layout and restore the default widgets.': 'Esto descartará tu diseño actual del panel de control y restaurará los widgets por defecto.'
