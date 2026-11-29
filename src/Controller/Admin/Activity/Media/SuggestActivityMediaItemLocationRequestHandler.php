@@ -8,7 +8,6 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Integration\AI\MediaLocation\CouldNotReadMediaItemImage;
 use App\Domain\Integration\AI\MediaLocation\LocationSuggestion;
-use App\Domain\Integration\AI\MediaLocation\LocationSuggestionConfidence;
 use App\Domain\Integration\AI\MediaLocation\MediaItemLocationSuggester;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemRepository;
@@ -93,11 +92,7 @@ final readonly class SuggestActivityMediaItemLocationRequestHandler
                 'longitude' => round($suggestion->getCoordinate()->getLongitude()->toFloat(), 6),
             ],
             'message' => $this->translator->trans('Confidence: {confidence} · {distance}. {reasoning}', [
-                '{confidence}' => match ($suggestion->getConfidence()) {
-                    LocationSuggestionConfidence::LOW => $this->translator->trans('low', [], 'admin'),
-                    LocationSuggestionConfidence::MEDIUM => $this->translator->trans('medium', [], 'admin'),
-                    LocationSuggestionConfidence::HIGH => $this->translator->trans('high', [], 'admin'),
-                },
+                '{confidence}' => $suggestion->getConfidence(),
                 '{distance}' => $this->formatUnitWithSymbol($suggestion->getDistance()->toUnitSystem($this->settingsRepository->appearance()->getUnitSystem()), precision: 1),
                 '{reasoning}' => $suggestion->getReasoning(),
             ], 'admin'),
