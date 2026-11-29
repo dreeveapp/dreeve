@@ -1,3 +1,33 @@
+# [v5.9.3](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.3) - 2026-11-29
+
+> [!NOTE]
+> We released a separate __Intervals.icu__ container to automatically sync your Intervals.icu FIT files
+> to Dreeve's watch folder. Read all about it in the docs: https://docs.dreeve.app/connectors/intervals-icu-connector/
+> A big thank you to @Toastienergy for setting this up 👏
+
+## New features
+* Allow activity photos to be located on the route using their timestamps or AI
+
+## Improvements
+* Add a "Has images" filter to the admin activity overview
+* Allow filtering heatmaps by gear
+
+## Bug fixes
+* Fix the heart rate distribution chart to display heart rate zones correctly.
+
+## Technical details
+* ISSUE #3123: Heart rate distribution chart does not render zones properly by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3125
+* ISSUE #3128: Consolidate duplicated geospatial math into GeoMath by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3129
+* ISSUE #3130: Add "Has images" filter on admin activity overview by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3131
+* ISSUE #3126: Locate photos on the activity route by time or with AI by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3127
+* docs: add the community Intervals.icu connector by @Toastienergy in https://github.com/dreeveapp/dreeve/pull/3133
+* ISSUE #3134: Allow filtering by gear in the heatmap by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3135
+
+## New Contributors
+* @Toastienergy made their first contribution in https://github.com/dreeveapp/dreeve/pull/3133
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.2...v5.9.3
+
 # [v5.9.2](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.2) - 2026-11-25
 
 ## New features
