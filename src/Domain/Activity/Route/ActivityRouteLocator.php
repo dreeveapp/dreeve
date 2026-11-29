@@ -6,6 +6,7 @@ namespace App\Domain\Activity\Route;
 
 use App\Domain\Activity\Activity;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
+use App\Domain\Activity\Stream\ActivityStreams;
 use App\Domain\Activity\Stream\StreamType;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
@@ -34,10 +35,8 @@ final readonly class ActivityRouteLocator
         );
     }
 
-    public function locateAtDistance(Activity $activity, Meter $distance): ?Coordinate
+    public function locateAtDistance(ActivityStreams $streams, Meter $distance): ?Coordinate
     {
-        $streams = $this->activityStreamRepository->findByActivityId($activity->getId());
-
         return $this->interpolate(
             axis: array_values($streams->filterOnType(StreamType::DISTANCE)?->getData() ?? []),
             latLngs: array_values($streams->filterOnType(StreamType::LAT_LNG)?->getData() ?? []),

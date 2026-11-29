@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Activity\Route;
 
 use App\Domain\Activity\Route\ActivityRouteLocator;
+use App\Domain\Activity\Stream\ActivityStreams;
 use App\Domain\Activity\Stream\DbalActivityStreamRepository;
 use App\Domain\Activity\Stream\StreamType;
 use App\Infrastructure\Measurement\Length\Meter;
@@ -139,23 +140,21 @@ class ActivityRouteLocatorTest extends ContainerTestCase
     #[DataProvider('provideDistances')]
     public function testLocateAtDistance(array $distances, array $latLngs, float $distance, Coordinate $expected): void
     {
-        $activity = ActivityBuilder::fromDefaults()->build();
-        $activityStreamRepository = new DbalActivityStreamRepository($this->getConnection());
-        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
-            ->withActivityId($activity->getId())
-            ->withStreamType(StreamType::DISTANCE)
-            ->withData($distances)
-            ->build());
-        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
-            ->withActivityId($activity->getId())
-            ->withStreamType(StreamType::LAT_LNG)
-            ->withData($latLngs)
-            ->build());
+        $streams = ActivityStreams::fromArray([
+            ActivityStreamBuilder::fromDefaults()
+                ->withStreamType(StreamType::DISTANCE)
+                ->withData($distances)
+                ->build(),
+            ActivityStreamBuilder::fromDefaults()
+                ->withStreamType(StreamType::LAT_LNG)
+                ->withData($latLngs)
+                ->build(),
+        ]);
 
         $this->assertEquals(
             $expected,
-            new ActivityRouteLocator($activityStreamRepository)->locateAtDistance(
-                activity: $activity,
+            new ActivityRouteLocator(new DbalActivityStreamRepository($this->getConnection()))->locateAtDistance(
+                streams: $streams,
                 distance: Meter::from($distance),
             ),
         );
@@ -194,21 +193,19 @@ class ActivityRouteLocatorTest extends ContainerTestCase
 
     public function testLocateAtDistanceReturnsNullBeyondTheRoute(): void
     {
-        $activity = ActivityBuilder::fromDefaults()->build();
-        $activityStreamRepository = new DbalActivityStreamRepository($this->getConnection());
-        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
-            ->withActivityId($activity->getId())
-            ->withStreamType(StreamType::DISTANCE)
-            ->withData([0, 100, 200])
-            ->build());
-        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
-            ->withActivityId($activity->getId())
-            ->withStreamType(StreamType::LAT_LNG)
-            ->withData([[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]])
-            ->build());
+        $streams = ActivityStreams::fromArray([
+            ActivityStreamBuilder::fromDefaults()
+                ->withStreamType(StreamType::DISTANCE)
+                ->withData([0, 100, 200])
+                ->build(),
+            ActivityStreamBuilder::fromDefaults()
+                ->withStreamType(StreamType::LAT_LNG)
+                ->withData([[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]])
+                ->build(),
+        ]);
 
-        $this->assertNull(new ActivityRouteLocator($activityStreamRepository)->locateAtDistance(
-            activity: $activity,
+        $this->assertNull(new ActivityRouteLocator(new DbalActivityStreamRepository($this->getConnection()))->locateAtDistance(
+            streams: $streams,
             distance: Meter::from(200.1),
         ));
     }
@@ -253,7 +250,7 @@ class ActivityRouteLocatorTest extends ContainerTestCase
             on: SerializableDateTime::fromString('2026-06-01 10:00:10'),
         ));
         $this->assertNull(new ActivityRouteLocator($activityStreamRepository)->locateAtDistance(
-            activity: $activity,
+            streams: $activityStreamRepository->findByActivityId($activity->getId()),
             distance: Meter::from(10),
         ));
     }
