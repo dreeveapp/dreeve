@@ -6,6 +6,7 @@ namespace App\Controller\Admin\Activity\Media;
 
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityRepository;
+use App\Domain\Integration\AI\MediaLocation\CouldNotReadMediaItemImage;
 use App\Domain\Integration\AI\MediaLocation\LocationSuggestion;
 use App\Domain\Integration\AI\MediaLocation\LocationSuggestionConfidence;
 use App\Domain\Integration\AI\MediaLocation\MediaItemLocationSuggester;
@@ -14,6 +15,7 @@ use App\Domain\Media\MediaItemRepository;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Security\AdminCsrfToken;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use League\Flysystem\UnableToReadFile;
 use Symfony\AI\Platform\Exception\ExceptionInterface as AIPlatformException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -72,6 +74,8 @@ final readonly class SuggestActivityMediaItemLocationRequestHandler
                 mediaItem: $this->mediaItemRepository->find($parsedMediaItemId),
                 takenOn: $takenOn,
             );
+        } catch (CouldNotReadMediaItemImage|UnableToReadFile) {
+            return new JsonResponse(['error' => $this->translator->trans('This photo could not be read.', [], 'admin')], Response::HTTP_UNPROCESSABLE_ENTITY);
         } catch (AIPlatformException|HttpClientException $e) {
             return new JsonResponse(['error' => $this->translator->trans('Your AI provider could not suggest a location: {error}', ['{error}' => $e->getMessage()], 'admin')], Response::HTTP_UNPROCESSABLE_ENTITY);
         }

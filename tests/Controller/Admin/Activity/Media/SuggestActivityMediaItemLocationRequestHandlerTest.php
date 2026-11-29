@@ -247,6 +247,67 @@ class SuggestActivityMediaItemLocationRequestHandlerTest extends AdminWebTestCas
         );
     }
 
+    public function testRejectsAPhotoItCannotRead(): void
+    {
+        static::getContainer()->set(AIPlatformFactory::class, new AIPlatformFactory(
+            settingsRepository: static::getContainer()->get(SettingsRepository::class),
+            httpClient: new MockHttpClient(static function (): MockResponse {
+                throw new \LogicException('Unexpected request to the AI provider');
+            }),
+        ));
+
+        static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
+            'ai' => [
+                'enabled' => true,
+                'provider' => 'anthropic',
+                'configuration' => ['model' => 'model'],
+                'mediaLocation' => ['enabled' => '1'],
+            ],
+        ]);
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('photo'))
+            ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
+            ->build());
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
+                ->build(),
+            [],
+        ));
+        $activityStreamRepository = static::getContainer()->get(ActivityStreamRepository::class);
+        foreach ([
+            StreamType::TIME->value => [0, 600, 1200],
+            StreamType::DISTANCE->value => [0, 4000, 8000],
+            StreamType::LAT_LNG->value => [[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]],
+        ] as $streamType => $data) {
+            $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withStreamType(StreamType::from($streamType))
+                ->withData($data)
+                ->build());
+        }
+
+        $this->client->loginUser($this->adminUser());
+        $csrfToken = (string) $this->client->request('GET', '/admin/upload')->filter('meta[name="csrf-token"]')->attr('content');
+
+        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location', server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertSame(
+            ['error' => 'This photo could not be read.'],
+            Json::decode((string) $this->client->getResponse()->getContent()),
+        );
+
+        static::getContainer()->get('file.storage')->write('activities/photo.jpg', 'not an image');
+
+        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location', server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertSame(
+            ['error' => 'This photo could not be read.'],
+            Json::decode((string) $this->client->getResponse()->getContent()),
+        );
+    }
+
     public function testRejectsInvalidRequests(): void
     {
         static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
