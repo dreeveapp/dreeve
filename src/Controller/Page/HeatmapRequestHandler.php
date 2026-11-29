@@ -40,7 +40,7 @@ final readonly class HeatmapRequestHandler
             cacheability: Cacheability::for(
                 cacheKey: 'heatmap',
                 cacheTags: CacheTags::of(
-                    RootCacheTag::ACTIVITY_ROUTE,
+                    RootCacheTag::ACTIVITIES,
                     RootCacheTag::GEAR,
                     RootCacheTag::SETTINGS_MAPS,
                 ),
