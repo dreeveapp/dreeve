@@ -84,6 +84,21 @@ class AISettingsTest extends TestCase
         $this->assertFalse($settings->isAIMediaLocationSuggestionEnabled());
     }
 
+    public function testItDisablesPhotoLocationSuggestionsForAnUnsupportedProvider(): void
+    {
+        $settings = AISettings::fromArray([
+            'ai' => [
+                'enabled' => true,
+                'provider' => 'deepseek',
+                'configuration' => ['model' => 'cool-model'],
+                'mediaLocation' => ['enabled' => '1'],
+            ],
+        ]);
+
+        $this->assertTrue($settings->isAIChatEnabled());
+        $this->assertFalse($settings->isAIMediaLocationSuggestionEnabled());
+    }
+
     /**
      * @param array<string, mixed> $config
      */

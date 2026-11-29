@@ -1,0 +1,46 @@
+{
+    "max_tokens": 8192,
+    "output_config": {
+        "format": {
+            "type": "json_schema",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "distanceInKm": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "confidence": {
+                        "type": "string",
+                        "enum": [
+                            "low",
+                            "medium",
+                            "high"
+                        ]
+                    },
+                    "reasoning": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "distanceInKm",
+                    "confidence",
+                    "reasoning"
+                ],
+                "additionalProperties": false
+            }
+        }
+    },
+    "system": [
+        {
+            "type": "text",
+            "text": "# IDENTITY AND PURPOSE\nYou determine where along a recorded activity route a photo was taken.\n\n# INPUT\n- The photo.\n- Details about the activity: name, description, sport type and start time.\n- The time the photo was taken on, if known. Treat it as a hint only: the camera clock can be wrong or set to another time zone.\n- A route profile: samples along the route with the distance from the start in km, the elapsed time, the clock time, the altitude in metres and the coordinate.\n\n# INTERNAL ASSISTANT STEPS\n- Look at everything the photo shows: landscape, terrain, slope, buildings, landmarks, road surface, signs, water, vegetation, light, shadows and weather.\n- Match it against the route profile, the altitude and your knowledge of the area around the coordinates.\n- Pick the single most likely distance along the route.\n\n# OUTPUT INSTRUCTIONS\n- distanceInKm lies between the first and the last km in the route profile.\n- Use null for distanceInKm when the photo gives no clue about where on this route it was taken.\n- confidence tells how sure you are of distanceInKm.\n- Keep the reasoning to one or two sentences that explain which clues you used.",
+            "cache_control": {
+                "type": "ephemeral"
+            }
+        }
+    ],
+    "model": "model"
+}

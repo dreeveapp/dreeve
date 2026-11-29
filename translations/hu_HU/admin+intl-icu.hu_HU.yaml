@@ -367,6 +367,7 @@ Notifications: Notifications
 'Number of new activities to process per import': 'Importálásonként feldolgozandó új tevékenységek száma'
 'Number of tasks to display': 'Megjelenítendő feladatok száma'
 'Number of widgets of this type you already have configured.': 'Az ilyen típusú, már beállított widgetek száma.'
+'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Csak térképpel rendelkező tevékenységek megjelenítése'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppá, úgy tűnik, letértél a térképről! 🗺️'
 Operator: Operátor

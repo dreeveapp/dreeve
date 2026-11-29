@@ -10,6 +10,10 @@
         {% set commandRows = commandRows|merge([{'command': command.command ?? '', 'message': command.message ?? ''}]) %}
     {% endfor %}
     {% set aiProviderEnum = enum('App\\Domain\\Integration\\AI\\AIProvider') %}
+    {% set aiProviders = aiProviderEnum.cases() %}
+    {% set aiProvidersRequiringApiKey = aiProviders|filter(provider => provider.requiresApiKey()) %}
+    {% set aiProvidersSupportingMediaLocationSuggestions = aiProviders|filter(provider => provider.supportsMediaLocationSuggestions()) %}
+    {% set aiProvidersNotSupportingMediaLocationSuggestions = aiProviders|filter(provider => not provider.supportsMediaLocationSuggestions()) %}
     {% set aiDescription %}
         {{ "Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under {linkOpen}Security{linkClose}."|trans({'{linkOpen}': '<a class="underline" href="' ~ relativeUrl(path('admin_settings', {group: 'security'})) ~ '">', '{linkClose}': '</a>'}, 'admin')|raw }}
     {% endset %}
@@ -118,12 +122,17 @@
         attributes: 'data-dependent-on="aiEnabled" data-visible-when="checked"',
     } %}
         {% block body %}
-            <div>
+            <div data-dependent-on="aiProvider" data-visible-when="{{ aiProvidersSupportingMediaLocationSuggestions|map(provider => provider.value)|join(',') }}">
                 <label class="flex items-center gap-2 mt-0! font-medium cursor-pointer">
                     <input type="hidden" name="data[ai][mediaLocation][enabled]" value="0">
                     <input type="checkbox" name="data[ai][mediaLocation][enabled]" value="1" {{ (ai.mediaLocation.enabled ?? false) ? 'checked' : '' }}>
                     <span>{{ "Enable"|trans({}, 'admin') }}</span>
                 </label>
+            </div>
+            <div data-dependent-on="aiProvider" data-visible-when="{{ aiProvidersNotSupportingMediaLocationSuggestions|map(provider => provider.value)|join(',') }}">
+                <p class="description">
+                    {{ "Only available with: {providers}."|trans({'{providers}': aiProvidersSupportingMediaLocationSuggestions|map(provider => provider.value)|join(', ')}, 'admin') }}
+                </p>
             </div>
         {% endblock %}
     {% endembed %}

@@ -6,7 +6,7 @@
     "content": [
         {
             "type": "text",
-            "text": "```json\n{\"distanceInKm\": 6.0, \"confidence\": \"high\", \"reasoning\": \"The photo shows a summit cairn, which matches the highest point of the route around km 6.\"}\n```"
+            "text": "{\"distanceInKm\": 6.0, \"confidence\": \"high\", \"reasoning\": \"The photo shows a summit cairn, which matches the highest point of the route around km 6.\"}"
         }
     ],
     "stop_reason": "end_turn",

@@ -35,4 +35,12 @@ enum AIProvider: string
     {
         return self::OLLAMA !== $this;
     }
+
+    public function supportsMediaLocationSuggestions(): bool
+    {
+        return match ($this) {
+            self::ANTHROPIC, self::OPEN_AI, self::OPEN_AI_RESPONSES, self::AZURE_OPEN_AI, self::GEMINI, self::MISTRAL, self::OLLAMA => true,
+            self::DEEPSEEK, self::GROK, self::HUGGING_FACE, self::OPEN_AI_LIKE => false,
+        };
+    }
 }

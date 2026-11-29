@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Controller\Admin\Settings;
 
 use App\Domain\Integration\AI\AIApiKey;
-use App\Domain\Integration\AI\AIProvider;
 use App\Domain\Settings\DbalSettingsRepository;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
@@ -34,8 +33,6 @@ final readonly class AISettingsRequestHandler
             'group' => SettingsGroup::AI,
             'settings' => $this->settingsRepository->findGroup(SettingsGroup::AI),
             'AIApiKey' => AIApiKey::fromServerVar(),
-            'aiProviders' => AIProvider::cases(),
-            'aiProvidersRequiringApiKey' => array_filter(AIProvider::cases(), static fn (AIProvider $provider): bool => $provider->requiresApiKey()),
         ]));
     }
 }
