@@ -23,8 +23,7 @@ class ManageActivityMediaItemFormRequestHandlerTest extends AdminWebTestCase
 {
     public function testRendersTheEditFormPrefilledWithTheMediaItem(): void
     {
-        $mediaItemRepository = static::getContainer()->get(MediaItemRepository::class);
-        $mediaItemRepository->add(MediaItemBuilder::fromDefaults()
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
             ->withMediaItemId(MediaItemId::fromUnprefixed('photo'))
             ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
             ->withCoordinate(Coordinate::createFromLatAndLng(
@@ -33,26 +32,11 @@ class ManageActivityMediaItemFormRequestHandlerTest extends AdminWebTestCase
             ))
             ->withTakenOn(SerializableDateTime::fromString('2025-06-14 09:30:45'))
             ->build());
-        $mediaItemRepository->add(MediaItemBuilder::fromDefaults()
-            ->withMediaItemId(MediaItemId::fromUnprefixed('other'))
-            ->withPath(MediaItemPath::fromString('activities/other.jpg'))
-            ->build());
-        $mediaItemRepository->add(MediaItemBuilder::fromDefaults()
-            ->withMediaItemId(MediaItemId::fromUnprefixed('indoor'))
-            ->withPath(MediaItemPath::fromString('activities/indoor.jpg'))
-            ->build());
         static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('ride'))
                 ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
                 ->withPolyline('tqafAua~y^vG{D')
-                ->build(),
-            [],
-        ));
-        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
-            ActivityBuilder::fromDefaults()
-                ->withActivityId(ActivityId::fromUnprefixed('indoor'))
-                ->withMediaItemIds(MediaItemId::fromUnprefixed('indoor'))
                 ->build(),
             [],
         ));
@@ -86,7 +70,22 @@ class ManageActivityMediaItemFormRequestHandlerTest extends AdminWebTestCase
             $form->filter('[data-coordinate-picker] button[data-fill-fields]')->extract(['data-fill-fields']),
         );
         $this->assertCount(0, $form->filter('[data-fill-fields-message]'));
+    }
 
+    public function testRendersOnlyTheLocateByTimeButtonWhenPhotoLocationSuggestionsAreDisabled(): void
+    {
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('photo'))
+            ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
+            ->build());
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
+                ->withPolyline('tqafAua~y^vG{D')
+                ->build(),
+            [],
+        ));
         static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
             'ai' => [
                 'enabled' => true,
@@ -95,11 +94,28 @@ class ManageActivityMediaItemFormRequestHandlerTest extends AdminWebTestCase
             ],
         ]);
 
+        $this->client->loginUser($this->adminUser());
+
         $form = $this->client->request('GET', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/edit')
             ->filter('form[data-dispatch-command="update-media-item"]');
         $this->assertCount(1, $form->filter('[data-coordinate-picker] button[data-fill-fields]'));
         $this->assertCount(0, $form->filter('[data-fill-fields-message]'));
+    }
 
+    public function testRendersTheSuggestLocationButtonWhenPhotoLocationSuggestionsAreEnabled(): void
+    {
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('photo'))
+            ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
+            ->build());
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
+                ->withPolyline('tqafAua~y^vG{D')
+                ->build(),
+            [],
+        ));
         static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
             'ai' => [
                 'enabled' => true,
@@ -108,6 +124,8 @@ class ManageActivityMediaItemFormRequestHandlerTest extends AdminWebTestCase
                 'mediaLocation' => ['enabled' => '1'],
             ],
         ]);
+
+        $this->client->loginUser($this->adminUser());
 
         $form = $this->client->request('GET', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/edit')
             ->filter('form[data-dispatch-command="update-media-item"]');
@@ -119,12 +137,51 @@ class ManageActivityMediaItemFormRequestHandlerTest extends AdminWebTestCase
             $form->filter('[data-coordinate-picker] button[data-fill-fields]')->extract(['data-fill-fields']),
         );
         $this->assertCount(1, $form->filter('[data-coordinate-picker] [data-fill-fields-message].hidden'));
+    }
+
+    public function testRendersTheEditFormWithoutAMapForAnIndoorActivity(): void
+    {
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('indoor'))
+            ->withPath(MediaItemPath::fromString('activities/indoor.jpg'))
+            ->build());
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('indoor'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('indoor'))
+                ->build(),
+            [],
+        ));
+
+        $this->client->loginUser($this->adminUser());
 
         $crawler = $this->client->request('GET', '/admin/activities/'.ActivityId::fromUnprefixed('indoor').'/media/'.MediaItemId::fromUnprefixed('indoor').'/edit');
         $this->assertResponseIsSuccessful();
         $this->assertSame('[]', $crawler->filter('[data-coordinate-picker]')->attr('data-coordinate-picker'));
         $this->assertCount(0, $crawler->filter('[data-coordinate-picker-warning]'));
         $this->assertCount(0, $crawler->filter('[data-fill-fields]'));
+    }
+
+    public function testRejectsUnknownMediaItems(): void
+    {
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('other'))
+            ->withPath(MediaItemPath::fromString('activities/other.jpg'))
+            ->build());
+        static::getContainer()->get(MediaItemRepository::class)->add(MediaItemBuilder::fromDefaults()
+            ->withMediaItemId(MediaItemId::fromUnprefixed('photo'))
+            ->withPath(MediaItemPath::fromString('activities/photo.jpg'))
+            ->build());
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
+                ->withPolyline('tqafAua~y^vG{D')
+                ->build(),
+            [],
+        ));
+
+        $this->client->loginUser($this->adminUser());
 
         $this->client->request('GET', '/admin/activities/'.ActivityId::fromUnprefixed('unknown').'/media/'.MediaItemId::fromUnprefixed('photo').'/edit');
         $this->assertResponseStatusCodeSame(404);

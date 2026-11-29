@@ -132,6 +132,14 @@ class ManageActivityCollectionFormRequestHandlerTest extends AdminWebTestCase
             $form->filter('button[type="submit"].btn--secondary')->extract(['data-redirect']),
         );
         $this->assertSame('Save', trim($form->filter('button[type="submit"].btn--primary .label')->text()));
+    }
+
+    public function testRendersTheEditFormWithTheRedirectToItWasOpenedFrom(): void
+    {
+        $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
+            ->withActivityCollectionId(ActivityCollectionId::fromUnprefixed('1'))
+            ->build());
+        $this->client->loginUser($this->adminUser());
 
         $crawler = $this->client->request('GET', '/admin/collections/activityCollection-1/edit?redirectTo='.urlencode('/collections/activityCollection-1'));
         $this->assertSame('/collections/activityCollection-1', $crawler->filter('form[data-dispatch-command="update-activity-collection"]')->attr('data-redirect'));
@@ -143,14 +151,24 @@ class ManageActivityCollectionFormRequestHandlerTest extends AdminWebTestCase
             ],
             $crawler->filter('button[type="submit"].btn--secondary')->extract(['data-redirect']),
         );
+    }
 
+    public function testRendersTheEditFormWithoutCoverWhenTheCoverMediaItemIsMissing(): void
+    {
         $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
             ->withActivityCollectionId(ActivityCollectionId::fromUnprefixed('missing-cover'))
             ->withCoverMediaItemId(MediaItemId::fromUnprefixed('missing'))
             ->build());
+        $this->client->loginUser($this->adminUser());
+
         $crawler = $this->client->request('GET', '/admin/collections/activityCollection-missing-cover/edit');
         $this->assertResponseIsSuccessful();
         $this->assertSame('[]', $crawler->filter('[data-image-dropzone]')->attr('data-existing-images'));
+    }
+
+    public function testEditFormIsNotFoundForAnUnknownCollection(): void
+    {
+        $this->client->loginUser($this->adminUser());
 
         $this->client->request('GET', '/admin/collections/activityCollection-unknown/edit');
         $this->assertResponseStatusCodeSame(404);
