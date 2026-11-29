@@ -213,6 +213,29 @@ class ActivityRouteLocatorTest extends ContainerTestCase
         ));
     }
 
+    public function testLocateAtDateTimeReturnsNullWithoutAnyCoordinate(): void
+    {
+        $activity = ActivityBuilder::fromDefaults()
+            ->withStartDateTime(SerializableDateTime::fromString('2026-06-01 10:00:00'))
+            ->build();
+        $activityStreamRepository = new DbalActivityStreamRepository($this->getConnection());
+        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+            ->withActivityId($activity->getId())
+            ->withStreamType(StreamType::TIME)
+            ->withData([0, 10, 20])
+            ->build());
+        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+            ->withActivityId($activity->getId())
+            ->withStreamType(StreamType::LAT_LNG)
+            ->withData([null, null, null])
+            ->build());
+
+        $this->assertNull(new ActivityRouteLocator($activityStreamRepository)->locateAtDateTime(
+            activity: $activity,
+            on: SerializableDateTime::fromString('2026-06-01 10:00:10'),
+        ));
+    }
+
     public function testLocateAtDateTimeReturnsNullWithoutStreams(): void
     {
         $activity = ActivityBuilder::fromDefaults()
