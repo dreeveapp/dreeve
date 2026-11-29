@@ -81,7 +81,7 @@ class SuggestActivityMediaItemLocationRequestHandlerTest extends AdminWebTestCas
         $this->assertSame(
             [
                 'fields' => ['latitude' => 51.5, 'longitude' => 5.5],
-                'message' => 'The photo shows a summit cairn, which matches the highest point of the route around km 6. (confidence: high)',
+                'message' => 'Confidence: high · 6.0 km. The photo shows a summit cairn, which matches the highest point of the route around km 6.',
             ],
             Json::decode((string) $this->client->getResponse()->getContent()),
         );

@@ -13,6 +13,7 @@ use App\Domain\Integration\AI\MediaLocation\MediaItemLocationSuggester;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemRepository;
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Security\AdminCsrfToken;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use League\Flysystem\UnableToReadFile;
@@ -30,6 +31,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[AsController]
 final readonly class SuggestActivityMediaItemLocationRequestHandler
 {
+    use ProvideMeasurementFormats;
+
     public function __construct(
         private ActivityRepository $activityRepository,
         private MediaItemRepository $mediaItemRepository,
@@ -89,13 +92,14 @@ final readonly class SuggestActivityMediaItemLocationRequestHandler
                 'latitude' => round($suggestion->getCoordinate()->getLatitude()->toFloat(), 6),
                 'longitude' => round($suggestion->getCoordinate()->getLongitude()->toFloat(), 6),
             ],
-            'message' => $this->translator->trans('{reasoning} (confidence: {confidence})', [
-                '{reasoning}' => $suggestion->getReasoning(),
+            'message' => $this->translator->trans('Confidence: {confidence} · {distance}. {reasoning}', [
                 '{confidence}' => match ($suggestion->getConfidence()) {
                     LocationSuggestionConfidence::LOW => $this->translator->trans('low', [], 'admin'),
                     LocationSuggestionConfidence::MEDIUM => $this->translator->trans('medium', [], 'admin'),
                     LocationSuggestionConfidence::HIGH => $this->translator->trans('high', [], 'admin'),
                 },
+                '{distance}' => $this->formatUnitWithSymbol($suggestion->getDistance()->toUnitSystem($this->settingsRepository->appearance()->getUnitSystem()), precision: 1),
+                '{reasoning}' => $suggestion->getReasoning(),
             ], 'admin'),
         ]);
     }

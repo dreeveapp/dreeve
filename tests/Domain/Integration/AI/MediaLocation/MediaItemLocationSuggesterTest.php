@@ -17,6 +17,7 @@ use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\Metadata\MediaItemMetadataReader;
 use App\Domain\Settings\AISettings;
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
@@ -30,6 +31,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\Translation\LocaleSwitcher;
 
 class MediaItemLocationSuggesterTest extends ContainerTestCase
 {
@@ -76,6 +78,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
             mediaItemMetadataReader: new MediaItemMetadataReader(),
             fileStorage: $fileStorage,
+            localeSwitcher: $this->getContainer()->get(LocaleSwitcher::class),
         )->suggest(
             activity: $activity,
             mediaItem: MediaItemBuilder::fromDefaults()
@@ -87,6 +90,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
         $this->assertEquals(
             LocationSuggestion::create(
                 coordinate: Coordinate::createFromLatAndLng(Latitude::fromString('51.03'), Longitude::fromString('4.03')),
+                distance: Kilometer::from(6.0),
                 confidence: LocationSuggestionConfidence::HIGH,
                 reasoning: 'The photo shows a summit cairn, which matches the highest point of the route around km 6.',
             ),
@@ -133,6 +137,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
             mediaItemMetadataReader: new MediaItemMetadataReader(),
             fileStorage: $fileStorage,
+            localeSwitcher: $this->getContainer()->get(LocaleSwitcher::class),
         )->suggest(
             activity: $activity,
             mediaItem: MediaItemBuilder::fromDefaults()
@@ -176,6 +181,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
             mediaItemMetadataReader: new MediaItemMetadataReader(),
             fileStorage: $this->getContainer()->get('file.storage'),
+            localeSwitcher: $this->getContainer()->get(LocaleSwitcher::class),
         )->suggest(
             activity: $activity,
             mediaItem: MediaItemBuilder::fromDefaults()->build(),
@@ -223,6 +229,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
             mediaItemMetadataReader: new MediaItemMetadataReader(),
             fileStorage: $fileStorage,
+            localeSwitcher: $this->getContainer()->get(LocaleSwitcher::class),
         )->suggest(
             activity: $activity,
             mediaItem: MediaItemBuilder::fromDefaults()
