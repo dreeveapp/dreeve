@@ -367,6 +367,7 @@ Notifications: Benachrichtigungen
 'Number of new activities to process per import': 'Anzahl der pro Import zu verarbeitenden neuen Aktivitäten'
 'Number of tasks to display': 'Anzahl der anzuzeigenden Aufgaben'
 'Number of widgets of this type you already have configured.': 'Anzahl der bereits konfigurierten Widgets dieses Typs.'
+'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Nur Aktivitäten mit Strecke anzeigen'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppla, da scheinst du dich verirrt zu haben! 🗺️'
 Operator: Operator

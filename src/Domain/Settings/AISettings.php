@@ -55,7 +55,9 @@ final readonly class AISettings
 
         return new self(
             aiChatEnabled: $aiEnabled && filter_var($aiConfig['agent']['enabled'] ?? true, FILTER_VALIDATE_BOOLEAN),
-            aiMediaLocationSuggestionEnabled: $aiEnabled && filter_var($aiConfig['mediaLocation']['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            aiMediaLocationSuggestionEnabled: $aiEnabled
+                && AIProvider::from($aiConfig['provider'])->supportsMediaLocationSuggestions()
+                && filter_var($aiConfig['mediaLocation']['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN),
             aiConfig: $aiConfig,
             chatCommands: ChatCommands::fromArray($aiConfig['agent']['commands'] ?? []),
         );

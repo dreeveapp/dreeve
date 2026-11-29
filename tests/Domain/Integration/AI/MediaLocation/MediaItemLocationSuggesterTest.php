@@ -96,6 +96,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
         $this->assertCount(1, $requestBodies);
         [$text, $image] = $requestBodies[0]['messages'][0]['content'];
         $this->assertMatchesTextSnapshot($text['text']);
+        $this->assertMatchesJsonSnapshot(array_diff_key($requestBodies[0], ['messages' => true]));
         $photo = imagecreatefromstring(base64_decode((string) $image['source']['data'], true) ?: '') ?: throw new \RuntimeException('The sent photo is not an image');
         $this->assertSame([784, 1568], [imagesx($photo), imagesy($photo)]);
         $this->assertGreaterThan(200, imagecolorat($photo, 770, 10) >> 16 & 0xFF);
@@ -147,8 +148,6 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
     public static function provideResponsesWithoutSuggestion(): iterable
     {
         yield 'no distance' => ['anthropic-response-without-suggestion.json'];
-        yield 'prose' => ['anthropic-response-with-prose.json'];
-        yield 'invalid json' => ['anthropic-response-with-invalid-json.json'];
         yield 'beyond the route' => ['anthropic-response-with-suggestion-beyond-the-route.json'];
     }
 

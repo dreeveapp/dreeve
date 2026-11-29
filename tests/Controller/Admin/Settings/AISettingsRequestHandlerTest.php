@@ -27,8 +27,16 @@ class AISettingsRequestHandlerTest extends AdminWebTestCase
             'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.',
             $crawler->filter('input#aiAgentEnabled')->closest('section')?->filter('h3 + .description')->text(),
         );
-        $this->assertCount(1, $crawler->filter('section[data-dependent-on="aiEnabled"][data-visible-when="checked"] input[type="checkbox"][name="data[ai][mediaLocation][enabled]"]:not([checked])'));
-        $this->assertCount(1, $crawler->filter('input[type="hidden"][name="data[ai][mediaLocation][enabled]"][value="0"]'));
+        $this->assertCount(1, $crawler->filter('section[data-dependent-on="aiEnabled"][data-visible-when="checked"] [data-dependent-on="aiProvider"][data-visible-when="anthropic,azureOpenAI,gemini,ollama,openAI,openAIResponses,mistral"] input[type="checkbox"][name="data[ai][mediaLocation][enabled]"]:not([checked])'));
+        $this->assertSame(
+            'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.',
+            $crawler->filter('input[name="data[ai][mediaLocation][enabled]"]')->closest('section')?->filter('h3 + .description')->text(),
+        );
+        $this->assertSame(
+            'Only available with: anthropic, azureOpenAI, gemini, ollama, openAI, openAIResponses, mistral.',
+            $crawler->filter('section[data-dependent-on="aiEnabled"] [data-dependent-on="aiProvider"][data-visible-when="deepseek,grok,huggingFace,openAILike"] > p.description')->text(),
+        );
+        $this->assertCount(1, $crawler->filter('[data-dependent-on="aiProvider"] input[type="hidden"][name="data[ai][mediaLocation][enabled]"][value="0"]'));
         $this->assertCount(1, $crawler->filter('template[data-repeater-template] input[name="data[ai][agent][commands][__index__][command]"]'));
         $this->assertCount(1, $crawler->filter('section[data-dependent-on="aiEnabled"][data-visible-when="checked"] [data-dependent-on="aiAgentEnabled"][data-visible-when="checked"] [data-repeater]'));
         $this->assertSame(

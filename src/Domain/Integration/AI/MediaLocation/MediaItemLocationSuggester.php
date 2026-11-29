@@ -12,7 +12,6 @@ use App\Domain\Integration\AI\AIPlatformFactory;
 use App\Domain\Media\MediaItem;
 use App\Domain\Media\Metadata\MediaItemMetadataReader;
 use App\Infrastructure\Measurement\Length\Meter;
-use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use League\Flysystem\FilesystemOperator;
@@ -42,10 +41,9 @@ final readonly class MediaItemLocationSuggester
         - Pick the single most likely distance along the route.
 
         # OUTPUT INSTRUCTIONS
-        - Answer with a single JSON object and nothing else, no markdown:
-          {"distanceInKm": float|null, "confidence": "low|medium|high", "reasoning": "<one or two sentences>"}
         - distanceInKm lies between the first and the last km in the route profile.
         - Use null for distanceInKm when the photo gives no clue about where on this route it was taken.
+        - confidence tells how sure you are of distanceInKm.
         - Keep the reasoning to one or two sentences that explain which clues you used.
         PROMPT;
 
@@ -124,31 +122,27 @@ final readonly class MediaItemLocationSuggester
             Capability::INPUT_MESSAGES,
             Capability::INPUT_IMAGE,
             Capability::OUTPUT_TEXT,
+            Capability::OUTPUT_STRUCTURED,
         ])->invoke(
             model: $this->platformFactory->getModel(),
             input: new MessageBag(
                 Message::forSystem(self::INSTRUCTIONS),
                 Message::ofUser($prompt, new Image($jpeg, 'image/jpeg')),
             ),
-        )->asText();
+            options: ['response_format' => MediaItemLocationAnswer::class],
+        )->asObject();
 
-        if (!preg_match('/\{.*\}/s', $answer, $matches)) {
+        if (!$answer instanceof MediaItemLocationAnswer) {
             return null;
         }
 
-        try {
-            $suggestion = Json::decode($matches[0]);
-        } catch (\JsonException) {
-            return null;
-        }
-
-        if (!is_array($suggestion) || !is_numeric($suggestion['distanceInKm'] ?? null)) {
+        if (null === $answer->getDistanceInKm()) {
             return null;
         }
 
         $coordinate = $this->activityRouteLocator->locateAtDistance(
             streams: $streams,
-            distance: Meter::from((float) $suggestion['distanceInKm'] * 1000),
+            distance: Meter::from($answer->getDistanceInKm() * 1000),
         );
         if (!$coordinate instanceof Coordinate) {
             return null;
@@ -156,8 +150,8 @@ final readonly class MediaItemLocationSuggester
 
         return LocationSuggestion::create(
             coordinate: $coordinate,
-            confidence: LocationSuggestionConfidence::tryFrom(is_string($suggestion['confidence'] ?? null) ? $suggestion['confidence'] : '') ?? LocationSuggestionConfidence::LOW,
-            reasoning: is_string($suggestion['reasoning'] ?? null) ? trim($suggestion['reasoning']) : '',
+            confidence: $answer->getConfidence(),
+            reasoning: trim($answer->getReasoning()),
         );
     }
 }
