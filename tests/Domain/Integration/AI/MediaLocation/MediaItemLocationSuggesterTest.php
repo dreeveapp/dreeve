@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Integration\AI\MediaLocation;
 
-use App\Domain\Activity\Activity;
 use App\Domain\Activity\Route\ActivityRouteLocator;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
@@ -54,10 +53,19 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             ->withSportType(SportType::GRAVEL_RIDE)
             ->withStartDateTime(SerializableDateTime::fromString('2026-06-01 10:00:00'))
             ->build();
-        $this->givenRouteStreams(
-            activityStreamRepository: $activityStreamRepository,
-            activity: $activity,
-        );
+        $indexes = range(0, 601);
+        foreach ([
+            StreamType::TIME->value => array_map(static fn (int $i): int => $i * 5, $indexes),
+            StreamType::DISTANCE->value => array_map(static fn (int $i): int => $i * 20, $indexes),
+            StreamType::ALTITUDE->value => array_map(static fn (int $i): float => 400.0 - abs($i - 300), $indexes),
+            StreamType::LAT_LNG->value => array_map(static fn (int $i): array => [51 + $i * 0.0001, 4 + $i * 0.0001], $indexes),
+        ] as $streamType => $data) {
+            $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+                ->withActivityId($activity->getId())
+                ->withStreamType(StreamType::from($streamType))
+                ->withData($data)
+                ->build());
+        }
 
         $fileStorage = $this->getContainer()->get('file.storage');
         $fileStorage->write('activities/photo.jpg', (string) file_get_contents(__DIR__.'/fixtures/photo-with-orientation-6.jpg'));
@@ -69,6 +77,9 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             'configuration' => ['model' => 'model'],
         ]]));
 
+        $localeSwitcher = $this->getContainer()->get(LocaleSwitcher::class);
+        $localeSwitcher->setLocale('nl_BE');
+
         $suggestion = new MediaItemLocationSuggester(
             platformFactory: new AIPlatformFactory(
                 settingsRepository: $settingsRepository,
@@ -78,7 +89,7 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
             activityRouteLocator: new ActivityRouteLocator($activityStreamRepository),
             mediaItemMetadataReader: new MediaItemMetadataReader(),
             fileStorage: $fileStorage,
-            localeSwitcher: $this->getContainer()->get(LocaleSwitcher::class),
+            localeSwitcher: $localeSwitcher,
         )->suggest(
             activity: $activity,
             mediaItem: MediaItemBuilder::fromDefaults()
@@ -113,10 +124,17 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
         $httpClient = new MockHttpClient(new MockResponse((string) file_get_contents(__DIR__.'/fixtures/'.$responseFixture)));
         $activityStreamRepository = $this->getContainer()->get(ActivityStreamRepository::class);
         $activity = ActivityBuilder::fromDefaults()->build();
-        $this->givenRouteStreams(
-            activityStreamRepository: $activityStreamRepository,
-            activity: $activity,
-        );
+        foreach ([
+            StreamType::TIME->value => [0, 10, 20],
+            StreamType::DISTANCE->value => [0, 100, 200],
+            StreamType::LAT_LNG->value => [[51.0, 4.0], [51.001, 4.001], [51.002, 4.002]],
+        ] as $streamType => $data) {
+            $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+                ->withActivityId($activity->getId())
+                ->withStreamType(StreamType::from($streamType))
+                ->withData($data)
+                ->build());
+        }
 
         $fileStorage = $this->getContainer()->get('file.storage');
         $fileStorage->write('activities/photo.jpg', (string) file_get_contents(__DIR__.'/fixtures/photo-with-orientation-6.jpg'));
@@ -205,10 +223,17 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
         });
         $activityStreamRepository = $this->getContainer()->get(ActivityStreamRepository::class);
         $activity = ActivityBuilder::fromDefaults()->build();
-        $this->givenRouteStreams(
-            activityStreamRepository: $activityStreamRepository,
-            activity: $activity,
-        );
+        foreach ([
+            StreamType::TIME->value => [0, 10, 20],
+            StreamType::DISTANCE->value => [0, 100, 200],
+            StreamType::LAT_LNG->value => [[51.0, 4.0], [51.001, 4.001], [51.002, 4.002]],
+        ] as $streamType => $data) {
+            $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+                ->withActivityId($activity->getId())
+                ->withStreamType(StreamType::from($streamType))
+                ->withData($data)
+                ->build());
+        }
 
         $fileStorage = $this->getContainer()->get('file.storage');
         $fileStorage->write('activities/photo.jpg', (string) file_get_contents(__DIR__.'/fixtures/'.$photoFixture));
@@ -253,23 +278,6 @@ class MediaItemLocationSuggesterTest extends ContainerTestCase
     {
         yield 'mirrored vertically' => ['photo-with-orientation-4.jpg', [1568, 784], [10, 774], [10, 10]];
         yield 'transposed' => ['photo-with-orientation-5.jpg', [784, 1568], [10, 10], [770, 10]];
-    }
-
-    private function givenRouteStreams(ActivityStreamRepository $activityStreamRepository, Activity $activity): void
-    {
-        $indexes = range(0, 601);
-        foreach ([
-            StreamType::TIME->value => array_map(static fn (int $i): int => $i * 5, $indexes),
-            StreamType::DISTANCE->value => array_map(static fn (int $i): int => $i * 20, $indexes),
-            StreamType::ALTITUDE->value => array_map(static fn (int $i): float => 400.0 - abs($i - 300), $indexes),
-            StreamType::LAT_LNG->value => array_map(static fn (int $i): array => [51 + $i * 0.0001, 4 + $i * 0.0001], $indexes),
-        ] as $streamType => $data) {
-            $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
-                ->withActivityId($activity->getId())
-                ->withStreamType(StreamType::from($streamType))
-                ->withData($data)
-                ->build());
-        }
     }
 
     protected function setUp(): void

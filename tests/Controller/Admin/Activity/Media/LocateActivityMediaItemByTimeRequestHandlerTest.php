@@ -49,7 +49,7 @@ class LocateActivityMediaItemByTimeRequestHandlerTest extends AdminWebTestCase
         );
     }
 
-    public function testRejectsATakenOnTimeItCannotLocate(): void
+    public function testRejectsAMissingTakenOnTime(): void
     {
         static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
@@ -73,16 +73,41 @@ class LocateActivityMediaItemByTimeRequestHandlerTest extends AdminWebTestCase
 
         $this->client->loginUser($this->adminUser());
         $csrfToken = (string) $this->client->request('GET', '/admin/upload')->filter('meta[name="csrf-token"]')->attr('content');
-        $url = '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/locate-by-time';
 
-        $this->client->request('POST', $url, ['takenOn' => ''], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
+        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/locate-by-time', ['takenOn' => ''], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
         $this->assertResponseStatusCodeSame(422);
         $this->assertSame(
             ['error' => 'Fill in “Taken on” first.'],
             Json::decode((string) $this->client->getResponse()->getContent()),
         );
+    }
 
-        $this->client->request('POST', $url, ['takenOn' => '2026-06-01T10:00:21'], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
+    public function testRejectsATakenOnTimeOutsideTheActivity(): void
+    {
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride'))
+                ->withStartDateTime(SerializableDateTime::fromString('2026-06-01 10:00:00'))
+                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
+                ->build(),
+            [],
+        ));
+        $activityStreamRepository = static::getContainer()->get(ActivityStreamRepository::class);
+        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+            ->withActivityId(ActivityId::fromUnprefixed('ride'))
+            ->withStreamType(StreamType::TIME)
+            ->withData([0, 10, 20])
+            ->build());
+        $activityStreamRepository->add(ActivityStreamBuilder::fromDefaults()
+            ->withActivityId(ActivityId::fromUnprefixed('ride'))
+            ->withStreamType(StreamType::LAT_LNG)
+            ->withData([[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]])
+            ->build());
+
+        $this->client->loginUser($this->adminUser());
+        $csrfToken = (string) $this->client->request('GET', '/admin/upload')->filter('meta[name="csrf-token"]')->attr('content');
+
+        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/locate-by-time', ['takenOn' => '2026-06-01T10:00:21'], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
         $this->assertResponseStatusCodeSame(422);
         $this->assertSame(
             ['error' => 'The “Taken on” time falls outside this activity.'],

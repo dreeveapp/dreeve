@@ -18,6 +18,7 @@ use App\Tests\Controller\Admin\AdminWebTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
@@ -89,8 +90,13 @@ class SuggestActivityMediaItemLocationRequestHandlerTest extends AdminWebTestCas
         $this->assertStringContainsString('Taken on: 2026-06-01 10:00:15', $requestBodies[0]['messages'][0]['content'][0]['text']);
     }
 
-    public function testItIsNotAvailableWithoutAnAIProvider(): void
+    /**
+     * @param array<string, mixed> $aiSettings
+     */
+    #[DataProvider('provideUnavailableAISettings')]
+    public function testItIsNotAvailable(array $aiSettings): void
     {
+        static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, ['ai' => $aiSettings]);
         static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('ride'))
@@ -106,40 +112,23 @@ class SuggestActivityMediaItemLocationRequestHandlerTest extends AdminWebTestCas
         $this->assertResponseStatusCodeSame(404);
     }
 
-    public function testItIsNotAvailableWhenPhotoLocationSuggestionsAreDisabled(): void
+    /**
+     * @return iterable<string, array{array<string, mixed>}>
+     */
+    public static function provideUnavailableAISettings(): iterable
     {
-        static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
-            'ai' => [
-                'enabled' => true,
-                'provider' => 'anthropic',
-                'configuration' => ['model' => 'model'],
-            ],
-        ]);
-        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
-            ActivityBuilder::fromDefaults()
-                ->withActivityId(ActivityId::fromUnprefixed('ride'))
-                ->withMediaItemIds(MediaItemId::fromUnprefixed('photo'))
-                ->build(),
-            [],
-        ));
-
-        $this->client->loginUser($this->adminUser());
-        $csrfToken = (string) $this->client->request('GET', '/admin/upload')->filter('meta[name="csrf-token"]')->attr('content');
-
-        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location', ['takenOn' => '2026-06-01T10:00:15'], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
-        $this->assertResponseStatusCodeSame(404);
-
-        static::getContainer()->get(SettingsRepository::class)->saveGroup(SettingsGroup::AI, [
-            'ai' => [
-                'enabled' => true,
-                'provider' => 'deepseek',
-                'configuration' => ['model' => 'model'],
-                'mediaLocation' => ['enabled' => '1'],
-            ],
-        ]);
-
-        $this->client->request('POST', '/admin/activities/'.ActivityId::fromUnprefixed('ride').'/media/'.MediaItemId::fromUnprefixed('photo').'/suggest-location', ['takenOn' => '2026-06-01T10:00:15'], server: ['HTTP_X_CSRF_TOKEN' => $csrfToken]);
-        $this->assertResponseStatusCodeSame(404);
+        yield 'AI disabled' => [['enabled' => false]];
+        yield 'photo location suggestions disabled' => [[
+            'enabled' => true,
+            'provider' => 'anthropic',
+            'configuration' => ['model' => 'model'],
+        ]];
+        yield 'unsupported provider' => [[
+            'enabled' => true,
+            'provider' => 'deepseek',
+            'configuration' => ['model' => 'model'],
+            'mediaLocation' => ['enabled' => '1'],
+        ]];
     }
 
     public function testRejectsWhenTheAIProviderCannotTellWhereThePhotoWasTaken(): void

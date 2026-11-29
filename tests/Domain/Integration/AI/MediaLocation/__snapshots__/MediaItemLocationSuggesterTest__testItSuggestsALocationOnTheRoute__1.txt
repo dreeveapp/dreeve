@@ -163,4 +163,4 @@ km | elapsed time | clock time | altitude (m) | lat,lng
 12.02 | 00:50:05 | 10:50:05 | 99 | 51.06010,4.06010
 
 # LANGUAGE
-Write the reasoning in English (United States).
+Write the reasoning in Dutch (Belgium).
