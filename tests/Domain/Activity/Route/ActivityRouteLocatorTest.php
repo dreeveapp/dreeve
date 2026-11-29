@@ -191,23 +191,34 @@ class ActivityRouteLocatorTest extends ContainerTestCase
         ];
     }
 
-    public function testLocateAtDistanceReturnsNullBeyondTheRoute(): void
+    #[DataProvider('provideStreamsWithoutARouteToLocateOn')]
+    public function testLocateAtDistanceReturnsNullWithoutARouteToLocateOn(ActivityStreams $streams, float $distance): void
     {
-        $streams = ActivityStreams::fromArray([
-            ActivityStreamBuilder::fromDefaults()
-                ->withStreamType(StreamType::DISTANCE)
-                ->withData([0, 100, 200])
-                ->build(),
-            ActivityStreamBuilder::fromDefaults()
-                ->withStreamType(StreamType::LAT_LNG)
-                ->withData([[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]])
-                ->build(),
-        ]);
-
         $this->assertNull(new ActivityRouteLocator(new DbalActivityStreamRepository($this->getConnection()))->locateAtDistance(
             streams: $streams,
-            distance: Meter::from(200.1),
+            distance: Meter::from($distance),
         ));
+    }
+
+    /**
+     * @return iterable<string, array{ActivityStreams, float}>
+     */
+    public static function provideStreamsWithoutARouteToLocateOn(): iterable
+    {
+        yield 'beyond the route' => [
+            ActivityStreams::fromArray([
+                ActivityStreamBuilder::fromDefaults()
+                    ->withStreamType(StreamType::DISTANCE)
+                    ->withData([0, 100, 200])
+                    ->build(),
+                ActivityStreamBuilder::fromDefaults()
+                    ->withStreamType(StreamType::LAT_LNG)
+                    ->withData([[50.0, 4.0], [51.0, 5.0], [52.0, 6.0]])
+                    ->build(),
+            ]),
+            200.1,
+        ];
+        yield 'without streams' => [ActivityStreams::fromArray([]), 10.0];
     }
 
     public function testLocateAtDateTimeReturnsNullWithoutAnyCoordinate(): void
@@ -248,10 +259,6 @@ class ActivityRouteLocatorTest extends ContainerTestCase
         $this->assertNull(new ActivityRouteLocator($activityStreamRepository)->locateAtDateTime(
             activity: $activity,
             on: SerializableDateTime::fromString('2026-06-01 10:00:10'),
-        ));
-        $this->assertNull(new ActivityRouteLocator($activityStreamRepository)->locateAtDistance(
-            streams: $activityStreamRepository->findByActivityId($activity->getId()),
-            distance: Meter::from(10),
         ));
     }
 }
