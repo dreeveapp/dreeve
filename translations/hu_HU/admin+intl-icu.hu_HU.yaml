@@ -125,6 +125,7 @@ Command: Parancs
 Commute: Ingázás
 Component: Komponens
 'Conditions are combined with AND.': 'A feltételek ÉS kapcsolattal vannak összekötve.'
+'Confidence: {confidence} · {distance}. {reasoning}': 'Confidence: {confidence} · {distance}. {reasoning}'
 Configuration: Configuration
 Configure: Beállítás
 'Configure the Eddington numbers to calculate. You can show up to two in the dashboard widget.': 'Állítsd be a kiszámítandó Eddington-számokat. Legfeljebb kettőt jeleníthetsz meg a dashboard widgetben.'
@@ -713,7 +714,6 @@ then: akkor
 '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.': '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.'
 '{label} (copy)': '{label} (másolat)'
 "{name} can't be deleted because it is still linked to activities, maintenance or automation rules.": '{name} nem törölhető, mert még tevékenységekhez, karbantartáshoz vagy automatizálási szabályokhoz van kapcsolva.'
-'{reasoning} (confidence: {confidence})': '{reasoning} (confidence: {confidence})'
 '{shoutrrr} notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.': '{shoutrrr} értesítési szolgáltatás URL-ek (pl. discord://token@id, telegram://token@telegram/?channels=channel). Hagyd üresen az értesítések teljes letiltásához.'
 '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files': '{strongOpen}Húzd ide{strongClose} vagy {strongOpen}tallózz{strongClose} a fájlok kiválasztásához'
 '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images': '{strongOpen}Húzd ide{strongClose} vagy {strongOpen}tallózz{strongClose} a képek kiválasztásához'

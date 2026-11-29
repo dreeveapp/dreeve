@@ -125,6 +125,7 @@ Command: Comando
 Commute: Desplazamiento
 Component: Componente
 'Conditions are combined with AND.': 'Las condiciones se combinan con AND.'
+'Confidence: {confidence} · {distance}. {reasoning}': 'Confidence: {confidence} · {distance}. {reasoning}'
 Configuration: Configuration
 Configure: Configurar
 'Configure the Eddington numbers to calculate. You can show up to two in the dashboard widget.': 'Configura los números de Eddington a calcular. Puedes mostrar hasta dos en el widget del panel de control.'
@@ -713,7 +714,6 @@ then: entonces
 '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.': '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.'
 '{label} (copy)': '{label} (copia)'
 "{name} can't be deleted because it is still linked to activities, maintenance or automation rules.": '{name} no se puede eliminar porque todavía está vinculado a actividades, mantenimiento o reglas de automatización.'
-'{reasoning} (confidence: {confidence})': '{reasoning} (confidence: {confidence})'
 '{shoutrrr} notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.': 'URLs de servicios de notificación {shoutrrr} (ej. discord://token@id, telegram://token@telegram/?channels=channel). Déjalo en blanco para desactivar las notificaciones por completo.'
 '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files': '{strongOpen}Arrastra y suelta{strongClose} o {strongOpen}explora{strongClose} para elegir archivos'
 '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images': '{strongOpen}Arrastra y suelta{strongClose} o {strongOpen}explora{strongClose} para elegir imágenes'

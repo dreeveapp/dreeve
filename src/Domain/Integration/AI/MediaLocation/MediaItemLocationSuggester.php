@@ -11,7 +11,7 @@ use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Integration\AI\AIPlatformFactory;
 use App\Domain\Media\MediaItem;
 use App\Domain\Media\Metadata\MediaItemMetadataReader;
-use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use League\Flysystem\FilesystemOperator;
@@ -20,6 +20,8 @@ use Symfony\AI\Platform\Message\Content\Image;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\Component\DependencyInjection\Attribute\Target;
+use Symfony\Component\Intl\Locales;
+use Symfony\Component\Translation\LocaleSwitcher;
 
 final readonly class MediaItemLocationSuggester
 {
@@ -34,6 +36,7 @@ final readonly class MediaItemLocationSuggester
         - Details about the activity: name, description, sport type and start time.
         - The time the photo was taken on, if known. Treat it as a hint only: the camera clock can be wrong or set to another time zone.
         - A route profile: samples along the route with the distance from the start in km, the elapsed time, the clock time, the altitude in metres and the coordinate.
+        - The language to write the reasoning in.
 
         # INTERNAL ASSISTANT STEPS
         - Look at everything the photo shows: landscape, terrain, slope, buildings, landmarks, road surface, signs, water, vegetation, light, shadows and weather.
@@ -45,6 +48,7 @@ final readonly class MediaItemLocationSuggester
         - Use null for distanceInKm when the photo gives no clue about where on this route it was taken.
         - confidence tells how sure you are of distanceInKm.
         - Keep the reasoning to one or two sentences that explain which clues you used.
+        - Write the reasoning in the requested language. distanceInKm and confidence stay as they are.
         PROMPT;
 
     public function __construct(
@@ -54,6 +58,7 @@ final readonly class MediaItemLocationSuggester
         private MediaItemMetadataReader $mediaItemMetadataReader,
         #[Target('file.storage')]
         private FilesystemOperator $fileStorage,
+        private LocaleSwitcher $localeSwitcher,
     ) {
     }
 
@@ -116,6 +121,9 @@ final readonly class MediaItemLocationSuggester
             '',
             '# ROUTE PROFILE',
             ...$routeProfile,
+            '',
+            '# LANGUAGE',
+            sprintf('Write the reasoning in %s.', Locales::getName($this->localeSwitcher->getLocale(), 'en')),
         ]);
 
         $answer = $this->platformFactory->createPlatform([
@@ -140,9 +148,10 @@ final readonly class MediaItemLocationSuggester
             return null;
         }
 
+        $distance = Kilometer::from($answer->getDistanceInKm());
         $coordinate = $this->activityRouteLocator->locateAtDistance(
             streams: $streams,
-            distance: Meter::from($answer->getDistanceInKm() * 1000),
+            distance: $distance->toMeter(),
         );
         if (!$coordinate instanceof Coordinate) {
             return null;
@@ -150,6 +159,7 @@ final readonly class MediaItemLocationSuggester
 
         return LocationSuggestion::create(
             coordinate: $coordinate,
+            distance: $distance,
             confidence: $answer->getConfidence(),
             reasoning: trim($answer->getReasoning()),
         );
