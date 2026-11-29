@@ -44,33 +44,7 @@
                                 {% include 'html/data-table/filter/zwift-world.html.twig' with {zwiftWorlds: zwiftWorlds} only %}
                             {% endif %}
                             {% if gears|length > 0 %}
-                                <div class="filter-dropdown">
-                                    {% include 'html/data-table/filter/dropdown-button.html.twig' with {buttonId: 'dropdownGearsButton', dropdownId: 'dropdownGears', label: "Gear"|trans} only %}
-                                    <div id="dropdownGears" popover="auto" data-dropdown-panel class="divide-y divide-gray-100">
-                                        <ul aria-labelledby="dropdownGearsButton">
-                                            {% for gear in gears %}
-                                                <li>
-                                                    <div>
-                                                        <input type="radio" id="{{ gear.getId() }}" data-dataTable-filter="gear" name="gear" value="{{ gear.getId() }}" class="peer" />
-                                                        <label for="{{ gear.getId() }}">
-                                                            <span>{{ gear.getName() }}</span>
-                                                        </label>
-                                                        <a href="#" data-datatable-filter-clear="gear">{{ "clear"|trans }}</a>
-                                                    </div>
-                                                </li>
-                                            {% endfor %}
-                                            <li>
-                                                <div>
-                                                    <input type="radio" id="gear-none" data-dataTable-filter="gear" name="gear" value="gear-none" class="peer" />
-                                                    <label for="gear-none">
-                                                        <span>{{ "Unspecified"|trans }}</span>
-                                                    </label>
-                                                    <a href="#" data-datatable-filter-clear="gear">{{ "clear"|trans }}</a>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
+                                {% include 'html/data-table/filter/gear.html.twig' with {gears: gears} only %}
                             {% endif %}
                             {% if devices|length > 0 %}
                                 <div class="filter-dropdown">
