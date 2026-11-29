@@ -166,7 +166,6 @@ Feel: Feel
 'Filling up the bottles...': 'Kulacsok feltöltése...'
 'Filter on KOM segments': 'Szűrés KOM szegmensekre'
 'Filter on country': 'Szűrés országra'
-'Filter on sport type': 'Szűrés sporttípusra'
 'Filter on starred segments': 'Szűrés csillagozott szegmensekre'
 'First activity in {countryName}': 'Első tevékenység {countryName} országban'
 'First-ever activity recorded': 'Első rögzített tevékenység'
@@ -441,6 +440,7 @@ Speed: Sebesség
 'Speed & cadence sensor': 'Sebesség- és kadenciaszenzor'
 'Speed sensor': Sebességszenzor
 Splits: Részidők
+'Sport type': 'Sport type'
 'Sport variety': Sporttípus-változatosság
 Squash: Squash
 Stage: Stage

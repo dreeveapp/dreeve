@@ -166,7 +166,6 @@ Feel: Feel
 'Filling up the bottles...': 'Filling up the bottles...'
 'Filter on KOM segments': 'Filtrera på KOM segment'
 'Filter on country': 'Filtrera på land'
-'Filter on sport type': 'Filtrera på sport'
 'Filter on starred segments': 'Filtrera på favorit segment'
 'First activity in {countryName}': 'First activity in {countryName}'
 'First-ever activity recorded': 'First-ever activity recorded'
@@ -441,6 +440,7 @@ Speed: Fart
 'Speed & cadence sensor': 'Speed & cadence sensor'
 'Speed sensor': 'Speed sensor'
 Splits: Delar
+'Sport type': 'Sport type'
 'Sport variety': 'Sport variety'
 Squash: Squash
 Stage: Stage
