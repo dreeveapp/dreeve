@@ -60,8 +60,7 @@ export default defineConfig({
 						},
 						{
 							label: 'Connectors',
-							description: 'automatically getting activities from Garmin, Polar, Wahoo, Hammerhead, Zepp, COROS, Apple Health, Google Health, MyWhoosh and iGPSPORT into Dreeve',
-							paths: ['connectors/**'],
+							description: 'automatically getting activities from Garmin, Polar, Wahoo, Hammerhead, Zepp, COROS, Apple Health, Google Health, MyWhoosh, iGPSPORT and Intervals.icu into Dreeve',							paths: ['connectors/**'],
 						},
 						{
 							label: 'Integrations',
@@ -141,6 +140,7 @@ export default defineConfig({
 										{ slug: 'connectors/google-health-sync', label: 'Google Health Sync', badge: { text: 'Community', variant: 'note' } },
 										{ slug: 'connectors/mywhoosh-sync', label: 'MyWhoosh Sync', badge: { text: 'Community', variant: 'note' } },
 										{ slug: 'connectors/igpsport-sync', label: 'iGPSPORT Sync', badge: { text: 'Community', variant: 'note' } },
+										{ slug: 'connectors/intervals-icu-connector', label: 'Intervals.icu Connector', badge: { text: 'Community', variant: 'note' } },
 									],
 								},
 								{
