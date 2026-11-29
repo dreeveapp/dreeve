@@ -11,6 +11,7 @@ use App\Domain\Activity\Route\RouteGeography;
 use App\Domain\Activity\Route\RouteRepository;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\WorldType;
+use App\Domain\Gear\GearId;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
@@ -31,6 +32,7 @@ class ActivityBasedRouteRepositoryTest extends ContainerTestCase
                 ->withActivityId(ActivityId::fromUnprefixed('1'))
                 ->withStartDateTime(SerializableDateTime::fromString('2023-10-10 14:00:34'))
                 ->withPolyline('tqafAua~y^vG{D')
+                ->withGearId(GearId::fromUnprefixed('1'))
                 ->withRouteGeography(RouteGeography::create(['country_code' => 'BE']))
                 ->build(),
             rawData: []

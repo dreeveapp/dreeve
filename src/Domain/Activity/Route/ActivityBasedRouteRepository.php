@@ -8,6 +8,7 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\WorkoutType;
 use App\Domain\Activity\WorldType;
+use App\Domain\Gear\GearId;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Repository\DbalRepository;
 use App\Infrastructure\Serialization\Json;
@@ -19,7 +20,7 @@ final readonly class ActivityBasedRouteRepository extends DbalRepository impleme
 {
     public function findAll(): Routes
     {
-        $query = 'SELECT activityId, name, distance, polyline, routeGeography, sportType, startDateTime, isCommute, isGroupActivity, workoutType
+        $query = 'SELECT activityId, name, distance, polyline, routeGeography, sportType, startDateTime, isCommute, isGroupActivity, workoutType, gearId
                     FROM Activity
                     WHERE sportType IN (:sportTypes)
                     AND polyline IS NOT NULL AND polyline <> ""
@@ -57,6 +58,7 @@ final readonly class ActivityBasedRouteRepository extends DbalRepository impleme
                 isCommute: (bool) $result['isCommute'],
                 isGroupActivity: (bool) $result['isGroupActivity'],
                 workoutType: WorkoutType::tryFrom($result['workoutType'] ?? ''),
+                gearId: GearId::fromOptionalString($result['gearId']),
                 on: SerializableDateTime::fromString($result['startDateTime']),
             ));
         }

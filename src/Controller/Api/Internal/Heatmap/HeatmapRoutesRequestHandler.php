@@ -37,7 +37,7 @@ final readonly class HeatmapRoutesRequestHandler
         $render = $this->cacheableRenderer->render(
             cacheability: Cacheability::for(
                 cacheKey: 'heatmap.routes',
-                cacheTags: CacheTags::of(RootCacheTag::ACTIVITY_ROUTE),
+                cacheTags: CacheTags::of(RootCacheTag::ACTIVITIES),
             ),
             render: fn (): string => $this->renderFor(),
         );

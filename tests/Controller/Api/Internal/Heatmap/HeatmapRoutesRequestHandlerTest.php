@@ -28,7 +28,7 @@ class HeatmapRoutesRequestHandlerTest extends ControllerWebTestCase
         );
         $this->assertResponseHeaderSame(
             'X-Dreeve-Cache-Tags',
-            'settings.appearance, activity.route',
+            'settings.appearance, activities',
         );
         $this->assertResponseHeaderSame('Cache-Control', 'no-cache, private');
         $etag = (string) $this->client->getResponse()->headers->get('ETag');
