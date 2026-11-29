@@ -8,6 +8,7 @@ use App\Application\Navigation\NavigationSection;
 use App\Application\PageMetadata\PageMetadata;
 use App\Application\PageRenderer;
 use App\Domain\Activity\Route\RouteRepository;
+use App\Domain\Gear\GearRepository;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Cache\Cacheability;
 use App\Infrastructure\Cache\Context\AuthenticatedCacheContext;
@@ -25,6 +26,7 @@ final readonly class HeatmapRequestHandler
 {
     public function __construct(
         private RouteRepository $routeRepository,
+        private GearRepository $gearRepository,
         private SettingsRepository $settingsRepository,
         private Environment $twig,
         private PageRenderer $pageRenderer,
@@ -37,7 +39,11 @@ final readonly class HeatmapRequestHandler
         return $this->pageRenderer->render(
             cacheability: Cacheability::for(
                 cacheKey: 'heatmap',
-                cacheTags: CacheTags::of(RootCacheTag::ACTIVITY_ROUTE, RootCacheTag::SETTINGS_MAPS),
+                cacheTags: CacheTags::of(
+                    RootCacheTag::ACTIVITY_ROUTE,
+                    RootCacheTag::GEAR,
+                    RootCacheTag::SETTINGS_MAPS,
+                ),
                 cacheContexts: CacheContexts::of(AuthenticatedCacheContext::class),
             ),
             render: fn (): string => $this->renderFor(),
@@ -52,6 +58,7 @@ final readonly class HeatmapRequestHandler
     {
         return $this->twig->load('html/heatmap.html.twig')->render([
             'summary' => $this->routeRepository->findSummary(),
+            'gears' => $this->gearRepository->findAllUsed(),
             'heatmapConfig' => $this->settingsRepository->maps()->getHeatmapConfig(),
         ]);
     }
