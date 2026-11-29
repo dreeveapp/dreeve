@@ -3,28 +3,19 @@ title: "Intervals.icu Connector"
 description: "Import your Intervals.icu activities into Dreeve with the community-maintained Intervals.icu connector."
 ---
 
-**[Intervals.icu Connector](https://github.com/Toastienergy/dreeve-intervals.icu-connector)** is a
-community-maintained connector that downloads the original activity files (`.fit`, `.tcx`, `.gpx`)
-from [Intervals.icu](https://intervals.icu/) and writes them to Dreeve's `watch/` folder.
+Dreeve imports anything dropped into its `watch/` folder. Getting your Intervals.icu activities *into* that
+folder is what the **Intervals.icu connector** does: it periodically lists new activities, downloads the
+original `.fit` files and drops them in. No manual exports.
 
 ```text
 Wahoo, Ride Cave, Zwift, ... → Intervals.icu → connector → watch/ → Dreeve imports it
 ```
 
-Intervals.icu collects activities from many sources, including apps whose workouts are not available
-through other connectors (the Wahoo Cloud API, for example, does not return workouts recorded by
-third-party apps). The connector uses the official Intervals.icu API with a personal API key, so no
-Dreeve API key and no OAuth application are needed.
+The connector uses the official Intervals.icu API with a personal API key.
 
-:::note
-This is a third-party project, maintained separately from Dreeve. See its
-[repository](https://github.com/Toastienergy/dreeve-intervals.icu-connector) for current requirements and support.
-:::
-
-:::caution
-Intervals.icu does not hand out activities it received from Strava through its API. Connect your
-devices and apps to Intervals.icu directly (e.g. Wahoo, Garmin or the app's own Intervals.icu sync).
-:::
+The connector is a **separate container** from its own repository,
+[dreeveapp/dreeve-garmin-connector](https://github.com/dreeveapp/dreeve-intervals.icu-connector). It is not
+part of Dreeve itself, it only writes files into the folder you already mount.
 
 ## Setup
 
