@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Infrastructure\Http\Gate;
 
 use App\Controller\Strava\StravaWebhookRequestHandler;
+use Symfony\Bundle\SecurityBundle\Debug\TraceableFirewallListener;
+use Symfony\Bundle\SecurityBundle\EventListener\FirewallListener;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\EventListener\RouterListener;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 final readonly class GateRequestListener implements EventSubscriberInterface
@@ -59,8 +62,12 @@ final readonly class GateRequestListener implements EventSubscriberInterface
      */
     public static function getSubscribedEvents(): array
     {
-        // Priority 12: after the RouterListener, before the firewall (priority 8)
-        // so a gate can preempt the login redirect.
-        return [KernelEvents::REQUEST => [['onKernelRequest', 12]]];
+        return [
+            KernelEvents::REQUEST => [
+                'method' => 'onKernelRequest',
+                'after' => RouterListener::class.'::onKernelRequest',
+                'before' => [FirewallListener::class, TraceableFirewallListener::class],
+            ],
+        ];
     }
 }

@@ -6,6 +6,7 @@ use App\Domain\Settings\DbalSettingsRepository;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\UpdateSettings\UpdateSettings;
+use App\Infrastructure\Config\AdminAllowedIpAddresses;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -95,6 +96,16 @@ class RequireAuthenticationTest extends AdminWebTestCase
         yield 'metrics settings' => ['GET', '/admin/settings/metrics'];
         yield 'security settings' => ['GET', '/admin/settings/security'];
         yield 'zwift settings' => ['GET', '/admin/settings/zwift'];
+    }
+
+    public function testItAnswersNotFoundInsteadOfTheLoginRedirectWhenTheIpAddressIsNotAllowed(): void
+    {
+        $this->getContainer()->set(AdminAllowedIpAddresses::class, AdminAllowedIpAddresses::fromString('192.168.1.1'));
+
+        $this->client->request('GET', '/admin/settings/security', server: ['REMOTE_ADDR' => '10.0.0.1']);
+
+        $this->assertResponseStatusCodeSame(404);
+        $this->assertResponseNotHasHeader('Location');
     }
 
     #[DataProvider('providePublicPaths')]
