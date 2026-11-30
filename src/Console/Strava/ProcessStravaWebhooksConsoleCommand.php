@@ -29,7 +29,6 @@ use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 #[WithMonologChannel('webhooks')]
 #[RequiresUpToDateDatabaseSchema]
 #[AsCommand(name: ProcessStravaWebhooksConsoleCommand::NAME, description: 'Process webhooks', aliases: ['app:cron:process-webhooks'])]
@@ -40,6 +39,7 @@ final class ProcessStravaWebhooksConsoleCommand extends Command
     public function __construct(
         private readonly WebhookEventRepository $webhookEventRepository,
         private readonly ActivityRepository $activityRepository,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly ImportMode $importMode,
         private readonly Strava $strava,

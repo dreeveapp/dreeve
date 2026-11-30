@@ -14,13 +14,13 @@ use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 final readonly class RefreshActivitiesFromFilesCommandHandler implements CommandHandler
 {
     public function __construct(
         private StoredActivityFiles $storedActivityFiles,
         private ActivityRepository $activityRepository,
         private ActivityFieldsToRefresh $activityFieldsToRefresh,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
     ) {
     }

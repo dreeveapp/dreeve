@@ -39,7 +39,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[WithMonologChannel('daemon')]
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 #[RequiresUpToDateDatabaseSchema]
 #[AsCommand(name: RunStravaImportConsoleCommand::NAME, description: 'Run Strava import', aliases: ['app:cron:run-strava-import'])]
 final class RunStravaImportConsoleCommand extends Command
@@ -52,6 +51,7 @@ final class RunStravaImportConsoleCommand extends Command
         private readonly ResourceUsage $resourceUsage,
         private readonly Strava $strava,
         private readonly LoggerInterface $logger,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly AppStatusChecker $appStatusChecker,
         private readonly ImportMode $importMode,

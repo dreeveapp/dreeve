@@ -23,7 +23,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[WithMonologChannel('daemon')]
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 #[RequiresUpToDateDatabaseSchema]
 #[AsCommand(name: RefreshActivitiesFromFilesConsoleCommand::NAME, description: 'Refresh activity fields from stored activity files')]
 final class RefreshActivitiesFromFilesConsoleCommand extends Command
@@ -33,6 +32,7 @@ final class RefreshActivitiesFromFilesConsoleCommand extends Command
     public function __construct(
         private readonly CommandBus $commandBus,
         private readonly ActivityFieldsToRefresh $activityFieldsToRefresh,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly LoggerInterface $logger,
         private readonly ImportMode $importMode,

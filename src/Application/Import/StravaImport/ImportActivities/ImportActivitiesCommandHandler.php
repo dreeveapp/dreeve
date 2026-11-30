@@ -30,7 +30,6 @@ use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\RequestException;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 final readonly class ImportActivitiesCommandHandler implements CommandHandler
 {
     /**
@@ -43,6 +42,7 @@ final readonly class ImportActivitiesCommandHandler implements CommandHandler
         private ActivityStreamRepository $activityStreamRepository,
         private ActivityScanRepository $activityScanRepository,
         private SettingsRepository $settingsRepository,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
         #[AutowireIterator('app.activity_import.pipeline_step')]
         private iterable $steps,
