@@ -38,6 +38,11 @@ final class ChatMessage
         return $this->message;
     }
 
+    public function getMessageTruncatedForContext(): string
+    {
+        return mb_strcut($this->message, 0, 4_000, 'UTF-8');
+    }
+
     public function getMessageRole(): Role
     {
         return $this->messageRole;

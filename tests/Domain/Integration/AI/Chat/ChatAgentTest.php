@@ -6,18 +6,26 @@ namespace App\Tests\Domain\Integration\AI\Chat;
 
 use App\Domain\Integration\AI\AIPlatformFactory;
 use App\Domain\Integration\AI\Chat\ChatAgent;
+use App\Domain\Integration\AI\Chat\ChatRepository;
 use App\Domain\Integration\AI\Chat\Toolbox;
 use App\Domain\Settings\AISettings;
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\AI\Platform\Exception\ExceptionInterface;
+use Symfony\AI\Platform\Message\Message;
+use Symfony\AI\Platform\Message\MessageBag;
+use Symfony\AI\Platform\Message\Role;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
 class ChatAgentTest extends TestCase
 {
     private ?string $originalAIApiKey = null;
+    private MockResponse $response;
+    private AIPlatformFactory $platformFactory;
 
     /**
      * @param array<string, mixed> $config
@@ -55,6 +63,8 @@ class ChatAgentTest extends TestCase
                     httpClient: $httpClient,
                 ),
                 toolbox: new Toolbox([]),
+                chatRepository: $this->createStub(ChatRepository::class),
+                clock: PausedClock::fromString('2025-01-02 12:00:00'),
             )->call('Hi')->getResult();
         } catch (ExceptionInterface) {
         }
@@ -113,12 +123,166 @@ class ChatAgentTest extends TestCase
         ];
     }
 
+    public function testItSendsEarlierExchangesInOrderAndTheCurrentQuestionOnce(): void
+    {
+        $chatRepository = $this->createStub(ChatRepository::class);
+        $chatRepository->method('findRecent')->willReturn([
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Current question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage('Second answer')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Second question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage('First answer')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('First question')->build(),
+        ]);
+
+        new ChatAgent(
+            platformFactory: $this->platformFactory,
+            toolbox: new Toolbox([]),
+            chatRepository: $chatRepository,
+            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+        )->call(Message::ofUser('Current question'))->getResult();
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => 'First question'],
+                ['role' => 'assistant', 'content' => 'First answer'],
+                ['role' => 'user', 'content' => 'Second question'],
+                ['role' => 'assistant', 'content' => 'Second answer'],
+                ['role' => 'user', 'content' => 'Current question'],
+            ],
+            array_slice(json_decode($this->response->getRequestOptions()['body'], true)['messages'], 1),
+        );
+    }
+
+    public function testItLeavesOutUnansweredQuestionsAndEmptyAnswers(): void
+    {
+        $chatRepository = $this->createStub(ChatRepository::class);
+        $chatRepository->method('findRecent')->willReturn([
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Current question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Unanswered question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage(" \n")->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Question with an empty answer')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage('Answer')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Answered question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Older unanswered question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage('Answer without a question')->build(),
+        ]);
+
+        new ChatAgent(
+            platformFactory: $this->platformFactory,
+            toolbox: new Toolbox([]),
+            chatRepository: $chatRepository,
+            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+        )->call('Current question')->getResult();
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => 'Answered question'],
+                ['role' => 'assistant', 'content' => 'Answer'],
+                ['role' => 'user', 'content' => 'Current question'],
+            ],
+            array_slice(json_decode($this->response->getRequestOptions()['body'], true)['messages'], 1),
+        );
+    }
+
+    public function testItShortensLongMultibyteMessages(): void
+    {
+        $chatRepository = $this->createStub(ChatRepository::class);
+        $chatRepository->method('findRecent')->willReturn([
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Current question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage(str_repeat('汉', 5_000))->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage(str_repeat('é', 5_000))->build(),
+        ]);
+
+        new ChatAgent(
+            platformFactory: $this->platformFactory,
+            toolbox: new Toolbox([]),
+            chatRepository: $chatRepository,
+            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+        )->call('Current question')->getResult();
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => str_repeat('é', 2_000)],
+                ['role' => 'assistant', 'content' => str_repeat('汉', 1_333)],
+                ['role' => 'user', 'content' => 'Current question'],
+            ],
+            array_slice(json_decode($this->response->getRequestOptions()['body'], true)['messages'], 1),
+        );
+    }
+
+    public function testItStopsAtTheFirstExchangeThatDoesNotFit(): void
+    {
+        $chatRepository = $this->createStub(ChatRepository::class);
+        $chatRepository->method('findRecent')->willReturn([
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Current question')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage(str_repeat('a', 4_000))->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage(str_repeat('b', 4_000))->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage(str_repeat('c', 4_000))->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('d')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::Assistant)->withMessage('Short answer')->build(),
+            ChatMessageBuilder::fromDefaults()->withMessageRole(Role::User)->withMessage('Short question')->build(),
+        ]);
+
+        new ChatAgent(
+            platformFactory: $this->platformFactory,
+            toolbox: new Toolbox([]),
+            chatRepository: $chatRepository,
+            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+        )->call('Current question')->getResult();
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => str_repeat('b', 4_000)],
+                ['role' => 'assistant', 'content' => str_repeat('a', 4_000)],
+                ['role' => 'user', 'content' => 'Current question'],
+            ],
+            array_slice(json_decode($this->response->getRequestOptions()['body'], true)['messages'], 1),
+        );
+    }
+
+    public function testItOnlyRequestsRecentMessages(): void
+    {
+        $chatRepository = $this->createMock(ChatRepository::class);
+        $chatRepository
+            ->expects($this->once())
+            ->method('findRecent')
+            ->with(SerializableDateTime::fromString('2025-01-01 12:00:00'), 21)
+            ->willReturn([]);
+
+        new ChatAgent(
+            platformFactory: $this->platformFactory,
+            toolbox: new Toolbox([]),
+            chatRepository: $chatRepository,
+            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+        )->call(new MessageBag(Message::ofUser('Current question')))->getResult();
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => 'Current question'],
+            ],
+            array_slice(json_decode($this->response->getRequestOptions()['body'], true)['messages'], 1),
+        );
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->originalAIApiKey = $_SERVER['AI_API_KEY'];
         $_SERVER['AI_API_KEY'] = 'sk-key';
+
+        $settingsRepository = $this->createStub(SettingsRepository::class);
+        $settingsRepository->method('ai')->willReturn(AISettings::fromArray(['ai' => [
+            'enabled' => true,
+            'provider' => 'deepseek',
+            'configuration' => ['model' => 'model'],
+        ]]));
+
+        $this->response = new MockResponse('{"choices":[{"message":{"role":"assistant","content":"Answer"},"finish_reason":"stop"}]}');
+        $this->platformFactory = new AIPlatformFactory(
+            settingsRepository: $settingsRepository,
+            httpClient: new MockHttpClient($this->response),
+        );
     }
 
     protected function tearDown(): void

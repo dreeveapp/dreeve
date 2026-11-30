@@ -27,6 +27,7 @@
         "ext-iconv": "*",
         "ext-intl": "*",
         "ext-libxml": "*",
+        "ext-mbstring": "*",
         "ext-simplexml": "*",
         "ext-uri": "*",
         "ext-zstd": "*",
