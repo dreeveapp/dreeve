@@ -1,8 +1,7 @@
-framework:
-    cache:
-        pools:
-            render.cache.tags:
-                adapter: cache.adapter.array
-            render.cache:
-                adapter: cache.adapter.array
-                tags: render.cache.tags
+cache:
+    pools:
+        render.cache.tags:
+            adapter: cache.adapter.array
+        render.cache:
+            adapter: cache.adapter.array
+            tags: render.cache.tags
