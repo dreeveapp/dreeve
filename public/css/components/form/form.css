@@ -250,6 +250,10 @@
                     @apply size-5 rounded-full border-[3px] border-current/30 border-t-current animate-spin;
                 }
 
+                &.is-loading > svg {
+                    @apply hidden;
+                }
+
                 span.label {
                     @apply group-[.is-loading]:hidden;
                 }
