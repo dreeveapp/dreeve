@@ -2,7 +2,6 @@
 
 namespace App;
 
-use App\Infrastructure\DependencyInjection\CQRS\RegisterDeserializableCommandsPass;
 use App\Infrastructure\DependencyInjection\Mutex\AutowireWithMutexPass;
 use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
@@ -26,6 +25,5 @@ class Kernel extends BaseKernel
         });
 
         $container->addCompilerPass(new AutowireWithMutexPass());
-        $container->addCompilerPass(new RegisterDeserializableCommandsPass());
     }
 }
