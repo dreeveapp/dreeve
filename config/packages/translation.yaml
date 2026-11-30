@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../schema.json
 framework:
     default_locale: en_US
-    translator:
-        default_path: '%kernel.project_dir%/translations'
-        fallbacks:
-            - en_US
+
+translation:
+    default_path: '%kernel.project_dir%/translations'
+    fallbacks:
+        - en_US
