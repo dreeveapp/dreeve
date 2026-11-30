@@ -28,6 +28,7 @@ use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\Cache\RenderStub;
 use App\Tests\SpyOutput;
 use League\Flysystem\FilesystemOperator;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
 {
@@ -156,9 +157,10 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->assertSame(ImportSource::GPX_FILE->value, $fileImports[1]['source']);
     }
 
-    public function testHandleSkipsUnsupportedFileType(): void
+    #[DataProvider('provideUnsupportedFilenames')]
+    public function testHandleSkipsUnsupportedFileType(string $filename): void
     {
-        $this->watchStorage->write('watch/notes.txt', 'just some text');
+        $this->watchStorage->write('watch/'.$filename, 'just some text');
 
         $output = new SpyOutput();
         $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
@@ -169,34 +171,69 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->assertSame(
             implode("\n", [
                 'Importing activity files...',
-                '  => [1/1] Skipping "notes.txt", unsupported file type',
+                sprintf('  => [1/1] Skipping "%s", unsupported file type', $filename),
                 '  => Imported 0, skipped 1, failed 0 activity file(s)',
             ]),
             (string) $output,
         );
+        $this->assertTrue($this->watchStorage->fileExists('watch/'.$filename));
     }
 
-    public function testHandleRecordsFailureForCorruptFile(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnsupportedFilenames(): iterable
+    {
+        yield 'an unsupported extension' => ['notes.txt'];
+        yield 'no extension' => ['notes'];
+    }
+
+    public function testHandleRecordsFailureForCorruptFiles(): void
     {
         $this->watchStorage->write('watch/broken.tcx', 'this is not valid xml');
+        $this->watchStorage->write('watch/invalid-date.tcx', $this->fixture('activity-invalid-date.tcx'));
+        $this->watchStorage->write('watch/ride.tcx', $this->fixture('activity.tcx'));
 
         $output = new SpyOutput();
         $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
 
-        $fileImports = $this->getConnection()
-            ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
-            ->fetchAllAssociative();
-        $this->assertCount(1, $fileImports);
-        $this->assertSame(FileImportStatus::FAILED->value, $fileImports[0]['status']);
-        $this->assertNull($fileImports[0]['activityId']);
-        $this->assertSame('this is not valid xml', CompressedString::fromCompressed($fileImports[0]['fileContents'])->uncompress());
+        $fileImports = array_column(
+            $this->getConnection()->executeQuery('SELECT * FROM FileImport')->fetchAllAssociative(),
+            null,
+            'originalFilename',
+        );
+        $this->assertCount(3, $fileImports);
 
+        $this->assertSame(FileImportStatus::FAILED->value, $fileImports['broken.tcx']['status']);
+        $this->assertNull($fileImports['broken.tcx']['activityId']);
+        $this->assertSame('this is not valid xml', CompressedString::fromCompressed($fileImports['broken.tcx']['fileContents'])->uncompress());
+        $this->assertFalse($this->watchStorage->fileExists('watch/broken.tcx'));
+
+        $this->assertSame(FileImportStatus::FAILED->value, $fileImports['invalid-date.tcx']['status']);
+        $this->assertNull($fileImports['invalid-date.tcx']['activityId']);
         $this->assertSame(
-            implode("\n", [
-                'Importing activity files...',
-                '  => <error>[1/1] Could not import "broken.tcx": "broken.tcx" is not valid TCX XML</error>',
-                '  => Imported 0, skipped 0, failed 1 activity file(s)',
-            ]),
+            $this->fixture('activity-invalid-date.tcx'),
+            CompressedString::fromCompressed($fileImports['invalid-date.tcx']['fileContents'])->uncompress(),
+        );
+        $this->assertStringContainsString(
+            'Failed to parse time string (2026-30-11T04:55:29.000Z)',
+            $fileImports['invalid-date.tcx']['errorMessage'],
+        );
+        $this->assertFalse($this->watchStorage->fileExists('watch/invalid-date.tcx'));
+
+        $this->assertSame(FileImportStatus::SUCCESS->value, $fileImports['ride.tcx']['status']);
+        $this->assertFalse($this->watchStorage->fileExists('watch/ride.tcx'));
+
+        $this->assertStringContainsString(
+            'Could not import "broken.tcx": "broken.tcx" is not valid TCX XML</error>',
+            (string) $output,
+        );
+        $this->assertStringContainsString(
+            'Could not import "invalid-date.tcx": Failed to parse time string (2026-30-11T04:55:29.000Z)',
+            (string) $output,
+        );
+        $this->assertStringContainsString(
+            'Imported 1, skipped 0, failed 2 activity file(s)',
             (string) $output,
         );
     }
