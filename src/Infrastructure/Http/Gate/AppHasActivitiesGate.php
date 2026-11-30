@@ -9,7 +9,7 @@ use App\Domain\Import\ImportMode;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-#[AsTaggedItem(priority: 70)]
+#[AsTaggedItem(after: ValidAppSettingsGate::class)]
 final class AppHasActivitiesGate extends ConditionalRedirectGate
 {
     public function __construct(

@@ -12,7 +12,7 @@ use App\Infrastructure\Measurement\UnitSystem;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 35)]
+#[AsTaggedItem(after: CalculateCombinedStreams::class)]
 final readonly class CalculateActivitySplits implements CalculateActivityMetricsStep
 {
     public function __construct(

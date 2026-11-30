@@ -13,7 +13,7 @@ use App\Domain\Strava\StravaApplicationIsInactive;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-#[AsTaggedItem(priority: 90)]
+#[AsTaggedItem(after: AdminAllowedIpGate::class)]
 final class ValidStravaRefreshTokenGate extends ConditionalRedirectGate
 {
     public function __construct(

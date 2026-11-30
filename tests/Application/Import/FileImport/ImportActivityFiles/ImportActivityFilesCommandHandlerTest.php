@@ -6,6 +6,11 @@ namespace App\Tests\Application\Import\FileImport\ImportActivityFiles;
 
 use App\Application\Import\FileImport\ImportActivityFiles\ImportActivityFiles;
 use App\Application\Import\FileImport\ImportActivityFiles\ImportActivityFilesCommandHandler;
+use App\Application\Import\FileImport\ImportActivityFiles\Pipeline\AnalyzeRouteGeography;
+use App\Application\Import\FileImport\ImportActivityFiles\Pipeline\ApplyAutomationRules;
+use App\Application\Import\FileImport\ImportActivityFiles\Pipeline\DetermineActivityWeather;
+use App\Application\Import\FileImport\ImportActivityFiles\Pipeline\ImportActivityFileStep;
+use App\Application\Import\FileImport\ImportActivityFiles\Pipeline\ParseActivityFile;
 use App\Application\Import\ImportedActivities;
 use App\Domain\Activity\Activity;
 use App\Domain\Activity\ActivityId;
@@ -266,6 +271,24 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
 
         $this->cacheableRenderer->render($cacheability, $render(...));
         $this->assertEquals(1, $render->renderCount);
+    }
+
+    public function testStepsAreRegisteredInOrder(): void
+    {
+        /** @var iterable<ImportActivityFileStep> $steps */
+        $steps = new \ReflectionProperty(ImportActivityFilesCommandHandler::class, 'steps')->getValue($this->getContainer()->get(ImportActivityFilesCommandHandler::class));
+
+        $stepClasses = [];
+        foreach ($steps as $step) {
+            $stepClasses[] = $step::class;
+        }
+
+        $this->assertSame([
+            ParseActivityFile::class,
+            ApplyAutomationRules::class,
+            AnalyzeRouteGeography::class,
+            DetermineActivityWeather::class,
+        ], $stepClasses);
     }
 
     private function fixture(string $name): string

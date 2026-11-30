@@ -11,7 +11,7 @@ use App\Domain\Integration\Geocoding\Nominatim\Nominatim;
 use App\Domain\Zwift\ZwiftMap;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 80)]
+#[AsTaggedItem(after: FetchActivityStreams::class)]
 final readonly class AnalyzeRouteGeography implements ActivityImportStep
 {
     public function __construct(

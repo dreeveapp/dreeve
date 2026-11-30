@@ -13,7 +13,7 @@ use App\Infrastructure\Console\ProgressIndicator;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 2)]
+#[AsTaggedItem(after: CalculateCustomSegmentEfforts::class)]
 final readonly class CalculateActivityExplorerTiles implements CalculateActivityMetricsStep
 {
     public function __construct(

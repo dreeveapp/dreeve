@@ -16,7 +16,7 @@ use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 3)]
+#[AsTaggedItem(after: CalculateActivityRouteSignatures::class)]
 final readonly class CalculateCustomSegmentEfforts implements CalculateActivityMetricsStep
 {
     public function __construct(

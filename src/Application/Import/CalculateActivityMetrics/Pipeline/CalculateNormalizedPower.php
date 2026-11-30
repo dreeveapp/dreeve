@@ -13,7 +13,7 @@ use App\Infrastructure\Console\ProgressIndicator;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 20)]
+#[AsTaggedItem(after: CalculateGap::class)]
 final readonly class CalculateNormalizedPower implements CalculateActivityMetricsStep
 {
     public function __construct(
