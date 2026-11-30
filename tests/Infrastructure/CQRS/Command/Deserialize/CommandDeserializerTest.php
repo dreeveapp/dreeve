@@ -47,13 +47,27 @@ class CommandDeserializerTest extends TestCase
         ]));
     }
 
+    public function testItShouldThrowOnDuplicateCommandNames(): void
+    {
+        $this->expectExceptionObject(new \LogicException(sprintf(
+            'Duplicate deserializable command name "test-deserializable-command" on "%s" and "%s".',
+            TestDeserializableCommand::class,
+            DuplicateDeserializableCommandStub::class,
+        )));
+
+        new DeserializableCommandRegistry([
+            TestDeserializableCommand::class,
+            DuplicateDeserializableCommandStub::class,
+        ]);
+    }
+
     #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->commandDeserializer = new CommandDeserializer(new DeserializableCommandRegistry([
-            'test-deserializable-command' => TestDeserializableCommand::class,
+            TestDeserializableCommand::class,
         ]));
     }
 }
