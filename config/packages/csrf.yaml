@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 # Enable stateless CSRF protection for logins/logouts and the admin panel
 framework:
     csrf_protection:

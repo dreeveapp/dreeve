@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f5c0bc5ce4b2a307b70909048425015a",
+    "content-hash": "0065fb7044fb0bd94c72d0b4513990ab",
     "packages": [
         {
             "name": "adrenalinkin/doctrine-naming-strategy",

@@ -83,6 +83,7 @@
         "dama/doctrine-test-bundle": "^8.3",
         "friendsofphp/php-cs-fixer": "^3.64",
         "league/flysystem-memory": "^3.29",
+        "opis/json-schema": "^2.6",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.1",

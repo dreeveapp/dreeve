@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 framework:
     property_info:
         with_constructor_extractor: true

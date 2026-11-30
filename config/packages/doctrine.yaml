@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 doctrine:
   dbal:
     url: '%env(sqlite_db_url:DATABASE_DIRECTORY)%'
