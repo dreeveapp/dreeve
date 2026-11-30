@@ -9,8 +9,9 @@ final class CouldNotParseActivityFile extends \RuntimeException
     public function __construct(
         string $message,
         private readonly RawActivityFile $activityFile,
+        ?\Throwable $previous = null,
     ) {
-        parent::__construct($message);
+        parent::__construct(message: $message, previous: $previous);
     }
 
     public function getActivityFile(): RawActivityFile

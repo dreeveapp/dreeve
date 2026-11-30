@@ -12,6 +12,7 @@ use App\Domain\Import\FileParser\RawActivityFile;
 use App\Domain\Import\FileParser\UnsupportedFileType;
 use App\Domain\Import\SupportedFileExtension;
 use App\Infrastructure\ValueObject\String\Path;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ActivityFileParsersTest extends TestCase
@@ -20,37 +21,42 @@ class ActivityFileParsersTest extends TestCase
 
     public function testParseRoutesToFitParserCaseInsensitive(): void
     {
-        $this->expectExceptionObject(new \LogicException('parsed-by-fit'));
+        $rawActivityFile = RawActivityFile::from(Path::fromString('/import/activity.FIT'), '');
 
-        $this->registry->parse(RawActivityFile::from(Path::fromString('/import/activity.FIT'), ''));
+        $this->expectExceptionObject(new CouldNotParseActivityFile('parsed-by-fit', $rawActivityFile));
+        $this->registry->parse($rawActivityFile);
     }
 
     public function testParseRoutesToTcxParser(): void
     {
-        $this->expectExceptionObject(new \LogicException('parsed-by-tcx'));
+        $rawActivityFile = RawActivityFile::from(Path::fromString('/import/sub/dir/ride.tcx'), '');
 
-        $this->registry->parse(RawActivityFile::from(Path::fromString('/import/sub/dir/ride.tcx'), ''));
+        $this->expectExceptionObject(new CouldNotParseActivityFile('parsed-by-tcx', $rawActivityFile));
+        $this->registry->parse($rawActivityFile);
     }
 
     public function testParseRoutesToGpxParser(): void
     {
-        $this->expectExceptionObject(new \LogicException('parsed-by-gpx'));
+        $rawActivityFile = RawActivityFile::from(Path::fromString('/import/sub/dir/ride.gpx'), '');
 
-        $this->registry->parse(RawActivityFile::from(Path::fromString('/import/sub/dir/ride.gpx'), ''));
-    }
-
-    public function testParseWithoutExtensionThrows(): void
-    {
-        $rawActivityFile = RawActivityFile::from(Path::fromString('/import/activity'), '');
-
-        $this->expectExceptionObject(new CouldNotParseActivityFile('Could not determine file extension for "/import/activity"', $rawActivityFile));
+        $this->expectExceptionObject(new CouldNotParseActivityFile('parsed-by-gpx', $rawActivityFile));
         $this->registry->parse($rawActivityFile);
     }
 
-    public function testParseWithUnsupportedExtensionThrows(): void
+    #[DataProvider('provideUnsupportedPaths')]
+    public function testParseWithUnsupportedFileTypeThrows(string $path): void
     {
-        $this->expectExceptionObject(new UnsupportedFileType('No parser available for file extension "./import/activity.lol"'));
-        $this->registry->parse(RawActivityFile::from(Path::fromString('/import/activity.lol'), ''));
+        $this->expectExceptionObject(new UnsupportedFileType(sprintf('No parser available for "%s"', $path)));
+        $this->registry->parse(RawActivityFile::from(Path::fromString($path), ''));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnsupportedPaths(): iterable
+    {
+        yield 'an unsupported extension' => ['/import/activity.lol'];
+        yield 'no extension' => ['/import/activity'];
     }
 
     protected function setUp(): void

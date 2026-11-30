@@ -21,16 +21,18 @@ final readonly class ActivityFileParsers
     public function parse(RawActivityFile $file): ParsedActivityFile
     {
         $extension = $file->getPath()->getExtension();
-        if ('' === $extension) {
-            throw new CouldNotParseActivityFile(message: sprintf('Could not determine file extension for "%s"', $file->getPath()), activityFile: $file);
-        }
-
         foreach ($this->parsers as $parser) {
             if (SupportedFileExtension::tryFrom($extension) === $parser->supportedExtension()) {
-                return $parser->parse($file);
+                try {
+                    return $parser->parse($file);
+                } catch (CouldNotParseActivityFile $e) {
+                    throw $e;
+                } catch (\Throwable $e) {
+                    throw new CouldNotParseActivityFile(message: $e->getMessage(), activityFile: $file, previous: $e);
+                }
             }
         }
 
-        throw new UnsupportedFileType(sprintf('No parser available for file extension ".%s"', $file->getPath()));
+        throw new UnsupportedFileType(sprintf('No parser available for "%s"', $file->getPath()));
     }
 }
