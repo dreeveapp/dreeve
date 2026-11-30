@@ -81,6 +81,7 @@ final readonly class OidcProvider
             audience: $this->oidcConfig->getClientId(),
             issuers: [$this->getDiscoveredString('issuer')],
             clock: new OidcTokenClock(),
+            enforceAtJwtType: false,
         );
         $idTokenHandler->enableDiscovery(
             cache: $this->cache,
