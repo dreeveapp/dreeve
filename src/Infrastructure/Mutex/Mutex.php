@@ -65,7 +65,7 @@ final class Mutex
         }
 
         $this->connection->rollBack();
-        throw new LockIsAlreadyAcquired(name: $this->lockName->value, lockAcquiredBy: $lockAcquiredBy);
+        throw new LockIsAlreadyAcquired(name: $this->lockName->value, lockAcquiredBy: $data[self::LOCK_ACQUIRED_BY_KEY]);
     }
 
     public function heartbeat(): void
