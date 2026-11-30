@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Infrastructure\Http;
 
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\Http\Gate\GateRequestListener;
 use Carbon\Carbon;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\EventListener\LocaleListener;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Translation\LocaleSwitcher;
 
@@ -36,6 +38,12 @@ final readonly class AppLocaleRequestListener implements EventSubscriberInterfac
      */
     public static function getSubscribedEvents(): array
     {
-        return [KernelEvents::REQUEST => [['onKernelRequest', 14]]];
+        return [
+            KernelEvents::REQUEST => [
+                'method' => 'onKernelRequest',
+                'after' => LocaleListener::class.'::onKernelRequest',
+                'before' => GateRequestListener::class.'::onKernelRequest',
+            ],
+        ];
     }
 }
