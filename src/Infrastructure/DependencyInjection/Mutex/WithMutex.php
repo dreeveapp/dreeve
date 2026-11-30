@@ -8,6 +8,9 @@ use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use Symfony\Component\DependencyInjection\Attribute\AutowireInline;
 
+/**
+ * @codeCoverageIgnore
+ */
 #[\Attribute(\Attribute::TARGET_PARAMETER)]
 final class WithMutex extends AutowireInline
 {
