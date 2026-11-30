@@ -37,3 +37,18 @@ jobs:
             rebuild with `make build-countries-asset` and check which activities change country before
             releasing — analysed activities are never re-analysed, so a border change only applies to
             activities imported afterwards.
+
+      - name: Check muktihari/fit
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/check-upstream-release
+        with:
+          name: muktihari/fit
+          repository: muktihari/fit
+          version-file: docker/fit-tool/go.mod
+          version-expression: 's|.*github.com/muktihari/fit \(v[^ ]*\).*|\1|p'
+          notes: |-
+            `fit-tool` uses this library to decode `.FIT` files.
+
+            Update `docker/fit-tool/go.mod` and `docker/fit-tool/go.sum`. If the release needs a newer
+            Go version, also update the `golang` image in `docker/app/Dockerfile` and
+            `docker/php-cli/Dockerfile`.
