@@ -5365,6 +5365,9 @@ table.data-table {
         }
         border-top-color: currentcolor;
       }
+      &.is-loading > svg {
+        display: none;
+      }
       span.label {
         :is(:where(.group):is(.is-loading) &) {
           display: none;
