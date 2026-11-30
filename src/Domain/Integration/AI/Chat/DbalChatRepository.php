@@ -9,6 +9,7 @@ use App\Infrastructure\Repository\DbalRepository;
 use App\Infrastructure\Time\Clock\Clock;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Symfony\AI\Platform\Message\Role;
 
 final readonly class DbalChatRepository extends DbalRepository implements ChatRepository
@@ -36,23 +37,29 @@ final readonly class DbalChatRepository extends DbalRepository implements ChatRe
 
     public function findAll(): array
     {
-        $results = $this->connection->executeQuery('SELECT * FROM ChatMessage ORDER BY `on` ASC')
-            ->fetchAllAssociative();
+        return $this->hydrateAll(
+            $this->connection->executeQuery('SELECT * FROM ChatMessage ORDER BY `on` ASC, rowid ASC')
+                ->fetchAllAssociative()
+        );
+    }
 
-        $general = $this->settingsRepository->general();
+    public function findRecent(SerializableDateTime $since, int $limit): array
+    {
+        $sql = 'SELECT * FROM ChatMessage
+                WHERE `on` >= :since
+                ORDER BY `on` DESC, rowid DESC
+                LIMIT :limit';
 
-        $history = [];
-        foreach ($results as $result) {
-            $history[] = new ChatMessage(
-                messageId: ChatMessageId::fromString($result['messageId']),
-                message: (string) $result['message'],
-                messageRole: Role::from($result['messageRole']),
-                on: SerializableDateTime::fromString($result['on']),
-            )->withUserProfilePictureUrl($general->getProfilePictureUrl())
-                ->withFirstLetterOfFirstName($general->getAthlete()->getFirstLetterOfFirstName());
-        }
-
-        return $history;
+        return $this->hydrateAll(
+            $this->connection->executeQuery(
+                $sql,
+                [
+                    'since' => $since,
+                    'limit' => $limit,
+                ],
+                ['limit' => ParameterType::INTEGER],
+            )->fetchAllAssociative()
+        );
     }
 
     public function clear(): void
@@ -71,5 +78,28 @@ final readonly class DbalChatRepository extends DbalRepository implements ChatRe
             on: $this->clock->now()
         )->withUserProfilePictureUrl($general->getProfilePictureUrl())
             ->withFirstLetterOfFirstName(substr((string) $general->getAthlete()->getName(), 0, 1));
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $results
+     *
+     * @return ChatMessage[]
+     */
+    private function hydrateAll(array $results): array
+    {
+        $general = $this->settingsRepository->general();
+
+        $messages = [];
+        foreach ($results as $result) {
+            $messages[] = new ChatMessage(
+                messageId: ChatMessageId::fromString($result['messageId']),
+                message: (string) $result['message'],
+                messageRole: Role::from($result['messageRole']),
+                on: SerializableDateTime::fromString($result['on']),
+            )->withUserProfilePictureUrl($general->getProfilePictureUrl())
+                ->withFirstLetterOfFirstName($general->getAthlete()->getFirstLetterOfFirstName());
+        }
+
+        return $messages;
     }
 }

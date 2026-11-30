@@ -14,7 +14,7 @@ final class ChatMessageBuilder
     private ChatMessageId $messageId;
     private string $message = 'Cool';
     private Role $messageRole = Role::User;
-    private readonly SerializableDateTime $on;
+    private SerializableDateTime $on;
     private string $firstLetterOfFirstName = 'r';
 
     public function __construct()
@@ -56,6 +56,13 @@ final class ChatMessageBuilder
     public function withMessageRole(Role $messageRole): self
     {
         $this->messageRole = $messageRole;
+
+        return $this;
+    }
+
+    public function withOn(SerializableDateTime $on): self
+    {
+        $this->on = $on;
 
         return $this;
     }
