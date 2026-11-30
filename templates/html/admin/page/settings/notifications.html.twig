@@ -9,7 +9,9 @@
         {% set notificationServiceRows = notificationServiceRows|merge([{'value': service}]) %}
     {% endfor %}
     {% set notificationServicesDescription %}
-        {{ "{shoutrrr} notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely."|trans({'{shoutrrr}': '<a class="underline" href="https://shoutrrr.nickfedor.com/dev/services/overview/" target="_blank" rel="noopener">Shoutrrr</a>'}, 'admin')|raw }}
+        {{ "<link>Shoutrrr</link> notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely."|trans_html({
+            link: {tag: 'a', attr: {class: 'underline', href: 'https://shoutrrr.nickfedor.com/dev/services/overview/', target: '_blank', rel: 'noopener'}},
+        }, domain: 'admin') }}
     {% endset %}
     {% embed 'html/admin/page/settings/component/section.html.twig' with {title: "Services"|trans({}, 'admin')} %}
         {% block body %}

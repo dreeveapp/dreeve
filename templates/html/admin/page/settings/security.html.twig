@@ -98,10 +98,10 @@
                     </p>
                 </div>
             {% else %}
-                {% set linkOpen = '<a class="font-semibold underline hover:no-underline" href="https://docs.dreeve.app/integrations/single-sign-on/">' %}
-                {% set linkClose = '</a>' %}
                 <p class="text-sm text-gray-500">
-                    {{ "Detailed instructions are available in {linkOpen}the documentation{linkClose}."|trans({'{linkOpen}': linkOpen, '{linkClose}': linkClose}, 'admin')|raw }}
+                    {{ "Detailed instructions are available in <link>the documentation</link>."|trans_html({
+                        link: {tag: 'a', attr: {class: 'font-semibold underline hover:no-underline', href: 'https://docs.dreeve.app/integrations/single-sign-on/'}},
+                    }, domain: 'admin') }}
                 </p>
             {% endif %}
         {% endblock %}
