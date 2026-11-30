@@ -11,6 +11,7 @@ node_modules
 /resources/countries/
 .idea
 config/reference.php
+config/schema.json
 poc/
 
 ###> friendsofphp/php-cs-fixer ###

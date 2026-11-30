@@ -56,25 +56,25 @@
         "symfony/ai-ollama-platform": "^0.14",
         "symfony/ai-open-ai-platform": "^0.14",
         "symfony/ai-platform": "^0.14",
-        "symfony/asset": "8.1.*",
-        "symfony/cache": "8.1.*",
-        "symfony/clock": "8.1.*",
-        "symfony/console": "8.1.*",
-        "symfony/dotenv": "8.1.*",
+        "symfony/asset": "8.2.*",
+        "symfony/cache": "8.2.*",
+        "symfony/clock": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "8.1.*",
-        "symfony/http-client": "8.1.*",
-        "symfony/intl": "8.1.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/intl": "8.2.*",
         "symfony/mcp-bundle": "^0.15",
-        "symfony/messenger": "8.1.*",
+        "symfony/messenger": "8.2.*",
         "symfony/monolog-bundle": "^4.0",
-        "symfony/process": "8.1.*",
-        "symfony/runtime": "8.1.*",
-        "symfony/security-bundle": "8.1.*",
-        "symfony/translation": "8.1.*",
-        "symfony/twig-bundle": "8.1.*",
-        "symfony/yaml": "8.1.*",
-        "twig/twig": "^3.28",
+        "symfony/process": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/yaml": "8.2.*",
+        "twig/twig": "^3.29",
         "web-token/jwt-library": "^4.2",
         "wyrihaximus/react-cron": "^5.3"
     },
@@ -90,10 +90,10 @@
         "phpunit/phpunit": "^13",
         "rector/rector": "^2.6",
         "spatie/phpunit-snapshot-assertions": "^5.1",
-        "symfony/browser-kit": "8.1.*",
-        "symfony/css-selector": "8.1.*",
-        "symfony/dom-crawler": "8.1.*",
-        "symfony/stopwatch": "8.1.*",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/css-selector": "8.2.*",
+        "symfony/dom-crawler": "8.2.*",
+        "symfony/stopwatch": "8.2.*",
         "tomasvotruba/type-coverage": "^2.0"
     },
     "config": {
@@ -145,7 +145,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     }
 }
