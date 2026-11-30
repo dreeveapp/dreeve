@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace App\Domain\Integration\AI\Chat;
 
 use App\Domain\Integration\AI\AIPlatformFactory;
-use App\Infrastructure\Time\Clock\Clock;
 use Symfony\AI\Agent\Agent;
 use Symfony\AI\Agent\AgentInterface;
 use Symfony\AI\Agent\Execution\Execution;
 use Symfony\AI\Agent\InputProcessor\SystemPromptInputProcessor;
 use Symfony\AI\Agent\Toolbox\FaultTolerantToolbox;
 use Symfony\AI\Platform\Capability;
-use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\AI\Platform\Message\UserMessage;
 
@@ -44,52 +42,12 @@ final readonly class ChatAgent implements AgentInterface
     public function __construct(
         private AIPlatformFactory $platformFactory,
         private Toolbox $toolbox,
-        private ChatRepository $chatRepository,
-        private Clock $clock,
+        private ChatHistoryInputProcessor $chatHistoryInputProcessor,
     ) {
     }
 
     public function call(string|MessageBag|UserMessage $input, array $options = []): Execution
     {
-        $historyMaxAge = '-24 hours';
-        $historyMaxExchanges = 10;
-        $historyMaxBytes = 12_000;
-
-        $recentMessages = $this->chatRepository->findRecent(
-            since: $this->clock->now()->modify($historyMaxAge),
-            limit: 2 * $historyMaxExchanges + 1,
-        );
-
-        $messages = new MessageBag();
-        $historySize = 0;
-        $answer = '';
-        foreach ($recentMessages as $recentMessage) {
-            $text = $recentMessage->getMessageTruncatedForContext();
-
-            if (!$recentMessage->isUserMessage()) {
-                $answer = $text;
-                continue;
-            }
-
-            if ('' !== trim($text) && '' !== trim($answer)) {
-                $historySize += strlen($text) + strlen($answer);
-                if ($historySize > $historyMaxBytes) {
-                    break;
-                }
-
-                $messages->prepend(Message::ofAssistant($answer));
-                $messages->prepend(Message::ofUser($text));
-            }
-
-            $answer = '';
-        }
-
-        $messages = $messages->merge(match (true) {
-            $input instanceof MessageBag => $input,
-            $input instanceof UserMessage => new MessageBag($input),
-            default => new MessageBag(Message::ofUser($input)),
-        });
-
         return new Agent(
             platform: $this->platformFactory->createPlatform([
                 Capability::INPUT_MESSAGES,
@@ -98,10 +56,13 @@ final readonly class ChatAgent implements AgentInterface
                 Capability::TOOL_CALLING,
             ]),
             model: $this->platformFactory->getModel(),
-            inputProcessors: [new SystemPromptInputProcessor(self::INSTRUCTIONS)],
+            inputProcessors: [
+                $this->chatHistoryInputProcessor,
+                new SystemPromptInputProcessor(self::INSTRUCTIONS),
+            ],
             name: $this->getName(),
             toolbox: new FaultTolerantToolbox($this->toolbox),
-        )->call($messages, $options);
+        )->call($input, $options);
     }
 
     public function getName(): string

@@ -6,6 +6,7 @@ namespace App\Tests\Domain\Integration\AI\Chat;
 
 use App\Domain\Integration\AI\AIPlatformFactory;
 use App\Domain\Integration\AI\Chat\ChatAgent;
+use App\Domain\Integration\AI\Chat\ChatHistoryInputProcessor;
 use App\Domain\Integration\AI\Chat\ChatRepository;
 use App\Domain\Integration\AI\Chat\Toolbox;
 use App\Domain\Settings\AISettings;
@@ -63,8 +64,10 @@ class ChatAgentTest extends TestCase
                     httpClient: $httpClient,
                 ),
                 toolbox: new Toolbox([]),
-                chatRepository: $this->createStub(ChatRepository::class),
-                clock: PausedClock::fromString('2025-01-02 12:00:00'),
+                chatHistoryInputProcessor: new ChatHistoryInputProcessor(
+                    chatRepository: $this->createStub(ChatRepository::class),
+                    clock: PausedClock::fromString('2025-01-02 12:00:00'),
+                ),
             )->call('Hi')->getResult();
         } catch (ExceptionInterface) {
         }
@@ -137,8 +140,10 @@ class ChatAgentTest extends TestCase
         new ChatAgent(
             platformFactory: $this->platformFactory,
             toolbox: new Toolbox([]),
-            chatRepository: $chatRepository,
-            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            chatHistoryInputProcessor: new ChatHistoryInputProcessor(
+                chatRepository: $chatRepository,
+                clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            ),
         )->call(Message::ofUser('Current question'))->getResult();
 
         $this->assertSame(
@@ -170,8 +175,10 @@ class ChatAgentTest extends TestCase
         new ChatAgent(
             platformFactory: $this->platformFactory,
             toolbox: new Toolbox([]),
-            chatRepository: $chatRepository,
-            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            chatHistoryInputProcessor: new ChatHistoryInputProcessor(
+                chatRepository: $chatRepository,
+                clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            ),
         )->call('Current question')->getResult();
 
         $this->assertSame(
@@ -196,8 +203,10 @@ class ChatAgentTest extends TestCase
         new ChatAgent(
             platformFactory: $this->platformFactory,
             toolbox: new Toolbox([]),
-            chatRepository: $chatRepository,
-            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            chatHistoryInputProcessor: new ChatHistoryInputProcessor(
+                chatRepository: $chatRepository,
+                clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            ),
         )->call('Current question')->getResult();
 
         $this->assertSame(
@@ -226,8 +235,10 @@ class ChatAgentTest extends TestCase
         new ChatAgent(
             platformFactory: $this->platformFactory,
             toolbox: new Toolbox([]),
-            chatRepository: $chatRepository,
-            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            chatHistoryInputProcessor: new ChatHistoryInputProcessor(
+                chatRepository: $chatRepository,
+                clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            ),
         )->call('Current question')->getResult();
 
         $this->assertSame(
@@ -252,8 +263,10 @@ class ChatAgentTest extends TestCase
         new ChatAgent(
             platformFactory: $this->platformFactory,
             toolbox: new Toolbox([]),
-            chatRepository: $chatRepository,
-            clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            chatHistoryInputProcessor: new ChatHistoryInputProcessor(
+                chatRepository: $chatRepository,
+                clock: PausedClock::fromString('2025-01-02 12:00:00'),
+            ),
         )->call(new MessageBag(Message::ofUser('Current question')))->getResult();
 
         $this->assertSame(
