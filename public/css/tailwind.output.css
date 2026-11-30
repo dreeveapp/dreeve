@@ -403,6 +403,12 @@
   .col-span-full {
     grid-column: 1 / -1;
   }
+  .col-start-1 {
+    grid-column-start: 1;
+  }
+  .row-start-1 {
+    grid-row-start: 1;
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -1872,8 +1878,8 @@
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
   }
-  .break-all {
-    word-break: break-all;
+  .wrap-anywhere {
+    overflow-wrap: anywhere;
   }
   .text-ellipsis {
     text-overflow: ellipsis;
@@ -2119,10 +2125,6 @@
     --tw-ease: var(--ease-in-out);
     transition-timing-function: var(--ease-in-out);
   }
-  .select-all {
-    -webkit-user-select: all;
-    user-select: all;
-  }
   .select-none {
     -webkit-user-select: none;
     user-select: none;
@@ -2224,6 +2226,12 @@
   }
   :is(:where(.group\/resting-hr):has(:is(option[value=fixed]:checked)) .group-has-\[option\[value\=fixed\]\:checked\]\/resting-hr\:block) {
     display: block;
+  }
+  :is(:where(.group\/copy)[data-copied] .group-data-\[copied\]\/copy\:invisible) {
+    visibility: hidden;
+  }
+  :is(:where(.group\/copy)[data-copied] .group-data-\[copied\]\/copy\:visible) {
+    visibility: visible;
   }
   :is(:where(.group\/route)[data-state="empty"] .group-data-\[state\=empty\]\/route\:inline) {
     display: inline;
