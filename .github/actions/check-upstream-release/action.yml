@@ -1,0 +1,88 @@
+name: Check upstream release
+description: Open an issue when a dependency has a newer GitHub release
+
+inputs:
+  name:
+    description: Name used in the issue title, issue body, search and error messages
+    required: true
+  repository:
+    description: GitHub repository, as owner/repo
+    required: true
+  version-file:
+    description: File that contains the current version
+    required: true
+  version-expression:
+    description: sed expression that prints the current version in the same format as the release tag
+    required: true
+  notes:
+    description: Extra text in the issue, between the versions and the release link
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Read current version
+      id: local
+      run: |
+        CURRENT=$(sed -n "$VERSION_EXPRESSION" "$VERSION_FILE")
+        if [[ -z "$CURRENT" ]]; then
+          echo "::error::Failed to read the current $NAME version from $VERSION_FILE"
+          exit 1
+        fi
+        echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+      shell: bash
+      env:
+        NAME: ${{ inputs.name }}
+        VERSION_FILE: ${{ inputs.version-file }}
+        VERSION_EXPRESSION: ${{ inputs.version-expression }}
+
+    - name: Get latest release tag from upstream
+      id: upstream
+      run: |
+        LATEST=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+          "https://api.github.com/repos/$REPOSITORY/releases/latest" | jq -r '.tag_name')
+        if [[ "$LATEST" == "null" || -z "$LATEST" ]]; then
+          echo "::error::Failed to fetch latest $NAME release tag"
+          exit 1
+        fi
+        echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NAME: ${{ inputs.name }}
+        REPOSITORY: ${{ inputs.repository }}
+
+    - name: Create issue
+      if: steps.local.outputs.current != steps.upstream.outputs.latest
+      run: |
+        ISSUE=$(gh issue list --search "$NAME $LATEST" --json number --jq '.[0].number')
+
+        if [[ -z "$ISSUE" ]]; then
+          BODY="A new version of **$NAME** has been released.
+
+        - Current version: $CURRENT
+        - Latest version: $LATEST
+        ${NOTES:+
+        $NOTES
+        }
+        https://github.com/$REPOSITORY/releases/tag/$LATEST
+        "
+
+          ISSUE_LINK=$(gh issue create \
+          --title "$TITLE" \
+          --assignee "$ASSIGNEES" \
+          --label "$LABELS" \
+          --body "$BODY")
+        fi
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NAME: ${{ inputs.name }}
+        REPOSITORY: ${{ inputs.repository }}
+        NOTES: ${{ inputs.notes }}
+        CURRENT: ${{ steps.local.outputs.current }}
+        LATEST: ${{ steps.upstream.outputs.latest }}
+        TITLE: "New ${{ inputs.name }} release available: ${{ steps.upstream.outputs.latest }}"
+        LABELS: tech debt
+        ASSIGNEES: robiningelbrecht

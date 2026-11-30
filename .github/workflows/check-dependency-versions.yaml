@@ -1,0 +1,39 @@
+name: Check dependency versions
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check Shoutrrr
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/check-upstream-release
+        with:
+          name: Shoutrrr
+          repository: nicholas-fedor/shoutrrr
+          version-file: docker/app/Dockerfile
+          version-expression: 's/.*ARG SHOUTRRR_VERSION="\{0,1\}\([0-9.]*\)".*/v\1/p'
+
+      - name: Check Natural Earth
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/check-upstream-release
+        with:
+          name: Natural Earth
+          repository: nvkelso/natural-earth-vector
+          version-file: src/Console/BuildCountriesGeographyAssetConsoleCommand.php
+          version-expression: 's/.*NATURAL_EARTH_VERSION = ''\([^'']*\)''.*/\1/p'
+          notes: |-
+            It provides the country boundaries used to detect which countries an activity passed through.
+
+            Bump `NATURAL_EARTH_VERSION` in `src/Console/BuildCountriesGeographyAssetConsoleCommand.php`,
+            rebuild with `make build-countries-asset` and check which activities change country before
+            releasing — analysed activities are never re-analysed, so a border change only applies to
+            activities imported afterwards.
