@@ -24,7 +24,7 @@ class MutexTest extends ContainerTestCase
             lockAcquiredBy: 'myProcess',
         ));
 
-        $this->mutex->acquireLock('myProcess');
+        $this->mutex->acquireLock('otherProcess');
     }
 
     #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
