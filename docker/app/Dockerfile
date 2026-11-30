@@ -43,7 +43,7 @@ RUN set -eux; \
         xmlreader \
         xmlwriter \
         pcntl \
-        zstd-0.18.0;
+        zstd;
 
 # Install Shoutrrr.
 ARG TARGETARCH
