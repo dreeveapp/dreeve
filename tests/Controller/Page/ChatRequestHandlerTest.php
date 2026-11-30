@@ -239,7 +239,47 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         $this->assertEquals(
             [
                 new AddChatMessage('What is my FTP?', Role::User),
-                new AddChatMessage("Oh no, I made a booboo...\n\nInvalid API key", Role::Assistant),
+            ],
+            $spyCommandBus->getDispatchedCommands(),
+        );
+    }
+
+    public function testChatSseDoesNotStoreAnEmptyAnswer(): void
+    {
+        $chatRepository = new DbalChatRepository(
+            connection: $this->getContainer()->get(Connection::class),
+            clock: PausedClock::on(SerializableDateTime::fromString('2025-05-05')),
+            settingsRepository: $this->getContainer()->get(SettingsRepository::class),
+        );
+
+        $agent = new Agent(
+            new InMemoryPlatform(static fn (): StreamResult => new StreamResult((static function (): \Generator {
+                yield new TextDelta(" \n");
+            })())),
+            'model',
+        );
+
+        $spyCommandBus = new SpyCommandBus();
+
+        $requestHandler = $this->buildRequestHandlerForSse(
+            chatRepository: $chatRepository,
+            agent: $agent,
+            commandBus: $spyCommandBus,
+        );
+
+        $request = new Request(query: ['message' => 'What is my FTP?']);
+        $response = $requestHandler->chatSse($request);
+
+        ob_start();
+        $response->sendContent();
+        $content = (string) ob_get_clean();
+
+        $this->assertStringNotContainsString('Oh no, I made a booboo', $content);
+        $this->assertStringContainsString('event: done', $content);
+
+        $this->assertEquals(
+            [
+                new AddChatMessage('What is my FTP?', Role::User),
             ],
             $spyCommandBus->getDispatchedCommands(),
         );

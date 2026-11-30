@@ -127,6 +127,13 @@ final readonly class ChatRequestHandler
                         type: 'agentResponse'
                     ));
                 }
+
+                if ('' !== trim($fullResponse)) {
+                    $this->commandBus->dispatch(new AddChatMessage(
+                        message: $fullResponse,
+                        messageRole: Role::Assistant,
+                    ));
+                }
             } catch (\Throwable $e) {
                 $response->sendEvent(new ServerSentEvent(
                     data: '',
@@ -140,11 +147,6 @@ final readonly class ChatRequestHandler
                     type: 'agentResponse'
                 ));
             }
-
-            $this->commandBus->dispatch(new AddChatMessage(
-                message: $fullResponse,
-                messageRole: Role::Assistant,
-            ));
 
             $response->sendEvent(new ServerSentEvent(
                 data: $this->markdownRenderer->render($fullResponse),
