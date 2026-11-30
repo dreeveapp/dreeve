@@ -93,6 +93,19 @@
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
+                {% set shareUrl = absoluteUrl(path('activity', {'activityId': activity.getId()})) %}
+                {%- set shareImageUrl = relativeUrl(path('activity_og_image', {'activityId': activity.getId()})) %}
+                <button id="activityShareButton" data-dropdown="activityShareDropdown" data-dropdown-placement="bottom-end" data-dropdown-offset-distance="6" type="button" class="unstyled cursor-pointer inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 shadow-xs rounded-lg p-1.5 sm:px-3 sm:py-1.5 transition" title="{{ "Share"|trans }}">
+                    {{ svg('share', 'size-3.5') }}
+                    <span class="sr-only sm:not-sr-only">{{ "Share"|trans }}</span>
+                </button>
+                <div id="activityShareDropdown" popover="auto" data-dropdown-panel class="w-72 rounded-lg border border-gray-200 bg-white p-3 shadow-xl">
+                    <div class="space-y-3">
+                        <img loading="lazy" src="{{ shareImageUrl|e('html_attr') }}" width="1200" height="630" alt="" class="w-full h-auto rounded-md border border-gray-200" />
+                        <a href="{{ shareImageUrl|e('html_attr') }}" download="{{ activity.getId() }}.png" data-close-dropdown class="flex w-full items-center rounded-md px-2 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50">{{ "Download image"|trans }}</a>
+                        <code class="block select-all break-all text-xs text-gray-500">{{ shareUrl|e }}</code>
+                    </div>
+                </div>
                 {% set gpxUrl = relativeUrl(path('activity_gpx', {'activityId': activity.getId()})) %}
                 {%- set originalFileUrl = relativeUrl(path('activity_original_file', {'activityId': activity.getId()})) %}
                 {%- set downloadButtonClasses = 'hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 shadow-xs rounded-lg px-3 py-1.5 transition' %}
