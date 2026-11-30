@@ -132,12 +132,15 @@
         },
         "post-install-cmd": [
             "@auto-scripts",
+            "@prune-intl",
             "@compress-intl"
         ],
         "post-update-cmd": [
             "@auto-scripts",
+            "@prune-intl",
             "@compress-intl"
         ],
+        "prune-intl": "php ./vendor/symfony/intl/Resources/bin/prune de_DE en_US es_ES fr_FR hu_HU it_IT nl_BE pt_BR pt_PT sv_SE zh_CN",
         "compress-intl": "php ./vendor/symfony/intl/Resources/bin/compress"
     },
     "conflict": {
