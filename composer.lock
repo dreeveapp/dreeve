@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0065fb7044fb0bd94c72d0b4513990ab",
+    "content-hash": "6beb23c59e53d55a13939fe4a9191b67",
     "packages": [
         {
             "name": "adrenalinkin/doctrine-naming-strategy",
@@ -15300,6 +15300,7 @@
         "ext-iconv": "*",
         "ext-intl": "*",
         "ext-libxml": "*",
+        "ext-mbstring": "*",
         "ext-simplexml": "*",
         "ext-uri": "*",
         "ext-zstd": "*"
