@@ -12,9 +12,7 @@ use App\Infrastructure\Console\ProgressIndicator;
 use App\Infrastructure\Time\Clock\Clock;
 use App\Infrastructure\ValueObject\Geography\GeoMath;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 70)]
 final readonly class CalculateMovingStream implements CalculateActivityMetricsStep
 {
     private const float MOVING_SPEED_THRESHOLD_IN_METERS_PER_SECOND = 0.5;

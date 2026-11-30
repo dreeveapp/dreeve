@@ -4,6 +4,13 @@ namespace App\Tests\Application\Import\StravaImport\ImportActivities;
 
 use App\Application\Import\ImportedActivities;
 use App\Application\Import\StravaImport\ImportActivities\ImportActivities;
+use App\Application\Import\StravaImport\ImportActivities\ImportActivitiesCommandHandler;
+use App\Application\Import\StravaImport\ImportActivities\Pipeline\ActivityImportStep;
+use App\Application\Import\StravaImport\ImportActivities\Pipeline\AnalyzeRouteGeography;
+use App\Application\Import\StravaImport\ImportActivities\Pipeline\DetermineActivityWeather;
+use App\Application\Import\StravaImport\ImportActivities\Pipeline\DownloadActivityImages;
+use App\Application\Import\StravaImport\ImportActivities\Pipeline\FetchActivityStreams;
+use App\Application\Import\StravaImport\ImportActivities\Pipeline\InitializeActivity;
 use App\Domain\Activity\Activity;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityIdRepository;
@@ -483,6 +490,25 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
             .'  => [1/1] Updated activity: "Night Ride3 - 10-10-2023"',
             (string) $output,
         );
+    }
+
+    public function testStepsAreRegisteredInOrder(): void
+    {
+        /** @var iterable<ActivityImportStep> $steps */
+        $steps = new \ReflectionProperty(ImportActivitiesCommandHandler::class, 'steps')->getValue($this->getContainer()->get(ImportActivitiesCommandHandler::class));
+
+        $stepClasses = [];
+        foreach ($steps as $step) {
+            $stepClasses[] = $step::class;
+        }
+
+        $this->assertSame([
+            InitializeActivity::class,
+            FetchActivityStreams::class,
+            AnalyzeRouteGeography::class,
+            DetermineActivityWeather::class,
+            DownloadActivityImages::class,
+        ], $stepClasses);
     }
 
     #[\Override]

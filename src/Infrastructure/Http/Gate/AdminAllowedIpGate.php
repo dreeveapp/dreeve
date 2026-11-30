@@ -6,11 +6,9 @@ namespace App\Infrastructure\Http\Gate;
 
 use App\Infrastructure\Config\AdminAllowedIpAddresses;
 use App\Infrastructure\Http\ClientIpResolver;
-use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-#[AsTaggedItem(priority: 100)]
 final readonly class AdminAllowedIpGate implements Gate
 {
     public function __construct(

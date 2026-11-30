@@ -18,7 +18,7 @@ use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 30)]
+#[AsTaggedItem(after: CalculateActivitySplits::class)]
 final readonly class CalculateGap implements CalculateActivityMetricsStep
 {
     private const float MINIMUM_GAP_PACE_FACTOR = 0.5;

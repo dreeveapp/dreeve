@@ -8,7 +8,7 @@ use App\Domain\Automation\AutomationRuleEngine;
 use App\Domain\Automation\AutomationRuleRepository;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 95)]
+#[AsTaggedItem(after: ParseActivityFile::class)]
 final readonly class ApplyAutomationRules implements ImportActivityFileStep
 {
     public function __construct(

@@ -13,7 +13,7 @@ use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 5)]
+#[AsTaggedItem(after: CalculateStreamValueDistribution::class)]
 final readonly class CalculateActivityRouteSignatures implements CalculateActivityMetricsStep
 {
     public function __construct(

@@ -13,7 +13,7 @@ use App\Infrastructure\Time\Clock\Clock;
 use GuzzleHttp\Exception\ResponseException;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 90)]
+#[AsTaggedItem(after: InitializeActivity::class)]
 final readonly class FetchActivityStreams implements ActivityImportStep
 {
     public function __construct(

@@ -14,7 +14,7 @@ use App\Infrastructure\Console\ProgressIndicator;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 50)]
+#[AsTaggedItem(after: CalculateBestActivityEfforts::class)]
 final readonly class CalculateBestStreamAverages implements CalculateActivityMetricsStep
 {
     public function __construct(

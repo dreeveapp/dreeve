@@ -16,9 +16,7 @@ use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
-use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 100)]
 final readonly class InitializeActivity implements ActivityImportStep
 {
     public function __construct(

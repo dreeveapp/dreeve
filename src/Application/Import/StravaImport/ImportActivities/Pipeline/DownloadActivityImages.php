@@ -19,7 +19,7 @@ use GuzzleHttp\Exception\RequestException;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Uri\Rfc3986\Uri;
 
-#[AsTaggedItem(priority: 10)]
+#[AsTaggedItem(after: DetermineActivityWeather::class)]
 final readonly class DownloadActivityImages implements ActivityImportStep
 {
     public function __construct(

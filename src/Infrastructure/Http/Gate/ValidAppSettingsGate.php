@@ -9,7 +9,7 @@ use App\Domain\Settings\SettingsRepository;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-#[AsTaggedItem(priority: 80)]
+#[AsTaggedItem(after: ValidStravaRefreshTokenGate::class)]
 final class ValidAppSettingsGate extends ConditionalRedirectGate
 {
     public function __construct(

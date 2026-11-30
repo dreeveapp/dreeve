@@ -11,7 +11,7 @@ use App\Infrastructure\Console\ProgressIndicator;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 10)]
+#[AsTaggedItem(after: CalculateNormalizedPower::class)]
 final readonly class CalculateStreamValueDistribution implements CalculateActivityMetricsStep
 {
     public function __construct(

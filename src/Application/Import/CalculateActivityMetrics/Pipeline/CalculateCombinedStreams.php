@@ -14,7 +14,7 @@ use App\Infrastructure\Mutex\Mutex;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(priority: 40)]
+#[AsTaggedItem(after: CalculateBestStreamAverages::class)]
 #[WithMutex(lockName: LockName::IMPORT_DATA)]
 final readonly class CalculateCombinedStreams implements CalculateActivityMetricsStep
 {
