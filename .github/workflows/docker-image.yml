@@ -42,6 +42,9 @@ jobs:
           touch .env
           bin/console app:release:verify-version "$TAG"
 
+      - name: Prune Symfony Intl data
+        run: composer run prune-intl
+
       - name: Compress Symfony Intl data
         run: composer run compress-intl
 
