@@ -99,13 +99,10 @@
                     </div>
                 </form>
                 <div class="mt-6 text-xs text-gray-500">
-                    {% set linkOpen = '<a href="' ~ relativeUrl(path('admin_add_activity')) ~ '" class="font-medium text-blue-600 hover:underline">' %}
-                    {% set linkClose = '</a>' %}
-                    {{ "You can also copy files straight into the {watchFolder} folder, or {linkOpen}manually add an activity{linkClose}."|trans({
-                        '{watchFolder}': codeOpen ~ 'watch' ~ codeClose,
-                        '{linkOpen}': linkOpen,
-                        '{linkClose}': linkClose
-                    }, 'admin') }}
+                    {{ "You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>."|trans_html({
+                        code: {tag: 'code', attr: {class: 'font-mono text-[0.85em] bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded'}},
+                        link: {tag: 'a', attr: {href: relativeUrl(path('admin_add_activity')), class: 'font-medium text-blue-600 hover:underline'}},
+                    }, arguments: {watchFolder: 'watch'}, domain: 'admin') }}
                 </div>
             {% endautoescape %}{% endblock %}
         {% endembed %}

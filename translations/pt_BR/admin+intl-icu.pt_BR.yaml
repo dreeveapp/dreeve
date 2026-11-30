@@ -1,4 +1,5 @@
 24-hour: '24 horas'
+'<link>Shoutrrr</link> notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.': 'URLs de serviços de notificação <link>Shoutrrr</link> (ex. discord://token@id, telegram://token@telegram/?channels=canal). Deixe vazio para desativar as notificações totalmente.'
 'A backfill is already queued. It runs on the next import cycle, within five minutes.': 'Um processamento retroativo já está na fila. Ele será executado no próximo ciclo de importação, em até cinco minutos.'
 'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.': 'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.'
 'A rule applies': 'Uma regra se aplica'
@@ -164,7 +165,7 @@ Delete: Excluir
 'Deleting a rule does not revert changes it already made to activities. This action cannot be undone.': 'Excluir uma regra não reverte as alterações já feitas nas atividades. Esta ação não pode ser desfeita.'
 Deleting...: Excluindo...
 Description: Descrição
-'Detailed instructions are available in {linkOpen}the documentation{linkClose}.': 'Instruções detalhadas estão disponíveis {linkOpen}na documentação{linkClose}.'
+'Detailed instructions are available in <link>the documentation</link>.': 'Instruções detalhadas estão disponíveis <link>na documentação</link>.'
 Disabled: Desativado
 Dismiss: Dismiss
 'Dismiss suggestion': 'Dismiss suggestion'
@@ -397,7 +398,7 @@ Password: Senha
 'Pick the rules you want to apply to see which activities would change.': 'Escolha as regras que você deseja aplicar para ver quais atividades mudariam.'
 Places: Places
 'Polyline color': 'Cor da polilinha'
-'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under {linkOpen}Security{linkClose}.': 'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under {linkOpen}Security{linkClose}.'
+'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under <link>Security</link>.': 'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under <link>Security</link>.'
 'Preview selection': 'Pré-visualizar seleção'
 'Processed on': 'Processado em'
 'Profile picture URL': 'URL da foto do perfil'
@@ -649,9 +650,9 @@ Weigh-ins: Weigh-ins
 "Without a cover image, the first photo of the collection's activities is used.": "Without a cover image, the first photo of the collection's activities is used."
 'Workout type': 'Tipo de treino'
 'You can add it back to your dashboard again later.': 'Você pode adicioná-lo de volta ao seu painel mais tarde.'
-'You can also copy files straight into the {watchFolder} folder, or {linkOpen}manually add an activity{linkClose}.': 'Você também pode copiar arquivos diretamente para a pasta {watchFolder} ou {linkOpen}adicionar uma atividade manualmente{linkClose}.'
+'You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>.': 'Você também pode copiar arquivos diretamente para a pasta <code>{watchFolder}</code> ou <link>adicionar uma atividade manualmente</link>.'
 'You can select up to {max} images': 'Você pode selecionar até {max} imagens'
-"You're currently importing from the Strava API. Set {importMode} to upload activity files directly, without depending on Strava's API": 'Atualmente você está importando da API do Strava. Configure {importMode} para enviar arquivos de atividade diretamente, sem depender da API do Strava.'
+"You're currently importing from the Strava API. Set <code>{importMode}</code> to upload activity files directly, without depending on Strava's API": 'Atualmente você está importando da API do Strava. Configure <code>{importMode}</code> para enviar arquivos de atividade diretamente, sem depender da API do Strava.'
 'Your AI provider could not suggest a location: {error}': 'Your AI provider could not suggest a location: {error}'
 'Your AI provider could not tell where on the route this photo was taken.': 'Your AI provider could not tell where on the route this photo was taken.'
 'Your birthday. Needed to calculate heart rate zones.': 'Sua data de nascimento. Necessária para calcular as zonas de frequência cardíaca.'
@@ -714,6 +715,5 @@ then: então
 '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.': '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.'
 '{label} (copy)': '{label} (cópia)'
 "{name} can't be deleted because it is still linked to activities, maintenance or automation rules.": '{name} não pode ser excluído porque ainda está vinculado a atividades, manutenção ou regras de automação.'
-'{shoutrrr} notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.': 'URLs de serviços de notificação {shoutrrr} (ex. discord://token@id, telegram://token@telegram/?channels=canal). Deixe vazio para desativar as notificações totalmente.'
 '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files': '{strongOpen}Arraste e solte{strongClose} ou {strongOpen}navegue{strongClose} para escolher os arquivos'
 '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images': '{strongOpen}Arraste e solte{strongClose} ou {strongOpen}navegue{strongClose} para escolher imagens'

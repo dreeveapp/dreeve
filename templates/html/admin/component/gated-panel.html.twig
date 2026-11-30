@@ -14,18 +14,18 @@
                     </span>
                 {% endblock %}
                 <h3 class="text-base font-semibold text-gray-900">{% block lockTitle %}{% endblock %}</h3>
-                <div class="mt-3 space-y-3">{% autoescape false %}
-                    {% set codeOpen = '<code class="font-mono text-[0.85em] bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded">' %}
-                    {% set codeClose = '</code>' %}
+                <div class="mt-3 space-y-3">
                     <p class="text-sm text-gray-500">
-                        {{ "You're currently importing from the Strava API. Set {importMode} to upload activity files directly, without depending on Strava's API"|trans({'{importMode}': codeOpen ~ 'IMPORT_MODE=files' ~ codeClose}, 'admin') }}.
+                        {{ "You're currently importing from the Strava API. Set <code>{importMode}</code> to upload activity files directly, without depending on Strava's API"|trans_html({
+                            code: {tag: 'code', attr: {class: 'font-mono text-[0.85em] bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded'}},
+                        }, arguments: {importMode: 'IMPORT_MODE=files'}, domain: 'admin') }}.
                     </p>
-                    {% set linkOpen = '<a class="font-semibold underline hover:no-underline" href="https://docs.dreeve.app/getting-started/installation/#env">' %}
-                    {% set linkClose = '</a>' %}
                     <p class="text-xs text-gray-400">
-                        {{ "Detailed instructions are available in {linkOpen}the documentation{linkClose}."|trans({'{linkOpen}': linkOpen, '{linkClose}': linkClose}, 'admin') }}
+                        {{ "Detailed instructions are available in <link>the documentation</link>."|trans_html({
+                            link: {tag: 'a', attr: {class: 'font-semibold underline hover:no-underline', href: 'https://docs.dreeve.app/getting-started/installation/#env'}},
+                        }, domain: 'admin') }}
                     </p>
-                {% endautoescape %}</div>
+                </div>
             </div>
         </div>
     </div>
