@@ -18,6 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -121,7 +122,11 @@ class OidcLoginRequestHandlerTest extends AdminWebTestCase
 
         $this->client->request('GET', '/admin/login/oidc/callback', ['code' => 'the-code', 'state' => $loginAttempt->getState()]);
         $this->assertResponseRedirects('/admin/upload');
-        $this->assertNotNull($this->client->getCookieJar()->get('REMEMBERME'));
+        $rememberMeCookie = array_find(
+            $this->client->getResponse()->headers->getCookies(),
+            fn (Cookie $cookie): bool => 'REMEMBERME' === $cookie->getName(),
+        );
+        $this->assertNotEmpty($rememberMeCookie?->getValue());
 
         $tokenRequest = array_first(array_filter($this->requests, fn (array $request): bool => self::TOKEN_ENDPOINT === $request['url']));
         $this->assertNotNull($tokenRequest);
