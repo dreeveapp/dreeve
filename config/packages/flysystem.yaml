@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 # Read the documentation at https://github.com/thephpleague/flysystem-bundle/blob/master/docs/1-getting-started.md
 flysystem:
     storages:

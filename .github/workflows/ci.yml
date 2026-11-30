@@ -56,6 +56,12 @@ jobs:
       - name: Run Caddy test suite
         run: $PHP vendor/bin/paratest --testsuite caddy
 
+      - name: Warm up dev container for the config schema
+        run: $PHP bin/console cache:warmup --env=dev
+
+      - name: Lint YAML config
+        run: $PHP bin/console lint:yaml config/ --exclude=config/packages/mcp.yaml --check-schema
+
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:

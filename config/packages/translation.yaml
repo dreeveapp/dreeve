@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 framework:
     default_locale: en_US
     translator:
