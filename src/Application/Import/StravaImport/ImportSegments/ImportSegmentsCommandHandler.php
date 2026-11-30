@@ -17,13 +17,13 @@ use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\ResponseException;
 
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 final readonly class ImportSegmentsCommandHandler implements CommandHandler
 {
     public function __construct(
         private SegmentRepository $segmentRepository,
         private SettingsRepository $settingsRepository,
         private Strava $strava,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
     ) {
     }

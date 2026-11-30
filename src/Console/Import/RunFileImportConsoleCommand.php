@@ -30,7 +30,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[WithMonologChannel('daemon')]
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 #[RequiresUpToDateDatabaseSchema]
 #[AsCommand(name: RunFileImportConsoleCommand::NAME, description: 'Run file import', aliases: ['app:cron:run-file-import'])]
 final class RunFileImportConsoleCommand extends Command
@@ -42,6 +41,7 @@ final class RunFileImportConsoleCommand extends Command
         private readonly AppStatusChecker $appStatusChecker,
         private readonly WatchDirectory $watchDirectory,
         private readonly ResourceUsage $resourceUsage,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly LoggerInterface $logger,
         private readonly ImportMode $importMode,

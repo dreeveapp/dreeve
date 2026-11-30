@@ -30,7 +30,6 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 #[RequiresUpToDateDatabaseSchema]
 #[AsCommand(name: 'app:import:detect-corrupted-activities', description: 'Checks for corrupted activities and deletes them', aliases: ['app:data:detect-corrupted-activities'])]
 class DetectCorruptedActivitiesConsoleCommand extends Command
@@ -47,6 +46,7 @@ class DetectCorruptedActivitiesConsoleCommand extends Command
         private readonly WebhookEventRepository $webhookEventRepository,
         private readonly CommandBus $commandBus,
         private readonly SettingsRepository $settingsRepository,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
     ) {
         parent::__construct();

@@ -31,7 +31,6 @@ use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\Clock\Clock;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 final readonly class ImportActivityFilesCommandHandler implements CommandHandler
 {
     /**
@@ -47,6 +46,7 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
         private ActivityLapRepository $activityLapRepository,
         private ActivityDrivetrainUsageRepository $activityDrivetrainUsageRepository,
         private FileImportRepository $fileImportRepository,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
         private Clock $clock,
     ) {

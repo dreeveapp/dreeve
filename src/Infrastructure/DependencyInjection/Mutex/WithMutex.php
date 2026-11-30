@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace App\Infrastructure\DependencyInjection\Mutex;
 
 use App\Infrastructure\Mutex\LockName;
+use App\Infrastructure\Mutex\Mutex;
+use Symfony\Component\DependencyInjection\Attribute\AutowireInline;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final readonly class WithMutex
+#[\Attribute(\Attribute::TARGET_PARAMETER)]
+final class WithMutex extends AutowireInline
 {
-    public function __construct(
-        private LockName $lockName,
-    ) {
-    }
-
-    public function getLockName(): LockName
+    public function __construct(LockName $lockName)
     {
-        return $this->lockName;
+        parent::__construct(
+            class: Mutex::class,
+            arguments: ['$lockName' => $lockName],
+        );
     }
 }

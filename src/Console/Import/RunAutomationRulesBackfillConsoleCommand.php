@@ -25,7 +25,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[WithMonologChannel('daemon')]
-#[WithMutex(lockName: LockName::IMPORT_DATA)]
 #[RequiresUpToDateDatabaseSchema]
 #[AsCommand(name: RunAutomationRulesBackfillConsoleCommand::NAME, description: 'Apply automation rules to existing activities', aliases: ['app:cron:run-automation-rules-backfill'])]
 final class RunAutomationRulesBackfillConsoleCommand extends Command
@@ -36,6 +35,7 @@ final class RunAutomationRulesBackfillConsoleCommand extends Command
         private readonly CommandBus $commandBus,
         private readonly AppStatusChecker $appStatusChecker,
         private readonly AutomationRulesBackfillQueue $backfillQueue,
+        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly LoggerInterface $logger,
         private readonly ImportMode $importMode,
