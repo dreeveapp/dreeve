@@ -7,15 +7,18 @@ namespace App\Infrastructure\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\Time\Clock\Clock;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Time\Duration;
 
 final class Mutex
 {
     /** @var array<string, bool> */
     private static array $shutdownRegistered = [];
+    private static ?string $ownerToken = null;
 
     private const string HEARTBEAT_KEY = 'heartbeat';
     private const string LOCK_ACQUIRED_BY_KEY = 'lockAcquiredBy';
+    private const string OWNER_TOKEN_KEY = 'ownerToken';
 
     public function __construct(
         private readonly Connection $connection,
@@ -26,6 +29,7 @@ final class Mutex
 
     public function acquireLock(string $lockAcquiredBy): void
     {
+        self::$ownerToken ??= bin2hex(random_bytes(16));
         $now = $this->clock->now()->getTimestamp();
 
         $this->connection->beginTransaction();
@@ -70,20 +74,25 @@ final class Mutex
 
     public function heartbeat(): void
     {
-        $row = $this->connection->fetchOne(
-            'SELECT `value` FROM KeyValue WHERE `key` = :key',
-            ['key' => $this->lockName->key()]
+        $numberOfUpdatedRows = $this->connection->executeStatement(
+            <<<SQL
+            UPDATE KeyValue
+            SET value = JSON_SET(value, '$.heartbeat', :heartbeat)
+            WHERE `key` = :key AND JSON_EXTRACT(value, '$.ownerToken') = :ownerToken
+            SQL,
+            [
+                'heartbeat' => $this->clock->now()->getTimestamp(),
+                'key' => $this->lockName->key(),
+                'ownerToken' => self::$ownerToken,
+            ],
+            [
+                'heartbeat' => ParameterType::INTEGER,
+            ]
         );
 
-        if (false === $row) {
-            throw new \RuntimeException(sprintf('Cannot heartbeat: lock "%s" does not exist', $this->lockName->value));
+        if (0 === $numberOfUpdatedRows) {
+            throw new \RuntimeException(sprintf('Cannot heartbeat: lock "%s" is not held by this process', $this->lockName->value));
         }
-
-        $now = $this->clock->now()->getTimestamp();
-        $this->updateLockRow(
-            timestamp: $now,
-            lockAcquiredBy: Json::decode($row)[self::LOCK_ACQUIRED_BY_KEY]
-        );
     }
 
     public function releaseLock(): void
@@ -107,6 +116,7 @@ final class Mutex
         $value = Json::encode([
             self::HEARTBEAT_KEY => $timestamp,
             self::LOCK_ACQUIRED_BY_KEY => $lockAcquiredBy,
+            self::OWNER_TOKEN_KEY => self::$ownerToken,
         ]);
 
         $this->connection->executeStatement(

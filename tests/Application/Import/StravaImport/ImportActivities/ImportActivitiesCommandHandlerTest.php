@@ -40,6 +40,7 @@ use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
+use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -118,9 +119,12 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
         );
         $this->assertFileSystemWrites($this->getContainer()->get('file.storage'));
 
-        $this->assertSame(
-            [['key' => 'lock.importData', 'value' => '{"heartbeat":1697559304,"lockAcquiredBy":"test"}']],
-            $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllAssociative()
+        $keyValues = $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllKeyValue();
+        $this->assertSame(['lock.importData'], array_keys($keyValues));
+        $this->assertArrayIsIdenticalToArrayIgnoringListOfKeys(
+            ['heartbeat' => 1697559304, 'lockAcquiredBy' => 'test'],
+            Json::decode($keyValues['lock.importData']),
+            ['ownerToken'],
         );
         $this->assertSame(
             [
@@ -354,9 +358,12 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
 
         $this->assertMatchesTextSnapshot($output);
 
-        $this->assertSame(
-            [['key' => 'lock.importData', 'value' => '{"heartbeat":1697559304,"lockAcquiredBy":"test"}']],
-            $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllAssociative()
+        $keyValues = $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllKeyValue();
+        $this->assertSame(['lock.importData'], array_keys($keyValues));
+        $this->assertArrayIsIdenticalToArrayIgnoringListOfKeys(
+            ['heartbeat' => 1697559304, 'lockAcquiredBy' => 'test'],
+            Json::decode($keyValues['lock.importData']),
+            ['ownerToken'],
         );
     }
 
@@ -377,9 +384,12 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
 
         $this->assertMatchesTextSnapshot($output);
 
-        $this->assertSame(
-            [['key' => 'lock.importData', 'value' => '{"heartbeat":1697559304,"lockAcquiredBy":"test"}']],
-            $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllAssociative()
+        $keyValues = $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllKeyValue();
+        $this->assertSame(['lock.importData'], array_keys($keyValues));
+        $this->assertArrayIsIdenticalToArrayIgnoringListOfKeys(
+            ['heartbeat' => 1697559304, 'lockAcquiredBy' => 'test'],
+            Json::decode($keyValues['lock.importData']),
+            ['ownerToken'],
         );
 
         $this->assertEquals(
