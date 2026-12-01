@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schema.json
+lock: false
+services:
+    Symfony\Component\Lock\Store\DoctrineDbalStore:
+        arguments:
+            - '@doctrine.dbal.default_connection'
+            - { db_table: LockKey, db_id_col: keyId, db_token_col: keyToken, db_expiration_col: keyExpiration }
+        tags: ['lock.store']
+
+    Symfony\Component\Lock\LockFactory:
+        arguments: ['@Symfony\Component\Lock\Store\DoctrineDbalStore']
