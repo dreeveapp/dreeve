@@ -78,7 +78,7 @@ To log in from a script instead, see [Logging in without a terminal](#logging-in
 ```
 
 A sync runs immediately, then one every hour. Files land in the watch folder as
-`coros_<labelId>.fit`, and the daemon container will import them, exactly as if you had dropped them
+`coros_<labelId>.fit`, one per leg for a [triathlon](#triathlons-and-multi-sport-activities), and the daemon container will import them, exactly as if you had dropped them
 there yourself.
 
 ## Why the first sync is spread out
@@ -89,6 +89,18 @@ where it left off next time. At the default hourly interval that is around **600
 so a long backfill takes days on purpose.
 
 Each sync also lists the last `LOOKBACK_DAYS` again, catching activities that reach COROS late.
+
+## Triathlons and multi-sport activities
+
+COROS exports a triathlon as one `.fit` file per leg, without the transitions. The connector delivers
+each leg as its own file, `coros_<labelId>_1.fit`, `coros_<labelId>_2.fit` and so on, so Dreeve
+imports a swim, a ride and a run. With `WRITE_TITLE=true`, every leg carries the COROS activity name.
+
+Every leg is checked like any other download. If one is truncated or not a `.fit` file, no leg is
+delivered and the activity is retried.
+
+A triathlon that a connector older than `0.3.0` recorded as `failed` stays `failed`. To deliver it,
+[retry it](#when-something-looks-wrong) while it is within `LOOKBACK_DAYS`.
 
 ## Choosing which sports are synced
 
@@ -106,11 +118,8 @@ not. Listing the same sport in both, by name or by code, stops the connector at 
 services:
   coros-connector:
     environment:
-      EXCLUDE_ACTIVITY_TYPES: triathlon,multiSport
+      EXCLUDE_ACTIVITY_TYPES: walk,yoga
 ```
-
-Dreeve cannot import a multi-sport `.fit` file: it records the import as failed once and moves on.
-Excluding `triathlon` and `multiSport` keeps that out of your import history.
 
 A filtered-out activity is not downloaded and not recorded, so allowing its sport again delivers it on
 the next sync, as long as it is within `LOOKBACK_DAYS`. Each sync logs every activity it filtered out
