@@ -94,6 +94,14 @@ final class Mutex
         );
     }
 
+    public function forceReleaseLock(): void
+    {
+        $this->connection->executeStatement(
+            'DELETE FROM KeyValue WHERE `key` = :key',
+            ['key' => $this->lockName->key()]
+        );
+    }
+
     private function updateLockRow(int $timestamp, string $lockAcquiredBy): void
     {
         $value = Json::encode([
