@@ -98,8 +98,14 @@ final class Mutex
     public function releaseLock(): void
     {
         $this->connection->executeStatement(
-            'DELETE FROM KeyValue WHERE `key` = :key',
-            ['key' => $this->lockName->key()]
+            <<<SQL
+            DELETE FROM KeyValue
+            WHERE `key` = :key AND JSON_EXTRACT(value, '$.ownerToken') = :ownerToken
+            SQL,
+            [
+                'key' => $this->lockName->key(),
+                'ownerToken' => self::$ownerToken,
+            ]
         );
     }
 

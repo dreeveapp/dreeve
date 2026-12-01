@@ -116,6 +116,31 @@ class MutexTest extends ContainerTestCase
         );
     }
 
+    public function testReleaseLockWhenLockIsHeldByAnotherProcess(): void
+    {
+        $this->mutex->acquireLock('myProcess');
+        $this->mutex->releaseLock();
+
+        $value = Json::encode([
+            'heartbeat' => 1,
+            'lockAcquiredBy' => 'otherProcess',
+            'ownerToken' => 'otherToken',
+        ]);
+        $this->getConnection()->executeStatement('INSERT INTO KeyValue (key, value) VALUES (:key, :value)', [
+            'key' => 'lock.importData',
+            'value' => $value,
+        ]);
+
+        $this->mutex->releaseLock();
+
+        $this->assertSame(
+            $value,
+            $this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', [
+                'key' => 'lock.importData',
+            ]),
+        );
+    }
+
     #[\Override]
     protected function setUp(): void
     {
