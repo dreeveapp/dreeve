@@ -66,6 +66,7 @@
         "symfony/framework-bundle": "8.2.*",
         "symfony/http-client": "8.2.*",
         "symfony/intl": "8.2.*",
+        "symfony/lock": "8.2.*",
         "symfony/mcp-bundle": "^0.15",
         "symfony/messenger": "8.2.*",
         "symfony/monolog-bundle": "^4.0",
