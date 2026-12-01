@@ -392,9 +392,10 @@ class CalculateCombinedStreamsTest extends ContainerTestCase
         parent::setUp();
 
         $this->calculateCombinedStreams = $this->getContainer()->get(CalculateCombinedStreams::class);
-        $this->getConnection()->executeStatement(
-            'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)',
-            ['key' => 'lock.importData', 'value' => '{"lockAcquiredBy": "test"}']
-        );
+        new Mutex(
+            connection: $this->getConnection(),
+            clock: PausedClock::fromString('2023-10-17 16:00:00'),
+            lockName: LockName::IMPORT_DATA,
+        )->acquireLock('test');
     }
 }

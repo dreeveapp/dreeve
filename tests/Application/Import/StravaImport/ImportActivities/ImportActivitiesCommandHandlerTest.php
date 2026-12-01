@@ -38,6 +38,8 @@ use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Measurement\UnitSystem;
+use App\Infrastructure\Mutex\LockName;
+use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -52,6 +54,7 @@ use App\Tests\Domain\Segment\SegmentBuilder;
 use App\Tests\Domain\Segment\SegmentEffort\SegmentEffortBuilder;
 use App\Tests\Domain\Strava\SpyStrava;
 use App\Tests\Infrastructure\FileSystem\provideAssertFileSystem;
+use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\SpyOutput;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -516,10 +519,11 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->getConnection()->executeStatement(
-            'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)',
-            ['key' => 'lock.importData', 'value' => '{"lockAcquiredBy": "test"}']
-        );
+        new Mutex(
+            connection: $this->getConnection(),
+            clock: PausedClock::fromString('2023-10-17 16:00:00'),
+            lockName: LockName::IMPORT_DATA,
+        )->acquireLock('test');
 
         $this->commandBus = $this->getContainer()->get(CommandBus::class);
         $this->strava = $this->getContainer()->get(Strava::class);
