@@ -63,7 +63,7 @@ final class SystemDaemon implements Daemon
                 connection: $this->connection,
                 clock: $this->clock,
                 lockName: $lockName,
-            )->releaseLock();
+            )->forceReleaseLock();
         }
     }
 
