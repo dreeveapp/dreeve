@@ -39,7 +39,6 @@ use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Mutex\Mutex;
-use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -54,7 +53,6 @@ use App\Tests\Domain\Segment\SegmentBuilder;
 use App\Tests\Domain\Segment\SegmentEffort\SegmentEffortBuilder;
 use App\Tests\Domain\Strava\SpyStrava;
 use App\Tests\Infrastructure\FileSystem\provideAssertFileSystem;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\SpyOutput;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -118,13 +116,9 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
         );
         $this->assertFileSystemWrites($this->getContainer()->get('file.storage'));
 
-        $keyValues = $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllKeyValue();
-        $this->assertSame(['lock.importData'], array_keys($keyValues));
-        $this->assertArrayIsIdenticalToArrayIgnoringListOfKeys(
-            ['heartbeat' => 1697559304, 'lockAcquiredBy' => 'test'],
-            Json::decode($keyValues['lock.importData']),
-            ['ownerToken'],
-        );
+        $locks = $this->getConnection()->executeQuery('SELECT keyId, keyExpiration FROM LockKey')->fetchAllKeyValue();
+        $this->assertSame(['importData'], array_keys($locks));
+        $this->assertGreaterThan(1, $locks['importData']);
         $this->assertSame(
             [
                 ['activityId' => 'activity-2', 'streamType' => 'watts'],
@@ -357,13 +351,9 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
 
         $this->assertMatchesTextSnapshot($output);
 
-        $keyValues = $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllKeyValue();
-        $this->assertSame(['lock.importData'], array_keys($keyValues));
-        $this->assertArrayIsIdenticalToArrayIgnoringListOfKeys(
-            ['heartbeat' => 1697559304, 'lockAcquiredBy' => 'test'],
-            Json::decode($keyValues['lock.importData']),
-            ['ownerToken'],
-        );
+        $locks = $this->getConnection()->executeQuery('SELECT keyId, keyExpiration FROM LockKey')->fetchAllKeyValue();
+        $this->assertSame(['importData'], array_keys($locks));
+        $this->assertGreaterThan(1, $locks['importData']);
     }
 
     public function testHandleWithTooManyActivitiesToProcessInOneImport(): void
@@ -383,13 +373,9 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
 
         $this->assertMatchesTextSnapshot($output);
 
-        $keyValues = $this->getConnection()->executeQuery('SELECT `key`, `value` FROM KeyValue')->fetchAllKeyValue();
-        $this->assertSame(['lock.importData'], array_keys($keyValues));
-        $this->assertArrayIsIdenticalToArrayIgnoringListOfKeys(
-            ['heartbeat' => 1697559304, 'lockAcquiredBy' => 'test'],
-            Json::decode($keyValues['lock.importData']),
-            ['ownerToken'],
-        );
+        $locks = $this->getConnection()->executeQuery('SELECT keyId, keyExpiration FROM LockKey')->fetchAllKeyValue();
+        $this->assertSame(['importData'], array_keys($locks));
+        $this->assertGreaterThan(1, $locks['importData']);
 
         $this->assertEquals(
             2,
@@ -528,10 +514,8 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        new Mutex(
-            connection: $this->getConnection(),
-            clock: PausedClock::fromString('2023-10-17 16:00:00'),
-        )->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock();
+        $this->getConnection()->executeStatement('UPDATE LockKey SET keyExpiration = 1');
 
         $this->commandBus = $this->getContainer()->get(CommandBus::class);
         $this->strava = $this->getContainer()->get(Strava::class);

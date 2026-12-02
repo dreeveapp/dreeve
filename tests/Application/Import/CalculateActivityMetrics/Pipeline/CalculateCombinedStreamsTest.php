@@ -15,6 +15,7 @@ use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\UnitSystem;
+use App\Infrastructure\Mutex\Mutex;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
@@ -385,6 +386,6 @@ class CalculateCombinedStreamsTest extends ContainerTestCase
         parent::setUp();
 
         $this->calculateCombinedStreams = $this->getContainer()->get(CalculateCombinedStreams::class);
-        $this->getContainer()->get(Mutex::class)->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock();
     }
 }

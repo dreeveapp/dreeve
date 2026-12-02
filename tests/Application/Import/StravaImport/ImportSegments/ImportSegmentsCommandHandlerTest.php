@@ -107,7 +107,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
 
         $this->strava = $this->getContainer()->get(Strava::class);
 
-        $this->getContainer()->get(Mutex::class)->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock();
     }
 
     private function seedOptInToSegmentDetailsImport(bool $optIn): SettingsRepository

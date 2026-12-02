@@ -102,6 +102,6 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->getContainer()->get(Mutex::class)->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock();
     }
 }

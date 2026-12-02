@@ -84,8 +84,8 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
             ActivityIds::fromArray([ActivityId::fromUnprefixed('a')]),
         ));
         $this->getConnection()->executeStatement(
-            'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)',
-            ['key' => 'lock.importData', 'value' => '{"lockAcquiredBy": "test", "heartbeat": 1764806400}']
+            'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
+            ['keyId' => 'importData', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
         );
 
         $command = $this->getCommandInApplication(RunAutomationRulesBackfillConsoleCommand::NAME);
@@ -125,8 +125,8 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
         $this->assertEmpty($commandBus->getDispatchedCommands());
 
         $row = $this->getConnection()->fetchOne(
-            'SELECT `value` FROM KeyValue WHERE `key` = :key',
-            ['key' => 'lock.importData']
+            'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
+            ['keyId' => 'importData']
         );
         $this->assertFalse($row, 'Expected the mutex lock to be released');
     }
@@ -160,8 +160,8 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
 
         $this->assertSame('OH NO ERROR', $thrown?->getMessage());
         $row = $this->getConnection()->fetchOne(
-            'SELECT `value` FROM KeyValue WHERE `key` = :key',
-            ['key' => 'lock.importData']
+            'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
+            ['keyId' => 'importData']
         );
         $this->assertFalse($row, 'Expected the mutex lock to be released');
     }

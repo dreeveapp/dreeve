@@ -52,7 +52,7 @@ final class ProcessStravaWebhooksConsoleCommand extends Command
         }
 
         try {
-            $this->mutex->acquireLock('runStravaImportAndBuildApp');
+            $this->mutex->acquireLock();
             $this->mutex->releaseLock();
         } catch (LockIsAlreadyAcquired) {
             // Another process is importing data, postpone import.

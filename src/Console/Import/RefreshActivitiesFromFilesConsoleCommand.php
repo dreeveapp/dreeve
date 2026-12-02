@@ -54,7 +54,7 @@ final class RefreshActivitiesFromFilesConsoleCommand extends Command
         }
 
         try {
-            $this->mutex->acquireLock('refreshActivitiesFromFiles');
+            $this->mutex->acquireLock();
         } catch (LockIsAlreadyAcquired) {
             $output->writeln('<comment>Postponing refresh until the next daemon start, another process is importing data.</comment>');
 

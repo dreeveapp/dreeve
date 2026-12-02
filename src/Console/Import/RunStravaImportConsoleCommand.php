@@ -84,7 +84,7 @@ final class RunStravaImportConsoleCommand extends Command
         }
 
         try {
-            $this->mutex->acquireLock('runStravaImport');
+            $this->mutex->acquireLock();
         } catch (LockIsAlreadyAcquired) {
             // Another process is importing data, postpone import.
             $output->writeln('<comment>Postponing Strava import, another process is importing data.</comment>');

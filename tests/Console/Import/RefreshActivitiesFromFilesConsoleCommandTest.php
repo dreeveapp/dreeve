@@ -36,7 +36,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         $this->assertCount(1, $dispatchedCommands);
         $this->assertInstanceOf(RefreshActivitiesFromFiles::class, $dispatchedCommands[0]);
         $this->assertFalse(
-            $this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', ['key' => 'lock.importData']),
+            $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey WHERE keyId = :keyId', ['keyId' => 'importData']),
             'Expected the mutex lock to be released',
         );
     }
@@ -79,8 +79,8 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
     {
         $this->activityFieldsToRefresh->add(RefreshableActivityField::DESCENT);
         $this->getConnection()->executeStatement(
-            'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)',
-            ['key' => 'lock.importData', 'value' => '{"lockAcquiredBy": "test", "heartbeat": 1764806400}']
+            'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
+            ['keyId' => 'importData', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
         );
 
         $command = $this->getCommandInApplication(RefreshActivitiesFromFilesConsoleCommand::NAME);
@@ -126,7 +126,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
 
         $this->assertSame('OH NO ERROR', $thrown?->getMessage());
         $this->assertFalse(
-            $this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', ['key' => 'lock.importData']),
+            $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey WHERE keyId = :keyId', ['keyId' => 'importData']),
             'Expected the mutex lock to be released',
         );
     }

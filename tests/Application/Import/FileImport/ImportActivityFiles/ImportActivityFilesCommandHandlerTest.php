@@ -311,7 +311,7 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage = $this->getContainer()->get('default.storage');
         $this->cacheableRenderer = $this->getContainer()->get(CacheableRenderer::class);
         $this->getContainer()->get(RenderCache::class)->clear();
-        $this->getContainer()->get(Mutex::class)->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock();
     }
 
     protected function tearDown(): void
