@@ -10,6 +10,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
 use App\Infrastructure\CQRS\Command\ProvidesFlashMessage;
+use App\Infrastructure\Serialization\Input;
 use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatableInterface;
 
@@ -24,12 +25,8 @@ final readonly class EnrichActivity extends DomainCommand implements Deserializa
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['activityId']) || !is_string($payload['activityId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.');
-        }
-
         return new self(
-            activityId: ActivityId::fromString($payload['activityId']),
+            activityId: ActivityId::fromString(Input::from($payload)->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.')),
         );
     }
 

@@ -29,17 +29,17 @@ class AddActivityCollectionTest extends TestCase
     {
         yield 'missing id' => [
             ['name' => 'Mallorca', 'type' => 'trip'],
-            'An "activityCollectionId" and "name" are required.',
+            'An "activityCollectionId" is required.',
         ];
 
         yield 'missing name' => [
             ['activityCollectionId' => 'activityCollection-1', 'type' => 'trip'],
-            'An "activityCollectionId" and "name" are required.',
+            'A "name" is required.',
         ];
 
         yield 'empty name' => [
             ['activityCollectionId' => 'activityCollection-1', 'name' => '   ', 'type' => 'trip'],
-            'The name cannot be empty.',
+            'A "name" is required.',
         ];
 
         yield 'missing type' => [

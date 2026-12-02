@@ -14,6 +14,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class AddActivityCollection extends DomainCommand implements DeserializableCommand
 {
@@ -33,34 +34,16 @@ final readonly class AddActivityCollection extends DomainCommand implements Dese
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['activityCollectionId'], $payload['name'])
-            || !is_string($payload['activityCollectionId'])
-            || !is_string($payload['name'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" and "name" are required.');
-        }
-
-        $name = trim($payload['name']);
-        if ('' === $name) {
-            throw CouldNotDeserializeCommand::invalidPayload('The name cannot be empty.');
-        }
-
-        $type = $payload['type'] ?? null;
-        if (!is_string($type) || !$activityCollectionType = ActivityCollectionType::tryFrom($type)) {
-            throw CouldNotDeserializeCommand::invalidPayload('The type is invalid.');
-        }
-
-        $description = $payload['description'] ?? null;
-        $description = is_string($description) ? trim($description) : '';
-
-        $activityIds = $payload['activityIds'] ?? [];
-        if (!is_array($activityIds)) {
+        $input = Input::from($payload);
+        $activityIds = $input->array('activityIds');
+        if (null === $activityIds && $input->has('activityIds')) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" must be a list.');
         }
 
         try {
             $activityIds = ActivityIds::fromArray(array_map(
                 ActivityReference::parse(...),
-                array_values($activityIds),
+                array_values($activityIds ?? []),
             ));
         } catch (\InvalidArgumentException) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" contain an invalid activity id.');
@@ -69,12 +52,12 @@ final readonly class AddActivityCollection extends DomainCommand implements Dese
         [$newMediaItems] = self::parseMediaItems($payload, 'coverMediaItem');
 
         return new self(
-            activityCollectionId: ActivityCollectionId::fromString($payload['activityCollectionId']),
-            name: $name,
-            description: '' === $description ? null : $description,
-            type: $activityCollectionType,
+            activityCollectionId: ActivityCollectionId::fromString($input->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),
+            name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),
+            description: $input->string('description'),
+            type: ActivityCollectionType::tryFrom($input->string('type') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('The type is invalid.'),
             newMediaItem: $newMediaItems[0] ?? null,
-            useRouteMapAsCover: filter_var($payload['useRouteMapAsCover'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            useRouteMapAsCover: $input->bool('useRouteMapAsCover') ?? false,
             activityIds: $activityIds,
         );
     }

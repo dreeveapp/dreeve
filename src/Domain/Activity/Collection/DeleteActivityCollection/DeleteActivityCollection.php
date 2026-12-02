@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class DeleteActivityCollection extends DomainCommand implements DeserializableCommand
 {
@@ -21,12 +22,8 @@ final readonly class DeleteActivityCollection extends DomainCommand implements D
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['activityCollectionId']) || !is_string($payload['activityCollectionId']) || '' === trim($payload['activityCollectionId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.');
-        }
-
         return new self(
-            activityCollectionId: ActivityCollectionId::fromString(trim($payload['activityCollectionId'])),
+            activityCollectionId: ActivityCollectionId::fromString(Input::from($payload)->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),
         );
     }
 
