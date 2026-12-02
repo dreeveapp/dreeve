@@ -146,6 +146,23 @@ class InputTest extends TestCase
         yield 'int' => [3, null];
     }
 
+    #[DataProvider('provideInput')]
+    public function testInput(mixed $value, ?Input $expected): void
+    {
+        $this->assertEquals($expected, Input::from(['key' => $value])->input('key'));
+    }
+
+    /**
+     * @return iterable<string, array{mixed, ?Input}>
+     */
+    public static function provideInput(): iterable
+    {
+        yield 'array' => [['a' => 1], Input::from(['a' => 1])];
+        yield 'empty array' => [[], Input::from([])];
+        yield 'null' => [null, null];
+        yield 'string' => ['a', null];
+    }
+
     #[DataProvider('provideBool')]
     public function testBool(mixed $value, ?bool $expected): void
     {

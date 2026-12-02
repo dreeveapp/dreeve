@@ -223,17 +223,17 @@ class UpdateActivityTest extends TestCase
 
         yield 'missing activityId' => [
             ['name' => 'My custom activity'],
-            'An "activityId" and "name" are required.',
+            'An "activityId" is required.',
         ];
 
         yield 'missing name' => [
             ['activityId' => 'activity-1'],
-            'An "activityId" and "name" are required.',
+            'A "name" is required.',
         ];
 
         yield 'empty name' => [
             ['activityId' => 'activity-1', 'name' => '   ', 'sportType' => 'Ride'],
-            'The name cannot be empty.',
+            'A "name" is required.',
         ];
 
         yield 'non numeric calories' => [

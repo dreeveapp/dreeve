@@ -88,6 +88,13 @@ final readonly class Input
         return is_array($value) ? $value : null;
     }
 
+    public function input(string $key): ?self
+    {
+        $array = $this->array($key);
+
+        return null === $array ? null : self::from($array);
+    }
+
     private function value(string $key): mixed
     {
         $value = $this->values[$key] ?? null;
