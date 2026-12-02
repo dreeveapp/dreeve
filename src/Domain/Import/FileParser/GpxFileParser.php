@@ -272,7 +272,7 @@ final readonly class GpxFileParser implements ActivityFileParser
         foreach ($xml->trk as $track) {
             $type = $this->stringChild($track, 'type');
             if (null !== $type && '' !== $type) {
-                return GpxSportType::resolve($type);
+                return GpxSportType::fromString($type)->toSportType();
             }
         }
 

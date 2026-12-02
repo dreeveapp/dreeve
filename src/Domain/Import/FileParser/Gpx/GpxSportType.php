@@ -7,7 +7,7 @@ namespace App\Domain\Import\FileParser\Gpx;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Import\FileParser\SportTypeName;
 
-final class GpxSportType
+final readonly class GpxSportType
 {
     /**
      * Strava GPX exports write a numeric activity type id in <type>. Only
@@ -22,12 +22,22 @@ final class GpxSportType
         10 => SportType::WALK,
     ];
 
-    public static function resolve(string $gpxType): SportType
+    private function __construct(
+        private string $gpxType,
+    ) {
+    }
+
+    public static function fromString(string $gpxType): self
     {
-        if (ctype_digit($gpxType)) {
-            return self::STRAVA_NUMERIC_TYPES[(int) $gpxType] ?? SportType::WORKOUT;
+        return new self($gpxType);
+    }
+
+    public function toSportType(): SportType
+    {
+        if (ctype_digit($this->gpxType)) {
+            return self::STRAVA_NUMERIC_TYPES[(int) $this->gpxType] ?? SportType::WORKOUT;
         }
 
-        return SportTypeName::tryResolve($gpxType) ?? SportType::WORKOUT;
+        return SportTypeName::tryResolve($this->gpxType) ?? SportType::WORKOUT;
     }
 }
