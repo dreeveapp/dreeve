@@ -16,9 +16,9 @@ use App\Console\Import\RunStravaImportConsoleCommand;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -111,7 +111,7 @@ class RunStravaImportConsoleCommandTest extends ConsoleCommandTestCase
         $this->assertStringContainsString('Cannot import files. IMPORT_MODE=files', $commandTester->getDisplay());
     }
 
-    public function testPostponesWhenLockIsAlreadyAcquired(): void
+    public function testPostponesWhenImportDataLockIsAlreadyAcquired(): void
     {
         $this->getConnection()->executeStatement(
             'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
@@ -215,7 +215,7 @@ class RunStravaImportConsoleCommandTest extends ConsoleCommandTestCase
             resourceUsage: new FixedResourceUsage(),
             strava: $this->getContainer()->get(Strava::class),
             logger: $logger ?? new NullLogger(),
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             appStatusChecker: $appStatusChecker ?? new AppStatusChecker(new SuccessfulPermissionChecker()),
             importMode: $importMode,
         );

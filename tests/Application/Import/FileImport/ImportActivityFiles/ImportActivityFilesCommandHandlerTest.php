@@ -22,12 +22,12 @@ use App\Domain\Activity\Scan\ActivityScanType;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Import\FileImportStatus;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Infrastructure\Cache\Cacheability;
 use App\Infrastructure\Cache\CacheableRenderer;
 use App\Infrastructure\Cache\Render\RenderCache;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\String\CompressedString;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use App\Tests\ContainerTestCase;
@@ -311,7 +311,7 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage = $this->getContainer()->get('default.storage');
         $this->cacheableRenderer = $this->getContainer()->get(CacheableRenderer::class);
         $this->getContainer()->get(RenderCache::class)->clear();
-        $this->getContainer()->get(Mutex::class)->acquireLock();
+        $this->getContainer()->get(ImportDataLock::class)->acquire();
     }
 
     protected function tearDown(): void

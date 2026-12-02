@@ -18,13 +18,13 @@ use App\Application\Import\StravaImport\ProcessRawActivityData\ProcessRawActivit
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityIds;
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
+use App\Domain\Import\Lock\ImportDataLockIsAlreadyAcquired;
 use App\Domain\Strava\RateLimit\StravaRateLimits;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Logging\LoggableConsoleOutput;
-use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\ResourceUsage\ResourceUsage;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
@@ -49,7 +49,7 @@ final class RunStravaImportConsoleCommand extends Command
         private readonly ResourceUsage $resourceUsage,
         private readonly Strava $strava,
         private readonly LoggerInterface $logger,
-        private readonly Mutex $mutex,
+        private readonly ImportDataLock $importDataLock,
         private readonly AppStatusChecker $appStatusChecker,
         private readonly ImportMode $importMode,
     ) {
@@ -84,8 +84,8 @@ final class RunStravaImportConsoleCommand extends Command
         }
 
         try {
-            $this->mutex->acquireLock();
-        } catch (LockIsAlreadyAcquired) {
+            $this->importDataLock->acquire();
+        } catch (ImportDataLockIsAlreadyAcquired) {
             // Another process is importing data, postpone import.
             $output->writeln('<comment>Postponing Strava import, another process is importing data.</comment>');
 
@@ -121,17 +121,17 @@ final class RunStravaImportConsoleCommand extends Command
                 ]);
             }
         } catch (AppIsNotReady $e) {
-            $this->mutex->releaseLock();
+            $this->importDataLock->release();
             $output->writeln(sprintf('<error>%s</error>', $e->getMessage()));
 
             return Command::SUCCESS;
         } catch (\Throwable $e) {
             $this->logger->error($e->getMessage());
-            $this->mutex->releaseLock();
+            $this->importDataLock->release();
             throw $e;
         }
 
-        $this->mutex->releaseLock();
+        $this->importDataLock->release();
 
         $this->resourceUsage->stopTimer();
         $this->commandBus->dispatch(new SendImportSuccessfulNotification($importedActivities));

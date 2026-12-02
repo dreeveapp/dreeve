@@ -4,12 +4,12 @@ namespace App\Tests\Application\Import\StravaImport\ImportSegments;
 
 use App\Application\Import\StravaImport\ImportSegments\ImportSegments;
 use App\Application\Import\StravaImport\ImportSegments\ImportSegmentsCommandHandler;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\SegmentRepository;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Segment\SegmentBuilder;
@@ -44,7 +44,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
             $this->getContainer()->get(SegmentRepository::class),
             $this->seedOptInToSegmentDetailsImport(true),
             $this->strava,
-            $this->getContainer()->get(Mutex::class)
+            $this->getContainer()->get(ImportDataLock::class)
         );
 
         $commandHandler->handle(new ImportSegments($output));
@@ -74,7 +74,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
             $this->getContainer()->get(SegmentRepository::class),
             $this->seedOptInToSegmentDetailsImport(true),
             $this->strava,
-            $this->getContainer()->get(Mutex::class)
+            $this->getContainer()->get(ImportDataLock::class)
         );
 
         $commandHandler->handle(new ImportSegments($output));
@@ -91,7 +91,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
             $this->getContainer()->get(SegmentRepository::class),
             $this->seedOptInToSegmentDetailsImport(false),
             $this->strava,
-            $this->getContainer()->get(Mutex::class)
+            $this->getContainer()->get(ImportDataLock::class)
         );
 
         $output = new SpyOutput();
@@ -107,7 +107,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
 
         $this->strava = $this->getContainer()->get(Strava::class);
 
-        $this->getContainer()->get(Mutex::class)->acquireLock();
+        $this->getContainer()->get(ImportDataLock::class)->acquire();
     }
 
     private function seedOptInToSegmentDetailsImport(bool $optIn): SettingsRepository

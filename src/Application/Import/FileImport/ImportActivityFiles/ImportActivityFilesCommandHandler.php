@@ -22,10 +22,10 @@ use App\Domain\Import\FileImportStatus;
 use App\Domain\Import\FileParser\CouldNotParseActivityFile;
 use App\Domain\Import\FileParser\RawActivityFile;
 use App\Domain\Import\FileParser\UnsupportedFileType;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\Clock\Clock;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
@@ -44,7 +44,7 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
         private ActivityLapRepository $activityLapRepository,
         private ActivityDrivetrainUsageRepository $activityDrivetrainUsageRepository,
         private FileImportRepository $fileImportRepository,
-        private Mutex $mutex,
+        private ImportDataLock $importDataLock,
         private Clock $clock,
     ) {
     }
@@ -69,7 +69,7 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
         $countTotalFilesInWatchDirectory = count($files);
         $delta = 0;
         foreach ($files as $item) {
-            $this->mutex->heartbeat();
+            $this->importDataLock->heartbeat();
             ++$delta;
             $filePath = $this->watchDirectory->getAbsolutePathFor($item);
             $context = ActivityImportContext::create($filePath);

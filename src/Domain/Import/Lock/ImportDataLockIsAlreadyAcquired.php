@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Mutex;
+namespace App\Domain\Import\Lock;
 
-final class LockIsAlreadyAcquired extends \RuntimeException
+final class ImportDataLockIsAlreadyAcquired extends \RuntimeException
 {
     public function __construct(string $name)
     {

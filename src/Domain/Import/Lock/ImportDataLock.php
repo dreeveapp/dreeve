@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Mutex;
+namespace App\Domain\Import\Lock;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Lock\Exception\LockConflictedException;
@@ -11,7 +11,7 @@ use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\SharedLockInterface;
 use Time\Duration;
 
-final class Mutex
+final class ImportDataLock
 {
     private const string LOCK_NAME = 'importData';
 
@@ -31,10 +31,10 @@ final class Mutex
         );
     }
 
-    public function acquireLock(): void
+    public function acquire(): void
     {
         if ($this->lock->isAcquired() || !$this->lock->acquire()) {
-            throw new LockIsAlreadyAcquired(self::LOCK_NAME);
+            throw new ImportDataLockIsAlreadyAcquired(self::LOCK_NAME);
         }
 
         $this->registerShutdownOnce();
@@ -49,12 +49,12 @@ final class Mutex
         }
     }
 
-    public function releaseLock(): void
+    public function release(): void
     {
         $this->lock->release();
     }
 
-    public function forceReleaseLock(): void
+    public function forceRelease(): void
     {
         $this->connection->executeStatement(
             'DELETE FROM LockKey WHERE keyId = :key',
@@ -72,6 +72,6 @@ final class Mutex
         if ('test' === $_ENV['APP_ENV']) {
             return;
         }
-        register_shutdown_function(fn () => $this->releaseLock()); // @codeCoverageIgnore
+        register_shutdown_function(fn () => $this->release()); // @codeCoverageIgnore
     }
 }

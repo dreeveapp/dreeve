@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Console\Import;
 
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
+use App\Domain\Import\Lock\ImportDataLockIsAlreadyAcquired;
 use App\Domain\Import\RefreshFromFiles\ActivityFieldsToRefresh;
 use App\Domain\Import\RefreshFromFiles\RefreshActivitiesFromFiles;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Logging\LoggableConsoleOutput;
-use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\Mutex;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -30,7 +30,7 @@ final class RefreshActivitiesFromFilesConsoleCommand extends Command
     public function __construct(
         private readonly CommandBus $commandBus,
         private readonly ActivityFieldsToRefresh $activityFieldsToRefresh,
-        private readonly Mutex $mutex,
+        private readonly ImportDataLock $importDataLock,
         private readonly LoggerInterface $logger,
         private readonly ImportMode $importMode,
     ) {
@@ -54,8 +54,8 @@ final class RefreshActivitiesFromFilesConsoleCommand extends Command
         }
 
         try {
-            $this->mutex->acquireLock();
-        } catch (LockIsAlreadyAcquired) {
+            $this->importDataLock->acquire();
+        } catch (ImportDataLockIsAlreadyAcquired) {
             $output->writeln('<comment>Postponing refresh until the next daemon start, another process is importing data.</comment>');
 
             return Command::SUCCESS;
@@ -65,11 +65,11 @@ final class RefreshActivitiesFromFilesConsoleCommand extends Command
             $this->commandBus->dispatch(new RefreshActivitiesFromFiles($output));
         } catch (\Throwable $e) {
             $this->logger->error($e->getMessage());
-            $this->mutex->releaseLock();
+            $this->importDataLock->release();
             throw $e;
         }
 
-        $this->mutex->releaseLock();
+        $this->importDataLock->release();
 
         return Command::SUCCESS;
     }

@@ -3,10 +3,10 @@
 namespace App\Tests\Infrastructure\Daemon;
 
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Config\ManagedMode;
 use App\Infrastructure\Daemon\SystemDaemon;
-use App\Infrastructure\Mutex\Mutex;
 use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
 
@@ -42,7 +42,7 @@ class SystemDaemonTest extends ContainerTestCase
             settingsRepository: $this->getContainer()->get(SettingsRepository::class),
             importMode: ImportMode::FILES,
             managedMode: ManagedMode::fromString('0'),
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
         );
     }
 }

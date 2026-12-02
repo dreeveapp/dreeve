@@ -9,10 +9,10 @@ use App\Application\Import\ImportedActivities;
 use App\Application\Import\SendImportSuccessfulNotification\SendImportSuccessfulNotification;
 use App\Console\Import\RunFileImportConsoleCommand;
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\FileSystem\PermissionChecker;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
@@ -73,7 +73,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
         $this->assertInstanceOf(CalculateActivityMetrics::class, $dispatchedCommands[0]);
     }
 
-    public function testPostponesWhenLockIsAlreadyAcquired(): void
+    public function testPostponesWhenImportDataLockIsAlreadyAcquired(): void
     {
         $this->watchStorage->write('watch/ride.fit', 'raw-fit-bytes');
         $this->getConnection()->executeStatement(
@@ -130,7 +130,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
             'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
             ['keyId' => 'importData']
         );
-        $this->assertFalse($row, 'Expected the mutex lock to be released');
+        $this->assertFalse($row, 'Expected the import data lock to be released');
     }
 
     public function testLogsReleasesLockAndRethrowsWhenImportFails(): void
@@ -162,7 +162,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
             'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
             ['keyId' => 'importData']
         );
-        $this->assertFalse($row, 'Expected the mutex lock to be released');
+        $this->assertFalse($row, 'Expected the import data lock to be released');
     }
 
     #[\Override]
@@ -203,7 +203,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
             appStatusChecker: new AppStatusChecker($permissionChecker),
             watchDirectory: $this->getContainer()->get(WatchDirectory::class),
             resourceUsage: new FixedResourceUsage(),
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             logger: $logger,
             importMode: $importMode,
         );
