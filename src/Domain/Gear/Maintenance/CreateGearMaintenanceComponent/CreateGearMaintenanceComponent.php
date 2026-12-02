@@ -11,9 +11,11 @@ use App\Domain\Gear\ProvideNotesFromPayload;
 use App\Domain\Gear\ProvidePurchasePriceFromPayload;
 use App\Domain\Media\DropZone\ProvideMediaItemsFromDropZonePayload;
 use App\Domain\Media\NewMediaItem;
+use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Name;
 use Money\Money;
 
@@ -38,16 +40,20 @@ final readonly class CreateGearMaintenanceComponent extends DomainCommand implem
 
     public static function fromPayload(array $payload): self
     {
+        $input = Input::from($payload);
         [$newMediaItems] = self::parseMediaItems($payload, 'mediaItem');
 
         return new self(
-            label: self::parseLabel($payload),
-            installations: self::parseInstallations($payload),
+            label: Name::fromString($input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.')),
+            installations: self::parseInstallations($input),
             newMediaItem: $newMediaItems[0] ?? null,
-            purchasePrice: self::parsePurchasePrice($payload),
-            maintenanceTasks: self::parseMaintenanceTasks($payload, generateMissingIds: true),
-            isRetired: filter_var($payload['isRetired'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            notes: self::parseNotes($payload),
+            purchasePrice: self::parsePurchasePrice($input),
+            maintenanceTasks: self::parseMaintenanceTasks(
+                input: $input,
+                generateMissingIds: true,
+            ),
+            isRetired: $input->bool('isRetired') ?? false,
+            notes: self::parseNotes($input),
         );
     }
 

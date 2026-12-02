@@ -47,14 +47,14 @@ class UpdateGearMaintenanceLogTest extends TestCase
             [
                 'performedOn' => '2025-01-01 00:00:00',
             ],
-            'A "gearMaintenanceLogId" and "performedOn" are required.',
+            'A "gearMaintenanceLogId" is required.',
         ];
 
         yield 'performedOn is missing' => [
             [
                 'gearMaintenanceLogId' => (string) GearMaintenanceLogId::fromUnprefixed('abc'),
             ],
-            'A "gearMaintenanceLogId" and "performedOn" are required.',
+            'A "performedOn" is required.',
         ];
 
         yield 'performedOn is not a string' => [
@@ -62,7 +62,7 @@ class UpdateGearMaintenanceLogTest extends TestCase
                 'gearMaintenanceLogId' => (string) GearMaintenanceLogId::fromUnprefixed('abc'),
                 'performedOn' => 12345,
             ],
-            'A "gearMaintenanceLogId" and "performedOn" are required.',
+            'A "performedOn" is required.',
         ];
 
         yield 'performedOn is not a valid date' => [

@@ -13,6 +13,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use Money\Money;
 
 final readonly class AddGear extends DomainCommand implements DeserializableCommand
@@ -33,28 +34,15 @@ final readonly class AddGear extends DomainCommand implements DeserializableComm
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['name']) || !is_string($payload['name'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.');
-        }
-
-        $name = trim($payload['name']);
-        if ('' === $name) {
-            throw CouldNotDeserializeCommand::invalidPayload('The name cannot be empty.');
-        }
-
-        $status = $payload['status'] ?? GearStatus::ACTIVE->value;
-        if (!is_string($status) || !$gearStatus = GearStatus::tryFrom($status)) {
-            throw CouldNotDeserializeCommand::invalidPayload('The status is invalid.');
-        }
-
+        $input = Input::from($payload);
         [$newMediaItems] = self::parseMediaItems($payload, 'mediaItem');
 
         return new self(
-            name: $name,
-            isRetired: GearStatus::RETIRED === $gearStatus,
-            purchasePrice: self::parsePurchasePrice($payload),
+            name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),
+            isRetired: GearStatus::RETIRED === (GearStatus::tryFrom($input->string('status') ?? GearStatus::ACTIVE->value) ?? throw CouldNotDeserializeCommand::invalidPayload('The status is invalid.')),
+            purchasePrice: self::parsePurchasePrice($input),
             newMediaItem: $newMediaItems[0] ?? null,
-            notes: self::parseNotes($payload),
+            notes: self::parseNotes($input),
         );
     }
 

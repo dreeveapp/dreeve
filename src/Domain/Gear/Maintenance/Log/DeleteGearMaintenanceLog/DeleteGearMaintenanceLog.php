@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class DeleteGearMaintenanceLog extends DomainCommand implements DeserializableCommand
 {
@@ -21,12 +22,8 @@ final readonly class DeleteGearMaintenanceLog extends DomainCommand implements D
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['gearMaintenanceLogId']) || !is_string($payload['gearMaintenanceLogId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" is required.');
-        }
-
         return new self(
-            gearMaintenanceLogId: GearMaintenanceLogId::fromString($payload['gearMaintenanceLogId']),
+            gearMaintenanceLogId: GearMaintenanceLogId::fromString(Input::from($payload)->string('gearMaintenanceLogId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" is required.')),
         );
     }
 

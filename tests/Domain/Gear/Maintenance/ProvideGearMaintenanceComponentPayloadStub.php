@@ -8,7 +8,7 @@ use App\Domain\Gear\Maintenance\Installation\GearComponentInstallations;
 use App\Domain\Gear\Maintenance\ProvideGearMaintenanceComponentPayload;
 use App\Domain\Gear\Maintenance\Task\MaintenanceTasks;
 use App\Domain\Gear\ProvideNotesFromPayload;
-use App\Infrastructure\ValueObject\String\Name;
+use App\Infrastructure\Serialization\Input;
 
 final class ProvideGearMaintenanceComponentPayloadStub
 {
@@ -18,17 +18,9 @@ final class ProvideGearMaintenanceComponentPayloadStub
     /**
      * @param array<string, mixed> $payload
      */
-    public function doParseLabel(array $payload): Name
-    {
-        return self::parseLabel($payload);
-    }
-
-    /**
-     * @param array<string, mixed> $payload
-     */
     public function doParseNotes(array $payload): ?string
     {
-        return self::parseNotes($payload);
+        return self::parseNotes(Input::from($payload));
     }
 
     /**
@@ -36,7 +28,7 @@ final class ProvideGearMaintenanceComponentPayloadStub
      */
     public function doParseInstallations(array $payload): GearComponentInstallations
     {
-        return self::parseInstallations($payload);
+        return self::parseInstallations(Input::from($payload));
     }
 
     /**
@@ -45,7 +37,7 @@ final class ProvideGearMaintenanceComponentPayloadStub
     public function doParseMaintenanceTasks(array $payload, bool $generateMissingIds): MaintenanceTasks
     {
         return self::parseMaintenanceTasks(
-            payload: $payload,
+            input: Input::from($payload),
             generateMissingIds: $generateMissingIds,
         );
     }

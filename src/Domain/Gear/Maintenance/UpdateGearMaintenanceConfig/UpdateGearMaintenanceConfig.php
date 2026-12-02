@@ -7,6 +7,7 @@ namespace App\Domain\Gear\Maintenance\UpdateGearMaintenanceConfig;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class UpdateGearMaintenanceConfig extends DomainCommand implements DeserializableCommand
 {
@@ -20,9 +21,11 @@ final readonly class UpdateGearMaintenanceConfig extends DomainCommand implement
 
     public static function fromPayload(array $payload): self
     {
+        $input = Input::from($payload);
+
         return new self(
-            isFeatureEnabled: filter_var($payload['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            ignoreRetiredGear: filter_var($payload['ignoreRetiredGear'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            isFeatureEnabled: $input->bool('enabled') ?? false,
+            ignoreRetiredGear: $input->bool('ignoreRetiredGear') ?? false,
         );
     }
 

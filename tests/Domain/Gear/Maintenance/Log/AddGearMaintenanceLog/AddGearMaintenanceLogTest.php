@@ -48,7 +48,7 @@ class AddGearMaintenanceLogTest extends TestCase
                 'maintenanceTaskId' => 'chain-lubed',
                 'performedOn' => '2025-01-01 00:00:00',
             ],
-            'A "gearId", "maintenanceTaskId" and "performedOn" are required.',
+            'A "gearId" is required.',
         ];
 
         yield 'gearId is not a string' => [
@@ -57,7 +57,7 @@ class AddGearMaintenanceLogTest extends TestCase
                 'maintenanceTaskId' => 'chain-lubed',
                 'performedOn' => '2025-01-01 00:00:00',
             ],
-            'A "gearId", "maintenanceTaskId" and "performedOn" are required.',
+            'A "gearId" is required.',
         ];
 
         yield 'gearId is empty' => [
@@ -66,16 +66,16 @@ class AddGearMaintenanceLogTest extends TestCase
                 'maintenanceTaskId' => 'chain-lubed',
                 'performedOn' => '2025-01-01 00:00:00',
             ],
-            'The "gearId" and "maintenanceTaskId" cannot be empty.',
+            'A "gearId" is required.',
         ];
 
         yield 'maintenanceTaskId is empty' => [
             [
-                'gearId' => 'b1',
+                'gearId' => 'gear-b1',
                 'maintenanceTaskId' => '   ',
                 'performedOn' => '2025-01-01 00:00:00',
             ],
-            'The "gearId" and "maintenanceTaskId" cannot be empty.',
+            'A "maintenanceTaskId" is required.',
         ];
 
         yield 'performedOn is not a valid date' => [

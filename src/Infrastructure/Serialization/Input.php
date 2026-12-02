@@ -27,11 +27,14 @@ final readonly class Input
         return null !== $this->value($key);
     }
 
+    /**
+     * @return non-empty-string|null
+     */
     public function string(string $key): ?string
     {
         $value = $this->value($key);
 
-        return is_string($value) ? $value : null;
+        return is_string($value) && '' !== $value ? $value : null;
     }
 
     public function float(string $key): ?float

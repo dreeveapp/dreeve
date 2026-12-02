@@ -106,7 +106,7 @@ class AddGearTest extends TestCase
 
         yield 'empty name' => [
             ['name' => '   '],
-            'The name cannot be empty.',
+            'A "name" is required.',
         ];
 
         yield 'invalid status' => [
