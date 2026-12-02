@@ -179,10 +179,7 @@ final readonly class FitFileParser implements ActivityFileParser
         }
 
         $streamMap = $this->buildStreams(
-            records: FitStrapHeartRate::mergeIntoRecords(
-                records: $this->mergeRecordsByTimestamp($records),
-                hrMessages: $hrMessages,
-            ),
+            records: FitStrapHeartRate::fromHrMessages($hrMessages)->mergeIntoRecords($this->mergeRecordsByTimestamp($records)),
             startTimestamp: $startTimestamp
         );
         $activityId = $this->activityIdFactory->random();
