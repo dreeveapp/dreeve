@@ -128,7 +128,7 @@ class ManuallyCreateActivityTest extends TestCase
     public static function provideInvalidPayloads(): iterable
     {
         yield 'missing name' => [['name' => null], 'A "name" is required.'];
-        yield 'empty name' => [['name' => '   '], 'The name cannot be empty.'];
+        yield 'empty name' => [['name' => '   '], 'A "name" is required.'];
         yield 'missing sportType' => [['sportType' => null], 'A valid "sportType" is required.'];
         yield 'invalid sportType' => [['sportType' => 'NotARealSport'], 'A valid "sportType" is required.'];
         yield 'invalid workoutType' => [['workoutType' => 'NotARealWorkout'], 'The "workoutType" is invalid.'];
