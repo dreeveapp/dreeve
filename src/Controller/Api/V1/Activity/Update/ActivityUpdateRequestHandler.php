@@ -20,6 +20,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Http\Api\ApiErrorCode;
 use App\Infrastructure\Http\Api\ApiErrorResponse;
+use App\Infrastructure\Serialization\InvalidField;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -88,7 +89,7 @@ final readonly class ActivityUpdateRequestHandler
                 'excludedFrom' => array_fill_keys($activity->getExcludedFrom()->toValues(), true),
                 ...$fields,
             ]);
-        } catch (CouldNotDeserializeCommand $e) {
+        } catch (CouldNotDeserializeCommand|InvalidField $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
 
