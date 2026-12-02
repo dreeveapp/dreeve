@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\ValueObject\Identifier;
 
-use Ramsey\Uuid\Uuid as RamseyUuid;
+use Symfony\Component\Uid\Uuid;
 
 class RandomUuidFactory implements UuidFactory
 {
     public function random(): string
     {
-        return RamseyUuid::uuid4()->toString();
+        return Uuid::v4()->toRfc4122();
     }
 }
