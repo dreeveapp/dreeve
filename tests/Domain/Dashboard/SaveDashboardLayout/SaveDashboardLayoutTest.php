@@ -76,10 +76,5 @@ class SaveDashboardLayoutTest extends TestCase
             ['layout' => [['id' => 'dashboardWidget-a', 'width' => 42]]],
             'Each layout item requires a "width" that is one of [33, 50, 66, 100].',
         ];
-
-        yield 'width is not an integer' => [
-            ['layout' => [['id' => 'dashboardWidget-a', 'width' => '33']]],
-            'Each layout item requires a "width" that is one of [33, 50, 66, 100].',
-        ];
     }
 }

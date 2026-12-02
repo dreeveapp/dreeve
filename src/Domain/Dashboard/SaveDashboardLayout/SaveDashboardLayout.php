@@ -10,6 +10,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
 use App\Infrastructure\CQRS\Command\SuppressesFlashMessage;
+use App\Infrastructure\Serialization\Input;
 
 #[SuppressesFlashMessage]
 final readonly class SaveDashboardLayout extends DomainCommand implements DeserializableCommand
@@ -26,22 +27,22 @@ final readonly class SaveDashboardLayout extends DomainCommand implements Deseri
 
     public static function fromPayload(array $payload): self
     {
-        $layout = $payload['layout'] ?? null;
-        if (!is_array($layout) || [] === $layout || !array_is_list($layout)) {
+        $layout = Input::from($payload)->array('layout');
+        if (null === $layout || [] === $layout || !array_is_list($layout)) {
             throw CouldNotDeserializeCommand::invalidPayload('A non-empty "layout" list is required.');
         }
 
         $orderedWidgets = [];
         foreach ($layout as $item) {
-            if (!is_array($item) || !isset($item['id']) || !is_string($item['id']) || '' === trim($item['id'])) {
-                throw CouldNotDeserializeCommand::invalidPayload('Each layout item requires a non-empty "id".');
-            }
+            $widget = is_array($item) ? Input::from($item) : null;
+            $id = $widget?->string('id') ?? throw CouldNotDeserializeCommand::invalidPayload('Each layout item requires a non-empty "id".');
 
-            if (!isset($item['width']) || !is_int($item['width']) || !in_array($item['width'], ConfiguredWidgets::WIDTHS, true)) {
+            $width = $widget->int('width');
+            if (!in_array($width, ConfiguredWidgets::WIDTHS, true)) {
                 throw CouldNotDeserializeCommand::invalidPayload(sprintf('Each layout item requires a "width" that is one of [%s].', implode(', ', ConfiguredWidgets::WIDTHS)));
             }
 
-            $orderedWidgets[] = ['id' => trim($item['id']), 'width' => $item['width']];
+            $orderedWidgets[] = ['id' => $id, 'width' => $width];
         }
 
         return new self($orderedWidgets);

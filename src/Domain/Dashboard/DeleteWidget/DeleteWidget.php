@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class DeleteWidget extends DomainCommand implements DeserializableCommand
 {
@@ -21,12 +22,8 @@ final readonly class DeleteWidget extends DomainCommand implements Deserializabl
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['dashboardWidgetId']) || !is_string($payload['dashboardWidgetId']) || '' === trim($payload['dashboardWidgetId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "dashboardWidgetId" is required.');
-        }
-
         return new self(
-            dashboardWidgetId: DashboardWidgetId::fromString(trim($payload['dashboardWidgetId'])),
+            dashboardWidgetId: DashboardWidgetId::fromString(Input::from($payload)->string('dashboardWidgetId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "dashboardWidgetId" is required.')),
         );
     }
 
