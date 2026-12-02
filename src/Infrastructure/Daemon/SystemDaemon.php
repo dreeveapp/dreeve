@@ -54,8 +54,6 @@ final class SystemDaemon implements Daemon
 
     public function clearStaleCronLocks(): void
     {
-        // On startup no cron child process is running yet, so any lock still present
-        // in the KeyValue table is stale.
         $this->importDataLock->forceRelease();
     }
 

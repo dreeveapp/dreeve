@@ -25,7 +25,7 @@ class ImportDataLockTest extends ContainerTestCase
         }
         $this->assertSame('Lock "importData" is already acquired.', $exception?->getMessage());
 
-        $this->expectExceptionObject(new ImportDataLockIsAlreadyAcquired('importData'));
+        $this->expectExceptionObject(new ImportDataLockIsAlreadyAcquired());
 
         $this->otherImportDataLock->acquire();
     }

@@ -6,8 +6,8 @@ namespace App\Domain\Import\Lock;
 
 final class ImportDataLockIsAlreadyAcquired extends \RuntimeException
 {
-    public function __construct(string $name)
+    public function __construct()
     {
-        parent::__construct(sprintf('Lock "%s" is already acquired.', $name));
+        parent::__construct('Lock "importData" is already acquired.');
     }
 }
