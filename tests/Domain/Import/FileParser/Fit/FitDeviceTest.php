@@ -5,19 +5,19 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Import\FileParser\Fit;
 
 use App\Domain\Gear\Sensor\SensorType;
-use App\Domain\Import\FileParser\Fit\FitDeviceType;
+use App\Domain\Import\FileParser\Fit\FitDevice;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class FitDeviceTypeTest extends TestCase
+class FitDeviceTest extends TestCase
 {
     /**
      * @param array<string, ?int> $deviceInfoFields
      */
     #[DataProvider('provideDeviceInfoFields')]
-    public function testResolveSensorType(array $deviceInfoFields, ?SensorType $expectedSensorType): void
+    public function testGetSensorType(array $deviceInfoFields, ?SensorType $expectedSensorType): void
     {
-        $this->assertSame($expectedSensorType, FitDeviceType::resolveSensorType($deviceInfoFields));
+        $this->assertSame($expectedSensorType, FitDevice::fromFields($deviceInfoFields)->getSensorType());
     }
 
     /**
