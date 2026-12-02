@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class DeleteSegment extends DomainCommand implements DeserializableCommand
 {
@@ -21,12 +22,10 @@ final readonly class DeleteSegment extends DomainCommand implements Deserializab
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['segmentId']) || !is_string($payload['segmentId']) || '' === trim($payload['segmentId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "segmentId" is required.');
-        }
+        $input = Input::from($payload);
 
         return new self(
-            segmentId: SegmentId::fromString(trim($payload['segmentId'])),
+            segmentId: SegmentId::fromString($input->string('segmentId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "segmentId" is required.')),
         );
     }
 
