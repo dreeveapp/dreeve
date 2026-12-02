@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schema.json
+messenger:
+    default_bus: messenger.bus.default
+    buses:
+        messenger.bus.default: ~
+        command.bus:
+            default_middleware:
+                allow_no_handlers: false
+            middleware:
+                - App\Infrastructure\CQRS\Command\Bus\TransactionalCommandMiddleware

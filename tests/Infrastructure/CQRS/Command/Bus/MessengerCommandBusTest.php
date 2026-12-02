@@ -3,7 +3,9 @@
 namespace App\Tests\Infrastructure\CQRS\Command\Bus;
 
 use App\Infrastructure\CQRS\CanNotRegisterCQRSHandler;
-use App\Infrastructure\CQRS\Command\Bus\InMemoryCommandBus;
+use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\CQRS\Command\Bus\CommandHandlersLocator;
+use App\Infrastructure\CQRS\Command\Bus\MessengerCommandBus;
 use App\Infrastructure\CQRS\Command\Bus\TransactionalCommandMiddleware;
 use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\RunAnOperation\RunAnOperation;
@@ -14,16 +16,21 @@ use App\Tests\Infrastructure\CQRS\Command\Bus\StoreAValueAndFail\StoreAValueAndF
 use App\Tests\Infrastructure\CQRS\Command\Bus\StoreAValueAndFailFromPayload\StoreAValueAndFailFromPayload;
 use App\Tests\Infrastructure\CQRS\Command\Bus\StoreAValueAndFailFromPayload\StoreAValueAndFailFromPayloadCommandHandler;
 use Symfony\Component\Messenger\Exception\NoHandlerForMessageException;
+use Symfony\Component\Messenger\MessageBus;
+use Symfony\Component\Messenger\Middleware\HandleMessageMiddleware;
 
-class InMemoryCommandBusTest extends ContainerTestCase
+class MessengerCommandBusTest extends ContainerTestCase
 {
     public function testDispatch(): void
     {
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [
-                new RunAnOperationCommandHandler(),
-            ],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
+        $commandBus = new MessengerCommandBus(
+            new MessageBus([
+                new HandleMessageMiddleware(
+                    new CommandHandlersLocator([
+                        new RunAnOperationCommandHandler(),
+                    ]),
+                ),
+            ]),
         );
 
         $this->expectExceptionObject(new \RuntimeException('This is a test command and it is called'));
@@ -33,60 +40,49 @@ class InMemoryCommandBusTest extends ContainerTestCase
 
     public function testDispatchWhenNotRegistered(): void
     {
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
-        );
-
         $this->expectExceptionObject(new NoHandlerForMessageException(RunAnOperation::class));
 
-        $commandBus->dispatch(new RunAnOperation('test'));
+        $this->getContainer()->get(CommandBus::class)->dispatch(new RunAnOperation('test'));
     }
 
     public function testDispatchWithoutCorrespondingCommand(): void
     {
         $this->expectExceptionObject(new CanNotRegisterCQRSHandler('No corresponding object for CommandHandler "App\\Tests\\Infrastructure\\CQRS\\Command\\Bus\\RunOperationWithoutACommandCommandHandler" found. Expected namespace: App\\Tests\\Infrastructure\\CQRS\\Command\\Bus\\RunOperationWithoutACommand'));
 
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [
-                new RunOperationWithoutACommandCommandHandler(),
-            ],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
-        );
-        $commandBus->dispatch(new RunAnOperation('test'));
+        new CommandHandlersLocator([
+            new RunOperationWithoutACommandCommandHandler(),
+        ]);
     }
 
     public function testDispatchWithInvalidCommandName(): void
     {
         $this->expectExceptionObject(new CanNotRegisterCQRSHandler('Object name cannot end with "Command"'));
 
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [
-                new RunAnOperationCommandCommandHandler(),
-            ],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
-        );
-        $commandBus->dispatch(new RunAnOperation('test'));
+        new CommandHandlersLocator([
+            new RunAnOperationCommandCommandHandler(),
+        ]);
     }
 
     public function testDispatchWithInvalidCommandHandlerName(): void
     {
         $this->expectExceptionObject(new CanNotRegisterCQRSHandler('Fqcn "App\\Tests\\Infrastructure\\CQRS\\Command\\Bus\\RunOperationWithInvalidNameHandler" does not end with "CommandHandler"'));
 
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [
-                new RunOperationWithInvalidNameHandler(),
-            ],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
-        );
-        $commandBus->dispatch(new RunAnOperation('test'));
+        new CommandHandlersLocator([
+            new RunOperationWithInvalidNameHandler(),
+        ]);
     }
 
     public function testItRollsBackAFailingCommandThatWasDeserializedFromAPayload(): void
     {
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [new StoreAValueAndFailFromPayloadCommandHandler($this->getConnection())],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
+        $commandBus = new MessengerCommandBus(
+            new MessageBus([
+                new TransactionalCommandMiddleware($this->getConnection()),
+                new HandleMessageMiddleware(
+                    new CommandHandlersLocator([
+                        new StoreAValueAndFailFromPayloadCommandHandler($this->getConnection()),
+                    ]),
+                ),
+            ]),
         );
 
         try {
@@ -103,9 +99,15 @@ class InMemoryCommandBusTest extends ContainerTestCase
 
     public function testItKeepsWhatAFailingInternalCommandAlreadyStored(): void
     {
-        $commandBus = new InMemoryCommandBus(
-            commandHandlers: [new StoreAValueAndFailCommandHandler($this->getConnection())],
-            transactionalCommandMiddleware: new TransactionalCommandMiddleware($this->getConnection()),
+        $commandBus = new MessengerCommandBus(
+            new MessageBus([
+                new TransactionalCommandMiddleware($this->getConnection()),
+                new HandleMessageMiddleware(
+                    new CommandHandlersLocator([
+                        new StoreAValueAndFailCommandHandler($this->getConnection()),
+                    ]),
+                ),
+            ]),
         );
 
         try {
