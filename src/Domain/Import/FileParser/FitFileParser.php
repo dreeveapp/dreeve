@@ -19,7 +19,7 @@ use App\Domain\Gear\Sensor\ConnectedSensors;
 use App\Domain\Import\FileParser\Fit\FitDevice;
 use App\Domain\Import\FileParser\Fit\FitGearChanges;
 use App\Domain\Import\FileParser\Fit\FitManufacturer;
-use App\Domain\Import\FileParser\Fit\FitNikeSessionFix;
+use App\Domain\Import\FileParser\Fit\FitNikeSession;
 use App\Domain\Import\FileParser\Fit\FitProduct;
 use App\Domain\Import\FileParser\Fit\FitSportType;
 use App\Domain\Import\FileParser\Fit\FitStrapHeartRate;
@@ -157,10 +157,10 @@ final readonly class FitFileParser implements ActivityFileParser
             throw new CouldNotParseActivityFile(message: sprintf('Multi-sport FIT file "%s" import not supported, each leg needs to be imported as a separate file', $file->getPath()->getFilename()), activityFile: $file);
         }
 
-        $session = FitNikeSessionFix::apply(
-            session: $sessionMessages[0] ?? [],
-            manufacturerId: $manufacturer?->getId()
-        );
+        $session = $sessionMessages[0] ?? [];
+        if (FitManufacturer::NIKE === $manufacturer?->getId()) {
+            $session = FitNikeSession::fromMessage($session)->toArray();
+        }
 
         $startTimestamp = (is_numeric($session['start_time'] ?? null) ? (int) round((float) $session['start_time']) : null)
             ?? (is_numeric($records[0]['timestamp'] ?? null) ? (int) round((float) $records[0]['timestamp']) : null);
