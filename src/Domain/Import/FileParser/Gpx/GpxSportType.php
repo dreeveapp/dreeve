@@ -38,6 +38,6 @@ final readonly class GpxSportType
             return self::STRAVA_NUMERIC_TYPES[(int) $this->gpxType] ?? SportType::WORKOUT;
         }
 
-        return SportTypeName::tryResolve($this->gpxType) ?? SportType::WORKOUT;
+        return SportTypeName::fromString($this->gpxType)->toSportType() ?? SportType::WORKOUT;
     }
 }

@@ -186,7 +186,7 @@ final readonly class FitSportType
 
     private function resolveGeneric(): SportType
     {
-        $resolvedByName = null !== $this->sportProfileName ? SportTypeName::tryResolve($this->sportProfileName) : null;
+        $resolvedByName = null !== $this->sportProfileName ? SportTypeName::fromString($this->sportProfileName)->toSportType() : null;
         if ($resolvedByName instanceof SportType) {
             return $resolvedByName;
         }

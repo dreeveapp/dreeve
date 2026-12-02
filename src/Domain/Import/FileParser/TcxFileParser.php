@@ -56,7 +56,7 @@ final readonly class TcxFileParser implements ActivityFileParser
             throw new CouldNotParseActivityFile(message: sprintf('No <Activity> found in "%s"', $file->getPath()->getFilename()), activityFile: $file);
         }
 
-        $sportType = SportTypeName::tryResolve((string) $activityXml['Sport']) ?? SportType::WORKOUT;
+        $sportType = SportTypeName::fromString((string) $activityXml['Sport'])->toSportType() ?? SportType::WORKOUT;
         $deviceName = $this->stringChild($activityXml->Creator, 'Name');
 
         [$laps, $streams, $startTimestamp] = $this->parseLapsAndStreams($activityXml);
