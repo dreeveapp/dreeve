@@ -17,11 +17,9 @@ use App\Domain\Strava\Webhook\WebhookEvent;
 use App\Domain\Strava\Webhook\WebhookEventRepository;
 use App\Infrastructure\Console\ProvideConsoleIntro;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Exception\CorruptedData;
 use App\Infrastructure\Exception\EntityNotFound;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -46,7 +44,6 @@ class DetectCorruptedActivitiesConsoleCommand extends Command
         private readonly WebhookEventRepository $webhookEventRepository,
         private readonly CommandBus $commandBus,
         private readonly SettingsRepository $settingsRepository,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
     ) {
         parent::__construct();

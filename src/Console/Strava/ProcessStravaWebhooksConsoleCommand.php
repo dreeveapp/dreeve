@@ -13,10 +13,8 @@ use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
 use App\Domain\Strava\Webhook\WebhookAspectType;
 use App\Domain\Strava\Webhook\WebhookEventRepository;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\ResponseException;
@@ -39,7 +37,6 @@ final class ProcessStravaWebhooksConsoleCommand extends Command
     public function __construct(
         private readonly WebhookEventRepository $webhookEventRepository,
         private readonly ActivityRepository $activityRepository,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly ImportMode $importMode,
         private readonly Strava $strava,

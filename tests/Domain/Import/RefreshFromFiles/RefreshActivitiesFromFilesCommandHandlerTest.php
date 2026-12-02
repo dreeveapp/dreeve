@@ -17,13 +17,11 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Import\FileImportBuilder;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\SpyOutput;
 
 class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
@@ -104,10 +102,6 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        new Mutex(
-            connection: $this->getConnection(),
-            clock: PausedClock::fromString('2023-10-17 16:00:00'),
-            lockName: LockName::IMPORT_DATA,
-        )->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock('test');
     }
 }

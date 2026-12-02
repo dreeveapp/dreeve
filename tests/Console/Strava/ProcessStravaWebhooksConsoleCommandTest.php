@@ -15,13 +15,11 @@ use App\Domain\Strava\Strava;
 use App\Domain\Strava\Webhook\WebhookAspectType;
 use App\Domain\Strava\Webhook\WebhookEvent;
 use App\Domain\Strava\Webhook\WebhookEventRepository;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
 use App\Tests\Infrastructure\FileSystem\SuccessfulPermissionChecker;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\Infrastructure\Time\ResourceUsage\FixedResourceUsage;
 use Psr\Log\NullLogger;
 use Symfony\Component\Console\Application;
@@ -30,8 +28,6 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
 {
-    private const string TODAY = '2025-12-04';
-
     private ProcessStravaWebhooksConsoleCommand $command;
 
     public function testProcessesWebhooksAndDelegatesToStravaImport(): void
@@ -148,11 +144,7 @@ class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
         return new ProcessStravaWebhooksConsoleCommand(
             webhookEventRepository: $this->getContainer()->get(WebhookEventRepository::class),
             activityRepository: $this->getContainer()->get(ActivityRepository::class),
-            mutex: new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString(self::TODAY),
-                lockName: LockName::IMPORT_DATA,
-            ),
+            mutex: $this->getContainer()->get(Mutex::class),
             importMode: $importMode,
             strava: $this->getContainer()->get(Strava::class),
             logger: new NullLogger(),
@@ -166,11 +158,7 @@ class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
             resourceUsage: new FixedResourceUsage(),
             strava: $this->getContainer()->get(Strava::class),
             logger: new NullLogger(),
-            mutex: new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString(self::TODAY),
-                lockName: LockName::IMPORT_DATA,
-            ),
+            mutex: $this->getContainer()->get(Mutex::class),
             appStatusChecker: new AppStatusChecker(new SuccessfulPermissionChecker()),
             importMode: ImportMode::STRAVA_API,
         );

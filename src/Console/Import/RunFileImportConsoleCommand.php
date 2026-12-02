@@ -13,11 +13,9 @@ use App\Application\Import\SendImportSuccessfulNotification\SendImportSuccessful
 use App\Domain\Import\ImportMode;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Logging\LoggableConsoleOutput;
 use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\ResourceUsage\ResourceUsage;
 use Monolog\Attribute\WithMonologChannel;
@@ -41,7 +39,6 @@ final class RunFileImportConsoleCommand extends Command
         private readonly AppStatusChecker $appStatusChecker,
         private readonly WatchDirectory $watchDirectory,
         private readonly ResourceUsage $resourceUsage,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly LoggerInterface $logger,
         private readonly ImportMode $importMode,

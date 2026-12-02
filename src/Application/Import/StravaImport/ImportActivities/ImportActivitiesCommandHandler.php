@@ -21,8 +21,6 @@ use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\SerializableTimezone;
@@ -42,7 +40,6 @@ final readonly class ImportActivitiesCommandHandler implements CommandHandler
         private ActivityStreamRepository $activityStreamRepository,
         private ActivityScanRepository $activityScanRepository,
         private SettingsRepository $settingsRepository,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
         #[AutowireIterator('app.activity_import.pipeline_step')]
         private iterable $steps,

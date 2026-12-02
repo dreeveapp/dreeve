@@ -27,13 +27,11 @@ use App\Infrastructure\Cache\CacheableRenderer;
 use App\Infrastructure\Cache\Render\RenderCache;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\String\CompressedString;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\Cache\RenderStub;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\SpyOutput;
 use League\Flysystem\FilesystemOperator;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -313,11 +311,7 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage = $this->getContainer()->get('default.storage');
         $this->cacheableRenderer = $this->getContainer()->get(CacheableRenderer::class);
         $this->getContainer()->get(RenderCache::class)->clear();
-        new Mutex(
-            connection: $this->getConnection(),
-            clock: PausedClock::fromString('2023-10-17 16:00:00'),
-            lockName: LockName::IMPORT_DATA,
-        )->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock('test');
     }
 
     protected function tearDown(): void

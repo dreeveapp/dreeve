@@ -15,13 +15,11 @@ use App\Domain\Import\ImportMode;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\FileSystem\PermissionChecker;
 use App\Infrastructure\KeyValue\KeyValueStore;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
 use App\Tests\Infrastructure\FileSystem\SuccessfulPermissionChecker;
 use App\Tests\Infrastructure\FileSystem\UnwritablePermissionChecker;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Symfony\Component\Console\Application;
@@ -30,8 +28,6 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCase
 {
-    private const string TODAY = '2025-12-04';
-
     private RunAutomationRulesBackfillConsoleCommand $command;
     private SpyCommandBus $commandBus;
     private KeyValueStore $keyValueStore;
@@ -189,11 +185,7 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
             commandBus: $commandBus,
             appStatusChecker: new AppStatusChecker($permissionChecker),
             backfillQueue: new AutomationRulesBackfillQueue($this->getContainer()->get(KeyValueStore::class)),
-            mutex: new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString(self::TODAY),
-                lockName: LockName::IMPORT_DATA,
-            ),
+            mutex: $this->getContainer()->get(Mutex::class),
             logger: $logger,
             importMode: $importMode,
         );

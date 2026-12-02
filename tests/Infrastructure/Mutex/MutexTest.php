@@ -3,7 +3,6 @@
 namespace App\Tests\Infrastructure\Mutex;
 
 use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
@@ -20,7 +19,7 @@ class MutexTest extends ContainerTestCase
         $this->mutex->acquireLock('myProcess');
 
         $this->expectExceptionObject(new LockIsAlreadyAcquired(
-            name: LockName::IMPORT_DATA->value,
+            name: 'importData',
             lockAcquiredBy: 'myProcess',
         ));
 
@@ -58,7 +57,6 @@ class MutexTest extends ContainerTestCase
         $otherMutex = new Mutex(
             connection: $this->getConnection(),
             clock: $clock,
-            lockName: LockName::IMPORT_DATA,
         );
         $otherMutex->heartbeat();
 
@@ -70,7 +68,7 @@ class MutexTest extends ContainerTestCase
         );
 
         $this->expectExceptionObject(new LockIsAlreadyAcquired(
-            name: LockName::IMPORT_DATA->value,
+            name: 'importData',
             lockAcquiredBy: 'myProcess',
         ));
 
@@ -149,7 +147,6 @@ class MutexTest extends ContainerTestCase
         $this->mutex = new Mutex(
             connection: $this->getConnection(),
             clock: PausedClock::fromString('2025-11-01 10:00:00'),
-            lockName: LockName::IMPORT_DATA,
         );
     }
 }

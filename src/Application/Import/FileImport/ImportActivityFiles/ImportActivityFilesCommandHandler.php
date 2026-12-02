@@ -25,8 +25,6 @@ use App\Domain\Import\FileParser\UnsupportedFileType;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\Clock\Clock;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
@@ -46,7 +44,6 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
         private ActivityLapRepository $activityLapRepository,
         private ActivityDrivetrainUsageRepository $activityDrivetrainUsageRepository,
         private FileImportRepository $fileImportRepository,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
         private Clock $clock,
     ) {

@@ -38,7 +38,6 @@ use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
@@ -532,7 +531,6 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
         new Mutex(
             connection: $this->getConnection(),
             clock: PausedClock::fromString('2023-10-17 16:00:00'),
-            lockName: LockName::IMPORT_DATA,
         )->acquireLock('test');
 
         $this->commandBus = $this->getContainer()->get(CommandBus::class);

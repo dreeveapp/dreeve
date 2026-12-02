@@ -9,9 +9,7 @@ use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Import\StoredActivityFiles;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use App\Infrastructure\Exception\EntityNotFound;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 
 final readonly class RefreshActivitiesFromFilesCommandHandler implements CommandHandler
@@ -20,7 +18,6 @@ final readonly class RefreshActivitiesFromFilesCommandHandler implements Command
         private StoredActivityFiles $storedActivityFiles,
         private ActivityRepository $activityRepository,
         private ActivityFieldsToRefresh $activityFieldsToRefresh,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
     ) {
     }

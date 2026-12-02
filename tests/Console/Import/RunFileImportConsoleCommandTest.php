@@ -12,14 +12,12 @@ use App\Domain\Import\ImportMode;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\FileSystem\PermissionChecker;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
 use App\Tests\Infrastructure\FileSystem\SuccessfulPermissionChecker;
 use App\Tests\Infrastructure\FileSystem\UnwritablePermissionChecker;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\Infrastructure\Time\ResourceUsage\FixedResourceUsage;
 use League\Flysystem\FilesystemOperator;
 use Psr\Log\LoggerInterface;
@@ -30,8 +28,6 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
 {
-    private const string TODAY = '2025-12-04';
-
     private RunFileImportConsoleCommand $command;
     private SpyCommandBus $commandBus;
     private FilesystemOperator $watchStorage;
@@ -207,11 +203,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
             appStatusChecker: new AppStatusChecker($permissionChecker),
             watchDirectory: $this->getContainer()->get(WatchDirectory::class),
             resourceUsage: new FixedResourceUsage(),
-            mutex: new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString(self::TODAY),
-                lockName: LockName::IMPORT_DATA,
-            ),
+            mutex: $this->getContainer()->get(Mutex::class),
             logger: $logger,
             importMode: $importMode,
         );
