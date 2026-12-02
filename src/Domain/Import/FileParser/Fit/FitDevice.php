@@ -98,11 +98,11 @@ final readonly class FitDevice
         ) : null;
 
         return ConnectedSensor::create(
-            manufacturer: $manufacturer->getId(),
-            product: $product?->getId(),
-            serialNumber: $this->readInt('serial_number'),
-            name: $product?->getName() ?? $manufacturer->getName(),
-            sensorTypes: $sensorType,
+            $manufacturer->getId(),
+            $product?->getId(),
+            $this->readInt('serial_number'),
+            $product?->getName() ?? $manufacturer->getName(),
+            $sensorType,
         );
     }
 
