@@ -9,7 +9,7 @@ use App\Domain\Activity\SportType\SportType;
 /**
  * Resolves free-form sport names found in activity files.
  */
-final class SportTypeName
+final readonly class SportTypeName
 {
     /**
      * @var array<string, SportType>
@@ -75,9 +75,19 @@ final class SportTypeName
         'surfing' => SportType::SURFING,
     ];
 
-    public static function tryResolve(string $name): ?SportType
+    private function __construct(
+        private string $name,
+    ) {
+    }
+
+    public static function fromString(string $name): self
     {
-        $normalized = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $name));
+        return new self($name);
+    }
+
+    public function toSportType(): ?SportType
+    {
+        $normalized = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', $this->name));
         if ('' === $normalized) {
             return null;
         }
