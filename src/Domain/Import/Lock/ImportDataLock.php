@@ -34,7 +34,7 @@ final class ImportDataLock
     public function acquire(): void
     {
         if ($this->lock->isAcquired() || !$this->lock->acquire()) {
-            throw new ImportDataLockIsAlreadyAcquired(self::LOCK_NAME);
+            throw new ImportDataLockIsAlreadyAcquired();
         }
 
         $this->registerShutdownOnce();
