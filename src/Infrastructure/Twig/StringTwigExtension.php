@@ -4,16 +4,14 @@ namespace App\Infrastructure\Twig;
 
 use Twig\Attribute\AsTwigFilter;
 
+use function Symfony\Component\String\u;
+
 final readonly class StringTwigExtension
 {
     #[AsTwigFilter('ellipses')]
     public static function doEllipses(string $string, int $maxLength): string
     {
-        if (mb_strlen($string, 'UTF-8') <= $maxLength) {
-            return $string;
-        }
-
-        return mb_substr($string, 0, $maxLength - 3, 'UTF-8').'...';
+        return u($string)->truncate($maxLength, '...')->toString();
     }
 
     #[AsTwigFilter('repeat')]
