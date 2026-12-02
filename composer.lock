@@ -1527,16 +1527,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.6.0",
+            "version": "8.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "ba6574fd975ab16f87dc356729a36777c03851e8"
+                "reference": "d55f64afcb060d98a911f6c078e87059092f2aea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/ba6574fd975ab16f87dc356729a36777c03851e8",
-                "reference": "ba6574fd975ab16f87dc356729a36777c03851e8",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/d55f64afcb060d98a911f6c078e87059092f2aea",
+                "reference": "d55f64afcb060d98a911f6c078e87059092f2aea",
                 "shasum": ""
             },
             "require": {
@@ -1634,7 +1634,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.6.0"
+                "source": "https://github.com/guzzle/guzzle/tree/8.6.2"
             },
             "funding": [
                 {
@@ -1650,8 +1650,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:48:13+00:00",
-            "published-time": "2026-11-22T16:50:37+00:00"
+            "time": "2026-12-01T23:28:28+00:00",
+            "published-time": "2026-12-01T23:29:44+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -1990,16 +1990,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.10",
+            "version": "2.10.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "3e956235b26ea34ea721a302e27eae9a32cb9ef0"
+                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3e956235b26ea34ea721a302e27eae9a32cb9ef0",
-                "reference": "3e956235b26ea34ea721a302e27eae9a32cb9ef0",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
+                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
                 "shasum": ""
             },
             "require": {
@@ -2093,8 +2093,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-26T14:08:53+00:00",
-            "published-time": "2026-11-26T14:12:37+00:00"
+            "time": "2026-12-01T12:13:14+00:00",
+            "published-time": "2026-12-01T12:13:25+00:00"
         },
         {
             "name": "league/config",
@@ -3509,16 +3509,16 @@
         },
         {
             "name": "phpstan/phpdoc-parser",
-            "version": "2.5.1",
+            "version": "2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpdoc-parser.git",
-                "reference": "839c252522bb9d2be16ce89d99487d2a75eadc8e"
+                "reference": "516c0ce982f41343e4bb18dd6aa503a2d1fa72d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/839c252522bb9d2be16ce89d99487d2a75eadc8e",
-                "reference": "839c252522bb9d2be16ce89d99487d2a75eadc8e",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/516c0ce982f41343e4bb18dd6aa503a2d1fa72d0",
+                "reference": "516c0ce982f41343e4bb18dd6aa503a2d1fa72d0",
                 "shasum": ""
             },
             "require": {
@@ -3550,10 +3550,10 @@
             "description": "PHPDoc parser with support for nullable, intersection and generic types",
             "support": {
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
-                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.5.1"
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.0"
             },
-            "time": "2026-11-28T13:46:42+00:00",
-            "published-time": "2026-11-28T13:47:37+00:00"
+            "time": "2026-12-01T16:31:50+00:00",
+            "published-time": "2026-12-01T16:33:19+00:00"
         },
         {
             "name": "psr/cache",
@@ -11276,16 +11276,16 @@
         },
         {
             "name": "web-token/jwt-library",
-            "version": "4.2.9",
+            "version": "4.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-library.git",
-                "reference": "0802df01b4246c8d535c7d8a37e5af1470ae067e"
+                "reference": "62e5cad9675b9147522ad8d09e1addbea0887708"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/0802df01b4246c8d535c7d8a37e5af1470ae067e",
-                "reference": "0802df01b4246c8d535c7d8a37e5af1470ae067e",
+                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/62e5cad9675b9147522ad8d09e1addbea0887708",
+                "reference": "62e5cad9675b9147522ad8d09e1addbea0887708",
                 "shasum": ""
             },
             "require": {
@@ -11293,7 +11293,9 @@
                 "php": ">=8.2",
                 "psr/clock": "^1.0",
                 "spomky-labs/pki-framework": "^1.2.1",
-                "symfony/deprecation-contracts": "^2.5|^3.0"
+                "symfony/deprecation-contracts": "^2.5|^3.0",
+                "web-token/jwt-rsa15": "^4.3",
+                "web-token/jwt-unsecured": "^4.3"
             },
             "conflict": {
                 "spomky-labs/jose": "*"
@@ -11349,7 +11351,7 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-library/tree/4.2.9"
+                "source": "https://github.com/web-token/jwt-library/tree/4.3.0"
             },
             "funding": [
                 {
@@ -11361,8 +11363,136 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-29T09:33:44+00:00",
-            "published-time": "2026-11-29T10:13:27+00:00"
+            "time": "2026-11-29T11:32:52+00:00",
+            "published-time": "2026-11-29T19:12:02+00:00"
+        },
+        {
+            "name": "web-token/jwt-rsa15",
+            "version": "4.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/web-token/jwt-rsa15.git",
+                "reference": "a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/web-token/jwt-rsa15/zipball/a5b6ab912f9d9d775a09612e504a9d97c98bb644",
+                "reference": "a5b6ab912f9d9d775a09612e504a9d97c98bb644",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "web-token/jwt-library": "^4.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Jose\\Rsa15\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Florent Morselli",
+                    "homepage": "https://github.com/Spomky"
+                },
+                {
+                    "name": "All contributors",
+                    "homepage": "https://github.com/web-token/jwt-framework/contributors"
+                }
+            ],
+            "description": "The RSA1_5 key encryption algorithm for the JWT Framework.",
+            "homepage": "https://github.com/web-token",
+            "keywords": [
+                "JOSE",
+                "JWE",
+                "JWK",
+                "JWKSet",
+                "JWS",
+                "Jot",
+                "RFC7515",
+                "RFC7516",
+                "RFC7517",
+                "RFC7518",
+                "RFC7519",
+                "RFC7520",
+                "bundle",
+                "jwa",
+                "jwt",
+                "symfony"
+            ],
+            "support": {
+                "source": "https://github.com/web-token/jwt-rsa15/tree/4.3.0"
+            },
+            "time": "2026-08-29T19:33:34+00:00",
+            "published-time": "2026-11-29T19:12:03+00:00"
+        },
+        {
+            "name": "web-token/jwt-unsecured",
+            "version": "4.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/web-token/jwt-unsecured.git",
+                "reference": "0e092afc284993f80d57f7645385c212bb04f929"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/web-token/jwt-unsecured/zipball/0e092afc284993f80d57f7645385c212bb04f929",
+                "reference": "0e092afc284993f80d57f7645385c212bb04f929",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "web-token/jwt-library": "^4.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Jose\\Unsecured\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Florent Morselli",
+                    "homepage": "https://github.com/Spomky"
+                },
+                {
+                    "name": "All contributors",
+                    "homepage": "https://github.com/web-token/jwt-framework/contributors"
+                }
+            ],
+            "description": "Unsecured JWS (the \"none\" algorithm) for the JWT Framework.",
+            "homepage": "https://github.com/web-token",
+            "keywords": [
+                "JOSE",
+                "JWE",
+                "JWK",
+                "JWKSet",
+                "JWS",
+                "Jot",
+                "RFC7515",
+                "RFC7516",
+                "RFC7517",
+                "RFC7518",
+                "RFC7519",
+                "RFC7520",
+                "bundle",
+                "jwa",
+                "jwt",
+                "symfony"
+            ],
+            "support": {
+                "source": "https://github.com/web-token/jwt-unsecured/tree/4.3.0"
+            },
+            "time": "2026-11-08T12:30:03+00:00",
+            "published-time": "2026-11-29T19:12:03+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -12090,16 +12220,16 @@
         },
         {
             "name": "entropy/entropy",
-            "version": "0.4.37",
+            "version": "0.4.40",
             "source": {
                 "type": "git",
                 "url": "https://github.com/TomasVotruba/entropy.git",
-                "reference": "57bd06e1652f3c38148944b4880ee3b6e6284da3"
+                "reference": "935a08f76d82c08d27831131e60305f62774f780"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TomasVotruba/entropy/zipball/57bd06e1652f3c38148944b4880ee3b6e6284da3",
-                "reference": "57bd06e1652f3c38148944b4880ee3b6e6284da3",
+                "url": "https://api.github.com/repos/TomasVotruba/entropy/zipball/935a08f76d82c08d27831131e60305f62774f780",
+                "reference": "935a08f76d82c08d27831131e60305f62774f780",
                 "shasum": ""
             },
             "require": {
@@ -12135,10 +12265,10 @@
             "description": "Entropy framework",
             "support": {
                 "issues": "https://github.com/TomasVotruba/entropy/issues",
-                "source": "https://github.com/TomasVotruba/entropy/tree/0.4.37"
+                "source": "https://github.com/TomasVotruba/entropy/tree/0.4.40"
             },
-            "time": "2026-11-14T16:57:42+00:00",
-            "published-time": "2026-11-14T16:57:58+00:00"
+            "time": "2026-12-01T18:48:32+00:00",
+            "published-time": "2026-12-01T18:50:52+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
@@ -12794,16 +12924,16 @@
         },
         {
             "name": "phpstan/phpstan-phpunit",
-            "version": "2.1.4",
+            "version": "2.1.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-phpunit.git",
-                "reference": "df82e59a70346e281fd18d43d74d62b8898bfc6f"
+                "reference": "80d6e8edd4d0e24c7dea617b9f6eedf2ed3f5099"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/df82e59a70346e281fd18d43d74d62b8898bfc6f",
-                "reference": "df82e59a70346e281fd18d43d74d62b8898bfc6f",
+                "url": "https://api.github.com/repos/phpstan/phpstan-phpunit/zipball/80d6e8edd4d0e24c7dea617b9f6eedf2ed3f5099",
+                "reference": "80d6e8edd4d0e24c7dea617b9f6eedf2ed3f5099",
                 "shasum": ""
             },
             "require": {
@@ -12846,10 +12976,10 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-phpunit/issues",
-                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.4"
+                "source": "https://github.com/phpstan/phpstan-phpunit/tree/2.1.6"
             },
-            "time": "2026-11-26T06:29:21+00:00",
-            "published-time": "2026-11-26T07:05:51+00:00"
+            "time": "2026-12-01T08:02:02+00:00",
+            "published-time": "2026-12-01T08:03:38+00:00"
         },
         {
             "name": "phpstan/phpstan-strict-rules",
@@ -12906,16 +13036,16 @@
         },
         {
             "name": "phpstan/phpstan-symfony",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpstan-symfony.git",
-                "reference": "e218a49b5d24c9fd74903e22433fb10e16c33a53"
+                "reference": "d0a60f66219bc0a26e68e015107ec16496600e61"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan-symfony/zipball/e218a49b5d24c9fd74903e22433fb10e16c33a53",
-                "reference": "e218a49b5d24c9fd74903e22433fb10e16c33a53",
+                "url": "https://api.github.com/repos/phpstan/phpstan-symfony/zipball/d0a60f66219bc0a26e68e015107ec16496600e61",
+                "reference": "d0a60f66219bc0a26e68e015107ec16496600e61",
                 "shasum": ""
             },
             "require": {
@@ -12974,10 +13104,10 @@
             ],
             "support": {
                 "issues": "https://github.com/phpstan/phpstan-symfony/issues",
-                "source": "https://github.com/phpstan/phpstan-symfony/tree/2.1.1"
+                "source": "https://github.com/phpstan/phpstan-symfony/tree/2.1.3"
             },
-            "time": "2026-10-25T14:57:26+00:00",
-            "published-time": "2026-10-26T09:30:48+00:00"
+            "time": "2026-11-29T19:04:11+00:00",
+            "published-time": "2026-11-29T19:07:04+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
