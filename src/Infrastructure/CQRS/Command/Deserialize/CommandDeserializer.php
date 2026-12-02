@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\CQRS\Command\Deserialize;
 
+use App\Infrastructure\Serialization\InvalidField;
 use App\Infrastructure\Serialization\Json;
 
 final readonly class CommandDeserializer
@@ -27,6 +28,10 @@ final readonly class CommandDeserializer
 
         $commandClass = $this->registry->resolve($decoded['commandName']);
 
-        return $commandClass::fromPayload($decoded['payload']);
+        try {
+            return $commandClass::fromPayload($decoded['payload']);
+        } catch (InvalidField $e) {
+            throw CouldNotDeserializeCommand::invalidPayload($e->getMessage());
+        }
     }
 }

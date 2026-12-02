@@ -36,6 +36,19 @@ class CommandDeserializerTest extends TestCase
         $this->commandDeserializer->deserialize(Json::encode(['no' => 'command']));
     }
 
+    public function testDeserializeWithInvalidField(): void
+    {
+        $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload('"message" must be a string.'));
+
+        $this->commandDeserializer->deserialize(Json::encode([
+            'commandName' => 'test-deserializable-command',
+            'payload' => [
+                'message' => 42,
+                'url' => 'https://example.com',
+            ],
+        ]));
+    }
+
     public function testDeserializeWithUnknownCommand(): void
     {
         $this->expectException(CouldNotDeserializeCommand::class);
