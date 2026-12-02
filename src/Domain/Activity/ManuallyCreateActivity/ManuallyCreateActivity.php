@@ -12,9 +12,11 @@ use App\Domain\Activity\WorkoutType;
 use App\Domain\Gear\GearId;
 use App\Domain\Media\DropZone\ProvideMediaItemsFromDropZonePayload;
 use App\Domain\Media\NewMediaItem;
+use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class ManuallyCreateActivity extends DomainCommand implements DeserializableCommand
@@ -48,24 +50,32 @@ final readonly class ManuallyCreateActivity extends DomainCommand implements Des
 
     public static function fromPayload(array $payload): self
     {
+        $input = Input::from($payload);
+        $gearId = $input->string('gearId');
         [$newMediaItems] = self::parseMediaItems($payload, 'mediaItems');
-        [$averageHeartRate, $maxHeartRate] = self::parseHeartRates($payload);
+        [$averageHeartRate, $maxHeartRate] = self::parseHeartRates($input);
 
         return new self(
-            name: self::parseName($payload),
-            description: self::parseOptionalString($payload, 'description'),
-            sportType: self::parseSportType($payload),
-            workoutType: self::parseWorkoutType($payload),
-            startDateTime: self::parseStartDateTime($payload),
-            durationInSeconds: self::parseDurationInSeconds($payload),
-            distance: self::parsePositiveNumber($payload, 'distance'),
-            elevation: self::parsePositiveNumber($payload, 'elevation'),
-            gearId: self::parseGearId($payload),
-            calories: self::parseCalories($payload),
+            name: ActivityName::fromString($input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.')),
+            description: $input->string('description'),
+            sportType: SportType::tryFrom($input->string('sportType') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('A valid "sportType" is required.'),
+            workoutType: self::parseWorkoutType($input),
+            startDateTime: self::parseStartDateTime($input),
+            durationInSeconds: self::parseDurationInSeconds($input),
+            distance: self::parsePositiveNumber(
+                input: $input,
+                key: 'distance',
+            ),
+            elevation: self::parsePositiveNumber(
+                input: $input,
+                key: 'elevation',
+            ),
+            gearId: null !== $gearId ? GearId::fromString($gearId) : null,
+            calories: self::parseCalories($input),
             averageHeartRate: $averageHeartRate,
             maxHeartRate: $maxHeartRate,
-            isCommute: self::parseIsCommute($payload),
-            isGroupActivity: self::parseIsGroupActivity($payload),
+            isCommute: $input->bool('isCommute') ?? false,
+            isGroupActivity: $input->bool('isGroupActivity') ?? false,
             newMediaItems: $newMediaItems,
         );
     }

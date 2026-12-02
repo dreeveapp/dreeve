@@ -19,6 +19,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class UpdateActivity extends DomainCommand implements DeserializableCommand
 {
@@ -93,7 +94,7 @@ final readonly class UpdateActivity extends DomainCommand implements Deserializa
             description: '' !== $description ? $description : null,
             deviceName: '' !== $deviceName ? $deviceName : null,
             gearId: $gearId,
-            calories: self::parseCalories($payload),
+            calories: self::parseCalories(Input::from($payload)),
             isCommute: filter_var($payload['isCommute'] ?? false, FILTER_VALIDATE_BOOLEAN),
             isGroupActivity: filter_var($payload['isGroupActivity'] ?? false, FILTER_VALIDATE_BOOLEAN),
             excludedFrom: ActivityExclusions::fromArray($exclusions),

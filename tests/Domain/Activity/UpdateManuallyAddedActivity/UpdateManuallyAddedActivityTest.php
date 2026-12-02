@@ -118,7 +118,7 @@ class UpdateManuallyAddedActivityTest extends TestCase
     public static function provideInvalidPayloads(): iterable
     {
         yield 'missing activityId' => [['activityId' => null], 'An "activityId" is required.'];
-        yield 'empty name' => [['name' => '   '], 'The name cannot be empty.'];
+        yield 'empty name' => [['name' => '   '], 'A "name" is required.'];
         yield 'invalid sportType' => [['sportType' => 'NotARealSport'], 'A valid "sportType" is required.'];
         yield 'invalid workoutType' => [['workoutType' => 'NotARealWorkout'], 'The "workoutType" is invalid.'];
         yield 'malformed startDateTime' => [['startDateTime' => '17-10-2023 16:15'], 'The "startDateTime" is invalid.'];
