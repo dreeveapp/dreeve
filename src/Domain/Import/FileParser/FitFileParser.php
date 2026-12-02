@@ -16,6 +16,7 @@ use App\Domain\Activity\WorkoutRpe;
 use App\Domain\Activity\WorldType;
 use App\Domain\Gear\Sensor\ConnectedSensor;
 use App\Domain\Gear\Sensor\ConnectedSensors;
+use App\Domain\Gear\Sensor\SensorType;
 use App\Domain\Import\FileParser\Fit\FitDeviceType;
 use App\Domain\Import\FileParser\Fit\FitDrivetrainUsageExtractor;
 use App\Domain\Import\FileParser\Fit\FitManufacturer;
@@ -86,7 +87,7 @@ final readonly class FitFileParser implements ActivityFileParser
         /** @var array<string, mixed>|null $workout */
         $workout = null;
         $productName = null;
-        $manufacturerId = null;
+        $manufacturer = null;
         $productId = null;
 
         $hasMessages = false;
@@ -117,7 +118,7 @@ final readonly class FitFileParser implements ActivityFileParser
                     $workout ??= $fields;
                     break;
                 case 'file_id':
-                    $manufacturerId ??= is_numeric($fields['manufacturer'] ?? null) ? (int) round((float) $fields['manufacturer']) : null;
+                    $manufacturer ??= is_numeric($fields['manufacturer'] ?? null) ? FitManufacturer::fromId((int) round((float) $fields['manufacturer'])) : null;
                     $productId ??= is_numeric($fields['product'] ?? null) ? (int) round((float) $fields['product']) : null;
                     break;
             }
@@ -131,10 +132,13 @@ final readonly class FitFileParser implements ActivityFileParser
         }
 
         $deviceName = match (true) {
-            null === $manufacturerId => $productName,
-            FitManufacturer::hasUnreliableProductName($manufacturerId) => FitManufacturer::name($manufacturerId),
-            null !== $productId && FitProduct::supports($manufacturerId) => FitProduct::name($manufacturerId, $productId) ?? $productName ?? FitManufacturer::name($manufacturerId),
-            default => $productName ?? FitManufacturer::name($manufacturerId),
+            !$manufacturer instanceof FitManufacturer => $productName,
+            $manufacturer->hasUnreliableProductName() => $manufacturer->getName(),
+            null !== $productId => FitProduct::create(
+                manufacturer: $manufacturer,
+                productId: $productId,
+            )->getName() ?? $productName ?? $manufacturer->getName(),
+            default => $productName ?? $manufacturer->getName(),
         };
 
         if ([] === $records && [] === $sessionMessages) {
@@ -156,7 +160,7 @@ final readonly class FitFileParser implements ActivityFileParser
 
         $session = FitNikeSessionFix::apply(
             session: $sessionMessages[0] ?? [],
-            manufacturerId: $manufacturerId
+            manufacturerId: $manufacturer?->getId()
         );
 
         $startTimestamp = (is_numeric($session['start_time'] ?? null) ? (int) round((float) $session['start_time']) : null)
@@ -322,21 +326,27 @@ final readonly class FitFileParser implements ActivityFileParser
      */
     private function toConnectedSensor(array $fields): ?ConnectedSensor
     {
-        if (!($sensorType = FitDeviceType::resolveSensorType($fields)) instanceof \App\Domain\Gear\Sensor\SensorType) {
+        if (!($sensorType = FitDeviceType::resolveSensorType($fields)) instanceof SensorType) {
             return null;
         }
-        if (null === $manufacturer = $this->toInt($fields['manufacturer'] ?? null)) {
+        if (null === $manufacturerId = $this->toInt($fields['manufacturer'] ?? null)) {
             return null;
         }
 
-        $product = $this->toInt($fields['product'] ?? null);
+        $manufacturer = FitManufacturer::fromId($manufacturerId);
+
+        $productId = $this->toInt($fields['product'] ?? null);
+        $product = null !== $productId ? FitProduct::create(
+            manufacturer: $manufacturer,
+            productId: $productId,
+        ) : null;
 
         return ConnectedSensor::create(
-            $manufacturer,
-            $product,
-            $this->toInt($fields['serial_number'] ?? null),
-            (null !== $product ? FitProduct::name($manufacturer, $product) : null) ?? FitManufacturer::name($manufacturer),
-            $sensorType,
+            manufacturer: $manufacturer->getId(),
+            product: $product?->getId(),
+            serialNumber: $this->toInt($fields['serial_number'] ?? null),
+            name: $product?->getName() ?? $manufacturer->getName(),
+            sensorTypes: $sensorType,
         );
     }
 

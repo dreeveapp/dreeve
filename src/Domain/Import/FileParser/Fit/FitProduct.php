@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Fit;
 
-final class FitProduct
+final readonly class FitProduct
 {
     /** @var array<int, string> */
     private const array GARMIN = [
@@ -495,28 +495,49 @@ final class FitProduct
         12 => 'Assioma Duo',
     ];
 
-    public static function supports(int $manufacturerId): bool
+    private function __construct(
+        private FitManufacturer $manufacturer,
+        private int $productId,
+    ) {
+    }
+
+    public static function create(
+        FitManufacturer $manufacturer,
+        int $productId,
+    ): self {
+        return new self(
+            manufacturer: $manufacturer,
+            productId: $productId,
+        );
+    }
+
+    public function getId(): int
     {
-        return in_array($manufacturerId, [
+        return $this->productId;
+    }
+
+    public function getName(): ?string
+    {
+        if (!$this->supports()) {
+            return null;
+        }
+
+        $product = match ($this->manufacturer->getId()) {
+            FitManufacturer::FAVERO_ELECTRONICS => self::FAVERO[$this->productId] ?? null,
+            default => self::GARMIN[$this->productId] ?? null,
+        };
+
+        return null === $product ? null : sprintf('%s %s', $this->manufacturer->getName(), $product);
+    }
+
+    private function supports(): bool
+    {
+        return in_array($this->manufacturer->getId(), [
             FitManufacturer::GARMIN,
             FitManufacturer::DYNASTREAM_OEM,
             FitManufacturer::DYNASTREAM,
             FitManufacturer::TACX,
             FitManufacturer::FAVERO_ELECTRONICS,
         ], true);
-    }
-
-    public static function name(int $manufacturerId, int $productId): ?string
-    {
-        if (!self::supports($manufacturerId)) {
-            return null;
-        }
-
-        $product = match ($manufacturerId) {
-            FitManufacturer::FAVERO_ELECTRONICS => self::FAVERO[$productId] ?? null,
-            default => self::GARMIN[$productId] ?? null,
-        };
-
-        return null === $product ? null : sprintf('%s %s', FitManufacturer::name($manufacturerId), $product);
     }
 }

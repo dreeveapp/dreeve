@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Fit;
 
-final class FitManufacturer
+final readonly class FitManufacturer
 {
     public const int GARMIN = 1;
     public const int DYNASTREAM_OEM = 13;
@@ -261,13 +261,28 @@ final class FitManufacturer
         5759 => 'ActiGraph Corp',
     ];
 
-    public static function name(int $id): ?string
-    {
-        return self::NAMES[$id] ?? null;
+    private function __construct(
+        private int $id,
+    ) {
     }
 
-    public static function hasUnreliableProductName(int $id): bool
+    public static function fromId(int $id): self
     {
-        return self::ZWIFT === $id;
+        return new self($id);
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return self::NAMES[$this->id] ?? null;
+    }
+
+    public function hasUnreliableProductName(): bool
+    {
+        return self::ZWIFT === $this->id;
     }
 }
