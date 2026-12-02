@@ -10,6 +10,7 @@ use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Activity\WorkoutRpe;
 use App\Domain\Import\FileImportId;
 use App\Domain\Import\FileImportRepository;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\RefreshFromFiles\ActivityFieldsToRefresh;
 use App\Domain\Import\RefreshFromFiles\RefreshActivitiesFromFiles;
 use App\Domain\Import\RefreshFromFiles\RefreshActivitiesFromFilesCommandHandler;
@@ -17,7 +18,6 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -102,6 +102,6 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->getContainer()->get(Mutex::class)->acquireLock();
+        $this->getContainer()->get(ImportDataLock::class)->acquire();
     }
 }

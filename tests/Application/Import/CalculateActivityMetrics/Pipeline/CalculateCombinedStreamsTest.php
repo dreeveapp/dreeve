@@ -12,10 +12,10 @@ use App\Domain\Activity\Stream\CombinedStream\ActivityStreamCombiner;
 use App\Domain\Activity\Stream\CombinedStream\CombinedActivityStreamRepository;
 use App\Domain\Activity\Stream\CombinedStream\CombinedStreamType;
 use App\Domain\Activity\Stream\StreamType;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Mutex\Mutex;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
@@ -167,7 +167,7 @@ class CalculateCombinedStreamsTest extends ContainerTestCase
             combinedActivityStreamRepository: $this->getContainer()->get(CombinedActivityStreamRepository::class),
             activityStreamCombiner: $this->getContainer()->get(ActivityStreamCombiner::class),
             settingsRepository: $settingsRepository,
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
         )->process($output);
 
         $combinedStream = $this->getContainer()->get(CombinedActivityStreamRepository::class)
@@ -386,6 +386,6 @@ class CalculateCombinedStreamsTest extends ContainerTestCase
         parent::setUp();
 
         $this->calculateCombinedStreams = $this->getContainer()->get(CalculateCombinedStreams::class);
-        $this->getContainer()->get(Mutex::class)->acquireLock();
+        $this->getContainer()->get(ImportDataLock::class)->acquire();
     }
 }

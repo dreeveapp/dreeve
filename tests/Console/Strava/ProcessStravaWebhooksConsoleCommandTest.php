@@ -11,11 +11,11 @@ use App\Domain\Activity\ActivityIdRepository;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Strava\Strava;
 use App\Domain\Strava\Webhook\WebhookAspectType;
 use App\Domain\Strava\Webhook\WebhookEvent;
 use App\Domain\Strava\Webhook\WebhookEventRepository;
-use App\Infrastructure\Mutex\Mutex;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
@@ -102,7 +102,7 @@ class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
         $this->assertStringContainsString('No webhook events left to process...', $commandTester->getDisplay());
     }
 
-    public function testPostponesWhenLockIsAlreadyAcquired(): void
+    public function testPostponesWhenImportDataLockIsAlreadyAcquired(): void
     {
         $this->getContainer()->get(WebhookEventRepository::class)->add(WebhookEvent::create(
             objectId: '1',
@@ -144,7 +144,7 @@ class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
         return new ProcessStravaWebhooksConsoleCommand(
             webhookEventRepository: $this->getContainer()->get(WebhookEventRepository::class),
             activityRepository: $this->getContainer()->get(ActivityRepository::class),
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             importMode: $importMode,
             strava: $this->getContainer()->get(Strava::class),
             logger: new NullLogger(),
@@ -158,7 +158,7 @@ class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
             resourceUsage: new FixedResourceUsage(),
             strava: $this->getContainer()->get(Strava::class),
             logger: new NullLogger(),
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             appStatusChecker: new AppStatusChecker(new SuccessfulPermissionChecker()),
             importMode: ImportMode::STRAVA_API,
         );

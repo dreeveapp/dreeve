@@ -16,12 +16,12 @@ use App\Domain\Activity\Scan\ActivityScanRepository;
 use App\Domain\Activity\Scan\ActivityScanType;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\SerializableTimezone;
 use GuzzleHttp\Exception\ClientException;
@@ -40,7 +40,7 @@ final readonly class ImportActivitiesCommandHandler implements CommandHandler
         private ActivityStreamRepository $activityStreamRepository,
         private ActivityScanRepository $activityScanRepository,
         private SettingsRepository $settingsRepository,
-        private Mutex $mutex,
+        private ImportDataLock $importDataLock,
         #[AutowireIterator('app.activity_import.pipeline_step')]
         private iterable $steps,
     ) {
@@ -202,7 +202,7 @@ final readonly class ImportActivitiesCommandHandler implements CommandHandler
                 break;
             }
 
-            $this->mutex->heartbeat();
+            $this->importDataLock->heartbeat();
             ++$delta;
         }
 

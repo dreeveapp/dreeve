@@ -12,10 +12,10 @@ use App\Domain\Automation\Backfill\AutomationRulesBackfillQueue;
 use App\Domain\Automation\Backfill\AutomationRulesBackfillRequest;
 use App\Domain\Automation\Backfill\RunAutomationRulesBackfill\RunAutomationRulesBackfill;
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\FileSystem\PermissionChecker;
 use App\Infrastructure\KeyValue\KeyValueStore;
-use App\Infrastructure\Mutex\Mutex;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
 use App\Tests\Infrastructure\FileSystem\SuccessfulPermissionChecker;
@@ -76,7 +76,7 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
         $this->assertStringContainsString('Automation rules are only available in file import mode', $commandTester->getDisplay());
     }
 
-    public function testPostponesWhenLockIsAlreadyAcquired(): void
+    public function testPostponesWhenImportDataLockIsAlreadyAcquired(): void
     {
         $queue = new AutomationRulesBackfillQueue($this->keyValueStore);
         $queue->queue(AutomationRulesBackfillRequest::fromState(
@@ -128,7 +128,7 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
             'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
             ['keyId' => 'importData']
         );
-        $this->assertFalse($row, 'Expected the mutex lock to be released');
+        $this->assertFalse($row, 'Expected the import data lock to be released');
     }
 
     public function testLogsReleasesLockAndRethrowsWhenTheBackfillFails(): void
@@ -163,7 +163,7 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
             'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
             ['keyId' => 'importData']
         );
-        $this->assertFalse($row, 'Expected the mutex lock to be released');
+        $this->assertFalse($row, 'Expected the import data lock to be released');
     }
 
     #[\Override]
@@ -185,7 +185,7 @@ class RunAutomationRulesBackfillConsoleCommandTest extends ConsoleCommandTestCas
             commandBus: $commandBus,
             appStatusChecker: new AppStatusChecker($permissionChecker),
             backfillQueue: new AutomationRulesBackfillQueue($this->getContainer()->get(KeyValueStore::class)),
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             logger: $logger,
             importMode: $importMode,
         );

@@ -4,12 +4,12 @@ namespace App\Tests\Console\Import;
 
 use App\Console\Import\RefreshActivitiesFromFilesConsoleCommand;
 use App\Domain\Import\ImportMode;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\RefreshFromFiles\ActivityFieldsToRefresh;
 use App\Domain\Import\RefreshFromFiles\RefreshableActivityField;
 use App\Domain\Import\RefreshFromFiles\RefreshActivitiesFromFiles;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\KeyValue\KeyValueStore;
-use App\Infrastructure\Mutex\Mutex;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
 use Psr\Log\LoggerInterface;
@@ -37,7 +37,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         $this->assertInstanceOf(RefreshActivitiesFromFiles::class, $dispatchedCommands[0]);
         $this->assertFalse(
             $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey WHERE keyId = :keyId', ['keyId' => 'importData']),
-            'Expected the mutex lock to be released',
+            'Expected the import data lock to be released',
         );
     }
 
@@ -58,7 +58,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         $command = new RefreshActivitiesFromFilesConsoleCommand(
             commandBus: $commandBus = new SpyCommandBus(),
             activityFieldsToRefresh: $this->activityFieldsToRefresh,
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             logger: new NullLogger(),
             importMode: ImportMode::STRAVA_API,
         );
@@ -75,7 +75,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         );
     }
 
-    public function testPostponesWhenLockIsAlreadyAcquired(): void
+    public function testPostponesWhenImportDataLockIsAlreadyAcquired(): void
     {
         $this->activityFieldsToRefresh->add(RefreshableActivityField::DESCENT);
         $this->getConnection()->executeStatement(
@@ -108,7 +108,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         $command = new RefreshActivitiesFromFilesConsoleCommand(
             commandBus: $commandBus,
             activityFieldsToRefresh: $this->activityFieldsToRefresh,
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             logger: $logger,
             importMode: ImportMode::FILES,
         );
@@ -127,7 +127,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         $this->assertSame('OH NO ERROR', $thrown?->getMessage());
         $this->assertFalse(
             $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey WHERE keyId = :keyId', ['keyId' => 'importData']),
-            'Expected the mutex lock to be released',
+            'Expected the import data lock to be released',
         );
     }
 
@@ -140,7 +140,7 @@ class RefreshActivitiesFromFilesConsoleCommandTest extends ConsoleCommandTestCas
         $this->command = new RefreshActivitiesFromFilesConsoleCommand(
             commandBus: $this->commandBus = new SpyCommandBus(),
             activityFieldsToRefresh: $this->activityFieldsToRefresh,
-            mutex: $this->getContainer()->get(Mutex::class),
+            importDataLock: $this->getContainer()->get(ImportDataLock::class),
             logger: new NullLogger(),
             importMode: ImportMode::FILES,
         );

@@ -11,6 +11,7 @@ use App\Domain\Activity\ActivitySummaryRepository;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\CombinedStream\CombinedActivityStreamRepository;
 use App\Domain\Activity\Stream\Metric\ActivityStreamMetricRepository;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Webhook\WebhookAspectType;
 use App\Domain\Strava\Webhook\WebhookEvent;
@@ -20,7 +21,6 @@ use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Exception\CorruptedData;
 use App\Infrastructure\Exception\EntityNotFound;
-use App\Infrastructure\Mutex\Mutex;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\ProgressIndicator;
@@ -44,7 +44,7 @@ class DetectCorruptedActivitiesConsoleCommand extends Command
         private readonly WebhookEventRepository $webhookEventRepository,
         private readonly CommandBus $commandBus,
         private readonly SettingsRepository $settingsRepository,
-        private readonly Mutex $mutex,
+        private readonly ImportDataLock $importDataLock,
     ) {
         parent::__construct();
     }
@@ -52,7 +52,7 @@ class DetectCorruptedActivitiesConsoleCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output = new SymfonyStyle($input, $output);
-        $this->mutex->acquireLock();
+        $this->importDataLock->acquire();
 
         $this->outputConsoleIntro($output);
 

@@ -29,6 +29,7 @@ use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Gear\GearId;
 use App\Domain\Gear\GearRepository;
 use App\Domain\Gear\GearType;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Segment\SegmentEffort\SegmentEffortId;
 use App\Domain\Segment\SegmentEffort\SegmentEffortRepository;
 use App\Domain\Segment\SegmentId;
@@ -38,7 +39,6 @@ use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -514,7 +514,7 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->getContainer()->get(Mutex::class)->acquireLock();
+        $this->getContainer()->get(ImportDataLock::class)->acquire();
         $this->getConnection()->executeStatement('UPDATE LockKey SET keyExpiration = 1');
 
         $this->commandBus = $this->getContainer()->get(CommandBus::class);

@@ -1,57 +1,57 @@
 <?php
 
-namespace App\Tests\Infrastructure\Mutex;
+namespace App\Tests\Domain\Import\Lock;
 
-use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\Mutex;
+use App\Domain\Import\Lock\ImportDataLock;
+use App\Domain\Import\Lock\ImportDataLockIsAlreadyAcquired;
 use App\Tests\ContainerTestCase;
 use Symfony\Component\Lock\LockFactory;
 
-class MutexTest extends ContainerTestCase
+class ImportDataLockTest extends ContainerTestCase
 {
-    private Mutex $mutex;
-    private Mutex $otherMutex;
+    private ImportDataLock $importDataLock;
+    private ImportDataLock $otherImportDataLock;
 
     public function testAcquireLock(): void
     {
-        $this->mutex->acquireLock();
-        $this->mutex->releaseLock();
-        $this->mutex->acquireLock();
+        $this->importDataLock->acquire();
+        $this->importDataLock->release();
+        $this->importDataLock->acquire();
 
         $exception = null;
         try {
-            $this->mutex->acquireLock();
-        } catch (LockIsAlreadyAcquired $exception) {
+            $this->importDataLock->acquire();
+        } catch (ImportDataLockIsAlreadyAcquired $exception) {
         }
         $this->assertSame('Lock "importData" is already acquired.', $exception?->getMessage());
 
-        $this->expectExceptionObject(new LockIsAlreadyAcquired('importData'));
+        $this->expectExceptionObject(new ImportDataLockIsAlreadyAcquired('importData'));
 
-        $this->otherMutex->acquireLock();
+        $this->otherImportDataLock->acquire();
     }
 
     public function testAcquireLockWhenLockIsExpired(): void
     {
-        $this->otherMutex->acquireLock();
+        $this->otherImportDataLock->acquire();
         $this->getConnection()->executeStatement('UPDATE LockKey SET keyExpiration = 1');
 
-        $this->mutex->acquireLock();
+        $this->importDataLock->acquire();
         $tokenAfterTakeover = $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey');
 
-        $this->otherMutex->releaseLock();
+        $this->otherImportDataLock->release();
         $this->assertSame($tokenAfterTakeover, $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey'));
 
         $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "importData" is not held by this process'));
 
-        $this->otherMutex->heartbeat();
+        $this->otherImportDataLock->heartbeat();
     }
 
     public function testHeartBeat(): void
     {
-        $this->mutex->acquireLock();
+        $this->importDataLock->acquire();
         $this->getConnection()->executeStatement('UPDATE LockKey SET keyExpiration = 1');
 
-        $this->mutex->heartbeat();
+        $this->importDataLock->heartbeat();
 
         $this->assertGreaterThan(
             1,
@@ -63,17 +63,17 @@ class MutexTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "importData" is not held by this process'));
 
-        $this->mutex->heartbeat();
+        $this->importDataLock->heartbeat();
     }
 
     public function testHeartBeatWhenLockIsHeldByAnotherProcess(): void
     {
-        $this->otherMutex->acquireLock();
+        $this->otherImportDataLock->acquire();
         $rowBeforeHeartbeat = $this->getConnection()->fetchAllAssociative('SELECT * FROM LockKey');
 
         $exception = null;
         try {
-            $this->mutex->heartbeat();
+            $this->importDataLock->heartbeat();
         } catch (\RuntimeException $exception) {
         }
 
@@ -86,12 +86,12 @@ class MutexTest extends ContainerTestCase
 
     public function testReleaseLockWhenLockIsHeldByAnotherProcess(): void
     {
-        $this->mutex->acquireLock();
-        $this->mutex->releaseLock();
-        $this->otherMutex->acquireLock();
+        $this->importDataLock->acquire();
+        $this->importDataLock->release();
+        $this->otherImportDataLock->acquire();
         $tokenOfOtherProcess = $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey');
 
-        $this->mutex->releaseLock();
+        $this->importDataLock->release();
 
         $this->assertSame($tokenOfOtherProcess, $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey'));
     }
@@ -101,11 +101,11 @@ class MutexTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->mutex = new Mutex(
+        $this->importDataLock = new ImportDataLock(
             lockFactory: $this->getContainer()->get(LockFactory::class),
             connection: $this->getConnection(),
         );
-        $this->otherMutex = new Mutex(
+        $this->otherImportDataLock = new ImportDataLock(
             lockFactory: $this->getContainer()->get(LockFactory::class),
             connection: $this->getConnection(),
         );

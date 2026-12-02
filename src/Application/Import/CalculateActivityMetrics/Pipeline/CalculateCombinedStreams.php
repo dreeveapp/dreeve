@@ -6,9 +6,9 @@ namespace App\Application\Import\CalculateActivityMetrics\Pipeline;
 
 use App\Domain\Activity\Stream\CombinedStream\ActivityStreamCombiner;
 use App\Domain\Activity\Stream\CombinedStream\CombinedActivityStreamRepository;
+use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Console\ProgressIndicator;
-use App\Infrastructure\Mutex\Mutex;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
@@ -19,7 +19,7 @@ final readonly class CalculateCombinedStreams implements CalculateActivityMetric
         private CombinedActivityStreamRepository $combinedActivityStreamRepository,
         private ActivityStreamCombiner $activityStreamCombiner,
         private SettingsRepository $settingsRepository,
-        private Mutex $mutex,
+        private ImportDataLock $importDataLock,
     ) {
     }
 
@@ -44,7 +44,7 @@ final readonly class CalculateCombinedStreams implements CalculateActivityMetric
                 '=> Calculated combined activity streams for %d activities',
                 $activityWithCombinedStreamCalculatedCount
             ));
-            $this->mutex->heartbeat();
+            $this->importDataLock->heartbeat();
         }
 
         $progressIndicator->finish(sprintf(
