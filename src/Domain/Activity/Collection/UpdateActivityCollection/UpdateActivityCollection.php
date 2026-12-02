@@ -16,6 +16,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\DateRange;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
@@ -40,55 +41,37 @@ final readonly class UpdateActivityCollection extends DomainCommand implements D
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['activityCollectionId'], $payload['name'])
-            || !is_string($payload['activityCollectionId'])
-            || !is_string($payload['name'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" and "name" are required.');
-        }
-
-        $name = trim($payload['name']);
-        if ('' === $name) {
-            throw CouldNotDeserializeCommand::invalidPayload('The name cannot be empty.');
-        }
-
-        $type = $payload['type'] ?? null;
-        if (!is_string($type) || !$activityCollectionType = ActivityCollectionType::tryFrom($type)) {
-            throw CouldNotDeserializeCommand::invalidPayload('The type is invalid.');
-        }
-
-        $description = $payload['description'] ?? null;
-        $description = is_string($description) ? trim($description) : '';
-
-        $activityIds = $payload['activityIds'] ?? [];
-        if (!is_array($activityIds)) {
+        $input = Input::from($payload);
+        $activityIds = $input->array('activityIds');
+        if (null === $activityIds && $input->has('activityIds')) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" must be a list.');
         }
 
         try {
             $activityIds = ActivityIds::fromArray(array_map(
                 ActivityId::fromString(...),
-                array_values($activityIds),
+                array_values($activityIds ?? []),
             ))->unique();
         } catch (\InvalidArgumentException) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" contain an invalid activity id.');
         }
 
-        $activityIdToAdd = $payload['activityIdToAdd'] ?? '';
-        $addActivitiesFrom = $payload['addActivitiesFrom'] ?? '';
-        $addActivitiesTill = $payload['addActivitiesTill'] ?? '';
-        $addsDateRange = '' !== $addActivitiesFrom || '' !== $addActivitiesTill;
-        if ('' !== $activityIdToAdd && $addsDateRange) {
+        $activityIdToAdd = $input->string('activityIdToAdd');
+        $addActivitiesFrom = $input->string('addActivitiesFrom');
+        $addActivitiesTill = $input->string('addActivitiesTill');
+        $addsDateRange = null !== $addActivitiesFrom || null !== $addActivitiesTill;
+        if (null !== $activityIdToAdd && $addsDateRange) {
             throw CouldNotDeserializeCommand::invalidPayload('Add one activity or a date range, not both.');
         }
 
         try {
-            $activityIdToAdd = '' === $activityIdToAdd ? null : ActivityReference::parse($activityIdToAdd);
+            $activityIdToAdd = null === $activityIdToAdd ? null : ActivityReference::parse($activityIdToAdd);
         } catch (\InvalidArgumentException) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIdToAdd" is an invalid activity id.');
         }
 
-        $from = is_string($addActivitiesFrom) ? \DateTimeImmutable::createFromFormat('!Y-m-d', $addActivitiesFrom) : false;
-        $till = is_string($addActivitiesTill) ? \DateTimeImmutable::createFromFormat('!Y-m-d', $addActivitiesTill) : false;
+        $from = \DateTimeImmutable::createFromFormat('!Y-m-d', $addActivitiesFrom ?? '');
+        $till = \DateTimeImmutable::createFromFormat('!Y-m-d', $addActivitiesTill ?? '');
         if ($addsDateRange && (!$from || $from->format('Y-m-d') !== $addActivitiesFrom || !$till || $till->format('Y-m-d') !== $addActivitiesTill)) {
             throw CouldNotDeserializeCommand::invalidPayload('Fill in both dates to add the activities in a date range.');
         }
@@ -105,13 +88,13 @@ final readonly class UpdateActivityCollection extends DomainCommand implements D
         [$newMediaItems, $removedMediaItems] = self::parseMediaItems($payload, 'coverMediaItem');
 
         return new self(
-            activityCollectionId: ActivityCollectionId::fromString($payload['activityCollectionId']),
-            name: $name,
-            description: '' === $description ? null : $description,
-            type: $activityCollectionType,
+            activityCollectionId: ActivityCollectionId::fromString($input->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),
+            name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),
+            description: $input->string('description'),
+            type: ActivityCollectionType::tryFrom($input->string('type') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('The type is invalid.'),
             newMediaItem: $newMediaItems[0] ?? null,
             removedMediaItem: $removedMediaItems[0] ?? null,
-            useRouteMapAsCover: filter_var($payload['useRouteMapAsCover'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            useRouteMapAsCover: $input->bool('useRouteMapAsCover') ?? false,
             activityIds: $activityIds,
             activityIdToAdd: $activityIdToAdd,
             addActivitiesInRange: $addActivitiesInRange,
