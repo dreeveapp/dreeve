@@ -169,11 +169,11 @@ final readonly class FitFileParser implements ActivityFileParser
             throw new CouldNotParseActivityFile(message: sprintf('Could not determine start time in "%s"', $file->getPath()->getFilename()), activityFile: $file);
         }
 
-        $sportType = FitSportType::resolve(
+        $sportType = FitSportType::fromSession(
             sport: $session['sport'] ?? null,
             subSport: $session['sub_sport'] ?? null,
-            sportProfileName: is_string($session['sport_profile_name'] ?? null) ? trim($session['sport_profile_name']) : null
-        );
+            sportProfileName: is_string($session['sport_profile_name'] ?? null) ? trim($session['sport_profile_name']) : null,
+        )->toSportType();
 
         if (!$sportType instanceof SportType) {
             throw new CouldNotParseActivityFile(message: sprintf('Unsupported FIT sport %s (sub sport %s)', $session['sport'] ?? 'null', $session['sub_sport'] ?? 'null'), activityFile: $file);
