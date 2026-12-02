@@ -23,6 +23,7 @@ use App\Domain\Import\FileParser\Fit\FitNikeSessionFix;
 use App\Domain\Import\FileParser\Fit\FitProduct;
 use App\Domain\Import\FileParser\Fit\FitSportType;
 use App\Domain\Import\FileParser\Fit\FitStrapHeartRate;
+use App\Domain\Import\FileParser\Fit\FitTimestamp;
 use App\Domain\Import\SupportedFileExtension;
 use App\Domain\Media\MediaItemIds;
 use App\Infrastructure\Measurement\Length\Kilometer;
@@ -35,14 +36,10 @@ use App\Infrastructure\ValueObject\Geography\GeoMath;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
 use App\Infrastructure\ValueObject\String\ExternalReferenceId;
-use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\SerializableTimezone;
 
 final readonly class FitFileParser implements ActivityFileParser
 {
-    // Seconds between the Unix epoch and the FIT epoch (1989-12-31 00:00:00 UTC).
-    // FIT timestamps are stored as seconds since the FIT epoch.
-    private const int FIT_EPOCH_OFFSET = 631065600;
     private const float MAX_AVG_POWER_DEVIANCE = 0.1;
     // A multi-sport file groups its legs with transition sessions, they carry no sport of their own.
     private const int FIT_SPORT_TRANSITION = 3;
@@ -187,7 +184,7 @@ final readonly class FitFileParser implements ActivityFileParser
         );
         $activityId = $this->activityIdFactory->random();
         $work = is_numeric($session['total_work'] ?? null) ? (float) $session['total_work'] : null;
-        $startDateTime = SerializableDateTime::fromTimestamp(self::FIT_EPOCH_OFFSET + $startTimestamp)->toTimezone($this->timezone ?? SerializableTimezone::UTC());
+        $startDateTime = FitTimestamp::fromSeconds($startTimestamp)->toSerializableDateTime($this->timezone ?? SerializableTimezone::UTC());
         $workout ??= [];
         $workoutName = is_string($workout['wkt_name'] ?? null) ? trim($workout['wkt_name']) : '';
         $workoutDescription = is_string($workout['wkt_description'] ?? null) ? trim($workout['wkt_description']) : '';
