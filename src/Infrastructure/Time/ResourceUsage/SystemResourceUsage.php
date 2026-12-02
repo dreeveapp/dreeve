@@ -4,16 +4,12 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Time\ResourceUsage;
 
+use Symfony\Component\Console\Helper\Helper;
+
 final class SystemResourceUsage implements ResourceUsage
 {
     private ?float $timeStart = null;
     private ?float $timeStop = null;
-
-    private const array SIZES = [
-        'GB' => 1073741824,
-        'MB' => 1048576,
-        'KB' => 1024,
-    ];
 
     public function startTimer(): void
     {
@@ -31,24 +27,13 @@ final class SystemResourceUsage implements ResourceUsage
         return sprintf(
             'Time: %ss, Memory: %s, Peak Memory: %s',
             $this->getRunTimeInSeconds(),
-            $this->bytesToString(memory_get_usage(true)),
-            $this->bytesToString(memory_get_peak_usage(true))
+            Helper::formatMemory(memory_get_usage(true)),
+            Helper::formatMemory(memory_get_peak_usage(true))
         );
     }
 
     public function getRunTimeInSeconds(): float
     {
         return round($this->timeStop - $this->timeStart, 3);
-    }
-
-    private function bytesToString(int $bytes): string
-    {
-        foreach (self::SIZES as $unit => $value) {
-            if ($bytes >= $value) {
-                return sprintf('%.2f %s', $bytes / $value, $unit);
-            }
-        }
-
-        return $bytes.' byte'.(1 !== $bytes ? 's' : '');
     }
 }

@@ -25,6 +25,16 @@ class StringTwigExtensionTest extends TestCase
             'Réunion',
             $extension->doEllipses('Réunion', 7)
         );
+
+        $this->assertEquals(
+            'ab👨‍👩‍👧...',
+            $extension->doEllipses('ab👨‍👩‍👧cdefgh', 6)
+        );
+
+        $this->assertEquals(
+            'Tour de...',
+            $extension->doEllipses('Tour de France', 11)
+        );
     }
 
     public function testDoRepeat(): void
