@@ -7,15 +7,15 @@ namespace App\Tests\Domain\Import\FileParser\Fit;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\Shifting\ActivityDrivetrainUsage;
 use App\Domain\Activity\Shifting\ActivityDrivetrainUsages;
-use App\Domain\Import\FileParser\Fit\FitDrivetrainUsageExtractor;
+use App\Domain\Import\FileParser\Fit\FitGearChanges;
 use App\Infrastructure\Serialization\Json;
 use PHPUnit\Framework\TestCase;
 
-class FitDrivetrainUsageExtractorTest extends TestCase
+class FitGearChangesTest extends TestCase
 {
     private const int START_FIT_SECONDS = 1000000000;
 
-    public function testExtractIgnoresStoppedTime(): void
+    public function testToDrivetrainUsagesIgnoresStoppedTime(): void
     {
         $this->assertSame(
             [
@@ -27,20 +27,27 @@ class FitDrivetrainUsageExtractorTest extends TestCase
                 'rear 7 (15T) 1s 1x',
                 'rear 8 (14T) 0s 1x',
             ],
-            $this->describe(FitDrivetrainUsageExtractor::extract(
-                $this->eventMessagesFromFixture(),
-                self::START_FIT_SECONDS,
-                [0, 1, 5],
-                ActivityId::fromUnprefixed('test'),
+            $this->describe(FitGearChanges::fromEventMessages(
+                eventMessages: $this->eventMessagesFromFixture(),
+                startTimestamp: self::START_FIT_SECONDS,
+            )->toDrivetrainUsages(
+                timeStream: [0, 1, 5],
+                activityId: ActivityId::fromUnprefixed('test'),
             ))
         );
     }
 
-    public function testExtractWithoutEventMessages(): void
+    public function testToDrivetrainUsagesWithoutEventMessages(): void
     {
         $this->assertEquals(
             ActivityDrivetrainUsages::empty(),
-            FitDrivetrainUsageExtractor::extract([], self::START_FIT_SECONDS, range(0, 8), ActivityId::fromUnprefixed('test'))
+            FitGearChanges::fromEventMessages(
+                eventMessages: [],
+                startTimestamp: self::START_FIT_SECONDS,
+            )->toDrivetrainUsages(
+                timeStream: range(0, 8),
+                activityId: ActivityId::fromUnprefixed('test'),
+            )
         );
     }
 

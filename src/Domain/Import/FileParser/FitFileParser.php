@@ -17,7 +17,7 @@ use App\Domain\Activity\WorldType;
 use App\Domain\Gear\Sensor\ConnectedSensor;
 use App\Domain\Gear\Sensor\ConnectedSensors;
 use App\Domain\Import\FileParser\Fit\FitDevice;
-use App\Domain\Import\FileParser\Fit\FitDrivetrainUsageExtractor;
+use App\Domain\Import\FileParser\Fit\FitGearChanges;
 use App\Domain\Import\FileParser\Fit\FitManufacturer;
 use App\Domain\Import\FileParser\Fit\FitNikeSessionFix;
 use App\Domain\Import\FileParser\Fit\FitProduct;
@@ -241,9 +241,10 @@ final readonly class FitFileParser implements ActivityFileParser
             activity: $activity,
             streams: $this->activityStreamsMapper->fromStreamMap($streamMap, $activityId),
             laps: $this->activityLapsMapper->map($this->buildParsedLaps($lapMessages), $activityId),
-            drivetrainUsages: FitDrivetrainUsageExtractor::extract(
+            drivetrainUsages: FitGearChanges::fromEventMessages(
                 eventMessages: $eventMessages,
                 startTimestamp: $startTimestamp,
+            )->toDrivetrainUsages(
                 timeStream: $streamMap[StreamType::TIME->value],
                 activityId: $activityId,
             ),

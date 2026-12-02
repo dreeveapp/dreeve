@@ -12,27 +12,48 @@ use App\Domain\Activity\Shifting\DrivetrainPosition;
 /**
  * @phpstan-type GearChange array{timeOffset: int, front: array{0: ?int, 1: ?int}, rear: array{0: ?int, 1: ?int}}
  */
-final readonly class FitDrivetrainUsageExtractor
+final readonly class FitGearChanges
 {
     private const int FIT_EVENT_FRONT_GEAR_CHANGE = 42;
     private const int FIT_EVENT_REAR_GEAR_CHANGE = 43;
 
     /**
-     * @param list<array<string, mixed>> $eventMessages
-     * @param array<int, mixed>          $timeStream
+     * @param list<GearChange> $gearChanges
      */
-    public static function extract(
+    private function __construct(
+        private array $gearChanges,
+    ) {
+    }
+
+    /**
+     * @param list<array<string, mixed>> $eventMessages
+     */
+    public static function fromEventMessages(
         array $eventMessages,
         int $startTimestamp,
+    ): self {
+        return new self(self::gearChanges(
+            eventMessages: $eventMessages,
+            startTimestamp: $startTimestamp,
+        ));
+    }
+
+    /**
+     * @param array<int, mixed> $timeStream
+     */
+    public function toDrivetrainUsages(
         array $timeStream,
         ActivityId $activityId,
     ): ActivityDrivetrainUsages {
-        if ([] === $gearChanges = self::gearChanges($eventMessages, $startTimestamp)) {
+        if ([] === $this->gearChanges) {
             return ActivityDrivetrainUsages::empty();
         }
 
-        $gears = self::countShifts($gearChanges);
-        self::attributeRecordedTime($gears, $gearChanges, $timeStream);
+        $gears = $this->countShifts();
+        $this->attributeRecordedTime(
+            gears: $gears,
+            timeStream: $timeStream,
+        );
 
         $drivetrainUsages = ActivityDrivetrainUsages::empty();
         foreach ($gears as $position => $perGearNumber) {
@@ -113,16 +134,14 @@ final readonly class FitDrivetrainUsageExtractor
     }
 
     /**
-     * @param list<GearChange> $gearChanges
-     *
      * @return array<string, array<int, array{teeth: int, timeInSeconds: int, shiftCount: int}>>
      */
-    private static function countShifts(array $gearChanges): array
+    private function countShifts(): array
     {
         $gears = [];
         foreach ([DrivetrainPosition::FRONT, DrivetrainPosition::REAR] as $position) {
             $previousGearNumber = null;
-            foreach ($gearChanges as $gearChange) {
+            foreach ($this->gearChanges as $gearChange) {
                 [$gearNumber, $teeth] = $gearChange[$position->value];
                 if (null === $gearNumber || null === $teeth) {
                     continue; // @codeCoverageIgnore
@@ -141,25 +160,24 @@ final readonly class FitDrivetrainUsageExtractor
 
     /**
      * @param array<string, array<int, array{teeth: int, timeInSeconds: int, shiftCount: int}>> $gears
-     * @param list<GearChange>                                                                  $gearChanges
      * @param array<int, mixed>                                                                 $timeStream
      */
-    private static function attributeRecordedTime(array &$gears, array $gearChanges, array $timeStream): void
+    private function attributeRecordedTime(array &$gears, array $timeStream): void
     {
         $timeOffsets = array_values(array_filter($timeStream, is_int(...)));
         sort($timeOffsets);
 
         $index = 0;
         foreach ($timeOffsets as $timeOffset) {
-            while (isset($gearChanges[$index + 1]) && $gearChanges[$index + 1]['timeOffset'] <= $timeOffset) {
+            while (isset($this->gearChanges[$index + 1]) && $this->gearChanges[$index + 1]['timeOffset'] <= $timeOffset) {
                 ++$index;
             }
-            if ($gearChanges[$index]['timeOffset'] > $timeOffset) {
+            if ($this->gearChanges[$index]['timeOffset'] > $timeOffset) {
                 continue; // @codeCoverageIgnore
             }
 
             foreach ([DrivetrainPosition::FRONT, DrivetrainPosition::REAR] as $position) {
-                [$gearNumber] = $gearChanges[$index][$position->value];
+                [$gearNumber] = $this->gearChanges[$index][$position->value];
                 if (null === $gearNumber || !isset($gears[$position->value][$gearNumber])) {
                     continue; // @codeCoverageIgnore
                 }
