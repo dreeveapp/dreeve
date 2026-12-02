@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Fit;
 
-final class FitStrapHeartRate
+final readonly class FitStrapHeartRate
 {
     private const float EVENT_TIMESTAMP_ROLLOVER = 4194304.0;
     private const int INVALID_BPM = 255;
@@ -12,20 +12,34 @@ final class FitStrapHeartRate
     private const int MAX_GAP_FILL_STEPS = 20;
 
     /**
-     * @param list<array<string, mixed>> $records
+     * @param list<array{float, int}> $samples
+     */
+    private function __construct(
+        private array $samples,
+    ) {
+    }
+
+    /**
      * @param list<array<string, mixed>> $hrMessages
+     */
+    public static function fromHrMessages(array $hrMessages): self
+    {
+        return new self(self::expandSamples($hrMessages));
+    }
+
+    /**
+     * @param list<array<string, mixed>> $records
      *
      * @return list<array<string, mixed>>
      */
-    public static function mergeIntoRecords(array $records, array $hrMessages): array
+    public function mergeIntoRecords(array $records): array
     {
-        $samples = self::expandSamples($hrMessages);
-        if ([] === $samples) {
+        if ([] === $this->samples) {
             return $records;
         }
 
         $sampleIndex = 0;
-        $countSamples = count($samples);
+        $countSamples = count($this->samples);
         $rangeStart = null;
 
         foreach ($records as $key => $record) {
@@ -41,7 +55,7 @@ final class FitStrapHeartRate
             $sum = 0;
             $count = 0;
             while ($sampleIndex < $countSamples) {
-                [$timestamp, $bpm] = $samples[$sampleIndex];
+                [$timestamp, $bpm] = $this->samples[$sampleIndex];
                 if ($timestamp > $rangeEnd) {
                     break;
                 }
