@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class AddWidget extends DomainCommand implements DeserializableCommand
 {
@@ -21,12 +22,8 @@ final readonly class AddWidget extends DomainCommand implements DeserializableCo
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['widget']) || !is_string($payload['widget']) || '' === trim($payload['widget'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "widget" is required.');
-        }
-
         return new self(
-            widgetName: WidgetName::fromConfigValue(trim($payload['widget'])),
+            widgetName: WidgetName::fromConfigValue(Input::from($payload)->string('widget') ?? throw CouldNotDeserializeCommand::invalidPayload('A "widget" is required.')),
         );
     }
 
