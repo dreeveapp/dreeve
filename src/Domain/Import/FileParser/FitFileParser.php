@@ -16,8 +16,7 @@ use App\Domain\Activity\WorkoutRpe;
 use App\Domain\Activity\WorldType;
 use App\Domain\Gear\Sensor\ConnectedSensor;
 use App\Domain\Gear\Sensor\ConnectedSensors;
-use App\Domain\Gear\Sensor\SensorType;
-use App\Domain\Import\FileParser\Fit\FitDeviceType;
+use App\Domain\Import\FileParser\Fit\FitDevice;
 use App\Domain\Import\FileParser\Fit\FitDrivetrainUsageExtractor;
 use App\Domain\Import\FileParser\Fit\FitManufacturer;
 use App\Domain\Import\FileParser\Fit\FitNikeSessionFix;
@@ -316,38 +315,9 @@ final readonly class FitFileParser implements ActivityFileParser
         }
 
         return ConnectedSensors::fromSensors(...array_filter(array_map(
-            $this->toConnectedSensor(...),
+            static fn (array $fields): ?ConnectedSensor => FitDevice::fromFields($fields)->toConnectedSensor(),
             $this->mergeDeviceInfoByDeviceIndex($deviceInfoMessages),
         )));
-    }
-
-    /**
-     * @param array<string, mixed> $fields
-     */
-    private function toConnectedSensor(array $fields): ?ConnectedSensor
-    {
-        if (!($sensorType = FitDeviceType::resolveSensorType($fields)) instanceof SensorType) {
-            return null;
-        }
-        if (null === $manufacturerId = $this->toInt($fields['manufacturer'] ?? null)) {
-            return null;
-        }
-
-        $manufacturer = FitManufacturer::fromId($manufacturerId);
-
-        $productId = $this->toInt($fields['product'] ?? null);
-        $product = null !== $productId ? FitProduct::create(
-            manufacturer: $manufacturer,
-            productId: $productId,
-        ) : null;
-
-        return ConnectedSensor::create(
-            manufacturer: $manufacturer->getId(),
-            product: $product?->getId(),
-            serialNumber: $this->toInt($fields['serial_number'] ?? null),
-            name: $product?->getName() ?? $manufacturer->getName(),
-            sensorTypes: $sensorType,
-        );
     }
 
     /**
@@ -360,7 +330,7 @@ final readonly class FitFileParser implements ActivityFileParser
         $merged = [];
 
         foreach ($deviceInfoMessages as $position => $fields) {
-            $deviceIndex = $this->toInt($fields['device_index'] ?? null);
+            $deviceIndex = is_numeric($fields['device_index'] ?? null) ? (int) round((float) $fields['device_index']) : null;
             $key = null !== $deviceIndex ? 'index-'.$deviceIndex : 'unindexed-'.$position;
 
             foreach ($fields as $field => $value) {
@@ -372,11 +342,6 @@ final readonly class FitFileParser implements ActivityFileParser
         }
 
         return array_values($merged);
-    }
-
-    private function toInt(mixed $value): ?int
-    {
-        return is_numeric($value) ? (int) round((float) $value) : null;
     }
 
     /**

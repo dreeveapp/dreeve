@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Fit;
 
+use App\Domain\Gear\Sensor\ConnectedSensor;
 use App\Domain\Gear\Sensor\SensorType;
 
-final class FitDeviceType
+final readonly class FitDevice
 {
     private const int SOURCE_TYPE_ANTPLUS = 1;
     private const int SOURCE_TYPE_BLUETOOTH_LOW_ENERGY = 3;
@@ -37,36 +38,75 @@ final class FitDeviceType
     private const int BLE_BIKE_TRAINER = 7;
 
     /**
-     * @param array<string, mixed> $deviceInfoFields
+     * @param array<string, mixed> $fields
      */
-    public static function resolveSensorType(array $deviceInfoFields): ?SensorType
+    private function __construct(
+        private array $fields,
+    ) {
+    }
+
+    /**
+     * @param array<string, mixed> $fields
+     */
+    public static function fromFields(array $fields): self
     {
-        if (null !== $antPlusDeviceType = self::readInt($deviceInfoFields, 'antplus_device_type')) {
-            return self::fromAntPlus($antPlusDeviceType);
+        return new self($fields);
+    }
+
+    public function getSensorType(): ?SensorType
+    {
+        if (null !== $antPlusDeviceType = $this->readInt('antplus_device_type')) {
+            return $this->fromAntPlus($antPlusDeviceType);
         }
-        if (null !== $bleDeviceType = self::readInt($deviceInfoFields, 'ble_device_type')) {
-            return self::fromBluetoothLowEnergy($bleDeviceType);
+        if (null !== $bleDeviceType = $this->readInt('ble_device_type')) {
+            return $this->fromBluetoothLowEnergy($bleDeviceType);
         }
-        if (null !== self::readInt($deviceInfoFields, 'local_device_type')) {
+        if (null !== $this->readInt('local_device_type')) {
             return null;
         }
-        if (null !== self::readInt($deviceInfoFields, 'ant_device_type')) {
+        if (null !== $this->readInt('ant_device_type')) {
             return null;
         }
 
-        $deviceType = self::readInt($deviceInfoFields, 'device_type');
+        $deviceType = $this->readInt('device_type');
         if (null === $deviceType) {
             return null;
         }
 
-        return match (self::readInt($deviceInfoFields, 'source_type')) {
-            self::SOURCE_TYPE_ANTPLUS => self::fromAntPlus($deviceType),
-            self::SOURCE_TYPE_BLUETOOTH_LOW_ENERGY => self::fromBluetoothLowEnergy($deviceType),
+        return match ($this->readInt('source_type')) {
+            self::SOURCE_TYPE_ANTPLUS => $this->fromAntPlus($deviceType),
+            self::SOURCE_TYPE_BLUETOOTH_LOW_ENERGY => $this->fromBluetoothLowEnergy($deviceType),
             default => null,
         };
     }
 
-    private static function fromAntPlus(int $deviceType): ?SensorType
+    public function toConnectedSensor(): ?ConnectedSensor
+    {
+        if (!($sensorType = $this->getSensorType()) instanceof SensorType) {
+            return null;
+        }
+        if (null === $manufacturerId = $this->readInt('manufacturer')) {
+            return null;
+        }
+
+        $manufacturer = FitManufacturer::fromId($manufacturerId);
+
+        $productId = $this->readInt('product');
+        $product = null !== $productId ? FitProduct::create(
+            manufacturer: $manufacturer,
+            productId: $productId,
+        ) : null;
+
+        return ConnectedSensor::create(
+            manufacturer: $manufacturer->getId(),
+            product: $product?->getId(),
+            serialNumber: $this->readInt('serial_number'),
+            name: $product?->getName() ?? $manufacturer->getName(),
+            sensorTypes: $sensorType,
+        );
+    }
+
+    private function fromAntPlus(int $deviceType): ?SensorType
     {
         return match ($deviceType) {
             self::ANTPLUS_HEART_RATE => SensorType::HEART_RATE_MONITOR,
@@ -86,7 +126,7 @@ final class FitDeviceType
         };
     }
 
-    private static function fromBluetoothLowEnergy(int $deviceType): ?SensorType
+    private function fromBluetoothLowEnergy(int $deviceType): ?SensorType
     {
         return match ($deviceType) {
             self::BLE_HEART_RATE => SensorType::HEART_RATE_MONITOR,
@@ -100,11 +140,8 @@ final class FitDeviceType
         };
     }
 
-    /**
-     * @param array<string, mixed> $fields
-     */
-    private static function readInt(array $fields, string $key): ?int
+    private function readInt(string $key): ?int
     {
-        return is_numeric($fields[$key] ?? null) ? (int) round((float) $fields[$key]) : null;
+        return is_numeric($this->fields[$key] ?? null) ? (int) round((float) $this->fields[$key]) : null;
     }
 }
