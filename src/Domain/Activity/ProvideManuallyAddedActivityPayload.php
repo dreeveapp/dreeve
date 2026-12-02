@@ -32,7 +32,7 @@ trait ProvideManuallyAddedActivityPayload
 
     private static function parseDurationInSeconds(Input $input): int
     {
-        $duration = Input::from($input->array('duration') ?? throw CouldNotDeserializeCommand::invalidPayload('A "duration" is required.'));
+        $duration = $input->input('duration') ?? throw CouldNotDeserializeCommand::invalidPayload('A "duration" is required.');
         $parts = [];
         foreach (['hours', 'minutes', 'seconds'] as $unit) {
             $value = $duration->int($unit) ?? ($duration->has($unit) ? null : 0);
