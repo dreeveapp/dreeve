@@ -18,7 +18,6 @@ use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Import\ImportMode;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Console\ConsoleCommandTestCase;
@@ -26,7 +25,6 @@ use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
 use App\Tests\Infrastructure\FileSystem\SuccessfulPermissionChecker;
 use App\Tests\Infrastructure\FileSystem\UnwritablePermissionChecker;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\Infrastructure\Time\ResourceUsage\FixedResourceUsage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Log\LoggerInterface;
@@ -37,8 +35,6 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 class RunStravaImportConsoleCommandTest extends ConsoleCommandTestCase
 {
-    private const string TODAY = '2025-12-04';
-
     private RunStravaImportConsoleCommand $command;
     private SpyCommandBus $commandBus;
 
@@ -219,11 +215,7 @@ class RunStravaImportConsoleCommandTest extends ConsoleCommandTestCase
             resourceUsage: new FixedResourceUsage(),
             strava: $this->getContainer()->get(Strava::class),
             logger: $logger ?? new NullLogger(),
-            mutex: new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString(self::TODAY),
-                lockName: LockName::IMPORT_DATA,
-            ),
+            mutex: $this->getContainer()->get(Mutex::class),
             appStatusChecker: $appStatusChecker ?? new AppStatusChecker(new SuccessfulPermissionChecker()),
             importMode: $importMode,
         );

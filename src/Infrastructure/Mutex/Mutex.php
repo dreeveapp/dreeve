@@ -12,10 +12,11 @@ use Time\Duration;
 
 final class Mutex
 {
-    /** @var array<string, bool> */
-    private static array $shutdownRegistered = [];
+    private static bool $shutdownRegistered = false;
     private static ?string $ownerToken = null;
 
+    private const string LOCK_NAME = 'importData';
+    private const string LOCK_KEY = 'lock.'.self::LOCK_NAME;
     private const string HEARTBEAT_KEY = 'heartbeat';
     private const string LOCK_ACQUIRED_BY_KEY = 'lockAcquiredBy';
     private const string OWNER_TOKEN_KEY = 'ownerToken';
@@ -23,7 +24,6 @@ final class Mutex
     public function __construct(
         private readonly Connection $connection,
         private readonly Clock $clock,
-        private readonly LockName $lockName,
     ) {
     }
 
@@ -36,7 +36,7 @@ final class Mutex
 
         $row = $this->connection->fetchOne(
             'SELECT `value` FROM KeyValue WHERE `key` = :key',
-            ['key' => $this->lockName->key()]
+            ['key' => self::LOCK_KEY]
         );
 
         if (false === $row) {
@@ -69,7 +69,7 @@ final class Mutex
         }
 
         $this->connection->rollBack();
-        throw new LockIsAlreadyAcquired(name: $this->lockName->value, lockAcquiredBy: $data[self::LOCK_ACQUIRED_BY_KEY]);
+        throw new LockIsAlreadyAcquired(name: self::LOCK_NAME, lockAcquiredBy: $data[self::LOCK_ACQUIRED_BY_KEY]);
     }
 
     public function heartbeat(): void
@@ -82,7 +82,7 @@ final class Mutex
             SQL,
             [
                 'heartbeat' => $this->clock->now()->getTimestamp(),
-                'key' => $this->lockName->key(),
+                'key' => self::LOCK_KEY,
                 'ownerToken' => self::$ownerToken,
             ],
             [
@@ -91,7 +91,7 @@ final class Mutex
         );
 
         if (0 === $numberOfUpdatedRows) {
-            throw new \RuntimeException(sprintf('Cannot heartbeat: lock "%s" is not held by this process', $this->lockName->value));
+            throw new \RuntimeException(sprintf('Cannot heartbeat: lock "%s" is not held by this process', self::LOCK_NAME));
         }
     }
 
@@ -103,7 +103,7 @@ final class Mutex
             WHERE `key` = :key AND JSON_EXTRACT(value, '$.ownerToken') = :ownerToken
             SQL,
             [
-                'key' => $this->lockName->key(),
+                'key' => self::LOCK_KEY,
                 'ownerToken' => self::$ownerToken,
             ]
         );
@@ -113,7 +113,7 @@ final class Mutex
     {
         $this->connection->executeStatement(
             'DELETE FROM KeyValue WHERE `key` = :key',
-            ['key' => $this->lockName->key()]
+            ['key' => self::LOCK_KEY]
         );
     }
 
@@ -128,17 +128,17 @@ final class Mutex
         $this->connection->executeStatement(
             'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)
              ON CONFLICT(key) DO UPDATE SET value = :value',
-            ['key' => $this->lockName->key(), 'value' => $value]
+            ['key' => self::LOCK_KEY, 'value' => $value]
         );
     }
 
     private function registerShutdownOnce(): void
     {
-        if (isset(self::$shutdownRegistered[$this->lockName->value])) {
+        if (self::$shutdownRegistered) {
             return;
         }
 
-        self::$shutdownRegistered[$this->lockName->value] = true;
+        self::$shutdownRegistered = true;
         if ('test' === $_ENV['APP_ENV']) {
             return;
         }

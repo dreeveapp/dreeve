@@ -15,12 +15,9 @@ use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Mutex\LockName;
-use App\Infrastructure\Mutex\Mutex;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\ProvideSnapshotAssertion;
 use App\Tests\SpyOutput;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -169,11 +166,7 @@ class CalculateCombinedStreamsTest extends ContainerTestCase
             combinedActivityStreamRepository: $this->getContainer()->get(CombinedActivityStreamRepository::class),
             activityStreamCombiner: $this->getContainer()->get(ActivityStreamCombiner::class),
             settingsRepository: $settingsRepository,
-            mutex: new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString('2025-12-04'),
-                lockName: LockName::IMPORT_DATA,
-            )
+            mutex: $this->getContainer()->get(Mutex::class),
         )->process($output);
 
         $combinedStream = $this->getContainer()->get(CombinedActivityStreamRepository::class)
@@ -392,10 +385,6 @@ class CalculateCombinedStreamsTest extends ContainerTestCase
         parent::setUp();
 
         $this->calculateCombinedStreams = $this->getContainer()->get(CalculateCombinedStreams::class);
-        new Mutex(
-            connection: $this->getConnection(),
-            clock: PausedClock::fromString('2023-10-17 16:00:00'),
-            lockName: LockName::IMPORT_DATA,
-        )->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock('test');
     }
 }

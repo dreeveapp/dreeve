@@ -8,11 +8,9 @@ use App\Domain\Import\ImportMode;
 use App\Domain\Import\RefreshFromFiles\ActivityFieldsToRefresh;
 use App\Domain\Import\RefreshFromFiles\RefreshActivitiesFromFiles;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Logging\LoggableConsoleOutput;
 use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
@@ -32,7 +30,6 @@ final class RefreshActivitiesFromFilesConsoleCommand extends Command
     public function __construct(
         private readonly CommandBus $commandBus,
         private readonly ActivityFieldsToRefresh $activityFieldsToRefresh,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly LoggerInterface $logger,
         private readonly ImportMode $importMode,

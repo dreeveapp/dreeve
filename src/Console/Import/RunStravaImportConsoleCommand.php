@@ -21,11 +21,9 @@ use App\Domain\Import\ImportMode;
 use App\Domain\Strava\RateLimit\StravaRateLimits;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
 use App\Infrastructure\Logging\LoggableConsoleOutput;
 use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\ResourceUsage\ResourceUsage;
 use Monolog\Attribute\WithMonologChannel;
@@ -51,7 +49,6 @@ final class RunStravaImportConsoleCommand extends Command
         private readonly ResourceUsage $resourceUsage,
         private readonly Strava $strava,
         private readonly LoggerInterface $logger,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private readonly Mutex $mutex,
         private readonly AppStatusChecker $appStatusChecker,
         private readonly ImportMode $importMode,

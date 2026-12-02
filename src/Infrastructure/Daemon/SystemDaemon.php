@@ -15,10 +15,8 @@ use App\Infrastructure\Config\ManagedMode;
 use App\Infrastructure\Console\ConsoleOutputAware;
 use App\Infrastructure\Daemon\Process\DaemonProcess;
 use App\Infrastructure\Daemon\Process\DaemonProcessType;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\Time\Clock\Clock;
-use Doctrine\DBAL\Connection;
 use React\EventLoop\Loop;
 use React\Promise\PromiseInterface;
 use WyriHaximus\React\Cron\Action;
@@ -40,7 +38,7 @@ final class SystemDaemon implements Daemon
         private readonly SettingsRepository $settingsRepository,
         private readonly ImportMode $importMode,
         private readonly ManagedMode $managedMode,
-        private readonly Connection $connection,
+        private readonly Mutex $mutex,
     ) {
     }
 
@@ -58,13 +56,7 @@ final class SystemDaemon implements Daemon
     {
         // On startup no cron child process is running yet, so any lock still present
         // in the KeyValue table is stale.
-        foreach (LockName::cases() as $lockName) {
-            new Mutex(
-                connection: $this->connection,
-                clock: $this->clock,
-                lockName: $lockName,
-            )->forceReleaseLock();
-        }
+        $this->mutex->forceReleaseLock();
     }
 
     public function configureCron(): void

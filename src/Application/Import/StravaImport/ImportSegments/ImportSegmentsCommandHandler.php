@@ -10,8 +10,6 @@ use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
-use App\Infrastructure\DependencyInjection\Mutex\WithMutex;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use GuzzleHttp\Exception\RequestException;
@@ -23,7 +21,6 @@ final readonly class ImportSegmentsCommandHandler implements CommandHandler
         private SegmentRepository $segmentRepository,
         private SettingsRepository $settingsRepository,
         private Strava $strava,
-        #[WithMutex(lockName: LockName::IMPORT_DATA)]
         private Mutex $mutex,
     ) {
     }

@@ -9,13 +9,11 @@ use App\Domain\Segment\SegmentRepository;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
-use App\Infrastructure\Mutex\LockName;
 use App\Infrastructure\Mutex\Mutex;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Segment\SegmentBuilder;
 use App\Tests\Domain\Strava\SpyStrava;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\SpyOutput;
 
 class ImportSegmentsCommandHandlerTest extends ContainerTestCase
@@ -46,11 +44,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
             $this->getContainer()->get(SegmentRepository::class),
             $this->seedOptInToSegmentDetailsImport(true),
             $this->strava,
-            new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString('2025-12-04'),
-                lockName: LockName::IMPORT_DATA,
-            )
+            $this->getContainer()->get(Mutex::class)
         );
 
         $commandHandler->handle(new ImportSegments($output));
@@ -80,11 +74,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
             $this->getContainer()->get(SegmentRepository::class),
             $this->seedOptInToSegmentDetailsImport(true),
             $this->strava,
-            new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString('2025-12-04'),
-                lockName: LockName::IMPORT_DATA,
-            )
+            $this->getContainer()->get(Mutex::class)
         );
 
         $commandHandler->handle(new ImportSegments($output));
@@ -101,11 +91,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
             $this->getContainer()->get(SegmentRepository::class),
             $this->seedOptInToSegmentDetailsImport(false),
             $this->strava,
-            new Mutex(
-                connection: $this->getConnection(),
-                clock: PausedClock::fromString('2025-12-04'),
-                lockName: LockName::IMPORT_DATA,
-            )
+            $this->getContainer()->get(Mutex::class)
         );
 
         $output = new SpyOutput();
@@ -121,11 +107,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
 
         $this->strava = $this->getContainer()->get(Strava::class);
 
-        new Mutex(
-            connection: $this->getConnection(),
-            clock: PausedClock::fromString('2023-10-17 16:00:00'),
-            lockName: LockName::IMPORT_DATA,
-        )->acquireLock('test');
+        $this->getContainer()->get(Mutex::class)->acquireLock('test');
     }
 
     private function seedOptInToSegmentDetailsImport(bool $optIn): SettingsRepository
