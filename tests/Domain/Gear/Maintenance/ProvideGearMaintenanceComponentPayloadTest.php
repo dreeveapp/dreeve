@@ -22,46 +22,6 @@ class ProvideGearMaintenanceComponentPayloadTest extends TestCase
 {
     private ProvideGearMaintenanceComponentPayloadStub $parser;
 
-    public function testParseLabel(): void
-    {
-        $this->assertEquals(
-            Name::fromString('Chain'),
-            $this->parser->doParseLabel(['label' => '  Chain  ']),
-        );
-    }
-
-    /**
-     * @param array<string, mixed> $payload
-     */
-    #[DataProvider('provideInvalidLabelPayloads')]
-    public function testParseLabelThrowsOnInvalidPayload(array $payload, string $expectedExceptionMessage): void
-    {
-        $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
-
-        $this->parser->doParseLabel($payload);
-    }
-
-    /**
-     * @return iterable<string, array{array<string, mixed>, string}>
-     */
-    public static function provideInvalidLabelPayloads(): iterable
-    {
-        yield 'label is missing' => [
-            [],
-            'A non-empty "label" is required.',
-        ];
-
-        yield 'label is not a string' => [
-            ['label' => ['nope']],
-            'A non-empty "label" is required.',
-        ];
-
-        yield 'label is empty' => [
-            ['label' => '   '],
-            'A non-empty "label" is required.',
-        ];
-    }
-
     /**
      * @param array<string, mixed> $payload
      */

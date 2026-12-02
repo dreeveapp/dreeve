@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class UpdateGearMaintenanceLog extends DomainCommand implements DeserializableCommand
@@ -23,20 +24,17 @@ final readonly class UpdateGearMaintenanceLog extends DomainCommand implements D
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['gearMaintenanceLogId'], $payload['performedOn'])
-            || !is_string($payload['gearMaintenanceLogId'])
-            || !is_string($payload['performedOn'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" and "performedOn" are required.');
-        }
+        $input = Input::from($payload);
+        $performedOn = $input->string('performedOn') ?? throw CouldNotDeserializeCommand::invalidPayload('A "performedOn" is required.');
 
         try {
-            $performedOn = SerializableDateTime::fromString(trim($payload['performedOn']));
+            $performedOn = SerializableDateTime::fromString($performedOn);
         } catch (\Throwable) {
             throw CouldNotDeserializeCommand::invalidPayload('The "performedOn" is not a valid date.');
         }
 
         return new self(
-            gearMaintenanceLogId: GearMaintenanceLogId::fromString($payload['gearMaintenanceLogId']),
+            gearMaintenanceLogId: GearMaintenanceLogId::fromString($input->string('gearMaintenanceLogId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" is required.')),
             performedOn: $performedOn,
         );
     }

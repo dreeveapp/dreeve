@@ -103,17 +103,17 @@ class UpdateGearTest extends TestCase
     {
         yield 'missing gearId' => [
             ['name' => 'My custom gear'],
-            'A "gearId" and "name" are required.',
+            'A "gearId" is required.',
         ];
 
         yield 'missing name' => [
             ['gearId' => 'gear-1'],
-            'A "gearId" and "name" are required.',
+            'A "name" is required.',
         ];
 
         yield 'empty name' => [
             ['gearId' => 'gear-1', 'name' => '   '],
-            'The name cannot be empty.',
+            'A "name" is required.',
         ];
 
         yield 'invalid status' => [

@@ -47,7 +47,7 @@ class UpdateRecordingDeviceTest extends TestCase
      * @param array<string, mixed> $payload
      */
     #[TestWith([['purchasePriceAmount' => '299.50'], 'A "name" is required.'])]
-    #[TestWith([['name' => '   '], 'The name cannot be empty.'])]
+    #[TestWith([['name' => '   '], 'A "name" is required.'])]
     public function testFromPayloadThrowsOnInvalidName(array $payload, string $expectedMessage): void
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedMessage));

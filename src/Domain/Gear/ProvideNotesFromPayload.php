@@ -5,22 +5,17 @@ declare(strict_types=1);
 namespace App\Domain\Gear;
 
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 
 trait ProvideNotesFromPayload
 {
-    /**
-     * @param array<string, mixed> $payload
-     */
-    private static function parseNotes(array $payload): ?string
+    private static function parseNotes(Input $input): ?string
     {
-        $notes = $payload['notes'] ?? null;
-        if (null === $notes) {
-            return null;
-        }
-        if (!is_string($notes)) {
+        $notes = $input->string('notes');
+        if (null === $notes && $input->has('notes')) {
             throw CouldNotDeserializeCommand::invalidPayload('"notes" must be a string.');
         }
 
-        return '' === trim($notes) ? null : trim($notes);
+        return $notes;
     }
 }

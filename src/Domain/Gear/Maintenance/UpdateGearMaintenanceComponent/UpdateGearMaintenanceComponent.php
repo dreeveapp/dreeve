@@ -17,6 +17,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Name;
 use Money\Money;
 
@@ -43,22 +44,22 @@ final readonly class UpdateGearMaintenanceComponent extends DomainCommand implem
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['gearComponentId']) || !is_string($payload['gearComponentId']) || '' === trim($payload['gearComponentId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "gearComponentId" is required.');
-        }
-
+        $input = Input::from($payload);
         [$newMediaItems, $removedMediaItems] = self::parseMediaItems($payload, 'mediaItem');
 
         return new self(
-            gearComponentId: GearComponentId::fromString(trim($payload['gearComponentId'])),
-            label: self::parseLabel($payload),
-            installations: self::parseInstallations($payload),
+            gearComponentId: GearComponentId::fromString($input->string('gearComponentId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearComponentId" is required.')),
+            label: Name::fromString($input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.')),
+            installations: self::parseInstallations($input),
             newMediaItem: $newMediaItems[0] ?? null,
             removedMediaItem: $removedMediaItems[0] ?? null,
-            purchasePrice: self::parsePurchasePrice($payload),
-            maintenanceTasks: self::parseMaintenanceTasks($payload, generateMissingIds: true),
-            isRetired: filter_var($payload['isRetired'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            notes: self::parseNotes($payload),
+            purchasePrice: self::parsePurchasePrice($input),
+            maintenanceTasks: self::parseMaintenanceTasks(
+                input: $input,
+                generateMissingIds: true,
+            ),
+            isRetired: $input->bool('isRetired') ?? false,
+            notes: self::parseNotes($input),
         );
     }
 

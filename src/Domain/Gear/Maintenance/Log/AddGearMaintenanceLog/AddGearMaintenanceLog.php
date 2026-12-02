@@ -10,6 +10,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class AddGearMaintenanceLog extends DomainCommand implements DeserializableCommand
@@ -25,26 +26,18 @@ final readonly class AddGearMaintenanceLog extends DomainCommand implements Dese
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['gearId'], $payload['maintenanceTaskId'], $payload['performedOn'])
-            || !is_string($payload['gearId'])
-            || !is_string($payload['maintenanceTaskId'])
-            || !is_string($payload['performedOn'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "gearId", "maintenanceTaskId" and "performedOn" are required.');
-        }
-
-        if ('' === trim($payload['gearId']) || '' === trim($payload['maintenanceTaskId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('The "gearId" and "maintenanceTaskId" cannot be empty.');
-        }
+        $input = Input::from($payload);
+        $performedOn = $input->string('performedOn') ?? throw CouldNotDeserializeCommand::invalidPayload('A "performedOn" is required.');
 
         try {
-            $performedOn = SerializableDateTime::fromString(trim($payload['performedOn']));
+            $performedOn = SerializableDateTime::fromString($performedOn);
         } catch (\Throwable) {
             throw CouldNotDeserializeCommand::invalidPayload('The "performedOn" is not a valid date.');
         }
 
         return new self(
-            gearId: GearId::fromString(trim($payload['gearId'])),
-            maintenanceTaskId: MaintenanceTaskId::fromString(trim($payload['maintenanceTaskId'])),
+            gearId: GearId::fromString($input->string('gearId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearId" is required.')),
+            maintenanceTaskId: MaintenanceTaskId::fromString($input->string('maintenanceTaskId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "maintenanceTaskId" is required.')),
             performedOn: $performedOn,
         );
     }
