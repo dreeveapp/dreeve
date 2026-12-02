@@ -31,7 +31,10 @@ final readonly class DaemonProcess
             $this->name,
         ));
 
-        $process = new Process($this->command);
+        $process = new Process(
+            cmd: $this->command,
+            env: [...getenv(), 'DREEVE_DAEMON_CHILD' => '1'],
+        );
         $process->start();
 
         $process->stdout?->on('data', function (string $chunk): void {

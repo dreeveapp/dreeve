@@ -23,6 +23,7 @@ parameters:
     env(DEMO_MODE_IS_ENABLED): 0
     env(DEV_MODE_IS_ENABLED): 0
     env(DREEVE_MANAGED): 0
+    env(DREEVE_DAEMON_CHILD): 0
     env(TZ): ''
     env(DATABASE_DIRECTORY): '%kernel.project_dir%/storage/database'
 
