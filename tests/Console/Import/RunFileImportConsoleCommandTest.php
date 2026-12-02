@@ -77,8 +77,8 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
     {
         $this->watchStorage->write('watch/ride.fit', 'raw-fit-bytes');
         $this->getConnection()->executeStatement(
-            'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)',
-            ['key' => 'lock.importData', 'value' => '{"lockAcquiredBy": "test", "heartbeat": 1764806400}']
+            'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
+            ['keyId' => 'importData', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
         );
 
         $command = $this->getCommandInApplication(RunFileImportConsoleCommand::NAME);
@@ -127,8 +127,8 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
         $this->assertEmpty($commandBus->getDispatchedCommands());
 
         $row = $this->getConnection()->fetchOne(
-            'SELECT `value` FROM KeyValue WHERE `key` = :key',
-            ['key' => 'lock.importData']
+            'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
+            ['keyId' => 'importData']
         );
         $this->assertFalse($row, 'Expected the mutex lock to be released');
     }
@@ -159,8 +159,8 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
 
         $this->assertSame('OH NO ERROR', $thrown?->getMessage());
         $row = $this->getConnection()->fetchOne(
-            'SELECT `value` FROM KeyValue WHERE `key` = :key',
-            ['key' => 'lock.importData']
+            'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
+            ['keyId' => 'importData']
         );
         $this->assertFalse($row, 'Expected the mutex lock to be released');
     }

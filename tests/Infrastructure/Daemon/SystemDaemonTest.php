@@ -7,7 +7,6 @@ use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Config\ManagedMode;
 use App\Infrastructure\Daemon\SystemDaemon;
 use App\Infrastructure\Mutex\Mutex;
-use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
 
@@ -17,22 +16,19 @@ class SystemDaemonTest extends ContainerTestCase
 
     public function testClearStaleCronLocksRemovesLeftoverLocks(): void
     {
-        $this->getConnection()->executeStatement('INSERT INTO KeyValue (key, value) VALUES (:key, :value)', [
-            'key' => 'lock.importData',
-            'value' => Json::encode([
-                'heartbeat' => 1,
-                'lockAcquiredBy' => 'killed-cron-process',
-            ]),
-        ]);
+        $this->getConnection()->executeStatement(
+            'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
+            ['keyId' => 'importData', 'keyToken' => 'killed-cron-process', 'keyExpiration' => 4102444800]
+        );
 
         $this->systemDaemon->clearStaleCronLocks();
 
         $this->assertFalse(
             $this->getConnection()->fetchOne(
-                'SELECT `value` FROM KeyValue WHERE `key` = :key',
-                ['key' => 'lock.importData']
+                'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
+                ['keyId' => 'importData']
             ),
-            'Stale lock "lock.importData" should have been cleared on daemon startup'
+            'Stale lock "importData" should have been cleared on daemon startup'
         );
     }
 

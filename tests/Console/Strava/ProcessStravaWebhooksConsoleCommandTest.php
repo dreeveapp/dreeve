@@ -112,8 +112,8 @@ class ProcessStravaWebhooksConsoleCommandTest extends ConsoleCommandTestCase
         ));
 
         $this->getConnection()->executeStatement(
-            'INSERT INTO KeyValue (`key`, `value`) VALUES (:key, :value)',
-            ['key' => 'lock.importData', 'value' => '{"lockAcquiredBy": "test", "heartbeat": 1764806400}']
+            'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
+            ['keyId' => 'importData', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
         );
 
         $command = $this->getCommandInApplication('app:strava:webhooks-process');

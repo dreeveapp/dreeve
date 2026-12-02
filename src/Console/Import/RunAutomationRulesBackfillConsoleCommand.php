@@ -57,7 +57,7 @@ final class RunAutomationRulesBackfillConsoleCommand extends Command
         }
 
         try {
-            $this->mutex->acquireLock('runAutomationRulesBackfill');
+            $this->mutex->acquireLock();
         } catch (LockIsAlreadyAcquired) {
             $output->writeln('<comment>Postponing backfill, another process is importing data.</comment>');
 

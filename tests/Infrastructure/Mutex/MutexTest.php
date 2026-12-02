@@ -4,75 +4,59 @@ namespace App\Tests\Infrastructure\Mutex;
 
 use App\Infrastructure\Mutex\LockIsAlreadyAcquired;
 use App\Infrastructure\Mutex\Mutex;
-use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
-use App\Tests\Infrastructure\Time\Clock\PausedClock;
+use Symfony\Component\Lock\LockFactory;
 
 class MutexTest extends ContainerTestCase
 {
     private Mutex $mutex;
+    private Mutex $otherMutex;
 
-    public function testAcquireLockWhenNewLock(): void
+    public function testAcquireLock(): void
     {
-        $this->mutex->acquireLock('myProcess');
+        $this->mutex->acquireLock();
         $this->mutex->releaseLock();
-        $this->mutex->acquireLock('myProcess');
+        $this->mutex->acquireLock();
 
-        $this->expectExceptionObject(new LockIsAlreadyAcquired(
-            name: 'importData',
-            lockAcquiredBy: 'myProcess',
-        ));
+        $exception = null;
+        try {
+            $this->mutex->acquireLock();
+        } catch (LockIsAlreadyAcquired $exception) {
+        }
+        $this->assertSame('Lock "importData" is already acquired.', $exception?->getMessage());
 
-        $this->mutex->acquireLock('otherProcess');
+        $this->expectExceptionObject(new LockIsAlreadyAcquired('importData'));
+
+        $this->otherMutex->acquireLock();
     }
 
-    public function testAcquireLockWhenLockIsStale(): void
+    public function testAcquireLockWhenLockIsExpired(): void
     {
-        $this->getConnection()->executeStatement('INSERT INTO KeyValue (key, value) VALUES (:key, :value)', [
-            'key' => 'lock.importData',
-            'value' => Json::encode([
-                'heartbeat' => 1,
-                'lockAcquiredBy' => 'otherProcess',
-                'ownerToken' => 'otherToken',
-            ]),
-        ]);
+        $this->otherMutex->acquireLock();
+        $this->getConnection()->executeStatement('UPDATE LockKey SET keyExpiration = 1');
 
-        $this->mutex->acquireLock('myProcess');
-        $this->mutex->heartbeat();
+        $this->mutex->acquireLock();
+        $tokenAfterTakeover = $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey');
 
-        $value = Json::decode($this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', [
-            'key' => 'lock.importData',
-        ]));
-        $this->assertSame('myProcess', $value['lockAcquiredBy']);
+        $this->otherMutex->releaseLock();
+        $this->assertSame($tokenAfterTakeover, $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey'));
+
+        $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "importData" is not held by this process'));
+
+        $this->otherMutex->heartbeat();
     }
 
     public function testHeartBeat(): void
     {
-        $this->mutex->acquireLock('myProcess');
-        $valueBeforeHeartbeat = Json::decode($this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', [
-            'key' => 'lock.importData',
-        ]));
+        $this->mutex->acquireLock();
+        $this->getConnection()->executeStatement('UPDATE LockKey SET keyExpiration = 1');
 
-        $clock = PausedClock::fromString('2025-11-01 10:15:00');
-        $otherMutex = new Mutex(
-            connection: $this->getConnection(),
-            clock: $clock,
+        $this->mutex->heartbeat();
+
+        $this->assertGreaterThan(
+            1,
+            $this->getConnection()->fetchOne('SELECT keyExpiration FROM LockKey WHERE keyId = :keyId', ['keyId' => 'importData']),
         );
-        $otherMutex->heartbeat();
-
-        $this->assertSame(
-            [...$valueBeforeHeartbeat, 'heartbeat' => $clock->now()->getTimestamp()],
-            Json::decode($this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', [
-                'key' => 'lock.importData',
-            ])),
-        );
-
-        $this->expectExceptionObject(new LockIsAlreadyAcquired(
-            name: 'importData',
-            lockAcquiredBy: 'myProcess',
-        ));
-
-        $this->mutex->acquireLock('myProcess');
     }
 
     public function testHeartBeatWithUnexistingLock(): void
@@ -84,17 +68,8 @@ class MutexTest extends ContainerTestCase
 
     public function testHeartBeatWhenLockIsHeldByAnotherProcess(): void
     {
-        $this->mutex->acquireLock('myProcess');
-
-        $value = Json::encode([
-            'heartbeat' => 1,
-            'lockAcquiredBy' => 'otherProcess',
-            'ownerToken' => 'otherToken',
-        ]);
-        $this->getConnection()->executeStatement('UPDATE KeyValue SET value = :value WHERE `key` = :key', [
-            'key' => 'lock.importData',
-            'value' => $value,
-        ]);
+        $this->otherMutex->acquireLock();
+        $rowBeforeHeartbeat = $this->getConnection()->fetchAllAssociative('SELECT * FROM LockKey');
 
         $exception = null;
         try {
@@ -106,37 +81,19 @@ class MutexTest extends ContainerTestCase
             'Cannot heartbeat: lock "importData" is not held by this process',
             $exception?->getMessage(),
         );
-        $this->assertSame(
-            $value,
-            $this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', [
-                'key' => 'lock.importData',
-            ]),
-        );
+        $this->assertSame($rowBeforeHeartbeat, $this->getConnection()->fetchAllAssociative('SELECT * FROM LockKey'));
     }
 
     public function testReleaseLockWhenLockIsHeldByAnotherProcess(): void
     {
-        $this->mutex->acquireLock('myProcess');
+        $this->mutex->acquireLock();
         $this->mutex->releaseLock();
-
-        $value = Json::encode([
-            'heartbeat' => 1,
-            'lockAcquiredBy' => 'otherProcess',
-            'ownerToken' => 'otherToken',
-        ]);
-        $this->getConnection()->executeStatement('INSERT INTO KeyValue (key, value) VALUES (:key, :value)', [
-            'key' => 'lock.importData',
-            'value' => $value,
-        ]);
+        $this->otherMutex->acquireLock();
+        $tokenOfOtherProcess = $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey');
 
         $this->mutex->releaseLock();
 
-        $this->assertSame(
-            $value,
-            $this->getConnection()->fetchOne('SELECT `value` FROM KeyValue WHERE `key` = :key', [
-                'key' => 'lock.importData',
-            ]),
-        );
+        $this->assertSame($tokenOfOtherProcess, $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey'));
     }
 
     #[\Override]
@@ -145,8 +102,12 @@ class MutexTest extends ContainerTestCase
         parent::setUp();
 
         $this->mutex = new Mutex(
+            lockFactory: $this->getContainer()->get(LockFactory::class),
             connection: $this->getConnection(),
-            clock: PausedClock::fromString('2025-11-01 10:00:00'),
+        );
+        $this->otherMutex = new Mutex(
+            lockFactory: $this->getContainer()->get(LockFactory::class),
+            connection: $this->getConnection(),
         );
     }
 }

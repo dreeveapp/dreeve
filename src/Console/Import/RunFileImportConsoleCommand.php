@@ -70,7 +70,7 @@ final class RunFileImportConsoleCommand extends Command
         $this->resourceUsage->startTimer();
 
         try {
-            $this->mutex->acquireLock('runFileImport');
+            $this->mutex->acquireLock();
         } catch (LockIsAlreadyAcquired) {
             // Another process is importing data, postpone import.
             $output->writeln('<comment>Postponing file import, another process is importing data.</comment>');
