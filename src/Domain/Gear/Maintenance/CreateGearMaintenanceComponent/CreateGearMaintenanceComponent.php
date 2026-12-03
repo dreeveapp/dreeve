@@ -41,7 +41,10 @@ final readonly class CreateGearMaintenanceComponent extends DomainCommand implem
     public static function fromPayload(array $payload): self
     {
         $input = Input::from($payload);
-        [$newMediaItems] = self::parseMediaItems($payload, 'mediaItem');
+        [$newMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'mediaItem',
+        );
 
         return new self(
             label: Name::fromString($input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.')),

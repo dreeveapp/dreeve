@@ -58,7 +58,10 @@ final readonly class UpdateManuallyAddedActivity extends DomainCommand implement
         $input = Input::from($payload);
         $activityId = $input->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.');
         $gearId = $input->string('gearId');
-        [$newMediaItems, $removedMediaItems] = self::parseMediaItems($payload, 'mediaItems');
+        [$newMediaItems, $removedMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'mediaItems',
+        );
         [$averageHeartRate, $maxHeartRate] = self::parseHeartRates($input);
 
         return new self(

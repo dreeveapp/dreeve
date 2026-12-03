@@ -11,6 +11,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
 use App\Infrastructure\CQRS\Command\SuppressesFlashMessage;
+use App\Infrastructure\Serialization\Input;
 
 #[SuppressesFlashMessage]
 final readonly class UploadActivityFile extends DomainCommand implements DeserializableCommand
@@ -25,19 +26,19 @@ final readonly class UploadActivityFile extends DomainCommand implements Deseria
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['filename'], $payload['content'])
-            || !is_string($payload['filename'])
-            || !is_string($payload['content'])) {
+        $filename = Input::from($payload)->string('filename');
+        $content = $payload['content'] ?? null;
+        if (null === $filename || !is_string($content)) {
             throw CouldNotDeserializeCommand::invalidPayload('A "filename" and "content" are required.');
         }
 
         try {
-            $filename = ActivityFileName::fromString($payload['filename']);
+            $filename = ActivityFileName::fromString($filename);
         } catch (InvalidActivityFileName $e) {
             throw CouldNotDeserializeCommand::invalidPayload($e->getMessage());
         }
 
-        $contents = base64_decode($payload['content'], strict: true);
+        $contents = base64_decode($content, strict: true);
         if (false === $contents || '' === $contents) {
             throw CouldNotDeserializeCommand::invalidPayload('The file content must be valid, non-empty base64.');
         }

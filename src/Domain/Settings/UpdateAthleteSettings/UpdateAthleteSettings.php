@@ -11,6 +11,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class UpdateAthleteSettings extends DomainCommand implements DeserializableCommand
 {
@@ -26,10 +27,7 @@ final readonly class UpdateAthleteSettings extends DomainCommand implements Dese
 
     public static function fromPayload(array $payload): self
     {
-        $athlete = $payload['athlete'] ?? null;
-        if (!is_array($athlete)) {
-            throw CouldNotDeserializeCommand::invalidPayload('"athlete" must be an object.');
-        }
+        $athlete = Input::from($payload)->array('athlete') ?? throw CouldNotDeserializeCommand::invalidPayload('"athlete" must be an object.');
 
         try {
             $athlete = AthleteSettingsPayload::normalize($athlete);

@@ -54,7 +54,10 @@ final readonly class UpdateActivity extends DomainCommand implements Deserializa
         $workoutType = $input->string('workoutType');
         $gearId = $input->string('gearId');
         $excludedFrom = $input->input('excludedFrom');
-        [$newMediaItems, $removedMediaItems] = self::parseMediaItems($payload, 'mediaItems');
+        [$newMediaItems, $removedMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'mediaItems',
+        );
 
         return new self(
             activityId: ActivityId::fromString($input->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.')),

@@ -49,7 +49,10 @@ final readonly class AddActivityCollection extends DomainCommand implements Dese
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" contain an invalid activity id.');
         }
 
-        [$newMediaItems] = self::parseMediaItems($payload, 'coverMediaItem');
+        [$newMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'coverMediaItem',
+        );
 
         return new self(
             activityCollectionId: ActivityCollectionId::fromString($input->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),

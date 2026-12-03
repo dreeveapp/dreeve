@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -27,41 +28,41 @@ final readonly class UpdateMediaItem extends DomainCommand implements Deserializ
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['mediaItemId']) || !is_string($payload['mediaItemId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('A "mediaItemId" is required.');
-        }
+        $input = Input::from($payload);
+        $mediaItemId = $input->string('mediaItemId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "mediaItemId" is required.');
 
         try {
-            $mediaItemId = MediaItemId::fromString($payload['mediaItemId']);
+            $mediaItemId = MediaItemId::fromString($mediaItemId);
         } catch (\InvalidArgumentException) {
             throw CouldNotDeserializeCommand::invalidPayload('The "mediaItemId" is invalid.');
         }
 
-        $latitude = is_string($payload['latitude'] ?? null) ? trim($payload['latitude']) : '';
-        $longitude = is_string($payload['longitude'] ?? null) ? trim($payload['longitude']) : '';
-
         $coordinate = null;
-        if ('' !== $latitude || '' !== $longitude) {
-            if ('' === $latitude || '' === $longitude) {
+        if ($input->has('latitude') || $input->has('longitude')) {
+            if (!$input->has('latitude') || !$input->has('longitude')) {
                 throw CouldNotDeserializeCommand::invalidPayload('Both "latitude" and "longitude" are required.');
+            }
+
+            $latitude = $input->float('latitude');
+            $longitude = $input->float('longitude');
+            if (null === $latitude || null === $longitude) {
+                throw CouldNotDeserializeCommand::invalidPayload('The "latitude" or "longitude" is invalid.');
             }
 
             try {
                 $coordinate = Coordinate::createFromLatAndLng(
-                    latitude: Latitude::fromString($latitude),
-                    longitude: Longitude::fromString($longitude),
+                    latitude: Latitude::fromString((string) $latitude),
+                    longitude: Longitude::fromString((string) $longitude),
                 );
             } catch (\InvalidArgumentException) {
                 throw CouldNotDeserializeCommand::invalidPayload('The "latitude" or "longitude" is invalid.');
             }
         }
 
-        $takenOnValue = is_string($payload['takenOn'] ?? null) ? trim($payload['takenOn']) : '';
-
-        $takenOn = null;
-        if ('' !== $takenOnValue) {
+        $takenOn = $input->string('takenOn');
+        if (null !== $takenOn) {
             try {
-                $takenOn = SerializableDateTime::fromLocalDateTimeString($takenOnValue);
+                $takenOn = SerializableDateTime::fromLocalDateTimeString($takenOn);
             } catch (\InvalidArgumentException) {
                 throw CouldNotDeserializeCommand::invalidPayload('The "takenOn" is invalid.');
             }
