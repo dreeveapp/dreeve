@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Settings;
 
+use App\Infrastructure\Serialization\Input;
+
 final readonly class SecuritySettings
 {
     private function __construct(
@@ -17,11 +19,11 @@ final readonly class SecuritySettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
+        $input = Input::from($data ?? []);
 
         return new self(
-            requiresAuthentication: filter_var($data['requiresAuthentication'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            visitorsCanDownloadOriginalFiles: filter_var($data['visitorsCanDownloadOriginalFiles'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            requiresAuthentication: $input->bool('requiresAuthentication') ?? false,
+            visitorsCanDownloadOriginalFiles: $input->bool('visitorsCanDownloadOriginalFiles') ?? false,
         );
     }
 

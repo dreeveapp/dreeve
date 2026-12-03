@@ -6,6 +6,7 @@ namespace App\Domain\Settings;
 
 use App\Infrastructure\Daemon\Cron\ConfiguredCronActions;
 use App\Infrastructure\Daemon\Cron\CronActionId;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class DaemonSettings
 {
@@ -19,24 +20,18 @@ final readonly class DaemonSettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
-        $storedCron = is_array($data['cron'] ?? null) ? $data['cron'] : [];
+        $storedCron = Input::from($data ?? [])->input('cron') ?? Input::from([]);
 
         // The cron actions are a fixed, hardcoded set (see CronActionId), so we always build the full
         // catalog, backfilling defaults for any action absent from storage.
         $config = [];
         foreach (CronActionId::cases() as $actionId) {
-            $stored = is_array($storedCron[$actionId->value] ?? null) ? $storedCron[$actionId->value] : [];
-
-            $expression = trim((string) ($stored['expression'] ?? ''));
-            if ('' === $expression) {
-                $expression = $actionId->defaultCronExpression();
-            }
+            $stored = $storedCron->input($actionId->value) ?? Input::from([]);
 
             $config[] = [
                 'action' => $actionId->value,
-                'expression' => $expression,
-                'enabled' => filter_var($stored['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                'expression' => $stored->string('expression') ?? $actionId->defaultCronExpression(),
+                'enabled' => $stored->bool('enabled') ?? false,
             ];
         }
 

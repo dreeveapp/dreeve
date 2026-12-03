@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Settings;
 
 use App\Domain\Ftp\FtpHistory;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class AthleteFtpSettings
 {
@@ -18,7 +19,7 @@ final readonly class AthleteFtpSettings
      */
     public static function fromArray(?array $data): self
     {
-        return new self(FtpHistory::fromArray($data['ftpHistory'] ?? []));
+        return new self(FtpHistory::fromArray(Input::from($data ?? [])->array('ftpHistory') ?? []));
     }
 
     public function getHistory(): FtpHistory

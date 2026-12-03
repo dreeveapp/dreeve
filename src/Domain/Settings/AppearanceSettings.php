@@ -9,6 +9,7 @@ use App\Domain\Activity\SportType\SportTypesSortingOrder;
 use App\Infrastructure\Config\Photos\HidePhotosForSportTypes;
 use App\Infrastructure\Localisation\Locale;
 use App\Infrastructure\Measurement\UnitSystem;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Time\Format\DateAndTimeFormat;
 
 final readonly class AppearanceSettings
@@ -28,22 +29,21 @@ final readonly class AppearanceSettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
-
-        $dateFormat = $data['dateFormat'] ?? [];
+        $input = Input::from($data ?? []);
+        $dateFormat = $input->input('dateFormat') ?? Input::from([]);
 
         return new self(
-            appSubTitle: AppSubTitle::fromOptionalString($data['appSubTitle'] ?? null),
-            unitSystem: UnitSystem::tryFrom($data['unitSystem'] ?? '') ?? UnitSystem::METRIC,
-            locale: Locale::tryFrom($data['locale'] ?? '') ?? Locale::en_US,
+            appSubTitle: AppSubTitle::fromOptionalString($input->string('appSubTitle')),
+            unitSystem: UnitSystem::tryFrom($input->string('unitSystem') ?? '') ?? UnitSystem::METRIC,
+            locale: Locale::tryFrom($input->string('locale') ?? '') ?? Locale::en_US,
             dateAndTimeFormat: DateAndTimeFormat::create(
-                dateFormatShort: $dateFormat['short'] ?? 'd-m-y',
-                dateFormatNormal: $dateFormat['normal'] ?? 'd-m-Y',
-                dateFormatLong: $dateFormat['long'] ?? 'F j, Y',
-                timeFormat: (int) ($data['timeFormat'] ?? 24)
+                dateFormatShort: $dateFormat->string('short') ?? 'd-m-y',
+                dateFormatNormal: $dateFormat->string('normal') ?? 'd-m-Y',
+                dateFormatLong: $dateFormat->string('long') ?? 'F j, Y',
+                timeFormat: $input->roundedInt('timeFormat') ?? 24
             ),
-            sportTypesSortingOrder: SportTypesSortingOrder::from($data['sportTypesSortingOrder'] ?? []),
-            hidePhotosForSportTypes: HidePhotosForSportTypes::fromValues($data['photos']['hidePhotosForSportTypes'] ?? []),
+            sportTypesSortingOrder: SportTypesSortingOrder::from($input->strings('sportTypesSortingOrder') ?? []),
+            hidePhotosForSportTypes: HidePhotosForSportTypes::fromValues($input->input('photos')?->strings('hidePhotosForSportTypes') ?? []),
         );
     }
 

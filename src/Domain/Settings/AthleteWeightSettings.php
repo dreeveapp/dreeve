@@ -6,6 +6,7 @@ namespace App\Domain\Settings;
 
 use App\Domain\Athlete\Weight\AthleteWeightHistory;
 use App\Infrastructure\Measurement\UnitSystem;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class AthleteWeightSettings
 {
@@ -22,9 +23,7 @@ final readonly class AthleteWeightSettings
      */
     public static function fromArray(?array $data): self
     {
-        $weightHistory = $data[SettingsName::WEIGHT_HISTORY->value] ?? [];
-
-        return new self(is_array($weightHistory) ? $weightHistory : []);
+        return new self(Input::from($data ?? [])->array(SettingsName::WEIGHT_HISTORY->value) ?? []);
     }
 
     public function getHistory(UnitSystem $unitSystem): AthleteWeightHistory
