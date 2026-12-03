@@ -37,8 +37,18 @@ final readonly class AddAutomationRule extends DomainCommand implements Deserial
             label: $input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.'),
             isEnabled: $input->bool('enabled') ?? true,
             stopProcessing: $input->bool('stopProcessing') ?? true,
-            conditions: self::parseConditions($input),
-            actions: self::parseActions($input),
+            conditions: self::parseComponents(
+                input: $input,
+                key: 'conditions',
+                enum: ConditionType::class,
+                label: 'condition',
+            ),
+            actions: self::parseComponents(
+                input: $input,
+                key: 'actions',
+                enum: ActionType::class,
+                label: 'action',
+            ),
         );
     }
 

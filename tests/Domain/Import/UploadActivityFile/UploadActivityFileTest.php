@@ -97,7 +97,7 @@ class UploadActivityFileTest extends TestCase
 
         yield 'empty content' => [
             ['filename' => 'ride.fit', 'content' => ''],
-            'The file content must be valid, non-empty base64.',
+            'A "filename" and "content" are required.',
         ];
     }
 
