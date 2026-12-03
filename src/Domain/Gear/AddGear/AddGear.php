@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Gear\AddGear;
 
 use App\Domain\Gear\GearStatus;
-use App\Domain\Gear\ProvideNotesFromPayload;
-use App\Domain\Gear\ProvidePurchasePriceFromPayload;
+use App\Domain\Gear\ProvideGearPayload;
 use App\Domain\Media\DropZone\ProvideMediaItemsFromDropZonePayload;
 use App\Domain\Media\NewMediaItem;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
@@ -18,8 +17,7 @@ use Money\Money;
 
 final readonly class AddGear extends DomainCommand implements DeserializableCommand
 {
-    use ProvideNotesFromPayload;
-    use ProvidePurchasePriceFromPayload;
+    use ProvideGearPayload;
     use ProvideMediaItemsFromDropZonePayload;
     use ProvidesCommandName;
 

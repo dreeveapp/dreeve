@@ -8,7 +8,7 @@ use App\Domain\Activity\ActivityExclusion;
 use App\Domain\Activity\ActivityExclusions;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityName;
-use App\Domain\Activity\ProvideCaloriesFromPayload;
+use App\Domain\Activity\ProvideActivityPayload;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\WorkoutType;
 use App\Domain\Gear\GearId;
@@ -23,7 +23,7 @@ use App\Infrastructure\Serialization\Input;
 
 final readonly class UpdateActivity extends DomainCommand implements DeserializableCommand
 {
-    use ProvideCaloriesFromPayload;
+    use ProvideActivityPayload;
     use ProvideMediaItemsFromDropZonePayload;
     use ProvidesCommandName;
 

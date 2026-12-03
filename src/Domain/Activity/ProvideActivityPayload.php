@@ -8,15 +8,19 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
-trait ProvideManuallyAddedActivityPayload
+trait ProvideActivityPayload
 {
-    private static function parseWorkoutType(Input $input): ?WorkoutType
+    private static function parseCalories(Input $input): ?int
     {
-        if (null === $workoutType = $input->string('workoutType')) {
-            return null;
+        $calories = $input->roundedInt('calories');
+        if (null === $calories && $input->has('calories')) {
+            throw CouldNotDeserializeCommand::invalidPayload('The "calories" must be a positive number.');
+        }
+        if (null !== $calories && $calories < 0) {
+            throw CouldNotDeserializeCommand::invalidPayload('The "calories" must be a positive number.');
         }
 
-        return WorkoutType::tryFrom($workoutType) ?? throw CouldNotDeserializeCommand::invalidPayload('The "workoutType" is invalid.');
+        return $calories;
     }
 
     private static function parseStartDateTime(Input $input): SerializableDateTime

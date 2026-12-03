@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Gear\RecordingDevice\UpdateRecordingDevice;
 
-use App\Domain\Gear\ProvidePurchasePriceFromPayload;
+use App\Domain\Gear\ProvideGearPayload;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
@@ -14,7 +14,7 @@ use Money\Money;
 
 final readonly class UpdateRecordingDevice extends DomainCommand implements DeserializableCommand
 {
-    use ProvidePurchasePriceFromPayload;
+    use ProvideGearPayload;
     use ProvidesCommandName;
 
     private function __construct(
