@@ -12,6 +12,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class UpdateAutomationRule extends DomainCommand implements DeserializableCommand
 {
@@ -34,17 +35,15 @@ final readonly class UpdateAutomationRule extends DomainCommand implements Deser
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['automationRuleId']) || !is_string($payload['automationRuleId']) || '' === trim($payload['automationRuleId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.');
-        }
+        $input = Input::from($payload);
 
         return new self(
-            automationRuleId: AutomationRuleId::fromString(trim($payload['automationRuleId'])),
-            label: self::parseLabel($payload),
-            isEnabled: self::parseIsEnabled($payload),
-            stopProcessing: self::parseStopProcessing($payload),
-            conditions: self::parseConditions($payload),
-            actions: self::parseActions($payload),
+            automationRuleId: AutomationRuleId::fromString($input->string('automationRuleId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.')),
+            label: $input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.'),
+            isEnabled: $input->bool('enabled') ?? true,
+            stopProcessing: $input->bool('stopProcessing') ?? true,
+            conditions: self::parseConditions($input),
+            actions: self::parseActions($input),
         );
     }
 
