@@ -85,7 +85,10 @@ final readonly class UpdateActivityCollection extends DomainCommand implements D
             throw CouldNotDeserializeCommand::invalidPayload('The start date must be on or before the end date.');
         }
 
-        [$newMediaItems, $removedMediaItems] = self::parseMediaItems($payload, 'coverMediaItem');
+        [$newMediaItems, $removedMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'coverMediaItem',
+        );
 
         return new self(
             activityCollectionId: ActivityCollectionId::fromString($input->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),

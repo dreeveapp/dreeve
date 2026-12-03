@@ -39,7 +39,10 @@ final readonly class UpdateGear extends DomainCommand implements DeserializableC
     public static function fromPayload(array $payload): self
     {
         $input = Input::from($payload);
-        [$newMediaItems, $removedMediaItems] = self::parseMediaItems($payload, 'mediaItem');
+        [$newMediaItems, $removedMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'mediaItem',
+        );
 
         return new self(
             gearId: GearId::fromString($input->string('gearId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearId" is required.')),

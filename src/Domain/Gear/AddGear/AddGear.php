@@ -35,7 +35,10 @@ final readonly class AddGear extends DomainCommand implements DeserializableComm
     public static function fromPayload(array $payload): self
     {
         $input = Input::from($payload);
-        [$newMediaItems] = self::parseMediaItems($payload, 'mediaItem');
+        [$newMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'mediaItem',
+        );
 
         return new self(
             name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),

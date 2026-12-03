@@ -52,7 +52,10 @@ final readonly class ManuallyCreateActivity extends DomainCommand implements Des
     {
         $input = Input::from($payload);
         $gearId = $input->string('gearId');
-        [$newMediaItems] = self::parseMediaItems($payload, 'mediaItems');
+        [$newMediaItems] = self::parseMediaItems(
+            input: $input,
+            payloadKey: 'mediaItems',
+        );
         [$averageHeartRate, $maxHeartRate] = self::parseHeartRates($input);
 
         return new self(
