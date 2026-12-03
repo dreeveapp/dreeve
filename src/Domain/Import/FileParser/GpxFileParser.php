@@ -178,7 +178,7 @@ final readonly class GpxFileParser implements ActivityFileParser
                 // Cursors must not carry across segments.
                 $previousLatitude = null;
                 $previousLongitude = null;
-                $previousTime = null;
+                $previousPositionTime = null;
 
                 $segmentTimes = [];
                 $segmentSpeeds = [];
@@ -198,8 +198,10 @@ final readonly class GpxFileParser implements ActivityFileParser
                     $time = SerializableDateTime::fromString($rawTime)->getTimestamp();
                     $startTimestamp ??= $time;
 
-                    $latitude = isset($trackpoint['lat']) ? (float) $trackpoint['lat'] : null;
-                    $longitude = isset($trackpoint['lon']) ? (float) $trackpoint['lon'] : null;
+                    $rawLatitude = (string) $trackpoint['lat'];
+                    $rawLongitude = (string) $trackpoint['lon'];
+                    $latitude = is_numeric($rawLatitude) ? (float) $rawLatitude : null;
+                    $longitude = is_numeric($rawLongitude) ? (float) $rawLongitude : null;
                     if (0.0 === $latitude && 0.0 === $longitude) {
                         $latitude = null;
                         $longitude = null;
@@ -217,8 +219,8 @@ final readonly class GpxFileParser implements ActivityFileParser
                         $cumulativeDistance += $delta;
                         $segmentDistance += $delta;
 
-                        if (null !== $previousTime && $time > $previousTime) {
-                            $instantSpeed = $delta / ($time - $previousTime);
+                        if (null !== $previousPositionTime && $time > $previousPositionTime) {
+                            $instantSpeed = $delta / ($time - $previousPositionTime);
                         }
                     }
 
@@ -243,9 +245,11 @@ final readonly class GpxFileParser implements ActivityFileParser
                         $segmentHeartRates[] = $extensions['hr'];
                     }
 
-                    $previousLatitude = $latitude;
-                    $previousLongitude = $longitude;
-                    $previousTime = $time;
+                    if (null !== $latitude && null !== $longitude) {
+                        $previousLatitude = $latitude;
+                        $previousLongitude = $longitude;
+                        $previousPositionTime = $time;
+                    }
                 }
 
                 if (count($segmentTimes) < 2) {

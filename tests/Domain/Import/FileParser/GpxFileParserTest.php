@@ -40,6 +40,13 @@ class GpxFileParserTest extends ActivityFileParserTestCase
         );
     }
 
+    public function testParseMeasuresDistanceAcrossTrackpointsWithoutPosition(): void
+    {
+        $this->assertParsedFileMatchesSnapshot(
+            $this->parser->parse($this->rawFileFromFixture('activity-with-positionless-trackpoints.gpx'))
+        );
+    }
+
     public function testParseEmptyContentsThrows(): void
     {
         $rawActivityFile = RawActivityFile::from(Path::fromString('does-not-exist.gpx'), '');
