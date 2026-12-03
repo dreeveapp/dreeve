@@ -9,6 +9,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class DeleteAutomationRule extends DomainCommand implements DeserializableCommand
 {
@@ -21,12 +22,8 @@ final readonly class DeleteAutomationRule extends DomainCommand implements Deser
 
     public static function fromPayload(array $payload): self
     {
-        if (!isset($payload['automationRuleId']) || !is_string($payload['automationRuleId']) || '' === trim($payload['automationRuleId'])) {
-            throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.');
-        }
-
         return new self(
-            automationRuleId: AutomationRuleId::fromString(trim($payload['automationRuleId'])),
+            automationRuleId: AutomationRuleId::fromString(Input::from($payload)->string('automationRuleId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.')),
         );
     }
 
