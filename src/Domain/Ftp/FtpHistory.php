@@ -7,6 +7,7 @@ namespace App\Domain\Ftp;
 use App\Domain\Activity\ActivityType;
 use App\Domain\Integration\AI\SupportsAITooling;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final class FtpHistory implements SupportsAITooling
@@ -17,14 +18,17 @@ final class FtpHistory implements SupportsAITooling
     /** @var array<string, Ftp[]> */
     private array $ftps;
 
-    /**
-     * @param array<string, mixed> $ftps
-     */
     private function __construct(
-        array $ftps,
+        Input $ftps,
     ) {
-        $this->ftps[self::CYCLING_KEY] = $this->mapFtpHistory(is_array($ftps[self::CYCLING_KEY] ?? null) ? $ftps[self::CYCLING_KEY] : [], self::CYCLING_KEY);
-        $this->ftps[self::RUNNING_KEY] = $this->mapFtpHistory(is_array($ftps[self::RUNNING_KEY] ?? null) ? $ftps[self::RUNNING_KEY] : [], self::RUNNING_KEY);
+        $this->ftps[self::CYCLING_KEY] = $this->mapFtpHistory(
+            entries: $ftps->array(self::CYCLING_KEY) ?? [],
+            type: self::CYCLING_KEY,
+        );
+        $this->ftps[self::RUNNING_KEY] = $this->mapFtpHistory(
+            entries: $ftps->array(self::RUNNING_KEY) ?? [],
+            type: self::RUNNING_KEY,
+        );
 
         krsort($this->ftps[self::CYCLING_KEY]);
         krsort($this->ftps[self::RUNNING_KEY]);
@@ -40,14 +44,14 @@ final class FtpHistory implements SupportsAITooling
         $result = [];
 
         foreach ($entries as $entry) {
-            $setOn = is_array($entry) && is_string($entry['on'] ?? null) ? $entry['on'] : '';
-            $ftpValue = is_array($entry) ? ($entry['ftp'] ?? null) : null;
+            $input = Input::from(is_array($entry) ? $entry : []);
+            $setOn = $input->string('on') ?? '';
 
             try {
                 $date = SerializableDateTime::fromString($setOn);
                 $result[$date->getTimestamp()] = Ftp::fromState(
                     setOn: $date,
-                    ftp: FtpValue::fromInt((int) $ftpValue)
+                    ftp: FtpValue::fromInt($input->int('ftp') ?? 0)
                 );
             } catch (\DateMalformedStringException) {
                 throw new \InvalidArgumentException(sprintf('Invalid date "%s" set for athlete %s ftpHistory in config.yaml file', $setOn, $type));
@@ -113,10 +117,9 @@ final class FtpHistory implements SupportsAITooling
         if (!array_key_exists(self::CYCLING_KEY, $values) && !array_key_exists(self::RUNNING_KEY, $values)) {
             // This is still an old FTP history when we didn't
             // differentiate between cycling and running yet. Make sure it's BC.
-            $values[self::CYCLING_KEY] = $values;
+            $values = [self::CYCLING_KEY => $values];
         }
 
-        /* @var array<string, array<string, int>> $values */
-        return new self($values);
+        return new self(Input::from($values));
     }
 }

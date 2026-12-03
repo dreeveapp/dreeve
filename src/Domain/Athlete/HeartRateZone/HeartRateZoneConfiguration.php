@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Athlete\HeartRateZone;
 
 use App\Domain\Activity\SportType\SportType;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
@@ -146,28 +147,31 @@ final class HeartRateZoneConfiguration
      */
     public static function fromArray(array $config): self
     {
-        $modeValue = $config['mode'] ?? 'relative';
-        $zones = is_array($config['zones'] ?? null) ? array_values($config['zones']) : [];
-        $advanced = $config['advanced'] ?? null;
+        $input = Input::from($config);
+        $zones = array_values($input->array('zones') ?? []);
+        $advanced = $input->string('advanced');
 
         if ([] === $zones) {
             $default = self::getDefaultConfig()['default'];
         } else {
             $default = [];
             foreach (['zone1', 'zone2', 'zone3', 'zone4', 'zone5'] as $index => $name) {
-                $zone = is_array($zones[$index] ?? null) ? $zones[$index] : [];
-                $from = $zone['from'] ?? null;
-                $to = $zone['to'] ?? null;
+                $zone = Input::from(is_array($zones[$index] ?? null) ? $zones[$index] : []);
+                $from = $zone->int('from') ?? throw new InvalidHeartZoneConfiguration(sprintf('%s "from" value needs to a positive integer, got %s', $name, $zone->string('from') ?? (string) $zone->float('from')));
+                $to = $zone->int('to');
+                if (null === $to && $zone->has('to')) {
+                    throw new InvalidHeartZoneConfiguration(sprintf('%s "to" value needs to a valid integer, got %s', $name, $zone->string('to') ?? (string) $zone->float('to')));
+                }
                 $default[$name] = [
-                    'from' => is_numeric($from) ? (int) $from : ('' === $from ? null : $from),
-                    'to' => is_numeric($to) ? (int) $to : ('' === $to ? null : $to),
+                    'from' => $from,
+                    'to' => $to,
                 ];
             }
         }
 
-        $config = ['mode' => $modeValue, 'default' => $default];
+        $config = ['mode' => $input->string('mode') ?? 'relative', 'default' => $default];
 
-        if (is_string($advanced) && '' !== trim($advanced)) {
+        if (null !== $advanced) {
             try {
                 $parsed = Yaml::parse($advanced);
             } catch (ParseException $e) {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Settings;
 
 use App\Domain\Athlete\InvalidHeartRateFormula;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class AthleteSettingsPayload
 {
@@ -18,31 +19,28 @@ final readonly class AthleteSettingsPayload
      */
     public static function normalize(array $athlete): array
     {
-        if (array_key_exists('maxHeartRateFormula', $athlete)) {
-            $maxHeartRateFormula = $athlete['maxHeartRateFormula'];
-            if (self::DATE_RANGE_BASED === $maxHeartRateFormula) {
-                $maxHeartRateFormula = self::toDateRanges(
-                    rows: $athlete['maxHeartRateFormulaRanges'] ?? [],
-                    label: 'max heart rate formula'
-                );
-            }
-            $athlete['maxHeartRateFormula'] = $maxHeartRateFormula;
+        $input = Input::from($athlete);
+
+        if (self::DATE_RANGE_BASED === $input->string('maxHeartRateFormula')) {
+            $athlete['maxHeartRateFormula'] = self::toDateRanges(
+                input: $input,
+                key: 'maxHeartRateFormulaRanges',
+                label: 'max heart rate formula',
+            );
         }
 
-        if (array_key_exists('restingHeartRateFormula', $athlete)) {
-            $restingHeartRateFormula = $athlete['restingHeartRateFormula'];
-            if (self::DATE_RANGE_BASED === $restingHeartRateFormula) {
-                $restingHeartRateFormula = self::toDateRanges(
-                    rows: $athlete['restingHeartRateFormulaRanges'] ?? [],
-                    label: 'resting heart rate formula'
-                );
-            } elseif (self::FIXED === $restingHeartRateFormula) {
-                $restingHeartRateFormula = self::toHeartRate(
-                    value: $athlete['restingHeartRateFormulaFixedValue'] ?? null,
-                    label: 'resting heart rate formula'
-                );
-            }
-            $athlete['restingHeartRateFormula'] = $restingHeartRateFormula;
+        $restingHeartRateFormula = $input->string('restingHeartRateFormula');
+        if (self::DATE_RANGE_BASED === $restingHeartRateFormula) {
+            $athlete['restingHeartRateFormula'] = self::toDateRanges(
+                input: $input,
+                key: 'restingHeartRateFormulaRanges',
+                label: 'resting heart rate formula',
+            );
+        } elseif (self::FIXED === $restingHeartRateFormula) {
+            $athlete['restingHeartRateFormula'] = self::toHeartRate(
+                value: $input->int('restingHeartRateFormulaFixedValue'),
+                label: 'resting heart rate formula',
+            );
         }
 
         unset(
@@ -57,46 +55,40 @@ final readonly class AthleteSettingsPayload
     /**
      * @return array<string, int>
      */
-    private static function toDateRanges(mixed $rows, string $label): array
+    private static function toDateRanges(Input $input, string $key, string $label): array
     {
-        if (!is_array($rows)) {
+        $rows = $input->array($key);
+        if (null === $rows && $input->has($key)) {
             throw new InvalidHeartRateFormula(sprintf('Invalid date ranges provided for the %s', $label));
         }
 
         $ranges = [];
-        foreach ($rows as $row) {
+        foreach ($rows ?? [] as $row) {
             if (!is_array($row)) {
                 throw new InvalidHeartRateFormula(sprintf('Invalid date ranges provided for the %s', $label));
             }
 
-            $on = $row['on'] ?? null;
-            if (!is_string($on) || '' === trim($on)) {
-                throw new InvalidHeartRateFormula(sprintf('Every date range of the %s needs a date', $label));
-            }
-            $on = trim($on);
+            $range = Input::from($row);
+            $on = $range->string('on') ?? throw new InvalidHeartRateFormula(sprintf('Every date range of the %s needs a date', $label));
             if (isset($ranges[$on])) {
                 throw new InvalidHeartRateFormula(sprintf('The %s cannot contain the same date more than once', $label));
             }
 
             $ranges[$on] = self::toHeartRate(
-                value: $row['bpm'] ?? null,
-                label: $label
+                value: $range->int('bpm'),
+                label: $label,
             );
         }
 
         return $ranges;
     }
 
-    private static function toHeartRate(mixed $value, string $label): int
+    private static function toHeartRate(?int $value, string $label): int
     {
-        if (is_string($value)) {
-            $value = trim($value);
-        }
-
-        if (!is_numeric($value) || (int) $value != $value || (int) $value <= 0) {
+        if (null === $value || $value <= 0) {
             throw new InvalidHeartRateFormula(sprintf('The %s needs a heart rate greater than zero', $label));
         }
 
-        return (int) $value;
+        return $value;
     }
 }
