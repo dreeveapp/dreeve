@@ -13,6 +13,7 @@ use App\Domain\Dashboard\Widget\WidgetConfiguration;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class ConfigureWidgetCommandHandler implements CommandHandler
 {
@@ -69,16 +70,20 @@ final readonly class ConfigureWidgetCommandHandler implements CommandHandler
     {
         $configuration = WidgetConfiguration::empty();
 
+        $input = Input::from($submitted);
+
         foreach ($defaults->toArray() as $key => $default) {
-            $configuration->add($key, match (true) {
-                is_bool($default) => filter_var($submitted[$key] ?? false, FILTER_VALIDATE_BOOLEAN),
-                is_int($default) => array_key_exists($key, $submitted) ? (int) $submitted[$key] : $default,
-                is_float($default) => array_key_exists($key, $submitted) ? (float) $submitted[$key] : $default,
-                is_array($default) => (array) ($submitted[$key] ?? []),
-                is_string($default) => array_key_exists($key, $submitted) ? (string) $submitted[$key] : $default,
-                // Null default: treat as a nullable string, empty means "unset".
-                default => '' === trim((string) ($submitted[$key] ?? '')) ? null : (string) $submitted[$key],
-            });
+            $configuration->add(
+                key: $key,
+                value: match (true) {
+                    is_bool($default) => $input->bool($key) ?? false,
+                    is_int($default) => $input->int($key) ?? $default,
+                    is_float($default) => $input->float($key) ?? $default,
+                    is_array($default) => $input->array($key) ?? [],
+                    is_string($default) => $input->string($key) ?? $default,
+                    default => $input->string($key),
+                },
+            );
         }
 
         return $configuration;
