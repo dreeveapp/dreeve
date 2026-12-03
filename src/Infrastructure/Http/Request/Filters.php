@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Http\Request;
 
+use App\Infrastructure\Serialization\Input;
 use Symfony\Component\HttpFoundation\Request;
 
 abstract readonly class Filters
@@ -23,11 +24,6 @@ abstract readonly class Filters
 
     protected function getString(string $name): ?string
     {
-        $value = $this->filters[$name] ?? null;
-        if (!is_string($value) || '' === $value) {
-            return null;
-        }
-
-        return $value;
+        return Input::from($this->filters)->string($name);
     }
 }

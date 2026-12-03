@@ -18,6 +18,12 @@ class PaginationFromRequestTest extends TestCase
             Pagination::fromPageNumberAndSize(1, 25),
             $this->resolvePagination(new Request())
         );
+        $this->assertEquals(
+            Pagination::fromPageNumberAndSize(1, 25),
+            $this->resolvePagination(new Request(query: [
+                'pagination' => ['page' => '', 'size' => ' '],
+            ]))
+        );
     }
 
     public function testItReadsPageAndSizeFromTheNestedQueryParam(): void

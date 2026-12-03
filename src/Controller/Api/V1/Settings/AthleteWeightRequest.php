@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Api\V1\Settings;
 
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
@@ -33,15 +34,13 @@ final readonly class AthleteWeightRequest
             throw new BadRequestHttpException('The request body must be a valid JSON object.');
         }
 
-        $weight = $payload['weight'] ?? null;
-        if (!is_numeric($weight) || (float) $weight <= 0) {
+        $input = Input::from($payload);
+        $weight = $input->float('weight');
+        if (null === $weight || $weight <= 0) {
             throw new BadRequestHttpException('"weight" must be a positive number.');
         }
 
-        $on = $payload['on'] ?? null;
-        if (!is_string($on) || '' === $on) {
-            throw new BadRequestHttpException('"on" is required.');
-        }
+        $on = $input->string('on') ?? throw new BadRequestHttpException('"on" is required.');
 
         try {
             $onDate = SerializableDateTime::createFromFormat(self::DATE_FORMAT, $on);
@@ -50,7 +49,7 @@ final readonly class AthleteWeightRequest
         }
 
         return new self(
-            weight: (float) $weight,
+            weight: $weight,
             on: $onDate,
         );
     }
