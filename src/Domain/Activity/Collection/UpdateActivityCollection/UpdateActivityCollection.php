@@ -41,7 +41,7 @@ final readonly class UpdateActivityCollection extends DomainCommand implements D
 
     public static function fromPayload(Input $input): self
     {
-        $activityIds = $input->array('activityIds');
+        $activityIds = $input->strings('activityIds');
         if (null === $activityIds && $input->has('activityIds')) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" must be a list.');
         }
@@ -49,7 +49,7 @@ final readonly class UpdateActivityCollection extends DomainCommand implements D
         try {
             $activityIds = ActivityIds::fromArray(array_map(
                 ActivityId::fromString(...),
-                array_values($activityIds ?? []),
+                $activityIds ?? [],
             ))->unique();
         } catch (\InvalidArgumentException) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" contain an invalid activity id.');

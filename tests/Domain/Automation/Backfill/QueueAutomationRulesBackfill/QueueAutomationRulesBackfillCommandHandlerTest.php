@@ -82,7 +82,7 @@ class QueueAutomationRulesBackfillCommandHandlerTest extends ContainerTestCase
         ];
         yield 'blank activity id' => [
             ['automationRuleIds' => ['automationRule-1'], 'activityIds' => ['  ']],
-            'Each "activityIds" entry must be a non-empty string.',
+            'A non-empty "activityIds" list is required.',
         ];
     }
 

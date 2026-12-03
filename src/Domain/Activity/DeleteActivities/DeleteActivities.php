@@ -23,19 +23,13 @@ final readonly class DeleteActivities extends DomainCommand implements Deseriali
 
     public static function fromPayload(Input $input): self
     {
-        $activityIds = $input->array('activityIds');
-        if (null === $activityIds || [] === $activityIds || !array_is_list($activityIds)) {
+        $activityIds = $input->strings('activityIds');
+        if (null === $activityIds || [] === $activityIds) {
             throw CouldNotDeserializeCommand::invalidPayload('A non-empty "activityIds" list is required.');
         }
 
-        foreach ($activityIds as $activityId) {
-            if (!is_string($activityId) || '' === trim($activityId)) {
-                throw CouldNotDeserializeCommand::invalidPayload('Each "activityIds" entry must be a non-empty string.');
-            }
-        }
-
         return new self(ActivityIds::fromArray(array_map(
-            static fn (string $activityId): ActivityId => ActivityId::fromString(trim($activityId)),
+            ActivityId::fromString(...),
             $activityIds,
         )));
     }
