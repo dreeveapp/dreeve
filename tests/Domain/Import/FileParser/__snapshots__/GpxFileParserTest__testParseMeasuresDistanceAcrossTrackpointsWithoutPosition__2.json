@@ -1,0 +1,17 @@
+[
+    {
+        "lapId": "activityLap-1",
+        "activityId": "activity-1",
+        "lapNumber": 1,
+        "name": "Lap 1",
+        "elapsedTimeInSeconds": 70,
+        "movingTimeInSeconds": 70,
+        "distance": 544,
+        "averageSpeed": 7.7819332300052,
+        "minAverageSpeed": 7.7819332300052,
+        "maxAverageSpeed": 7.7819332300052,
+        "maxSpeed": 13.618303921752,
+        "elevationDifference": 15,
+        "averageHeartRate": 135
+    }
+]
