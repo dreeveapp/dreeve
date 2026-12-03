@@ -38,10 +38,12 @@ final readonly class AddGear extends DomainCommand implements DeserializableComm
             input: $input,
             payloadKey: 'mediaItem',
         );
+        $name = $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.');
+        $status = GearStatus::tryFrom($input->string('status') ?? GearStatus::ACTIVE->value) ?? throw CouldNotDeserializeCommand::invalidPayload('The status is invalid.');
 
         return new self(
-            name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),
-            isRetired: GearStatus::RETIRED === (GearStatus::tryFrom($input->string('status') ?? GearStatus::ACTIVE->value) ?? throw CouldNotDeserializeCommand::invalidPayload('The status is invalid.')),
+            name: $name,
+            isRetired: GearStatus::RETIRED === $status,
             purchasePrice: self::parsePurchasePrice($input),
             newMediaItem: $newMediaItems[0] ?? null,
             notes: self::parseNotes($input),

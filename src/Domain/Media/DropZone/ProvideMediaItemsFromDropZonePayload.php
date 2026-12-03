@@ -31,14 +31,13 @@ trait ProvideMediaItemsFromDropZonePayload
         }
 
         foreach ($decodedMediaItems as $mediaItem) {
-            $mediaItem = is_array($mediaItem) ? $mediaItem : [];
-            $item = Input::from($mediaItem);
+            $item = is_array($mediaItem) ? Input::from($mediaItem) : throw CouldNotDeserializeCommand::invalidPayload('Each image requires a valid "status".');
             $status = DropZoneItemStatus::tryFrom($item->string('status') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('Each image requires a valid "status".');
 
             if (DropZoneItemStatus::NEW === $status) {
                 $filename = $item->string('filename');
-                $content = $mediaItem['content'] ?? null;
-                if (null === $filename || !is_string($content)) {
+                $content = $item->string('content');
+                if (null === $filename || null === $content) {
                     throw CouldNotDeserializeCommand::invalidPayload('A new image requires a "filename" and "content".');
                 }
 

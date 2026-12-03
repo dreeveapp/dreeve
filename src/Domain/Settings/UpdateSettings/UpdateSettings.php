@@ -28,7 +28,11 @@ final readonly class UpdateSettings extends DomainCommand implements Deserializa
     public static function fromPayload(Input $input): self
     {
         $group = SettingsGroup::tryFrom($input->string('group') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('A valid "group" is required.');
-        $data = $input->array('data') ?? ($input->has('data') ? throw CouldNotDeserializeCommand::invalidPayload('"data" must be an object.') : []);
+        $data = $input->array('data');
+        if (null === $data && $input->has('data')) {
+            throw CouldNotDeserializeCommand::invalidPayload('"data" must be an object.');
+        }
+        $data ??= [];
 
         try {
             if (SettingsGroup::GENERAL === $group) {

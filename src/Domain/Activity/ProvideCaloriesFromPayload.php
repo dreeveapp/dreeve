@@ -12,10 +12,10 @@ trait ProvideCaloriesFromPayload
     private static function parseCalories(Input $input): ?int
     {
         $calories = $input->roundedInt('calories');
-        if (null === $calories && !$input->has('calories')) {
-            return null;
+        if (null === $calories && $input->has('calories')) {
+            throw CouldNotDeserializeCommand::invalidPayload('The "calories" must be a positive number.');
         }
-        if (null === $calories || $calories < 0) {
+        if (null !== $calories && $calories < 0) {
             throw CouldNotDeserializeCommand::invalidPayload('The "calories" must be a positive number.');
         }
 

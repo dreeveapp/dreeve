@@ -35,11 +35,14 @@ trait ProvideManuallyAddedActivityPayload
         $duration = $input->input('duration') ?? throw CouldNotDeserializeCommand::invalidPayload('A "duration" is required.');
         $parts = [];
         foreach (['hours', 'minutes', 'seconds'] as $unit) {
-            $value = $duration->int($unit) ?? ($duration->has($unit) ? null : 0);
-            if (null === $value || $value < 0) {
+            $value = $duration->int($unit);
+            if (null === $value && $duration->has($unit)) {
                 throw CouldNotDeserializeCommand::invalidPayload('The duration must consist of positive whole numbers.');
             }
-            $parts[$unit] = $value;
+            if (null !== $value && $value < 0) {
+                throw CouldNotDeserializeCommand::invalidPayload('The duration must consist of positive whole numbers.');
+            }
+            $parts[$unit] = $value ?? 0;
         }
 
         $durationInSeconds = ($parts['hours'] * 3600) + ($parts['minutes'] * 60) + $parts['seconds'];
@@ -52,12 +55,15 @@ trait ProvideManuallyAddedActivityPayload
 
     private static function parsePositiveNumber(Input $input, string $key): float
     {
-        $value = $input->float($key) ?? ($input->has($key) ? null : 0.0);
-        if (null === $value || $value < 0) {
+        $value = $input->float($key);
+        if (null === $value && $input->has($key)) {
+            throw CouldNotDeserializeCommand::invalidPayload(sprintf('The "%s" must be a positive number.', $key));
+        }
+        if (null !== $value && $value < 0) {
             throw CouldNotDeserializeCommand::invalidPayload(sprintf('The "%s" must be a positive number.', $key));
         }
 
-        return $value;
+        return $value ?? 0.0;
     }
 
     /**
@@ -84,10 +90,10 @@ trait ProvideManuallyAddedActivityPayload
     private static function parseOptionalHeartRate(Input $input, string $key): ?int
     {
         $heartRate = $input->roundedInt($key);
-        if (null === $heartRate && !$input->has($key)) {
-            return null;
+        if (null === $heartRate && $input->has($key)) {
+            throw CouldNotDeserializeCommand::invalidPayload(sprintf('The "%s" must be a number greater than zero.', $key));
         }
-        if (null === $heartRate || $heartRate <= 0) {
+        if (null !== $heartRate && $heartRate <= 0) {
             throw CouldNotDeserializeCommand::invalidPayload(sprintf('The "%s" must be a number greater than zero.', $key));
         }
 
