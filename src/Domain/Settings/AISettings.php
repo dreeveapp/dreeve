@@ -8,16 +8,20 @@ use App\Domain\Integration\AI\AIApiKey;
 use App\Domain\Integration\AI\AIProvider;
 use App\Domain\Integration\AI\Chat\ChatCommands;
 use App\Domain\Integration\AI\InvalidAIConfiguration;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Url;
 
 final readonly class AISettings
 {
+    /**
+     * @param array<mixed> $configuration
+     */
     private function __construct(
         private bool $aiChatEnabled,
         private bool $aiMediaLocationSuggestionEnabled,
-        /** @var array<string, mixed> */
+        private ?AIProvider $provider,
         #[\SensitiveParameter]
-        private array $aiConfig,
+        private array $configuration,
         private ChatCommands $chatCommands,
     ) {
     }
@@ -27,39 +31,39 @@ final readonly class AISettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
+        $ai = Input::from($data ?? [])->input('ai') ?? Input::from([]);
+        $aiEnabled = ($ai->bool('enabled') ?? false) && ($ai->bool('enableUI') ?? true);
 
-        $aiConfig = $data['ai'] ?? [];
-        $aiEnabled = filter_var($aiConfig['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)
-            && filter_var($aiConfig['enableUI'] ?? true, FILTER_VALIDATE_BOOLEAN);
-
+        $provider = null;
+        $config = [];
         if ($aiEnabled) {
-            $providerName = empty($aiConfig['provider']) ? throw new InvalidAIConfiguration('Provider cannot be empty') : $aiConfig['provider'];
+            $providerName = $ai->string('provider') ?? throw new InvalidAIConfiguration('Provider cannot be empty');
             $provider = AIProvider::tryFrom($providerName) ?? throw new InvalidAIConfiguration(sprintf('AI provider "%s" is not supported', $providerName));
-            $config = isset($aiConfig['configuration']) && [] !== $aiConfig['configuration'] ? $aiConfig['configuration'] : throw new InvalidAIConfiguration('Config cannot be empty');
+            $config = $ai->array('configuration') ?: throw new InvalidAIConfiguration('Config cannot be empty');
 
             if ($provider->requiresApiKey() && AIApiKey::fromServerVar()->isEmpty()) {
                 throw new InvalidAIConfiguration('API key cannot be empty');
             }
 
+            $configuration = Input::from($config);
             foreach ($provider->getRequiredConfigKeys() as $key) {
-                if (empty($config[$key])) {
+                if (null === $configuration->string($key)) {
                     throw new InvalidAIConfiguration(sprintf('%s cannot be empty', ucfirst($key)));
                 }
             }
 
             if (AIProvider::OLLAMA === $provider) {
-                Url::fromString($config['url']);
+                Url::fromString((string) $configuration->string('url'));
             }
         }
 
         return new self(
-            aiChatEnabled: $aiEnabled && filter_var($aiConfig['agent']['enabled'] ?? true, FILTER_VALIDATE_BOOLEAN),
-            aiMediaLocationSuggestionEnabled: $aiEnabled
-                && AIProvider::from($aiConfig['provider'])->supportsMediaLocationSuggestions()
-                && filter_var($aiConfig['mediaLocation']['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            aiConfig: $aiConfig,
-            chatCommands: ChatCommands::fromArray($aiConfig['agent']['commands'] ?? []),
+            aiChatEnabled: $aiEnabled && ($ai->input('agent')?->bool('enabled') ?? true),
+            aiMediaLocationSuggestionEnabled: true === $provider?->supportsMediaLocationSuggestions()
+                && ($ai->input('mediaLocation')?->bool('enabled') ?? false),
+            provider: $provider,
+            configuration: $config,
+            chatCommands: ChatCommands::fromArray($ai->input('agent')?->array('commands') ?? []),
         );
     }
 
@@ -80,14 +84,14 @@ final readonly class AISettings
 
     public function getAIProvider(): AIProvider
     {
-        return AIProvider::from($this->aiConfig['provider']);
+        return $this->provider ?? throw new InvalidAIConfiguration('Provider cannot be empty');
     }
 
     /**
-     * @return array<string, string>
+     * @return array<mixed>
      */
     public function getAIConfiguration(): array
     {
-        return $this->aiConfig['configuration'];
+        return $this->configuration;
     }
 }

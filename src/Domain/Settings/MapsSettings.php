@@ -6,6 +6,7 @@ namespace App\Domain\Settings;
 
 use App\Infrastructure\Config\Leaflet\HeatmapConfig;
 use App\Infrastructure\Config\Leaflet\LeafletConfig;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class MapsSettings
 {
@@ -24,29 +25,24 @@ final readonly class MapsSettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
-
-        /** @var array<string, mixed> $heatmap */
-        $heatmap = is_array($data['heatmap'] ?? null) ? $data['heatmap'] : [];
-        /** @var array<int, mixed> $initialCenter */
-        $initialCenter = is_array($heatmap['initialCenter'] ?? null) ? array_values($heatmap['initialCenter']) : [];
-        /** @var array<int, mixed> $tileLayerUrls */
-        $tileLayerUrls = is_array($data['tileLayerUrl'] ?? null) ? $data['tileLayerUrl'] : [];
+        $input = Input::from($data ?? []);
+        $heatmap = $input->input('heatmap') ?? Input::from([]);
+        $initialCenter = Input::from(array_values($heatmap->array('initialCenter') ?? []));
 
         $leafletConfig = LeafletConfig::create(
-            polylineColor: (string) ($data['polylineColor'] ?? self::DEFAULT_POLYLINE_COLOR),
-            tileLayerUrls: array_values(array_filter($tileLayerUrls)) ?: [self::DEFAULT_TILE_LAYER_URL],
-            enableGreyScale: filter_var($data['enableGreyScale'] ?? true, FILTER_VALIDATE_BOOLEAN),
-            requireCtrlToZoom: filter_var($data['requireCtrlToZoom'] ?? true, FILTER_VALIDATE_BOOLEAN),
+            polylineColor: $input->string('polylineColor') ?? self::DEFAULT_POLYLINE_COLOR,
+            tileLayerUrls: array_values(array_filter($input->array('tileLayerUrl') ?? [])) ?: [self::DEFAULT_TILE_LAYER_URL],
+            enableGreyScale: $input->bool('enableGreyScale') ?? true,
+            requireCtrlToZoom: $input->bool('requireCtrlToZoom') ?? true,
         );
 
         return new self(
             leafletConfig: $leafletConfig,
             heatmapConfig: HeatmapConfig::create(
                 leafletConfig: $leafletConfig,
-                initialCenterLatitude: self::asOptionalString($initialCenter[0] ?? null),
-                initialCenterLongitude: self::asOptionalString($initialCenter[1] ?? null),
-                initialZoom: self::asOptionalString($heatmap['initialZoom'] ?? null) ?? (string) self::DEFAULT_HEATMAP_INITIAL_ZOOM,
+                initialCenterLatitude: $initialCenter->string('0') ?? (string) $initialCenter->float('0'),
+                initialCenterLongitude: $initialCenter->string('1') ?? (string) $initialCenter->float('1'),
+                initialZoom: $heatmap->string('initialZoom') ?? (string) ($heatmap->float('initialZoom') ?? self::DEFAULT_HEATMAP_INITIAL_ZOOM),
             ),
         );
     }
@@ -59,14 +55,5 @@ final readonly class MapsSettings
     public function getHeatmapConfig(): HeatmapConfig
     {
         return $this->heatmapConfig;
-    }
-
-    private static function asOptionalString(mixed $value): ?string
-    {
-        if (!is_string($value) && !is_int($value) && !is_float($value)) {
-            return null;
-        }
-
-        return '' === trim((string) $value) ? null : (string) $value;
     }
 }

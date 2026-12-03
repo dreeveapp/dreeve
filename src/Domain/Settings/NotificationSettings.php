@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Settings;
 
 use App\Domain\Integration\Notification\Shoutrrr\ConfiguredNotificationUrls;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class NotificationSettings
 {
@@ -19,18 +20,15 @@ final readonly class NotificationSettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
-
-        $notifications = is_array($data['notifications'] ?? null) ? $data['notifications'] : [];
-        $services = $notifications['services'] ?? [];
+        $notifications = Input::from($data ?? [])->input('notifications') ?? Input::from([]);
         $services = array_values(array_filter(
-            is_array($services) ? $services : [],
+            $notifications->array('services') ?? [],
             static fn (mixed $service): bool => is_string($service) && '' !== trim($service)
         ));
 
         return new self(
             configuredNotificationUrls: ConfiguredNotificationUrls::fromConfig($services),
-            notifyOnSuccessfulImport: filter_var($notifications['notifyOnSuccessfulBuild'] ?? true, FILTER_VALIDATE_BOOLEAN),
+            notifyOnSuccessfulImport: $notifications->bool('notifyOnSuccessfulBuild') ?? true,
         );
     }
 

@@ -6,6 +6,7 @@ namespace App\Domain\Settings;
 
 use App\Domain\Zwift\ZwiftLevel;
 use App\Domain\Zwift\ZwiftRacingScore;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class ZwiftSettings
 {
@@ -20,11 +21,11 @@ final readonly class ZwiftSettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
+        $input = Input::from($data ?? []);
 
         return new self(
-            zwiftLevel: ZwiftLevel::fromOptionalString((string) ($data['level'] ?? null)),
-            zwiftRacingScore: ZwiftRacingScore::fromOptionalString((string) ($data['racingScore'] ?? null)),
+            zwiftLevel: ZwiftLevel::fromOptionalInt($input->int('level')),
+            zwiftRacingScore: ZwiftRacingScore::fromOptionalInt($input->int('racingScore')),
         );
     }
 

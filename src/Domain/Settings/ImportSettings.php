@@ -10,6 +10,7 @@ use App\Application\Import\StravaImport\ImportActivities\NumberOfNewActivitiesTo
 use App\Application\Import\StravaImport\ImportActivities\SkipActivitiesRecordedBefore;
 use App\Domain\Activity\SportType\SportTypesToImport;
 use App\Domain\Strava\Webhook\WebhookConfig;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class ImportSettings
 {
@@ -30,31 +31,26 @@ final readonly class ImportSettings
      */
     public static function fromArray(?array $data): self
     {
-        $data ??= [];
-
-        $activitiesToSkip = $data['activitiesToSkipDuringImport'] ?? [];
+        $input = Input::from($data ?? []);
         $activitiesToSkip = array_values(array_filter(
-            $activitiesToSkip,
-            static fn (mixed $id): bool => '' !== trim((string) $id)
+            $input->array('activitiesToSkipDuringImport') ?? [],
+            static fn (mixed $id): bool => is_string($id) && '' !== trim($id)
         ));
-
-        $webhooks = $data['webhooks'] ?? [];
-        if (array_key_exists('enabled', $webhooks)) {
-            $webhooks['enabled'] = filter_var($webhooks['enabled'], FILTER_VALIDATE_BOOLEAN);
-        }
-        if (array_key_exists('checkIntervalInMinutes', $webhooks) && is_numeric($webhooks['checkIntervalInMinutes'])) {
-            $webhooks['checkIntervalInMinutes'] = (int) $webhooks['checkIntervalInMinutes'];
-        }
+        $webhooks = $input->input('webhooks') ?? Input::from([]);
 
         return new self(
-            numberOfNewActivitiesToProcessPerImport: NumberOfNewActivitiesToProcessPerImport::fromInt((int) ($data['numberOfNewActivitiesToProcessPerImport'] ?? 250)),
-            sportTypesToImport: SportTypesToImport::from($data['sportTypesToImport'] ?? []),
-            activityVisibilitiesToImport: ActivityVisibilitiesToImport::from($data['activityVisibilitiesToImport'] ?? []),
+            numberOfNewActivitiesToProcessPerImport: NumberOfNewActivitiesToProcessPerImport::fromInt($input->int('numberOfNewActivitiesToProcessPerImport') ?? 250),
+            sportTypesToImport: SportTypesToImport::from($input->strings('sportTypesToImport') ?? []),
+            activityVisibilitiesToImport: ActivityVisibilitiesToImport::from($input->strings('activityVisibilitiesToImport') ?? []),
             activitiesToSkipDuringImport: ActivitiesToSkipDuringImport::from($activitiesToSkip),
-            skipActivitiesRecordedBefore: SkipActivitiesRecordedBefore::fromOptionalString($data['skipActivitiesRecordedBefore'] ?? null),
-            importSegmentDetails: filter_var($data['optInToSegmentDetailImport'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            skipImageDownloadDuringImport: filter_var($data['skipImageDownloadDuringImport'] ?? false, FILTER_VALIDATE_BOOLEAN),
-            webhookConfig: WebhookConfig::fromArray($webhooks),
+            skipActivitiesRecordedBefore: SkipActivitiesRecordedBefore::fromOptionalString($input->string('skipActivitiesRecordedBefore')),
+            importSegmentDetails: $input->bool('optInToSegmentDetailImport') ?? false,
+            skipImageDownloadDuringImport: $input->bool('skipImageDownloadDuringImport') ?? false,
+            webhookConfig: WebhookConfig::fromArray([
+                'enabled' => $webhooks->bool('enabled') ?? false,
+                'verifyToken' => $webhooks->string('verifyToken'),
+                'checkIntervalInMinutes' => $webhooks->int('checkIntervalInMinutes') ?? 1,
+            ]),
         );
     }
 
