@@ -62,7 +62,7 @@ final readonly class UpdateActivity extends DomainCommand implements Deserializa
             activityId: ActivityId::fromString($input->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.')),
             name: ActivityName::fromString($input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.')),
             sportType: SportType::tryFrom($input->string('sportType') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('A valid "sportType" is required.'),
-            workoutType: null !== $workoutType ? WorkoutType::tryFrom($workoutType) ?? throw CouldNotDeserializeCommand::invalidPayload('The "workoutType" is invalid.') : null,
+            workoutType: null === $workoutType ? null : (WorkoutType::tryFrom($workoutType) ?? throw CouldNotDeserializeCommand::invalidPayload('The "workoutType" is invalid.')),
             description: $input->string('description'),
             deviceName: $input->string('deviceName'),
             gearId: null !== $gearId ? GearId::fromString($gearId) : null,

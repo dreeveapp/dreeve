@@ -28,10 +28,7 @@ trait ProvideGearMaintenanceComponentPayload
 
         $installations = GearComponentInstallations::empty();
         foreach ($input->array('installations') ?? throw CouldNotDeserializeCommand::invalidPayload('"installations" must be an array.') as $item) {
-            if (!is_array($item)) {
-                throw CouldNotDeserializeCommand::invalidPayload('Each installation must be an object.');
-            }
-            $installation = Input::from($item);
+            $installation = is_array($item) ? Input::from($item) : throw CouldNotDeserializeCommand::invalidPayload('Each installation must be an object.');
             $parentReference = $installation->string('parent') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "parent" is required for each installation.');
             try {
                 $parent = InstallationParent::fromString($parentReference);
@@ -51,6 +48,11 @@ trait ProvideGearMaintenanceComponentPayload
                 throw CouldNotDeserializeCommand::invalidPayload('The "until" date of an installation must be after its "from" date.');
             }
 
+            $sportTypes = $installation->array('sportTypes');
+            if (null === $sportTypes && $installation->has('sportTypes')) {
+                throw CouldNotDeserializeCommand::invalidPayload('The "sportTypes" of an installation must be an array.');
+            }
+
             $installations->add(GearComponentInstallation::create(
                 parent: $parent,
                 from: $from,
@@ -63,7 +65,7 @@ trait ProvideGearMaintenanceComponentPayload
 
                         return $parsed;
                     },
-                    array_values($installation->array('sportTypes') ?? ($installation->has('sportTypes') ? throw CouldNotDeserializeCommand::invalidPayload('The "sportTypes" of an installation must be an array.') : [])),
+                    array_values($sportTypes ?? []),
                 )),
             ));
         }
@@ -92,10 +94,7 @@ trait ProvideGearMaintenanceComponentPayload
 
         $maintenanceTasks = MaintenanceTasks::empty();
         foreach ($input->array('maintenanceTasks') ?? throw CouldNotDeserializeCommand::invalidPayload('"maintenanceTasks" must be an array.') as $item) {
-            if (!is_array($item)) {
-                throw CouldNotDeserializeCommand::invalidPayload('Each maintenance task must be an object.');
-            }
-            $task = Input::from($item);
+            $task = is_array($item) ? Input::from($item) : throw CouldNotDeserializeCommand::invalidPayload('Each maintenance task must be an object.');
             $interval = $task->input('interval');
             $intervalValue = $interval?->int('value');
             $intervalUnitValue = $interval?->string('unit');

@@ -15,17 +15,16 @@ trait ProvidePurchasePriceFromPayload
 {
     private static function parsePurchasePrice(Input $input): ?Money
     {
-        $amount = $input->string('purchasePriceAmount');
+        $amount = $input->string('purchasePriceAmount') ?? $input->float('purchasePriceAmount');
+        if (null === $amount && $input->has('purchasePriceAmount')) {
+            throw CouldNotDeserializeCommand::invalidPayload('The purchase price is invalid.');
+        }
         if (null === $amount) {
-            if ($input->has('purchasePriceAmount')) {
-                throw CouldNotDeserializeCommand::invalidPayload('The purchase price is invalid.');
-            }
-
             return null;
         }
 
         try {
-            return new DecimalMoneyParser(new ISOCurrencies())->parse($amount, new Currency($input->string('purchasePriceCurrency') ?? 'EUR'));
+            return new DecimalMoneyParser(new ISOCurrencies())->parse((string) $amount, new Currency($input->string('purchasePriceCurrency') ?? 'EUR'));
         } catch (\Throwable) {
             throw CouldNotDeserializeCommand::invalidPayload('The purchase price is invalid.');
         }

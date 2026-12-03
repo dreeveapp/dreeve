@@ -34,8 +34,8 @@ final readonly class SaveDashboardLayout extends DomainCommand implements Deseri
 
         $orderedWidgets = [];
         foreach ($layout as $item) {
-            $widget = is_array($item) ? Input::from($item) : null;
-            $id = $widget?->string('id') ?? throw CouldNotDeserializeCommand::invalidPayload('Each layout item requires a non-empty "id".');
+            $widget = is_array($item) ? Input::from($item) : throw CouldNotDeserializeCommand::invalidPayload('Each layout item requires a non-empty "id".');
+            $id = $widget->string('id') ?? throw CouldNotDeserializeCommand::invalidPayload('Each layout item requires a non-empty "id".');
 
             $width = $widget->int('width');
             if (!in_array($width, ConfiguredWidgets::WIDTHS, true)) {

@@ -42,11 +42,14 @@ final readonly class UpdateGear extends DomainCommand implements DeserializableC
             input: $input,
             payloadKey: 'mediaItem',
         );
+        $gearId = GearId::fromString($input->string('gearId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearId" is required.'));
+        $name = $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.');
+        $status = GearStatus::tryFrom($input->string('status') ?? GearStatus::ACTIVE->value) ?? throw CouldNotDeserializeCommand::invalidPayload('The status is invalid.');
 
         return new self(
-            gearId: GearId::fromString($input->string('gearId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearId" is required.')),
-            name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),
-            isRetired: GearStatus::RETIRED === (GearStatus::tryFrom($input->string('status') ?? GearStatus::ACTIVE->value) ?? throw CouldNotDeserializeCommand::invalidPayload('The status is invalid.')),
+            gearId: $gearId,
+            name: $name,
+            isRetired: GearStatus::RETIRED === $status,
             purchasePrice: self::parsePurchasePrice($input),
             newMediaItem: $newMediaItems[0] ?? null,
             removedMediaItem: $removedMediaItems[0] ?? null,
