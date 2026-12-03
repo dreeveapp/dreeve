@@ -24,7 +24,9 @@ final readonly class ToolArguments
 
     public function getString(string $name): ?string
     {
-        return Input::from($this->arguments)->string($name);
+        $value = $this->arguments[$name] ?? null;
+
+        return is_int($value) ? (string) $value : Input::from($this->arguments)->string($name);
     }
 
     public function getInt(string $name): ?int

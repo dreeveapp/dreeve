@@ -83,6 +83,7 @@ class ToolboxTest extends ContainerTestCase
     public static function provideToolErrors(): iterable
     {
         yield 'get_activity_by_id for an unknown activity' => ['get_activity_by_id', ['activityId' => '1'], 'Activity "activity-1" does not exist.'];
+        yield 'get_activity_by_id for an unknown numeric activity id' => ['get_activity_by_id', ['activityId' => 1], 'Activity "activity-1" does not exist.'];
         yield 'get_activity_streams for an unknown activity' => ['get_activity_streams', ['activityId' => '1'], 'Activity "activity-1" does not exist.'];
         yield 'get_streaks with an unknown sport type' => ['get_streaks', ['sportType' => 'Ride,Flying'], '"Flying" is not a known sport type.'];
         yield 'get_training_volume with an invalid date' => ['get_training_volume', ['from' => '2025-13-01', 'to' => '2025-12-31'], '"from" must be a date in YYYY-MM-DD format.'];
