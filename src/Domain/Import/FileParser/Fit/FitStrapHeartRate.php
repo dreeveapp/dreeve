@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Fit;
 
+use App\Infrastructure\Serialization\Input;
+
 final readonly class FitStrapHeartRate
 {
     private const float EVENT_TIMESTAMP_ROLLOVER = 4194304.0;
@@ -43,10 +45,9 @@ final readonly class FitStrapHeartRate
         $rangeStart = null;
 
         foreach ($records as $key => $record) {
-            if (!is_numeric($record['timestamp'] ?? null)) {
+            if (null === $rangeEnd = Input::from($record)->float('timestamp')) {
                 continue;
             }
-            $rangeEnd = (float) $record['timestamp'];
             if (null === $rangeStart || $rangeStart >= $rangeEnd) {
                 $rangeStart = $rangeEnd - 1.0;
                 $sampleIndex = max(0, $sampleIndex - 1);
@@ -88,11 +89,13 @@ final readonly class FitStrapHeartRate
         $samples = [];
 
         foreach ($hrMessages as $hrMessage) {
-            $eventTimestamps = array_values(is_array($hrMessage['event_timestamp'] ?? null) ? $hrMessage['event_timestamp'] : [$hrMessage['event_timestamp'] ?? null]);
-            $bpms = array_values(is_array($hrMessage['filtered_bpm'] ?? null) ? $hrMessage['filtered_bpm'] : [$hrMessage['filtered_bpm'] ?? null]);
+            $message = Input::from($hrMessage);
+            $eventTimestamps = array_values($message->array('event_timestamp') ?? [$message->float('event_timestamp')]);
+            $bpms = array_values($message->array('filtered_bpm') ?? [$message->float('filtered_bpm')]);
 
-            if (is_numeric($hrMessage['timestamp'] ?? null) && 1 === count($eventTimestamps) && is_numeric($eventTimestamps[0] ?? null)) {
-                $anchorTimestamp = (float) $hrMessage['timestamp'] + (is_numeric($hrMessage['fractional_timestamp'] ?? null) ? (float) $hrMessage['fractional_timestamp'] : 0.0);
+            $messageTimestamp = $message->float('timestamp');
+            if (null !== $messageTimestamp && 1 === count($eventTimestamps) && is_numeric($eventTimestamps[0])) {
+                $anchorTimestamp = $messageTimestamp + ($message->float('fractional_timestamp') ?? 0.0);
                 $anchorEventTimestamp = (float) $eventTimestamps[0];
             }
             if (null === $anchorTimestamp || null === $anchorEventTimestamp) {

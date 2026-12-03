@@ -6,6 +6,7 @@ namespace App\Domain\Import\FileParser\Fit;
 
 use App\Domain\Gear\Sensor\ConnectedSensor;
 use App\Domain\Gear\Sensor\SensorType;
+use App\Infrastructure\Serialization\Input;
 
 final readonly class FitDevice
 {
@@ -37,11 +38,8 @@ final readonly class FitDevice
     private const int BLE_FOOTPOD = 6;
     private const int BLE_BIKE_TRAINER = 7;
 
-    /**
-     * @param array<string, mixed> $fields
-     */
     private function __construct(
-        private array $fields,
+        private Input $fields,
     ) {
     }
 
@@ -50,30 +48,30 @@ final readonly class FitDevice
      */
     public static function fromFields(array $fields): self
     {
-        return new self($fields);
+        return new self(Input::from($fields));
     }
 
     public function getSensorType(): ?SensorType
     {
-        if (null !== $antPlusDeviceType = $this->readInt('antplus_device_type')) {
+        if (null !== $antPlusDeviceType = $this->fields->roundedInt('antplus_device_type')) {
             return $this->fromAntPlus($antPlusDeviceType);
         }
-        if (null !== $bleDeviceType = $this->readInt('ble_device_type')) {
+        if (null !== $bleDeviceType = $this->fields->roundedInt('ble_device_type')) {
             return $this->fromBluetoothLowEnergy($bleDeviceType);
         }
-        if (null !== $this->readInt('local_device_type')) {
+        if (null !== $this->fields->roundedInt('local_device_type')) {
             return null;
         }
-        if (null !== $this->readInt('ant_device_type')) {
+        if (null !== $this->fields->roundedInt('ant_device_type')) {
             return null;
         }
 
-        $deviceType = $this->readInt('device_type');
+        $deviceType = $this->fields->roundedInt('device_type');
         if (null === $deviceType) {
             return null;
         }
 
-        return match ($this->readInt('source_type')) {
+        return match ($this->fields->roundedInt('source_type')) {
             self::SOURCE_TYPE_ANTPLUS => $this->fromAntPlus($deviceType),
             self::SOURCE_TYPE_BLUETOOTH_LOW_ENERGY => $this->fromBluetoothLowEnergy($deviceType),
             default => null,
@@ -85,13 +83,13 @@ final readonly class FitDevice
         if (!($sensorType = $this->getSensorType()) instanceof SensorType) {
             return null;
         }
-        if (null === $manufacturerId = $this->readInt('manufacturer')) {
+        if (null === $manufacturerId = $this->fields->roundedInt('manufacturer')) {
             return null;
         }
 
         $manufacturer = FitManufacturer::fromId($manufacturerId);
 
-        $productId = $this->readInt('product');
+        $productId = $this->fields->roundedInt('product');
         $product = null !== $productId ? FitProduct::create(
             manufacturer: $manufacturer,
             productId: $productId,
@@ -100,7 +98,7 @@ final readonly class FitDevice
         return ConnectedSensor::create(
             $manufacturer->getId(),
             $product?->getId(),
-            $this->readInt('serial_number'),
+            $this->fields->roundedInt('serial_number'),
             $product?->getName() ?? $manufacturer->getName(),
             $sensorType,
         );
@@ -138,10 +136,5 @@ final readonly class FitDevice
             self::BLE_BIKE_TRAINER => SensorType::SMART_TRAINER,
             default => null,
         };
-    }
-
-    private function readInt(string $key): ?int
-    {
-        return is_numeric($this->fields[$key] ?? null) ? (int) round((float) $this->fields[$key]) : null;
     }
 }
