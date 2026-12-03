@@ -185,6 +185,10 @@ class TrainingGoalsTest extends TestCase
         yield 'invalid "goal"' => [$yml, '"goal" property must be a valid number'];
 
         $yml = self::getValidYml();
+        $yml['weekly'][0]['goal'] = '1e400';
+        yield 'infinite "goal"' => [$yml, '"goal" property must be a valid number'];
+
+        $yml = self::getValidYml();
         $yml['weekly'][0]['type'] = 'LOL';
         yield 'invalid "type"' => [$yml, '"LOL" is not a valid goalType'];
 
