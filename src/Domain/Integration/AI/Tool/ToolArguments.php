@@ -9,6 +9,7 @@ use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\SportType\SportTypes;
 use App\Domain\Gear\GearId;
 use App\Domain\Segment\SegmentId;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class ToolArguments
@@ -23,23 +24,17 @@ final readonly class ToolArguments
 
     public function getString(string $name): ?string
     {
-        $value = $this->arguments[$name] ?? null;
-
-        return is_scalar($value) ? (string) $value : null;
+        return Input::from($this->arguments)->string($name);
     }
 
     public function getInt(string $name): ?int
     {
-        $value = $this->arguments[$name] ?? null;
-
-        return is_numeric($value) ? (int) $value : null;
+        return Input::from($this->arguments)->roundedInt($name);
     }
 
     public function getBool(string $name): ?bool
     {
-        $value = $this->arguments[$name] ?? null;
-
-        return is_bool($value) ? $value : null;
+        return Input::from($this->arguments)->bool($name);
     }
 
     public function getDate(string $name): ?SerializableDateTime
