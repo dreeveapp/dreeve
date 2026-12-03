@@ -11,6 +11,7 @@ use App\Domain\Dashboard\Widget\TrainingGoals\TrainingGoal;
 use App\Domain\Dashboard\Widget\TrainingGoals\TrainingGoalPeriod;
 use App\Domain\Dashboard\Widget\TrainingGoals\TrainingGoals;
 use App\Domain\Dashboard\Widget\TrainingGoals\TrainingGoalType;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -21,7 +22,7 @@ class TrainingGoalsTest extends TestCase
     {
         $this->assertEquals(
             TrainingGoals::empty(),
-            TrainingGoals::fromConfig([])
+            TrainingGoals::fromConfig(Input::from([]))
         );
 
         $this->assertEquals(
@@ -51,7 +52,7 @@ class TrainingGoalsTest extends TestCase
                     sportTypesToInclude: SportTypes::fromArray([SportType::RIDE, SportType::MOUNTAIN_BIKE_RIDE, SportType::GRAVEL_RIDE, SportType::VIRTUAL_RIDE]),
                 ),
             ]),
-            TrainingGoals::fromConfig(self::getValidYml())
+            TrainingGoals::fromConfig(Input::from(['goals' => self::getValidYml()]))
         );
     }
 
@@ -76,7 +77,7 @@ class TrainingGoalsTest extends TestCase
                     sportTypesToInclude: SportTypes::fromArray([SportType::RIDE]),
                 ),
             ]),
-            TrainingGoals::fromConfig([
+            TrainingGoals::fromConfig(Input::from(['goals' => [
                 'weekly' => [
                     [
                         'label' => 'Activity count',
@@ -92,7 +93,7 @@ class TrainingGoalsTest extends TestCase
                         'sportTypesToInclude' => ['Ride'],
                     ],
                 ],
-            ])
+            ]]))
         );
     }
 
@@ -101,7 +102,7 @@ class TrainingGoalsTest extends TestCase
         $yml = self::getValidYml();
         $yml['weekly'][0]['restrictToDateRange'] = ['from' => '2026-01-01', 'to' => '2026-03-31'];
 
-        $goals = TrainingGoals::fromConfig($yml);
+        $goals = TrainingGoals::fromConfig(Input::from(['goals' => $yml]));
         $goal = $goals->getFirst();
         $this->assertNotNull($goal);
 
@@ -122,7 +123,7 @@ class TrainingGoalsTest extends TestCase
         $yml = self::getValidYml();
         $yml['weekly'][0]['restrictToDateRange'] = ['from' => '', 'to' => ''];
 
-        $goal = TrainingGoals::fromConfig($yml)->getFirst();
+        $goal = TrainingGoals::fromConfig(Input::from(['goals' => $yml]))->getFirst();
         $this->assertNotNull($goal);
 
         $this->assertTrue($goal->isActiveOn(SerializableDateTime::fromString('2020-01-01')));
@@ -136,7 +137,7 @@ class TrainingGoalsTest extends TestCase
     public function testFromConfigurationItShouldThrow(array $config, string $expectedException): void
     {
         $this->expectExceptionObject(new InvalidDashboardLayout($expectedException));
-        TrainingGoals::fromConfig($config);
+        TrainingGoals::fromConfig(Input::from(['goals' => $config]));
     }
 
     /**
@@ -151,6 +152,10 @@ class TrainingGoalsTest extends TestCase
         $yml = self::getValidYml();
         $yml['weekly'][0] = 'lol';
         yield 'invalid configuration provided' => [$yml, 'Invalid TrainingGoals configuration provided'];
+
+        $yml = self::getValidYml();
+        $yml['weekly'] = 'lol';
+        yield 'period value is not a list' => [$yml, 'Invalid TrainingGoals configuration provided'];
 
         $yml = self::getValidYml();
         unset($yml['weekly'][0]['label']);
@@ -169,6 +174,10 @@ class TrainingGoalsTest extends TestCase
         yield 'empty "unit"' => [$yml, '"unit" property is required for goal type "distance"'];
 
         $yml = self::getValidYml();
+        $yml['weekly'][0]['unit'] = ' ';
+        yield 'blank "unit"' => [$yml, '"unit" property is required for goal type "distance"'];
+
+        $yml = self::getValidYml();
         unset($yml['weekly'][0]['goal']);
         yield 'missing "goal" key' => [$yml, '"goal" property is required'];
 
@@ -178,7 +187,15 @@ class TrainingGoalsTest extends TestCase
 
         $yml = self::getValidYml();
         $yml['weekly'][0]['label'] = '';
-        yield 'empty "label"' => [$yml, '"label" property cannot be empty'];
+        yield 'empty "label"' => [$yml, '"label" property is required'];
+
+        $yml = self::getValidYml();
+        $yml['weekly'][0]['label'] = 5;
+        yield 'non-string "label"' => [$yml, '"label" property cannot be empty'];
+
+        $yml = self::getValidYml();
+        $yml['weekly'][0]['goal'] = '';
+        yield 'empty "goal"' => [$yml, '"goal" property is required'];
 
         $yml = self::getValidYml();
         $yml['weekly'][0]['goal'] = 'LOL';
@@ -193,8 +210,16 @@ class TrainingGoalsTest extends TestCase
         yield 'invalid "type"' => [$yml, '"LOL" is not a valid goalType'];
 
         $yml = self::getValidYml();
+        $yml['weekly'][0]['type'] = ' ';
+        yield 'blank "type"' => [$yml, '"type" property is required'];
+
+        $yml = self::getValidYml();
         $yml['weekly'][0]['sportTypesToInclude'] = 'LOL';
         yield 'invalid "sportTypesToInclude"' => [$yml, '"sportTypesToInclude" property must be an array'];
+
+        $yml = self::getValidYml();
+        $yml['weekly'][0]['sportTypesToInclude'] = ['Ride', 5];
+        yield 'non-string sport type in "sportTypesToInclude"' => [$yml, '"sportTypesToInclude" property must be an array'];
 
         $yml = self::getValidYml();
         $yml['weekly'][0]['sportTypesToInclude'] = [];

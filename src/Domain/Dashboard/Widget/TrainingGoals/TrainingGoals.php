@@ -22,51 +22,45 @@ final class TrainingGoals extends Collection
         return TrainingGoal::class;
     }
 
-    /**
-     * @param array<string, mixed> $items
-     */
-    public static function fromConfig(array $items): self
+    public static function fromConfig(Input $config): self
     {
-        if ([] === $items) {
+        $goals = $config->array('goals') ?? [];
+        if ([] === $goals) {
             return self::empty();
         }
 
         $trainingGoals = [];
 
-        foreach (array_keys($items) as $trainingGoalPeriod) {
-            if (TrainingGoalPeriod::tryFrom($trainingGoalPeriod)) {
+        foreach (array_keys($goals) as $trainingGoalPeriod) {
+            if (TrainingGoalPeriod::tryFrom((string) $trainingGoalPeriod)) {
                 continue;
             }
 
             throw new InvalidDashboardLayout(sprintf('"%s" is not a valid goal period', $trainingGoalPeriod));
         }
 
-        foreach ($items as $period => $periodGoalConfig) {
-            $trainingGoalPeriod = TrainingGoalPeriod::from($period);
-            foreach ($periodGoalConfig as $goalConfig) {
-                if (!is_array($goalConfig)) {
-                    throw new InvalidDashboardLayout('Invalid TrainingGoals configuration provided');
-                }
-
+        $goalsConfig = Input::from($goals);
+        foreach (array_keys($goals) as $period) {
+            $trainingGoalPeriod = TrainingGoalPeriod::from((string) $period);
+            foreach ($goalsConfig->inputs($trainingGoalPeriod->value) ?? throw new InvalidDashboardLayout('Invalid TrainingGoals configuration provided') as $goalConfig) {
                 foreach (['label', 'type', 'goal', 'sportTypesToInclude'] as $requiredKey) {
-                    if (array_key_exists($requiredKey, $goalConfig)) {
+                    if ($goalConfig->has($requiredKey)) {
                         continue;
                     }
                     throw new InvalidDashboardLayout(sprintf('"%s" property is required', $requiredKey));
                 }
 
-                $config = Input::from($goalConfig);
-                $label = $config->string('label') ?? throw new InvalidDashboardLayout('"label" property cannot be empty');
-                $goal = $config->float('goal') ?? throw new InvalidDashboardLayout('"goal" property must be a valid number');
+                $label = $goalConfig->string('label') ?? throw new InvalidDashboardLayout('"label" property cannot be empty');
+                $goal = $goalConfig->float('goal') ?? throw new InvalidDashboardLayout('"goal" property must be a valid number');
 
-                $typeValue = $config->string('type') ?? '';
+                $typeValue = $goalConfig->string('type') ?? '';
                 $type = TrainingGoalType::tryFrom($typeValue) ?? throw new InvalidDashboardLayout(sprintf('"%s" is not a valid goalType', $typeValue));
 
                 $unit = in_array($type, TrainingGoalType::simpleUnitRelated(), true)
                     ? TrainingGoal::SIMPLE
-                    : $config->string('unit') ?? throw new InvalidDashboardLayout(sprintf('"unit" property is required for goal type "%s"', $type->value));
+                    : $goalConfig->string('unit') ?? throw new InvalidDashboardLayout(sprintf('"unit" property is required for goal type "%s"', $type->value));
 
-                $sportTypesToIncludeConfig = $config->array('sportTypesToInclude') ?? throw new InvalidDashboardLayout('"sportTypesToInclude" property must be an array');
+                $sportTypesToIncludeConfig = $goalConfig->strings('sportTypesToInclude') ?? throw new InvalidDashboardLayout('"sportTypesToInclude" property must be an array');
                 if ([] === $sportTypesToIncludeConfig) {
                     throw new InvalidDashboardLayout('"sportTypesToInclude" property cannot be empty');
                 }
@@ -96,7 +90,7 @@ final class TrainingGoals extends Collection
                 }
 
                 $restrictToDateRange = null;
-                $dateRangeConfig = $config->input('restrictToDateRange');
+                $dateRangeConfig = $goalConfig->input('restrictToDateRange');
                 $from = $dateRangeConfig?->string('from');
                 $to = $dateRangeConfig?->string('to');
                 if (null !== $from || null !== $to) {

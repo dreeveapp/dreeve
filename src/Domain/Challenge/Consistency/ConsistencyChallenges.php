@@ -99,42 +99,34 @@ final class ConsistencyChallenges extends Collection
         ];
     }
 
-    /**
-     * @param array<int, mixed> $items
-     */
-    public static function fromConfig(array $items): self
+    public static function fromConfig(Input $config): self
     {
-        if ([] === $items) {
+        if (!$config->has('challenges') || [] === $config->array('challenges')) {
             // Make sure this new feature is backwards compatible.
             // Use the old default configuration.
-            $items = self::getDefaultConfig();
+            $config = Input::from(['challenges' => self::getDefaultConfig()]);
         }
 
         $consistencyChallenges = [];
-        foreach ($items as $challengeConfig) {
-            if (!is_array($challengeConfig)) {
-                throw new InvalidDashboardLayout('Invalid Challenge configuration provided');
-            }
-
+        foreach ($config->inputs('challenges') ?? throw new InvalidDashboardLayout('Invalid Challenge configuration provided') as $challengeConfig) {
             foreach (['label', 'type', 'goal', 'sportTypesToInclude'] as $requiredKey) {
-                if (array_key_exists($requiredKey, $challengeConfig)) {
+                if ($challengeConfig->has($requiredKey)) {
                     continue;
                 }
                 throw new InvalidDashboardLayout(sprintf('"%s" property is required', $requiredKey));
             }
 
-            $config = Input::from($challengeConfig);
-            $label = $config->string('label') ?? throw new InvalidDashboardLayout('"label" property cannot be empty');
-            $goal = $config->float('goal') ?? throw new InvalidDashboardLayout('"goal" property must be a valid number');
+            $label = $challengeConfig->string('label') ?? throw new InvalidDashboardLayout('"label" property cannot be empty');
+            $goal = $challengeConfig->float('goal') ?? throw new InvalidDashboardLayout('"goal" property must be a valid number');
 
-            $typeValue = $config->string('type') ?? '';
+            $typeValue = $challengeConfig->string('type') ?? '';
             $type = ChallengeConsistencyType::tryFrom($typeValue) ?? throw new InvalidDashboardLayout(sprintf('"%s" is not a valid type', $typeValue));
 
             $unit = in_array($type, ChallengeConsistencyType::simpleUnitRelated(), true)
                 ? ConsistencyChallenge::SIMPLE
-                : $config->string('unit') ?? throw new InvalidDashboardLayout(sprintf('"unit" property is required for challenge type "%s"', $type->value));
+                : $challengeConfig->string('unit') ?? throw new InvalidDashboardLayout(sprintf('"unit" property is required for challenge type "%s"', $type->value));
 
-            $sportTypesToIncludeConfig = $config->array('sportTypesToInclude') ?? throw new InvalidDashboardLayout('"sportTypesToInclude" property must be an array');
+            $sportTypesToIncludeConfig = $challengeConfig->strings('sportTypesToInclude') ?? throw new InvalidDashboardLayout('"sportTypesToInclude" property must be an array');
 
             $sportTypesToInclude = SportTypes::empty();
             foreach ($sportTypesToIncludeConfig as $sportTypeToInclude) {

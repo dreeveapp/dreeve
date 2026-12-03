@@ -113,6 +113,27 @@ final readonly class Input
         return $strings;
     }
 
+    /**
+     * @return list<self>|null
+     */
+    public function inputs(string $key): ?array
+    {
+        $items = $this->array($key);
+        if (null === $items || !array_is_list($items)) {
+            return null;
+        }
+
+        $inputs = [];
+        foreach ($items as $item) {
+            if (!is_array($item)) {
+                return null;
+            }
+            $inputs[] = self::from($item);
+        }
+
+        return $inputs;
+    }
+
     public function input(string $key): ?self
     {
         $array = $this->array($key);

@@ -17,6 +17,7 @@ use App\Domain\Dashboard\Widget\WidgetRenderer;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\Year;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -58,9 +59,7 @@ final readonly class TrainingGoalsWidget implements Widget, DependsOnCurrentDay,
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
-        /** @var array<string, mixed> $config */
-        $config = $configuration->get('goals');
-        TrainingGoals::fromConfig($config);
+        TrainingGoals::fromConfig(Input::from($configuration->toArray()));
     }
 
     public function configurationIsEmpty(WidgetConfiguration $configuration): bool
@@ -74,9 +73,7 @@ final readonly class TrainingGoalsWidget implements Widget, DependsOnCurrentDay,
             return null;
         }
 
-        /** @var non-empty-array<string, mixed> $config */
-        $config = $configuration->get('goals');
-        $trainingGoals = TrainingGoals::fromConfig($config);
+        $trainingGoals = TrainingGoals::fromConfig(Input::from($configuration->toArray()));
 
         if ($trainingGoals->isEmpty()) {
             return null;

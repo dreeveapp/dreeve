@@ -12,6 +12,7 @@ use App\Domain\Dashboard\DashboardWidgetId;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -53,9 +54,7 @@ final readonly class ChallengeConsistencyWidget implements Widget, HasWideConfig
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
-        /** @var array<int, mixed> $config */
-        $config = $configuration->get('challenges');
-        ConsistencyChallenges::fromConfig($config);
+        ConsistencyChallenges::fromConfig(Input::from($configuration->toArray()));
     }
 
     public function render(DashboardWidgetId $dashboardWidgetId, SerializableDateTime $now, WidgetConfiguration $configuration): string
@@ -64,9 +63,7 @@ final readonly class ChallengeConsistencyWidget implements Widget, HasWideConfig
             startDate: $this->queryBus->ask(new FindFirstActivityStartDate())->getStartDate(),
             endDate: $now
         );
-        /** @var array<int, mixed> $config */
-        $config = $configuration->get('challenges');
-        $consistencyChallenges = ConsistencyChallenges::fromConfig($config);
+        $consistencyChallenges = ConsistencyChallenges::fromConfig(Input::from($configuration->toArray()));
 
         return $this->widgetRenderer->render($this, $configuration, [
             'allMonths' => $allMonths,

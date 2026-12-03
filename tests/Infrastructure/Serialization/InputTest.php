@@ -169,6 +169,28 @@ class InputTest extends TestCase
         yield 'blank item' => [['a', ' '], null];
     }
 
+    /**
+     * @param ?list<Input> $expected
+     */
+    #[DataProvider('provideInputs')]
+    public function testInputs(mixed $value, ?array $expected): void
+    {
+        $this->assertEquals($expected, Input::from(['key' => $value])->inputs('key'));
+    }
+
+    /**
+     * @return iterable<string, array{mixed, ?list<Input>}>
+     */
+    public static function provideInputs(): iterable
+    {
+        yield 'list' => [[['a' => 1], []], [Input::from(['a' => 1]), Input::from([])]];
+        yield 'empty list' => [[], []];
+        yield 'null' => [null, null];
+        yield 'string' => ['a', null];
+        yield 'keyed' => [['k' => ['a' => 1]], null];
+        yield 'non-array item' => [[['a' => 1], 'b'], null];
+    }
+
     #[DataProvider('provideInput')]
     public function testInput(mixed $value, ?Input $expected): void
     {
