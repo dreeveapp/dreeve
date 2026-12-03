@@ -7,13 +7,13 @@ namespace App\Tests\Domain\Gear\Maintenance;
 use App\Domain\Gear\Maintenance\Installation\GearComponentInstallations;
 use App\Domain\Gear\Maintenance\ProvideGearMaintenanceComponentPayload;
 use App\Domain\Gear\Maintenance\Task\MaintenanceTasks;
-use App\Domain\Gear\ProvideNotesFromPayload;
+use App\Domain\Gear\ProvideGearPayload;
 use App\Infrastructure\Serialization\Input;
 
 final class ProvideGearMaintenanceComponentPayloadStub
 {
     use ProvideGearMaintenanceComponentPayload;
-    use ProvideNotesFromPayload;
+    use ProvideGearPayload;
 
     /**
      * @param array<string, mixed> $payload

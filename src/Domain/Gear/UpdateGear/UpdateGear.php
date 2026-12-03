@@ -6,8 +6,7 @@ namespace App\Domain\Gear\UpdateGear;
 
 use App\Domain\Gear\GearId;
 use App\Domain\Gear\GearStatus;
-use App\Domain\Gear\ProvideNotesFromPayload;
-use App\Domain\Gear\ProvidePurchasePriceFromPayload;
+use App\Domain\Gear\ProvideGearPayload;
 use App\Domain\Media\DropZone\ProvideMediaItemsFromDropZonePayload;
 use App\Domain\Media\DropZone\RemovedMediaItem;
 use App\Domain\Media\NewMediaItem;
@@ -20,8 +19,7 @@ use Money\Money;
 
 final readonly class UpdateGear extends DomainCommand implements DeserializableCommand
 {
-    use ProvideNotesFromPayload;
-    use ProvidePurchasePriceFromPayload;
+    use ProvideGearPayload;
     use ProvideMediaItemsFromDropZonePayload;
     use ProvidesCommandName;
 

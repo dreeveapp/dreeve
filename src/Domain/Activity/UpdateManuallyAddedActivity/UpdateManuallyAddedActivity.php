@@ -6,8 +6,7 @@ namespace App\Domain\Activity\UpdateManuallyAddedActivity;
 
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityName;
-use App\Domain\Activity\ProvideCaloriesFromPayload;
-use App\Domain\Activity\ProvideManuallyAddedActivityPayload;
+use App\Domain\Activity\ProvideActivityPayload;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\WorkoutType;
 use App\Domain\Gear\GearId;
@@ -23,9 +22,8 @@ use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class UpdateManuallyAddedActivity extends DomainCommand implements DeserializableCommand
 {
-    use ProvideCaloriesFromPayload;
     use ProvideMediaItemsFromDropZonePayload;
-    use ProvideManuallyAddedActivityPayload;
+    use ProvideActivityPayload;
     use ProvidesCommandName;
 
     /**
@@ -57,6 +55,7 @@ final readonly class UpdateManuallyAddedActivity extends DomainCommand implement
     {
         $activityId = $input->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.');
         $gearId = $input->string('gearId');
+        $workoutType = $input->string('workoutType');
         [$newMediaItems, $removedMediaItems] = self::parseMediaItems(
             input: $input,
             payloadKey: 'mediaItems',
@@ -68,7 +67,7 @@ final readonly class UpdateManuallyAddedActivity extends DomainCommand implement
             name: ActivityName::fromString($input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.')),
             description: $input->string('description'),
             sportType: SportType::tryFrom($input->string('sportType') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('A valid "sportType" is required.'),
-            workoutType: self::parseWorkoutType($input),
+            workoutType: null === $workoutType ? null : (WorkoutType::tryFrom($workoutType) ?? throw CouldNotDeserializeCommand::invalidPayload('The "workoutType" is invalid.')),
             startDateTime: self::parseStartDateTime($input),
             durationInSeconds: self::parseDurationInSeconds($input),
             distance: self::parsePositiveNumber(

@@ -8,8 +8,7 @@ use App\Domain\Gear\Maintenance\GearComponentId;
 use App\Domain\Gear\Maintenance\Installation\GearComponentInstallations;
 use App\Domain\Gear\Maintenance\ProvideGearMaintenanceComponentPayload;
 use App\Domain\Gear\Maintenance\Task\MaintenanceTasks;
-use App\Domain\Gear\ProvideNotesFromPayload;
-use App\Domain\Gear\ProvidePurchasePriceFromPayload;
+use App\Domain\Gear\ProvideGearPayload;
 use App\Domain\Media\DropZone\ProvideMediaItemsFromDropZonePayload;
 use App\Domain\Media\DropZone\RemovedMediaItem;
 use App\Domain\Media\NewMediaItem;
@@ -25,8 +24,7 @@ final readonly class UpdateGearMaintenanceComponent extends DomainCommand implem
 {
     use ProvidesCommandName;
     use ProvideGearMaintenanceComponentPayload;
-    use ProvideNotesFromPayload;
-    use ProvidePurchasePriceFromPayload;
+    use ProvideGearPayload;
     use ProvideMediaItemsFromDropZonePayload;
 
     private function __construct(

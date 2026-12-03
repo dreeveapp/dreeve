@@ -11,8 +11,18 @@ use Money\Currency;
 use Money\Money;
 use Money\Parser\DecimalMoneyParser;
 
-trait ProvidePurchasePriceFromPayload
+trait ProvideGearPayload
 {
+    private static function parseNotes(Input $input): ?string
+    {
+        $notes = $input->string('notes');
+        if (null === $notes && $input->has('notes')) {
+            throw CouldNotDeserializeCommand::invalidPayload('"notes" must be a string.');
+        }
+
+        return $notes;
+    }
+
     private static function parsePurchasePrice(Input $input): ?Money
     {
         $amount = $input->string('purchasePriceAmount') ?? $input->float('purchasePriceAmount');
