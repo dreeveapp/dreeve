@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Http\Request;
 
 use App\Infrastructure\Repository\Pagination;
+use App\Infrastructure\Serialization\Input;
 use Symfony\Component\HttpFoundation\Request;
 
 trait PaginationFromRequest
@@ -14,21 +15,26 @@ trait PaginationFromRequest
 
     private function paginationFromRequest(Request $request): Pagination
     {
-        $paginationParams = $request->query->all('pagination');
-        $pageNumber = filter_var($paginationParams['page'] ?? 1, FILTER_VALIDATE_INT);
-        if (false === $pageNumber) {
+        $input = Input::from($request->query->all('pagination'));
+        $pageNumber = $input->int('page');
+        if (null === $pageNumber && $input->has('page')) {
             throw new \InvalidArgumentException('page number should be a valid integer');
         }
+        $pageNumber ??= 1;
 
-        $pageSize = filter_var($paginationParams['size'] ?? self::DEFAULT_PAGE_SIZE, FILTER_VALIDATE_INT);
-        if (false === $pageSize) {
+        $pageSize = $input->int('size');
+        if (null === $pageSize && $input->has('size')) {
             throw new \InvalidArgumentException('page size should be a valid integer');
         }
+        $pageSize ??= self::DEFAULT_PAGE_SIZE;
 
         if ($pageSize > self::MAX_PAGE_SIZE) {
             throw new \InvalidArgumentException("page size ($pageSize) should not exceed ".self::MAX_PAGE_SIZE);
         }
 
-        return Pagination::fromPageNumberAndSize($pageNumber, $pageSize);
+        return Pagination::fromPageNumberAndSize(
+            pageNumber: $pageNumber,
+            pageSize: $pageSize,
+        );
     }
 }
