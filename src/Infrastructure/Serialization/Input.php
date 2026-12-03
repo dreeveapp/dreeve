@@ -91,6 +91,28 @@ final readonly class Input
         return is_array($value) ? $value : null;
     }
 
+    /**
+     * @return list<non-empty-string>|null
+     */
+    public function strings(string $key): ?array
+    {
+        $items = $this->array($key);
+        if (null === $items || !array_is_list($items)) {
+            return null;
+        }
+
+        $strings = [];
+        foreach ($items as $item) {
+            $string = is_string($item) ? trim($item) : '';
+            if ('' === $string) {
+                return null;
+            }
+            $strings[] = $string;
+        }
+
+        return $strings;
+    }
+
     public function input(string $key): ?self
     {
         $array = $this->array($key);

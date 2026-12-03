@@ -46,7 +46,7 @@ class DeleteActivitiesTest extends TestCase
         yield 'not a list' => [['activityIds' => 'activity-1'], 'A non-empty "activityIds" list is required.'];
         yield 'empty' => [['activityIds' => []], 'A non-empty "activityIds" list is required.'];
         yield 'keyed' => [['activityIds' => ['a' => 'activity-1']], 'A non-empty "activityIds" list is required.'];
-        yield 'non-string entry' => [['activityIds' => [1]], 'Each "activityIds" entry must be a non-empty string.'];
-        yield 'blank entry' => [['activityIds' => [' ']], 'Each "activityIds" entry must be a non-empty string.'];
+        yield 'non-string entry' => [['activityIds' => [1]], 'A non-empty "activityIds" list is required.'];
+        yield 'blank entry' => [['activityIds' => [' ']], 'A non-empty "activityIds" list is required.'];
     }
 }

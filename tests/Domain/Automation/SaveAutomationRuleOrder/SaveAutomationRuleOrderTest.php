@@ -67,7 +67,7 @@ class SaveAutomationRuleOrderTest extends TestCase
 
         yield 'entry that is not a non-empty string' => [
             ['order' => ['automationRule-1', '  ']],
-            'Each "order" entry must be a non-empty string.',
+            'A non-empty "order" list is required.',
         ];
     }
 }

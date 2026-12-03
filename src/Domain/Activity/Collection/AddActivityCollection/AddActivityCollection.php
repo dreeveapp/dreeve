@@ -34,7 +34,7 @@ final readonly class AddActivityCollection extends DomainCommand implements Dese
 
     public static function fromPayload(Input $input): self
     {
-        $activityIds = $input->array('activityIds');
+        $activityIds = $input->strings('activityIds');
         if (null === $activityIds && $input->has('activityIds')) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" must be a list.');
         }
@@ -42,7 +42,7 @@ final readonly class AddActivityCollection extends DomainCommand implements Dese
         try {
             $activityIds = ActivityIds::fromArray(array_map(
                 ActivityReference::parse(...),
-                array_values($activityIds ?? []),
+                $activityIds ?? [],
             ));
         } catch (\InvalidArgumentException) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" contain an invalid activity id.');

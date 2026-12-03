@@ -31,17 +31,11 @@ final readonly class QueueAutomationRulesBackfill extends DomainCommand implemen
         return new self(
             automationRuleIds: AutomationRuleIds::fromArray(array_map(
                 AutomationRuleId::fromPrefixedOrUnprefixed(...),
-                self::parseIdList(
-                    input: $input,
-                    key: 'automationRuleIds',
-                ),
+                $input->strings('automationRuleIds') ?: throw CouldNotDeserializeCommand::invalidPayload('A non-empty "automationRuleIds" list is required.'),
             )),
             activityIds: ActivityIds::fromArray(array_map(
                 ActivityId::fromPrefixedOrUnprefixed(...),
-                self::parseIdList(
-                    input: $input,
-                    key: 'activityIds',
-                ),
+                $input->strings('activityIds') ?: throw CouldNotDeserializeCommand::invalidPayload('A non-empty "activityIds" list is required.'),
             )),
         );
     }
@@ -54,26 +48,5 @@ final readonly class QueueAutomationRulesBackfill extends DomainCommand implemen
     public function getActivityIds(): ActivityIds
     {
         return $this->activityIds;
-    }
-
-    /**
-     * @return list<string>
-     */
-    private static function parseIdList(Input $input, string $key): array
-    {
-        $ids = $input->array($key);
-        if (null === $ids || [] === $ids || !array_is_list($ids)) {
-            throw CouldNotDeserializeCommand::invalidPayload(sprintf('A non-empty "%s" list is required.', $key));
-        }
-
-        $parsed = [];
-        foreach ($ids as $id) {
-            if (!is_string($id) || '' === trim($id)) {
-                throw CouldNotDeserializeCommand::invalidPayload(sprintf('Each "%s" entry must be a non-empty string.', $key));
-            }
-            $parsed[] = trim($id);
-        }
-
-        return $parsed;
     }
 }
