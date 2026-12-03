@@ -30,6 +30,7 @@ use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
 use App\Infrastructure\Process\ProcessFactory;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\GeoMath;
@@ -94,6 +95,7 @@ final readonly class FitFileParser implements ActivityFileParser
             $hasMessages = true;
             $message = Json::decode($line);
             $fields = $message['fields'] ?? [];
+            $input = Input::from($fields);
             switch ($message['name'] ?? null) {
                 case 'record':
                     $records[] = $fields;
@@ -117,13 +119,12 @@ final readonly class FitFileParser implements ActivityFileParser
                     $workout ??= $fields;
                     break;
                 case 'file_id':
-                    $manufacturer ??= is_numeric($fields['manufacturer'] ?? null) ? FitManufacturer::fromId((int) round((float) $fields['manufacturer'])) : null;
-                    $productId ??= is_numeric($fields['product'] ?? null) ? (int) round((float) $fields['product']) : null;
+                    $manufacturerId = $input->roundedInt('manufacturer');
+                    $manufacturer ??= null !== $manufacturerId ? FitManufacturer::fromId($manufacturerId) : null;
+                    $productId ??= $input->roundedInt('product');
                     break;
             }
-            if (null === $productName && is_string($fields['product_name'] ?? null) && '' !== $fields['product_name']) {
-                $productName = $fields['product_name'];
-            }
+            $productName ??= $input->string('product_name');
         }
 
         if (!$hasMessages) {
@@ -163,7 +164,7 @@ final readonly class FitFileParser implements ActivityFileParser
         }
 
         $startTimestamp = (is_numeric($session['start_time'] ?? null) ? (int) round((float) $session['start_time']) : null)
-            ?? (is_numeric($records[0]['timestamp'] ?? null) ? (int) round((float) $records[0]['timestamp']) : null);
+            ?? Input::from($records[0] ?? [])->roundedInt('timestamp');
         if (null === $startTimestamp) {
             throw new CouldNotParseActivityFile(message: sprintf('Could not determine start time in "%s"', $file->getPath()->getFilename()), activityFile: $file);
         }
@@ -328,7 +329,7 @@ final readonly class FitFileParser implements ActivityFileParser
         $merged = [];
 
         foreach ($deviceInfoMessages as $position => $fields) {
-            $deviceIndex = is_numeric($fields['device_index'] ?? null) ? (int) round((float) $fields['device_index']) : null;
+            $deviceIndex = Input::from($fields)->roundedInt('device_index');
             $key = null !== $deviceIndex ? 'index-'.$deviceIndex : 'unindexed-'.$position;
 
             foreach ($fields as $field => $value) {
@@ -358,7 +359,7 @@ final readonly class FitFileParser implements ActivityFileParser
         $previousTimestamp = null;
 
         foreach ($records as $record) {
-            $timestamp = is_numeric($record['timestamp'] ?? null) ? (int) round((float) $record['timestamp']) : null;
+            $timestamp = Input::from($record)->roundedInt('timestamp');
             if ([] === $merged || null === $timestamp || $timestamp !== $previousTimestamp) {
                 $merged[] = $record;
                 $previousTimestamp = $timestamp;
@@ -395,23 +396,24 @@ final readonly class FitFileParser implements ActivityFileParser
             StreamType::TEMP->value => [],
         ];
 
-        foreach ($records as $record) {
-            $timestamp = is_numeric($record['timestamp'] ?? null) ? (int) round((float) $record['timestamp']) : null;
+        foreach ($records as $fields) {
+            $record = Input::from($fields);
+            $timestamp = $record->roundedInt('timestamp');
             $streams[StreamType::TIME->value][] = null !== $timestamp ? $timestamp - $startTimestamp : null;
-            $streams[StreamType::DISTANCE->value][] = is_numeric($record['distance'] ?? null) ? (float) $record['distance'] : null;
+            $streams[StreamType::DISTANCE->value][] = $record->float('distance');
 
-            $latitude = is_numeric($record['position_lat'] ?? null) ? (float) $record['position_lat'] : null;
-            $longitude = is_numeric($record['position_long'] ?? null) ? (float) $record['position_long'] : null;
+            $latitude = $record->float('position_lat');
+            $longitude = $record->float('position_long');
             $streams[StreamType::LAT_LNG->value][] = (null !== $latitude && null !== $longitude && (0.0 !== $latitude || 0.0 !== $longitude))
                 ? [GeoMath::semicirclesToDegrees($latitude), GeoMath::semicirclesToDegrees($longitude)]
                 : null;
 
-            $streams[StreamType::ALTITUDE->value][] = is_numeric($record['enhanced_altitude'] ?? $record['altitude'] ?? null) ? (float) ($record['enhanced_altitude'] ?? $record['altitude'] ?? null) : null;
-            $streams[StreamType::VELOCITY->value][] = is_numeric($record['enhanced_speed'] ?? $record['speed'] ?? null) ? (float) ($record['enhanced_speed'] ?? $record['speed'] ?? null) : null;
-            $streams[StreamType::HEART_RATE->value][] = is_numeric($record['heart_rate'] ?? null) ? (int) round((float) $record['heart_rate']) : null;
-            $streams[StreamType::CADENCE->value][] = is_numeric($record['cadence'] ?? null) ? (int) round((float) $record['cadence']) : null;
-            $streams[StreamType::WATTS->value][] = is_numeric($record['power'] ?? null) ? (int) round((float) $record['power']) : null;
-            $streams[StreamType::TEMP->value][] = is_numeric($record['temperature'] ?? null) ? (int) round((float) $record['temperature']) : null;
+            $streams[StreamType::ALTITUDE->value][] = $record->float('enhanced_altitude') ?? $record->float('altitude');
+            $streams[StreamType::VELOCITY->value][] = $record->float('enhanced_speed') ?? $record->float('speed');
+            $streams[StreamType::HEART_RATE->value][] = $record->roundedInt('heart_rate');
+            $streams[StreamType::CADENCE->value][] = $record->roundedInt('cadence');
+            $streams[StreamType::WATTS->value][] = $record->roundedInt('power');
+            $streams[StreamType::TEMP->value][] = $record->roundedInt('temperature');
         }
 
         return $streams;
