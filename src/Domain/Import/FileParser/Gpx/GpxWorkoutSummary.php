@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Gpx;
 
+use App\Infrastructure\Serialization\Input;
+
 /**
  * Some Android exporters (FitoTrack and friends) dump the Java toString() of their
  * workout entity into <metadata><name>.
@@ -21,11 +23,8 @@ final readonly class GpxWorkoutSummary
     /** @var list<string> */
     private const array REQUIRED_FIELDS = ['start', 'end', 'distance', 'activeDuration'];
 
-    /**
-     * @param array<string, string> $fields
-     */
     private function __construct(
-        private array $fields,
+        private Input $fields,
     ) {
     }
 
@@ -59,7 +58,7 @@ final readonly class GpxWorkoutSummary
             return null;
         }
 
-        return new self($fields);
+        return new self(Input::from($fields));
     }
 
     public function getElapsedTimeInSeconds(): ?int
@@ -80,7 +79,7 @@ final readonly class GpxWorkoutSummary
 
     public function getMovingTimeInSeconds(): ?int
     {
-        if (null === ($activeDuration = $this->float('activeDuration'))) {
+        if (null === ($activeDuration = $this->fields->float('activeDuration'))) {
             return null;
         }
 
@@ -94,7 +93,7 @@ final readonly class GpxWorkoutSummary
 
     public function getDistanceInMeter(): ?float
     {
-        $distance = $this->float('distance');
+        $distance = $this->fields->float('distance');
         if (null === $distance || $distance <= 0 || $distance >= self::MAX_DISTANCE_IN_METER) {
             return null;
         }
@@ -104,7 +103,7 @@ final readonly class GpxWorkoutSummary
 
     public function getCalories(): ?int
     {
-        if (null === ($energyInJoule = $this->float('energy'))) {
+        if (null === ($energyInJoule = $this->fields->float('energy'))) {
             return null;
         }
 
@@ -118,25 +117,16 @@ final readonly class GpxWorkoutSummary
 
     public function getDescription(): ?string
     {
-        return $this->fields['comment'] ?? null;
+        return $this->fields->string('comment');
     }
 
     private function milliseconds(string $key): ?float
     {
-        $value = $this->float($key);
+        $value = $this->fields->float($key);
         if (null === $value || $value < self::MIN_MILLISECOND_TIMESTAMP) {
             return null;
         }
 
         return $value;
-    }
-
-    private function float(string $key): ?float
-    {
-        if (!isset($this->fields[$key]) || !is_numeric($this->fields[$key])) {
-            return null;
-        }
-
-        return is_finite($value = (float) $this->fields[$key]) ? $value : null;
     }
 }

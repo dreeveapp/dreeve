@@ -8,6 +8,7 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\Shifting\ActivityDrivetrainUsage;
 use App\Domain\Activity\Shifting\ActivityDrivetrainUsages;
 use App\Domain\Activity\Shifting\DrivetrainPosition;
+use App\Infrastructure\Serialization\Input;
 
 /**
  * @phpstan-type GearChange array{timeOffset: int, front: array{0: ?int, 1: ?int}, rear: array{0: ?int, 1: ?int}}
@@ -81,19 +82,20 @@ final readonly class FitGearChanges
     private static function gearChanges(array $eventMessages, int $startTimestamp): array
     {
         $gearChanges = [];
-        foreach ($eventMessages as $fields) {
-            $event = self::toInteger($fields['event'] ?? null);
+        foreach ($eventMessages as $eventMessage) {
+            $fields = Input::from($eventMessage);
+            $event = $fields->roundedInt('event');
             if (self::FIT_EVENT_FRONT_GEAR_CHANGE !== $event && self::FIT_EVENT_REAR_GEAR_CHANGE !== $event) {
                 continue; // @codeCoverageIgnore
             }
-            if (null === $timestamp = self::toInteger($fields['timestamp'] ?? null)) {
+            if (null === $timestamp = $fields->roundedInt('timestamp')) {
                 continue; // @codeCoverageIgnore
             }
 
             $gearChanges[] = [
                 'timeOffset' => $timestamp - $startTimestamp,
-                'front' => [self::toInteger($fields['front_gear_num'] ?? null), self::toInteger($fields['front_gear'] ?? null)],
-                'rear' => [self::toInteger($fields['rear_gear_num'] ?? null), self::toInteger($fields['rear_gear'] ?? null)],
+                'front' => [$fields->roundedInt('front_gear_num'), $fields->roundedInt('front_gear')],
+                'rear' => [$fields->roundedInt('rear_gear_num'), $fields->roundedInt('rear_gear')],
             ];
         }
 
@@ -184,10 +186,5 @@ final readonly class FitGearChanges
                 ++$gears[$position->value][$gearNumber]['timeInSeconds'];
             }
         }
-    }
-
-    private static function toInteger(mixed $value): ?int
-    {
-        return is_numeric($value) ? (int) round((float) $value) : null;
     }
 }

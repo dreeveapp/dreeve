@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser\Fit;
 
+use App\Infrastructure\Serialization\Input;
+
 final readonly class FitNikeSession
 {
     private const float KM_PER_HOUR_FACTOR = 3.6;
@@ -25,34 +27,38 @@ final readonly class FitNikeSession
      */
     public static function fromMessage(array $fields): self
     {
-        $totalTimerTime = is_numeric($fields['total_timer_time'] ?? null) ? (float) $fields['total_timer_time'] : 0.0;
+        $input = Input::from($fields);
+        $totalTimerTime = $input->float('total_timer_time') ?? 0.0;
         if ($totalTimerTime <= 0.0) {
             return new self($fields);
         }
 
-        $averageSpeed = $fields['enhanced_avg_speed'] ?? $fields['avg_speed'] ?? null;
-        if (is_numeric($averageSpeed) && is_numeric($fields['total_distance'] ?? null)
+        $averageSpeed = $input->float('enhanced_avg_speed') ?? $input->float('avg_speed');
+        $totalDistance = $input->float('total_distance');
+        if (null !== $averageSpeed && null !== $totalDistance
             && self::isMultipleOf(
-                value: (float) $averageSpeed,
-                reference: (float) $fields['total_distance'] / $totalTimerTime,
+                value: $averageSpeed,
+                reference: $totalDistance / $totalTimerTime,
                 factor: self::KM_PER_HOUR_FACTOR,
             )) {
             foreach (self::SPEED_FIELDS as $field) {
-                if (is_numeric($fields[$field] ?? null)) {
-                    $fields[$field] = (float) $fields[$field] / self::KM_PER_HOUR_FACTOR;
+                if (null !== $speed = $input->float($field)) {
+                    $fields[$field] = $speed / self::KM_PER_HOUR_FACTOR;
                 }
             }
         }
 
-        if (is_numeric($fields['avg_cadence'] ?? null) && is_numeric($fields['total_cycles'] ?? null)
+        $averageCadence = $input->float('avg_cadence');
+        $totalCycles = $input->float('total_cycles');
+        if (null !== $averageCadence && null !== $totalCycles
             && self::isMultipleOf(
-                value: (float) $fields['avg_cadence'],
-                reference: (float) $fields['total_cycles'] / ($totalTimerTime / 60),
+                value: $averageCadence,
+                reference: $totalCycles / ($totalTimerTime / 60),
                 factor: self::STEPS_PER_STRIDE,
             )) {
             foreach (self::CADENCE_FIELDS as $field) {
-                if (is_numeric($fields[$field] ?? null)) {
-                    $fields[$field] = (float) $fields[$field] / self::STEPS_PER_STRIDE;
+                if (null !== $cadence = $input->float($field)) {
+                    $fields[$field] = $cadence / self::STEPS_PER_STRIDE;
                 }
             }
         }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Gear\Sensor;
 
+use App\Infrastructure\Serialization\Input;
+
 final readonly class ConnectedSensor implements \JsonSerializable
 {
     /**
@@ -39,13 +41,14 @@ final readonly class ConnectedSensor implements \JsonSerializable
      */
     public static function fromArray(array $value): ?self
     {
-        if (!is_numeric($value['manufacturer'] ?? null)) {
+        $input = Input::from($value);
+        if (null === $manufacturer = $input->roundedInt('manufacturer')) {
             return null;
         }
 
         $sensorTypes = array_filter(array_map(
             static fn (mixed $sensorType): ?SensorType => is_string($sensorType) ? SensorType::tryFrom($sensorType) : null,
-            is_array($value['sensorTypes'] ?? null) ? $value['sensorTypes'] : [],
+            $input->array('sensorTypes') ?? [],
         ));
 
         if ([] === $sensorTypes) {
@@ -53,10 +56,10 @@ final readonly class ConnectedSensor implements \JsonSerializable
         }
 
         return self::create(
-            (int) $value['manufacturer'],
-            is_numeric($value['product'] ?? null) ? (int) $value['product'] : null,
-            is_numeric($value['serialNumber'] ?? null) ? (int) $value['serialNumber'] : null,
-            is_string($value['name'] ?? null) ? $value['name'] : null,
+            $manufacturer,
+            $input->roundedInt('product'),
+            $input->roundedInt('serialNumber'),
+            $input->string('name'),
             ...$sensorTypes,
         );
     }
