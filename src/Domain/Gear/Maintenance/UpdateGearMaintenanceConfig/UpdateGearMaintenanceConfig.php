@@ -19,10 +19,8 @@ final readonly class UpdateGearMaintenanceConfig extends DomainCommand implement
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             isFeatureEnabled: $input->bool('enabled') ?? false,
             ignoreRetiredGear: $input->bool('ignoreRetiredGear') ?? false,

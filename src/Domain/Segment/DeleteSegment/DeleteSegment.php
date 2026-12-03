@@ -20,10 +20,8 @@ final readonly class DeleteSegment extends DomainCommand implements Deserializab
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             segmentId: SegmentId::fromString($input->string('segmentId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "segmentId" is required.')),
         );

@@ -15,6 +15,7 @@ use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\Collection\ActivityCollectionBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
@@ -39,9 +40,9 @@ class DeleteActivityCollectionCommandHandlerTest extends ContainerTestCase
             ->withActivityCollectionId(ActivityCollectionId::fromUnprefixed('2'))
             ->build());
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(DeleteActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(DeleteActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
-        ]));
+        ])));
 
         $this->assertEquals(
             [ActivityCollectionId::fromUnprefixed('2')],
@@ -55,15 +56,15 @@ class DeleteActivityCollectionCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new EntityNotFound('ActivityCollection "activityCollection-999" not found'));
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(DeleteActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(DeleteActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-999',
-        ]));
+        ])));
     }
 
     public function testFromPayloadThrowsWhenActivityCollectionIdIsMissing(): void
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.'));
 
-        DeleteActivityCollection::fromPayload(['activityCollectionId' => '   ']);
+        DeleteActivityCollection::fromPayload(Input::from(['activityCollectionId' => '   ']));
     }
 }

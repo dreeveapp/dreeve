@@ -20,10 +20,10 @@ final readonly class DeleteWidget extends DomainCommand implements Deserializabl
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            dashboardWidgetId: DashboardWidgetId::fromString(Input::from($payload)->string('dashboardWidgetId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "dashboardWidgetId" is required.')),
+            dashboardWidgetId: DashboardWidgetId::fromString($input->string('dashboardWidgetId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "dashboardWidgetId" is required.')),
         );
     }
 

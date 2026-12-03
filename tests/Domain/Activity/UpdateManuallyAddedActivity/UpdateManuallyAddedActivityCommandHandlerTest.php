@@ -28,6 +28,7 @@ use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
@@ -45,7 +46,7 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
     {
         $this->addManuallyAddedActivity();
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'description' => 'A nice run',
@@ -61,7 +62,7 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
             'gearId' => 'gear-1',
             'isCommute' => 'true',
             'isGroupActivity' => 'true',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
 
@@ -91,13 +92,13 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
     {
         $this->addManuallyAddedActivity();
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'sportType' => 'Workout',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
 
@@ -119,7 +120,7 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
         $this->provideAppearanceSettingsWithUnitSystem('imperial');
         $this->addManuallyAddedActivity();
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'sportType' => 'Run',
@@ -127,7 +128,7 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
             'duration' => ['hours' => 1],
             'distance' => '10',
             'elevation' => '100',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
 
@@ -140,14 +141,14 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
     {
         $this->addManuallyAddedActivity();
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             // A virtual platform in the name does not make this a virtual activity.
             'name' => 'My MyWhoosh ride',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
 
@@ -164,7 +165,7 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
             ->build());
         $this->addManuallyAddedActivity(MediaItemId::fromUnprefixed('keep'), MediaItemId::fromUnprefixed('drop'));
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'sportType' => 'Run',
@@ -174,7 +175,7 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
                 ['status' => 'removed', 'id' => 'mediaItem-drop'],
                 ['status' => 'new', 'filename' => 'new.jpg', 'content' => base64_encode('new-content')],
             ]),
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
 
@@ -205,14 +206,14 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
         $this->fileStorage->write('activities/existing.png', 'binary');
         $this->addManuallyAddedActivity(MediaItemId::fromUnprefixed('existing'));
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
             'mediaItems' => '[]',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
 
@@ -232,13 +233,13 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Only manually added activities can be updated this way.'));
 
-        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
-        ]));
+        ])));
     }
 
     public function testHandleThrowsWhenNotRunningInFileImportMode(): void
@@ -254,13 +255,13 @@ class UpdateManuallyAddedActivityCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Manually added activities can only be updated when running in file import mode.'));
 
-        $handler->handle(UpdateManuallyAddedActivity::fromPayload([
+        $handler->handle(UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My updated manual activity',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
-        ]));
+        ])));
     }
 
     private function addManuallyAddedActivity(MediaItemId ...$mediaItemIds): void

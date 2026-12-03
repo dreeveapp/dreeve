@@ -39,9 +39,8 @@ final readonly class UpdateActivityCollection extends DomainCommand implements D
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         $activityIds = $input->array('activityIds');
         if (null === $activityIds && $input->has('activityIds')) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" must be a list.');

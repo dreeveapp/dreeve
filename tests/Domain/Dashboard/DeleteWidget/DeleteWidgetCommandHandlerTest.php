@@ -10,6 +10,7 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 
@@ -29,9 +30,9 @@ class DeleteWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(DeleteWidget::fromPayload([
+        $this->commandBus->dispatch(DeleteWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-b',
-        ]));
+        ])));
 
         $config = Json::decode((string) $this->keyValueStore->find(Key::DASHBOARD));
 

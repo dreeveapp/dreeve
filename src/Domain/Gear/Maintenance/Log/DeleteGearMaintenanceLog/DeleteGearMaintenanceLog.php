@@ -20,10 +20,10 @@ final readonly class DeleteGearMaintenanceLog extends DomainCommand implements D
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            gearMaintenanceLogId: GearMaintenanceLogId::fromString(Input::from($payload)->string('gearMaintenanceLogId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" is required.')),
+            gearMaintenanceLogId: GearMaintenanceLogId::fromString($input->string('gearMaintenanceLogId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" is required.')),
         );
     }
 

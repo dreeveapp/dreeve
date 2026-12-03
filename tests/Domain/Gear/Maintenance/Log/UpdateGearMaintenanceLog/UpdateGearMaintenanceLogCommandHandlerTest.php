@@ -10,6 +10,7 @@ use App\Domain\Gear\Maintenance\Log\GearMaintenanceLogRepository;
 use App\Domain\Gear\Maintenance\Log\UpdateGearMaintenanceLog\UpdateGearMaintenanceLog;
 use App\Domain\Gear\Maintenance\Task\MaintenanceTaskId;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 
@@ -27,10 +28,10 @@ class UpdateGearMaintenanceLogCommandHandlerTest extends ContainerTestCase
         );
         $this->gearMaintenanceLogRepository->add($log);
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceLog::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceLog::fromPayload(Input::from([
             'gearMaintenanceLogId' => (string) $log->getId(),
             'performedOn' => '2025-06-01 00:00:00',
-        ]));
+        ])));
 
         $this->assertEquals(
             GearMaintenanceLog::fromState(

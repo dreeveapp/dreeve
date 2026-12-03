@@ -12,6 +12,7 @@ use App\Domain\Activity\WorkoutType;
 use App\Domain\Gear\GearId;
 use App\Domain\Media\MediaItemId;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -20,7 +21,7 @@ class UpdateManuallyAddedActivityTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UpdateManuallyAddedActivity::fromPayload([
+        $command = UpdateManuallyAddedActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => '  My manual activity  ',
             'description' => 'A nice run',
@@ -36,7 +37,7 @@ class UpdateManuallyAddedActivityTest extends TestCase
             'gearId' => 'gear-1',
             'isCommute' => 'true',
             'isGroupActivity' => 'true',
-        ]);
+        ]));
 
         $this->assertEquals(ActivityId::fromUnprefixed('1'), $command->getActivityId());
         $this->assertEquals(ActivityName::fromString('My manual activity'), $command->getName());
@@ -59,7 +60,7 @@ class UpdateManuallyAddedActivityTest extends TestCase
 
     public function testFromPayloadWithEmptyOptionalFields(): void
     {
-        $command = UpdateManuallyAddedActivity::fromPayload([
+        $command = UpdateManuallyAddedActivity::fromPayload(Input::from([
             ...$this->validPayload(),
             'description' => '   ',
             'gearId' => '',
@@ -68,7 +69,7 @@ class UpdateManuallyAddedActivityTest extends TestCase
             'averageHeartRate' => '',
             'maxHeartRate' => ' ',
             'workoutType' => '',
-        ]);
+        ]));
 
         $this->assertNull($command->getDescription());
         $this->assertNull($command->getGearId());
@@ -83,13 +84,13 @@ class UpdateManuallyAddedActivityTest extends TestCase
 
     public function testFromPayloadParsesNewAndRemovedMediaItems(): void
     {
-        $command = UpdateManuallyAddedActivity::fromPayload([
+        $command = UpdateManuallyAddedActivity::fromPayload(Input::from([
             ...$this->validPayload(),
             'mediaItems' => json_encode([
                 ['status' => 'new', 'filename' => 'photo.jpg', 'content' => base64_encode('binary-content')],
                 ['status' => 'removed', 'id' => 'mediaItem-existing'],
             ]),
-        ]);
+        ]));
 
         $newMediaItems = $command->getNewMediaItems();
         $this->assertCount(1, $newMediaItems);
@@ -109,7 +110,7 @@ class UpdateManuallyAddedActivityTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateManuallyAddedActivity::fromPayload([...$this->validPayload(), ...$payload]);
+        UpdateManuallyAddedActivity::fromPayload(Input::from([...$this->validPayload(), ...$payload]));
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Domain\Gear\GearId;
 use App\Domain\Gear\Maintenance\Log\AddGearMaintenanceLog\AddGearMaintenanceLog;
 use App\Domain\Gear\Maintenance\Task\MaintenanceTaskId;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -16,11 +17,11 @@ class AddGearMaintenanceLogTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = AddGearMaintenanceLog::fromPayload([
+        $command = AddGearMaintenanceLog::fromPayload(Input::from([
             'gearId' => '  '.GearId::fromUnprefixed('b1').'  ',
             'maintenanceTaskId' => '  '.MaintenanceTaskId::fromUnprefixed('chain-lubed').'  ',
             'performedOn' => '  2025-01-01 00:00:00  ',
-        ]);
+        ]));
 
         $this->assertEquals(GearId::fromUnprefixed('b1'), $command->getGearId());
         $this->assertEquals(MaintenanceTaskId::fromUnprefixed('chain-lubed'), $command->getMaintenanceTaskId());
@@ -35,7 +36,7 @@ class AddGearMaintenanceLogTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        AddGearMaintenanceLog::fromPayload($payload);
+        AddGearMaintenanceLog::fromPayload(Input::from($payload));
     }
 
     /**

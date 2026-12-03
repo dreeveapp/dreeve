@@ -25,9 +25,9 @@ final readonly class SaveAutomationRuleOrder extends DomainCommand implements De
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $order = Input::from($payload)->array('order');
+        $order = $input->array('order');
         if (null === $order || [] === $order || !array_is_list($order)) {
             throw CouldNotDeserializeCommand::invalidPayload('A non-empty "order" list is required.');
         }

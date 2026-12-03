@@ -6,6 +6,7 @@ namespace App\Tests\Domain\Dashboard\SaveDashboardLayout;
 
 use App\Domain\Dashboard\SaveDashboardLayout\SaveDashboardLayout;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -13,12 +14,12 @@ class SaveDashboardLayoutTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = SaveDashboardLayout::fromPayload([
+        $command = SaveDashboardLayout::fromPayload(Input::from([
             'layout' => [
                 ['id' => '  dashboardWidget-a  ', 'width' => 33],
                 ['id' => 'dashboardWidget-b', 'width' => 100],
             ],
-        ]);
+        ]));
 
         $this->assertSame([
             ['id' => 'dashboardWidget-a', 'width' => 33],
@@ -34,7 +35,7 @@ class SaveDashboardLayoutTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        SaveDashboardLayout::fromPayload($payload);
+        SaveDashboardLayout::fromPayload(Input::from($payload));
     }
 
     /**

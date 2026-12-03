@@ -8,6 +8,7 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityIds;
 use App\Domain\Activity\DeleteActivities\DeleteActivities;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -15,9 +16,9 @@ class DeleteActivitiesTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = DeleteActivities::fromPayload([
+        $command = DeleteActivities::fromPayload(Input::from([
             'activityIds' => ['activity-1', ' activity-2 '],
-        ]);
+        ]));
 
         $this->assertEquals(
             ActivityIds::fromArray([ActivityId::fromUnprefixed('1'), ActivityId::fromUnprefixed('2')]),
@@ -33,7 +34,7 @@ class DeleteActivitiesTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedMessage));
 
-        DeleteActivities::fromPayload($payload);
+        DeleteActivities::fromPayload(Input::from($payload));
     }
 
     /**

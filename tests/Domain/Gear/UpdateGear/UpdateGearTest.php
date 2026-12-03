@@ -8,6 +8,7 @@ use App\Domain\Gear\GearId;
 use App\Domain\Gear\UpdateGear\UpdateGear;
 use App\Domain\Media\MediaItemId;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use Money\Money;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -16,14 +17,14 @@ class UpdateGearTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UpdateGear::fromPayload([
+        $command = UpdateGear::fromPayload(Input::from([
             'gearId' => 'gear-1',
             'name' => 'My custom gear',
             'status' => 'retired',
             'purchasePriceAmount' => '1500.00',
             'purchasePriceCurrency' => 'EUR',
             'notes' => "  Bought in Ghent\nSize 54  ",
-        ]);
+        ]));
 
         $this->assertEquals(GearId::fromUnprefixed('1'), $command->getGearId());
         $this->assertSame('My custom gear', $command->getName());
@@ -34,10 +35,10 @@ class UpdateGearTest extends TestCase
 
     public function testFromPayloadDefaultsToActiveWithoutPurchasePrice(): void
     {
-        $command = UpdateGear::fromPayload([
+        $command = UpdateGear::fromPayload(Input::from([
             'gearId' => 'gear-1',
             'name' => 'My custom gear',
-        ]);
+        ]));
 
         $this->assertFalse($command->isRetired());
         $this->assertNull($command->getPurchasePrice());
@@ -47,13 +48,13 @@ class UpdateGearTest extends TestCase
 
     public function testFromPayloadWithNewMediaItem(): void
     {
-        $command = UpdateGear::fromPayload([
+        $command = UpdateGear::fromPayload(Input::from([
             'gearId' => 'gear-1',
             'name' => 'My custom gear',
             'mediaItem' => json_encode([
                 ['status' => 'new', 'filename' => 'gear.png', 'content' => base64_encode('image-content')],
             ]),
-        ]);
+        ]));
 
         $this->assertNotNull($command->getNewMediaItem());
         $this->assertSame('gear.png', (string) $command->getNewMediaItem()->getFilename());
@@ -62,13 +63,13 @@ class UpdateGearTest extends TestCase
 
     public function testFromPayloadWithRemovedMediaItem(): void
     {
-        $command = UpdateGear::fromPayload([
+        $command = UpdateGear::fromPayload(Input::from([
             'gearId' => 'gear-1',
             'name' => 'My custom gear',
             'mediaItem' => json_encode([
                 ['status' => 'removed', 'id' => 'mediaItem-old'],
             ]),
-        ]);
+        ]));
 
         $this->assertNull($command->getNewMediaItem());
         $this->assertNotNull($command->getRemovedMediaItem());
@@ -77,10 +78,10 @@ class UpdateGearTest extends TestCase
 
     public function testFromPayloadTrimsName(): void
     {
-        $command = UpdateGear::fromPayload([
+        $command = UpdateGear::fromPayload(Input::from([
             'gearId' => 'gear-1',
             'name' => '  My custom gear  ',
-        ]);
+        ]));
 
         $this->assertSame('My custom gear', $command->getName());
     }
@@ -93,7 +94,7 @@ class UpdateGearTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateGear::fromPayload($payload);
+        UpdateGear::fromPayload(Input::from($payload));
     }
 
     /**

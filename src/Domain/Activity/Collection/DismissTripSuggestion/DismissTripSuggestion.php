@@ -21,9 +21,9 @@ final readonly class DismissTripSuggestion extends DomainCommand implements Dese
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $activityIds = Input::from($payload)->array('activityIds');
+        $activityIds = $input->array('activityIds');
         if (null === $activityIds || [] === $activityIds) {
             throw CouldNotDeserializeCommand::invalidPayload('The "activityIds" must be a non-empty list.');
         }

@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Segment\AddCustomSegment;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Segment\AddCustomSegment\AddCustomSegment;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Name;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -16,13 +17,13 @@ class AddCustomSegmentTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = AddCustomSegment::fromPayload([
+        $command = AddCustomSegment::fromPayload(Input::from([
             'activityId' => 'Morning Run (activity-1)',
             'startIndex' => '10',
             'endIndex' => 120,
             'name' => '  Kwaremont  ',
             'isFavourite' => true,
-        ]);
+        ]));
 
         $this->assertEquals(ActivityId::fromUnprefixed('1'), $command->getActivityId());
         $this->assertSame(10, $command->getStartIndex());
@@ -37,12 +38,12 @@ class AddCustomSegmentTest extends TestCase
 
     public function testFromPayloadDefaultsToNotFavourite(): void
     {
-        $command = AddCustomSegment::fromPayload([
+        $command = AddCustomSegment::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'startIndex' => 0,
             'endIndex' => 1,
             'name' => 'Kwaremont',
-        ]);
+        ]));
 
         $this->assertFalse($command->isFavourite());
     }
@@ -55,7 +56,7 @@ class AddCustomSegmentTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedReason));
 
-        AddCustomSegment::fromPayload($payload);
+        AddCustomSegment::fromPayload(Input::from($payload));
     }
 
     /**

@@ -21,6 +21,7 @@ use App\Domain\Media\MediaItemStorage;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Gear\GearBuilder;
@@ -49,7 +50,7 @@ class DeleteGearCommandHandlerTest extends ContainerTestCase
                 ->build()
         );
 
-        $this->commandBus->dispatch(DeleteGear::fromPayload(['gearId' => 'gear-1']));
+        $this->commandBus->dispatch(DeleteGear::fromPayload(Input::from(['gearId' => 'gear-1'])));
 
         $this->assertFalse($this->fileStorage->fileExists('gear/bike.jpg'));
         $this->assertTrue($mediaItemRepository->findByIds(MediaItemIds::fromArray([MediaItemId::fromUnprefixed('bike')]))->isEmpty());
@@ -74,7 +75,7 @@ class DeleteGearCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Gear that is still in use cannot be deleted. Retire it instead.'));
 
-        $this->commandBus->dispatch(DeleteGear::fromPayload(['gearId' => 'gear-1']));
+        $this->commandBus->dispatch(DeleteGear::fromPayload(Input::from(['gearId' => 'gear-1'])));
     }
 
     public function testItRefusesToDeleteImportedGearInStravaImportMode(): void
@@ -88,7 +89,7 @@ class DeleteGearCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Imported gear can only be deleted when running in file import mode.'));
 
-        $this->commandBus->dispatch(DeleteGear::fromPayload(['gearId' => 'gear-1']));
+        $this->commandBus->dispatch(DeleteGear::fromPayload(Input::from(['gearId' => 'gear-1'])));
     }
 
     public function testItDeletesImportedGearInFileImportMode(): void
@@ -105,7 +106,7 @@ class DeleteGearCommandHandlerTest extends ContainerTestCase
             gearUsage: $this->getContainer()->get(GearUsage::class),
             mediaItemStorage: $this->getContainer()->get(MediaItemStorage::class),
             importMode: ImportMode::FILES,
-        )->handle(DeleteGear::fromPayload(['gearId' => 'gear-1']));
+        )->handle(DeleteGear::fromPayload(Input::from(['gearId' => 'gear-1'])));
 
         $this->expectExceptionObject(new EntityNotFound('Gear "gear-1" not found'));
         $this->gearRepository->find(GearId::fromUnprefixed('1'));

@@ -20,10 +20,10 @@ final readonly class DeleteActivityCollection extends DomainCommand implements D
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            activityCollectionId: ActivityCollectionId::fromString(Input::from($payload)->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),
+            activityCollectionId: ActivityCollectionId::fromString($input->string('activityCollectionId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityCollectionId" is required.')),
         );
     }
 

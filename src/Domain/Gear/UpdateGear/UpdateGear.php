@@ -36,9 +36,8 @@ final readonly class UpdateGear extends DomainCommand implements DeserializableC
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         [$newMediaItems, $removedMediaItems] = self::parseMediaItems(
             input: $input,
             payloadKey: 'mediaItem',

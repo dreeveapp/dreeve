@@ -11,6 +11,7 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 
@@ -29,7 +30,7 @@ class ResetDashboardLayoutToDefaultCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ResetDashboardLayoutToDefault::fromPayload([]));
+        $this->commandBus->dispatch(ResetDashboardLayoutToDefault::fromPayload(Input::from([])));
 
         $config = Json::decode((string) $this->keyValueStore->find(Key::DASHBOARD));
 

@@ -48,9 +48,8 @@ final readonly class ManuallyCreateActivity extends DomainCommand implements Des
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         $gearId = $input->string('gearId');
         [$newMediaItems] = self::parseMediaItems(
             input: $input,

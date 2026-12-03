@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Segment\UpdateSegment;
 use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\UpdateSegment\UpdateSegment;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Name;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -15,11 +16,11 @@ class UpdateSegmentTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UpdateSegment::fromPayload([
+        $command = UpdateSegment::fromPayload(Input::from([
             'segmentId' => 'segment-1',
             'name' => '  Kwaremont  ',
             'isFavourite' => 'true',
-        ]);
+        ]));
 
         $this->assertEquals(SegmentId::fromUnprefixed('1'), $command->getSegmentId());
         $this->assertEquals(Name::fromString('Kwaremont'), $command->getName());
@@ -28,10 +29,10 @@ class UpdateSegmentTest extends TestCase
 
     public function testFromPayloadDefaultsToNotFavourite(): void
     {
-        $command = UpdateSegment::fromPayload([
+        $command = UpdateSegment::fromPayload(Input::from([
             'segmentId' => 'segment-1',
             'name' => 'Kwaremont',
-        ]);
+        ]));
 
         $this->assertFalse($command->isFavourite());
     }
@@ -44,7 +45,7 @@ class UpdateSegmentTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedReason));
 
-        UpdateSegment::fromPayload($payload);
+        UpdateSegment::fromPayload(Input::from($payload));
     }
 
     /**

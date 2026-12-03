@@ -17,6 +17,7 @@ use App\Domain\Segment\SegmentType;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
 use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use App\Infrastructure\ValueObject\String\Name;
@@ -60,13 +61,13 @@ class AddCustomSegmentCommandHandlerTest extends ContainerTestCase
             ->withData($altitude)
             ->build());
 
-        $this->commandBus->dispatch(AddCustomSegment::fromPayload([
+        $this->commandBus->dispatch(AddCustomSegment::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'startIndex' => 37,
             'endIndex' => 162,
             'name' => 'Custom segment',
             'isFavourite' => true,
-        ]));
+        ])));
 
         $segments = $this->getContainer()->get(SegmentRepository::class)->findByType(SegmentType::CUSTOM);
         $this->assertCount(1, $segments);
@@ -108,12 +109,12 @@ class AddCustomSegmentCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason($expectedReason));
 
-        $this->commandBus->dispatch(AddCustomSegment::fromPayload([
+        $this->commandBus->dispatch(AddCustomSegment::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'startIndex' => $startIndex,
             'endIndex' => $endIndex,
             'name' => 'Custom segment',
-        ]));
+        ])));
     }
 
     /**
@@ -130,12 +131,12 @@ class AddCustomSegmentCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('The selected activity does not exist.'));
 
-        $this->commandBus->dispatch(AddCustomSegment::fromPayload([
+        $this->commandBus->dispatch(AddCustomSegment::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'startIndex' => 37,
             'endIndex' => 162,
             'name' => 'Custom segment',
-        ]));
+        ])));
     }
 
     #[\Override]

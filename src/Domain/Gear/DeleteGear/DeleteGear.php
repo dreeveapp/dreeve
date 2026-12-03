@@ -20,10 +20,10 @@ final readonly class DeleteGear extends DomainCommand implements DeserializableC
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            gearId: GearId::fromString(Input::from($payload)->string('gearId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearId" is required.')),
+            gearId: GearId::fromString($input->string('gearId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearId" is required.')),
         );
     }
 

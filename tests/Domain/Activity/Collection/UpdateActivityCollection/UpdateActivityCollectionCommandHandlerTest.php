@@ -21,6 +21,7 @@ use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -64,7 +65,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
             ->withCoverMediaItemId(MediaItemId::fromUnprefixed('old'))
             ->build());
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => '  Transalp 2025  ',
             'type' => 'event',
@@ -76,7 +77,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
             'coverMediaItem' => json_encode([
                 ['status' => 'removed', 'id' => 'mediaItem-old'],
             ]),
-        ]));
+        ])));
 
         $activityCollection = $activityCollectionRepository->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertSame('Transalp 2025', $activityCollection->getName());
@@ -91,7 +92,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
         $this->assertFalse($fileStorage->fileExists('activity-collections/old.jpg'));
         $this->assertTrue($mediaItemRepository->findByIds(MediaItemIds::fromArray([MediaItemId::fromUnprefixed('old')]))->isEmpty());
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => 'Transalp 2025',
             'type' => 'event',
@@ -99,7 +100,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
             'activityIdToAdd' => '',
             'addActivitiesFrom' => '2025-06-10',
             'addActivitiesTill' => '2025-06-12',
-        ]));
+        ])));
 
         $activityCollection = $activityCollectionRepository->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertEquals(
@@ -129,7 +130,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
             ->withCoverMediaItemId(MediaItemId::fromUnprefixed('old'))
             ->build());
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => 'Mallorca',
             'type' => 'trip',
@@ -137,7 +138,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
                 ['status' => 'removed', 'id' => 'mediaItem-old'],
                 ['status' => 'new', 'filename' => 'new.jpg', 'content' => base64_encode('new-content')],
             ]),
-        ]));
+        ])));
 
         $this->assertEquals(
             MediaItemId::fromUnprefixed('0025176c-5652-11ee-923d-02424dd627d5'),
@@ -163,11 +164,11 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new EntityNotFound('ActivityCollection "activityCollection-999" not found'));
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-999',
             'name' => 'Mallorca',
             'type' => 'trip',
-        ]));
+        ])));
     }
 
     public function testHandleThrowsWhenAnActivityDoesNotExist(): void
@@ -178,12 +179,12 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('The selected activity does not exist.'));
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => 'Mallorca',
             'type' => 'trip',
             'activityIdToAdd' => 'activity-unknown',
-        ]));
+        ])));
     }
 
     /**
@@ -194,7 +195,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateActivityCollection::fromPayload($payload);
+        UpdateActivityCollection::fromPayload(Input::from($payload));
     }
 
     /**

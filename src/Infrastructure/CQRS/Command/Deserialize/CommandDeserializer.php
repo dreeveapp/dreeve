@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\CQRS\Command\Deserialize;
 
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 
 final readonly class CommandDeserializer
@@ -27,6 +28,6 @@ final readonly class CommandDeserializer
 
         $commandClass = $this->registry->resolve($decoded['commandName']);
 
-        return $commandClass::fromPayload($decoded['payload']);
+        return $commandClass::fromPayload(Input::from($decoded['payload']));
     }
 }

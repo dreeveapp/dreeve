@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Media\UpdateMediaItem;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\UpdateMediaItem\UpdateMediaItem;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -18,12 +19,12 @@ class UpdateMediaItemTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UpdateMediaItem::fromPayload([
+        $command = UpdateMediaItem::fromPayload(Input::from([
             'mediaItemId' => 'mediaItem-1',
             'latitude' => ' 51.2194 ',
             'longitude' => '4.4025',
             'takenOn' => '2025-04-20T10:15:30',
-        ]);
+        ]));
 
         $this->assertEquals(MediaItemId::fromUnprefixed('1'), $command->getMediaItemId());
         $this->assertEquals(
@@ -35,12 +36,12 @@ class UpdateMediaItemTest extends TestCase
         );
         $this->assertEquals(SerializableDateTime::fromString('2025-04-20 10:15:30'), $command->getTakenOn());
 
-        $command = UpdateMediaItem::fromPayload([
+        $command = UpdateMediaItem::fromPayload(Input::from([
             'mediaItemId' => 'mediaItem-1',
             'latitude' => '',
             'longitude' => ' ',
             'takenOn' => '',
-        ]);
+        ]));
 
         $this->assertNull($command->getCoordinate());
         $this->assertNull($command->getTakenOn());
@@ -54,7 +55,7 @@ class UpdateMediaItemTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateMediaItem::fromPayload($payload);
+        UpdateMediaItem::fromPayload(Input::from($payload));
     }
 
     /**

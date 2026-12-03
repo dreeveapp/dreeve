@@ -8,6 +8,7 @@ use App\Domain\Gear\GearId;
 use App\Domain\Gear\GearIds;
 use App\Domain\Gear\Maintenance\CreateGearMaintenanceComponent\CreateGearMaintenanceComponent;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use Money\Money;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -16,7 +17,7 @@ class CreateGearMaintenanceComponentTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = CreateGearMaintenanceComponent::fromPayload([
+        $command = CreateGearMaintenanceComponent::fromPayload(Input::from([
             'label' => '  Chain  ',
             'installations' => [['parent' => 'gear:gear-b1'], ['parent' => 'gear:gear-g2']],
             'purchasePriceAmount' => '123.45',
@@ -25,7 +26,7 @@ class CreateGearMaintenanceComponentTest extends TestCase
                 ['label' => 'Lube', 'interval' => ['value' => 500, 'unit' => 'km']],
                 ['label' => 'Replace', 'interval' => ['value' => 1000, 'unit' => 'km']],
             ],
-        ]);
+        ]));
 
         $this->assertSame('Chain', (string) $command->getLabel());
         $this->assertNull($command->getNewMediaItem());
@@ -40,13 +41,13 @@ class CreateGearMaintenanceComponentTest extends TestCase
 
     public function testFromPayloadWhenRetired(): void
     {
-        $command = CreateGearMaintenanceComponent::fromPayload([
+        $command = CreateGearMaintenanceComponent::fromPayload(Input::from([
             'label' => 'Chain',
             'isRetired' => 'true',
             'maintenanceTasks' => [
                 ['label' => 'Lube', 'interval' => ['value' => 500, 'unit' => 'km']],
             ],
-        ]);
+        ]));
 
         $this->assertTrue($command->isRetired());
     }
@@ -59,7 +60,7 @@ class CreateGearMaintenanceComponentTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        CreateGearMaintenanceComponent::fromPayload($payload);
+        CreateGearMaintenanceComponent::fromPayload(Input::from($payload));
     }
 
     /**

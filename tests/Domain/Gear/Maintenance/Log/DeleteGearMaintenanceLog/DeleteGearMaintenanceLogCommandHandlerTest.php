@@ -11,6 +11,7 @@ use App\Domain\Gear\Maintenance\Log\GearMaintenanceLogRepository;
 use App\Domain\Gear\Maintenance\Log\GearMaintenanceLogs;
 use App\Domain\Gear\Maintenance\Task\MaintenanceTaskId;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 
@@ -28,18 +29,18 @@ class DeleteGearMaintenanceLogCommandHandlerTest extends ContainerTestCase
         );
         $this->gearMaintenanceLogRepository->add($log);
 
-        $this->commandBus->dispatch(DeleteGearMaintenanceLog::fromPayload([
+        $this->commandBus->dispatch(DeleteGearMaintenanceLog::fromPayload(Input::from([
             'gearMaintenanceLogId' => (string) $log->getId(),
-        ]));
+        ])));
 
         $this->assertEquals(
             GearMaintenanceLogs::empty(),
             $this->gearMaintenanceLogRepository->findAll(),
         );
 
-        $this->commandBus->dispatch(DeleteGearMaintenanceLog::fromPayload([
+        $this->commandBus->dispatch(DeleteGearMaintenanceLog::fromPayload(Input::from([
             'gearMaintenanceLogId' => (string) $log->getId(),
-        ]));
+        ])));
     }
 
     #[\Override]

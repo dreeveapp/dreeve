@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Import\UploadActivityFile;
 use App\Domain\Import\InvalidActivityFileName;
 use App\Domain\Import\UploadActivityFile\UploadActivityFile;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -14,10 +15,10 @@ class UploadActivityFileTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UploadActivityFile::fromPayload([
+        $command = UploadActivityFile::fromPayload(Input::from([
             'filename' => 'ride.fit',
             'content' => base64_encode('raw-fit-bytes'),
-        ]);
+        ]));
 
         $this->assertSame('ride.fit', (string) $command->getFilename());
         $this->assertSame('raw-fit-bytes', $command->getContents());
@@ -26,10 +27,10 @@ class UploadActivityFileTest extends TestCase
     #[DataProvider('provideNamesThatAreStripped')]
     public function testFromPayloadStripsPathTraversal(string $filename, string $expected): void
     {
-        $command = UploadActivityFile::fromPayload([
+        $command = UploadActivityFile::fromPayload(Input::from([
             'filename' => $filename,
             'content' => base64_encode('raw-gpx-bytes'),
-        ]);
+        ]));
 
         $this->assertSame($expected, (string) $command->getFilename());
     }
@@ -51,7 +52,7 @@ class UploadActivityFileTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UploadActivityFile::fromPayload($payload);
+        UploadActivityFile::fromPayload(Input::from($payload));
     }
 
     /**

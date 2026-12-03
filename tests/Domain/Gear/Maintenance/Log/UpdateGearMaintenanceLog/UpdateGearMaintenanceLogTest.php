@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Gear\Maintenance\Log\UpdateGearMaintenanceLog;
 use App\Domain\Gear\Maintenance\Log\GearMaintenanceLogId;
 use App\Domain\Gear\Maintenance\Log\UpdateGearMaintenanceLog\UpdateGearMaintenanceLog;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -15,10 +16,10 @@ class UpdateGearMaintenanceLogTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UpdateGearMaintenanceLog::fromPayload([
+        $command = UpdateGearMaintenanceLog::fromPayload(Input::from([
             'gearMaintenanceLogId' => (string) GearMaintenanceLogId::fromUnprefixed('abc'),
             'performedOn' => '  2025-01-01 00:00:00  ',
-        ]);
+        ]));
 
         $this->assertEquals(
             GearMaintenanceLogId::fromUnprefixed('abc'),
@@ -35,7 +36,7 @@ class UpdateGearMaintenanceLogTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateGearMaintenanceLog::fromPayload($payload);
+        UpdateGearMaintenanceLog::fromPayload(Input::from($payload));
     }
 
     /**

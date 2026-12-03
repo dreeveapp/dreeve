@@ -25,9 +25,9 @@ final readonly class UpdateAthleteSettings extends DomainCommand implements Dese
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $athlete = Input::from($payload)->array('athlete') ?? throw CouldNotDeserializeCommand::invalidPayload('"athlete" must be an object.');
+        $athlete = $input->array('athlete') ?? throw CouldNotDeserializeCommand::invalidPayload('"athlete" must be an object.');
 
         try {
             $athlete = AthleteSettingsPayload::normalize($athlete);

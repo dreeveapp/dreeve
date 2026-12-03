@@ -20,10 +20,10 @@ final readonly class DeleteGearMaintenanceComponent extends DomainCommand implem
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            gearComponentId: GearComponentId::fromString(Input::from($payload)->string('gearComponentId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearComponentId" is required.')),
+            gearComponentId: GearComponentId::fromString($input->string('gearComponentId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "gearComponentId" is required.')),
         );
     }
 

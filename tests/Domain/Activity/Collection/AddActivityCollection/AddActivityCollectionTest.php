@@ -6,6 +6,7 @@ namespace App\Tests\Domain\Activity\Collection\AddActivityCollection;
 
 use App\Domain\Activity\Collection\AddActivityCollection\AddActivityCollection;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +20,7 @@ class AddActivityCollectionTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        AddActivityCollection::fromPayload($payload);
+        AddActivityCollection::fromPayload(Input::from($payload));
     }
 
     /**

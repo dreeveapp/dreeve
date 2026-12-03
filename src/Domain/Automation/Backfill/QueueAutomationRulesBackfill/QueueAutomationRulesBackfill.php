@@ -26,10 +26,8 @@ final readonly class QueueAutomationRulesBackfill extends DomainCommand implemen
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             automationRuleIds: AutomationRuleIds::fromArray(array_map(
                 AutomationRuleId::fromPrefixedOrUnprefixed(...),

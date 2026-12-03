@@ -20,10 +20,10 @@ final readonly class DeleteFileImport extends DomainCommand implements Deseriali
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            fileImportId: FileImportId::fromString(Input::from($payload)->string('fileImportId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "fileImportId" is required.')),
+            fileImportId: FileImportId::fromString($input->string('fileImportId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "fileImportId" is required.')),
         );
     }
 
