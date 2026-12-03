@@ -22,6 +22,7 @@ use App\Domain\Media\MediaItemRepository;
 use App\Domain\Media\MediaItems;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\ContainerTestCase;
@@ -54,14 +55,14 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withLabel('DI2 Battery')
             ->build());
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-chain',
             'label' => 'Updated chain',
             'installations' => [['parent' => 'gear:gear-b9']],
             'maintenanceTasks' => [
                 ['id' => 'maintenanceTask-chain-lubed', 'label' => 'Lube', 'interval' => ['value' => 600, 'unit' => 'km']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($gearComponentRepository->findAll()));
 
@@ -98,11 +99,11 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ))
             ->build());
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-chain',
             'label' => 'Chain',
             'installations' => [['parent' => 'gear:gear-b9']],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($gearComponentRepository->findAll()));
 
@@ -115,14 +116,14 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('The component does not exist.'));
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-does-not-exist',
             'label' => 'Chain',
             'installations' => [['parent' => 'gear:gear-b1']],
             'maintenanceTasks' => [
                 ['id' => 'maintenanceTask-chain-lubed', 'label' => 'Lube', 'interval' => ['value' => 500, 'unit' => 'km']],
             ],
-        ]));
+        ])));
     }
 
     public function testItInstallsAComponentOnAnotherComponent(): void
@@ -137,14 +138,14 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withLabel('DI2 Battery')
             ->build());
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-di-2',
             'label' => 'DI2 Battery',
             'installations' => [['parent' => 'component:gearComponent-chain']],
             'maintenanceTasks' => [
                 ['id' => 'maintenanceTask-di-2-charged', 'label' => 'Charge', 'interval' => ['value' => 11, 'unit' => 'hours']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($gearComponentRepository->findAll()));
         $di2 = $this->findComponentById($components, 'gearComponent-di-2');
@@ -170,25 +171,25 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withGearComponentId(GearComponentId::fromUnprefixed('di-2'))
             ->withLabel('DI2 Battery')
             ->build());
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-di-2',
             'label' => 'DI2 Battery',
             'installations' => [['parent' => 'component:gearComponent-chain']],
             'maintenanceTasks' => [
                 ['id' => 'maintenanceTask-di-2-charged', 'label' => 'Charge', 'interval' => ['value' => 11, 'unit' => 'hours']],
             ],
-        ]));
+        ])));
         $componentsBefore = Json::encode($gearComponentRepository->findAll());
 
         try {
-            $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+            $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
                 'gearComponentId' => 'gearComponent-chain',
                 'label' => 'Some cool chain',
                 'installations' => $chainInstallations,
                 'maintenanceTasks' => [
                     ['id' => 'maintenanceTask-chain-lubed', 'label' => 'Lube', 'interval' => ['value' => 500, 'unit' => 'km']],
                 ],
-            ]));
+            ])));
             $this->fail('Expected the installation loop to be rejected');
         } catch (CouldNotProcessCommand $exception) {
             $this->assertSame('A component cannot be installed on itself or on one of its own parts.', $exception->getMessage());
@@ -235,7 +236,7 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withPath(MediaItemPath::fromString('gear-maintenance/old.png'))
             ->build());
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-chain',
             'label' => 'Chain',
             'installations' => [['parent' => 'gear:gear-b1']],
@@ -246,7 +247,7 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             'maintenanceTasks' => [
                 ['id' => 'maintenanceTask-chain-lubed', 'label' => 'Lube', 'interval' => ['value' => 500, 'unit' => 'km']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($this->getContainer()->get(GearComponentRepository::class)->findAll()));
 
@@ -297,7 +298,7 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withPath(MediaItemPath::fromString('gear-maintenance/old.png'))
             ->build());
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-chain',
             'label' => 'Chain',
             'installations' => [['parent' => 'gear:gear-b1']],
@@ -307,7 +308,7 @@ class UpdateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             'maintenanceTasks' => [
                 ['id' => 'maintenanceTask-chain-lubed', 'label' => 'Lube', 'interval' => ['value' => 500, 'unit' => 'km']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($this->getContainer()->get(GearComponentRepository::class)->findAll()));
 

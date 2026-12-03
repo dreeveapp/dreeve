@@ -25,9 +25,9 @@ final readonly class SaveDashboardLayout extends DomainCommand implements Deseri
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $layout = Input::from($payload)->array('layout');
+        $layout = $input->array('layout');
         if (null === $layout || [] === $layout || !array_is_list($layout)) {
             throw CouldNotDeserializeCommand::invalidPayload('A non-empty "layout" list is required.');
         }

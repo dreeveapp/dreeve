@@ -5,6 +5,7 @@ namespace App\Tests\Infrastructure\CQRS\Command\Bus;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\Bus\MessengerCommandBus;
 use App\Infrastructure\CQRS\Command\Bus\TransactionalCommandMiddleware;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\RunAnOperation\RunAnOperation;
 use App\Tests\Infrastructure\CQRS\Command\Bus\RunAnOperation\RunAnOperationCommandHandler;
@@ -57,7 +58,7 @@ class MessengerCommandBusTest extends ContainerTestCase
         );
 
         try {
-            $commandBus->dispatch(StoreAValueAndFailFromPayload::fromPayload([]));
+            $commandBus->dispatch(StoreAValueAndFailFromPayload::fromPayload(Input::from([])));
             $this->fail('The command should have failed');
         } catch (\RuntimeException $e) {
             $this->assertSame('Storing a value failed', $e->getMessage());

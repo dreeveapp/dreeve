@@ -11,6 +11,7 @@ use App\Domain\Gear\Maintenance\UpdateGearMaintenanceConfig\UpdateGearMaintenanc
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValueStore;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Gear\Maintenance\GearComponentBuilder;
@@ -36,10 +37,10 @@ class UpdateGearMaintenanceConfigCommandHandlerTest extends ContainerTestCase
             ->withLabel('DI2 Battery')
             ->build());
 
-        $this->commandBus->dispatch(UpdateGearMaintenanceConfig::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceConfig::fromPayload(Input::from([
             'enabled' => 'false',
             'ignoreRetiredGear' => 'false',
-        ]));
+        ])));
 
         $config = Json::decode((string) $this->keyValueStore->find(Key::GEAR_MAINTENANCE));
 
@@ -50,10 +51,10 @@ class UpdateGearMaintenanceConfigCommandHandlerTest extends ContainerTestCase
 
     public function testItStoresSettingsWhenNoConfigExists(): void
     {
-        $this->commandBus->dispatch(UpdateGearMaintenanceConfig::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceConfig::fromPayload(Input::from([
             'enabled' => '1',
             'ignoreRetiredGear' => '1',
-        ]));
+        ])));
 
         $config = Json::decode((string) $this->keyValueStore->find(Key::GEAR_MAINTENANCE));
 

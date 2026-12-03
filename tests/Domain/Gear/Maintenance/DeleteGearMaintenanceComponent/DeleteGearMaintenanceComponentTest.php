@@ -6,6 +6,7 @@ namespace App\Tests\Domain\Gear\Maintenance\DeleteGearMaintenanceComponent;
 
 use App\Domain\Gear\Maintenance\DeleteGearMaintenanceComponent\DeleteGearMaintenanceComponent;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
@@ -13,9 +14,9 @@ class DeleteGearMaintenanceComponentTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = DeleteGearMaintenanceComponent::fromPayload([
+        $command = DeleteGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => '  gearComponent-chain  ',
-        ]);
+        ]));
 
         $this->assertSame('gearComponent-chain', (string) $command->getGearComponentId());
     }
@@ -29,6 +30,6 @@ class DeleteGearMaintenanceComponentTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload('A "gearComponentId" is required.'));
 
-        DeleteGearMaintenanceComponent::fromPayload($payload);
+        DeleteGearMaintenanceComponent::fromPayload(Input::from($payload));
     }
 }

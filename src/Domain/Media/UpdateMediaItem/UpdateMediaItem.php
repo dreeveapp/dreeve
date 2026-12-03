@@ -26,9 +26,8 @@ final readonly class UpdateMediaItem extends DomainCommand implements Deserializ
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         $mediaItemId = $input->string('mediaItemId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "mediaItemId" is required.');
 
         try {

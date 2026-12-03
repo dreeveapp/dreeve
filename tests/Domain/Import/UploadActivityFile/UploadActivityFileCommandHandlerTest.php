@@ -9,6 +9,7 @@ use App\Domain\Import\UploadActivityFile\CannotUploadActivityFile;
 use App\Domain\Import\UploadActivityFile\UploadActivityFile;
 use App\Domain\Import\UploadActivityFile\UploadActivityFileCommandHandler;
 use App\Domain\Import\WatchDirectory;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use League\Flysystem\Filesystem;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
@@ -23,10 +24,10 @@ class UploadActivityFileCommandHandlerTest extends TestCase
     {
         $handler = new UploadActivityFileCommandHandler(ImportMode::STRAVA_API, $this->watchDirectory);
 
-        $command = UploadActivityFile::fromPayload([
+        $command = UploadActivityFile::fromPayload(Input::from([
             'filename' => 'ride.fit',
             'content' => base64_encode('raw-fit-bytes'),
-        ]);
+        ]));
 
         $this->expectExceptionObject(new CannotUploadActivityFile('Activity files can only be uploaded when running in file import mode.'));
 

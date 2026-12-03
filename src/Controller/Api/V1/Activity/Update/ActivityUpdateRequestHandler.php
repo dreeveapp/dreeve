@@ -20,6 +20,7 @@ use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Http\Api\ApiErrorCode;
 use App\Infrastructure\Http\Api\ApiErrorResponse;
+use App\Infrastructure\Serialization\Input;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -74,7 +75,7 @@ final readonly class ActivityUpdateRequestHandler
         }
 
         try {
-            $command = UpdateActivity::fromPayload([
+            $command = UpdateActivity::fromPayload(Input::from([
                 'activityId' => (string) $activity->getId(),
                 'name' => $activity->getOriginalName(),
                 'sportType' => $activity->getSportType()->value,
@@ -87,7 +88,7 @@ final readonly class ActivityUpdateRequestHandler
                 'isGroupActivity' => $activity->isGroupActivity(),
                 'excludedFrom' => array_fill_keys($activity->getExcludedFrom()->toValues(), true),
                 ...$fields,
-            ]);
+            ]));
         } catch (CouldNotDeserializeCommand $e) {
             throw new BadRequestHttpException($e->getMessage());
         }

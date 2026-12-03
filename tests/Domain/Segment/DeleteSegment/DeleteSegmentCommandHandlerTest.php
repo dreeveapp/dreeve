@@ -18,6 +18,7 @@ use App\Domain\Segment\SegmentRepository;
 use App\Domain\Segment\SegmentType;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Segment\SegmentBuilder;
 use App\Tests\Domain\Segment\SegmentEffort\SegmentEffortBuilder;
@@ -43,7 +44,7 @@ class DeleteSegmentCommandHandlerTest extends ContainerTestCase
             $activityScanRepository->add(ActivityScan::create(activityId: ActivityId::fromUnprefixed('1'), type: ActivityScanType::CUSTOM_SEGMENT, subjectId: 'segment-'.$id));
         }
 
-        $this->commandBus->dispatch(DeleteSegment::fromPayload(['segmentId' => 'segment-1']));
+        $this->commandBus->dispatch(DeleteSegment::fromPayload(Input::from(['segmentId' => 'segment-1'])));
 
         $this->assertEquals(
             ['segment-2'],
@@ -68,7 +69,7 @@ class DeleteSegmentCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Segments imported from Strava can only be deleted when running in file import mode.'));
 
-        $this->commandBus->dispatch(DeleteSegment::fromPayload(['segmentId' => 'segment-1']));
+        $this->commandBus->dispatch(DeleteSegment::fromPayload(Input::from(['segmentId' => 'segment-1'])));
     }
 
     public function testItDeletesAnImportedSegmentInFileImportMode(): void
@@ -83,7 +84,7 @@ class DeleteSegmentCommandHandlerTest extends ContainerTestCase
             segmentEffortRepository: $this->getContainer()->get(SegmentEffortRepository::class),
             activityScanRepository: $this->getContainer()->get(ActivityScanRepository::class),
             importMode: ImportMode::FILES,
-        )->handle(DeleteSegment::fromPayload(['segmentId' => 'segment-1']));
+        )->handle(DeleteSegment::fromPayload(Input::from(['segmentId' => 'segment-1'])));
 
         $this->assertEquals(0, $this->getConnection()->executeQuery('SELECT COUNT(*) FROM Segment')->fetchOne());
     }
@@ -92,7 +93,7 @@ class DeleteSegmentCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('The segment does not exist.'));
 
-        $this->commandBus->dispatch(DeleteSegment::fromPayload(['segmentId' => 'segment-1']));
+        $this->commandBus->dispatch(DeleteSegment::fromPayload(Input::from(['segmentId' => 'segment-1'])));
     }
 
     #[\Override]

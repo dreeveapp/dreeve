@@ -24,11 +24,11 @@ final readonly class UploadActivityFile extends DomainCommand implements Deseria
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $filename = Input::from($payload)->string('filename');
-        $content = $payload['content'] ?? null;
-        if (null === $filename || !is_string($content)) {
+        $filename = $input->string('filename');
+        $content = $input->string('content');
+        if (null === $filename || null === $content) {
             throw CouldNotDeserializeCommand::invalidPayload('A "filename" and "content" are required.');
         }
 

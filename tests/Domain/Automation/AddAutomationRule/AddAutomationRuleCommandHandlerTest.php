@@ -11,6 +11,7 @@ use App\Domain\Automation\AutomationRuleComponents;
 use App\Domain\Automation\Condition\Conditions;
 use App\Domain\Automation\DbalAutomationRuleRepository;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\Time\Clock\Clock;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -26,13 +27,13 @@ class AddAutomationRuleCommandHandlerTest extends ContainerTestCase
 
     public function testHandle(): void
     {
-        $this->handler->handle(AddAutomationRule::fromPayload([
+        $this->handler->handle(AddAutomationRule::fromPayload(Input::from([
             'label' => 'Tag commutes',
             'enabled' => false,
             'stopProcessing' => false,
             'conditions' => [['type' => 'device', 'config' => ['deviceName' => 'Garmin']]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
 
         $rules = $this->repository->findAll();
         $this->assertCount(1, $rules);
@@ -52,11 +53,11 @@ class AddAutomationRuleCommandHandlerTest extends ContainerTestCase
     {
         $this->repository->add(AutomationRuleBuilder::fromDefaults()->build());
 
-        $this->handler->handle(AddAutomationRule::fromPayload([
+        $this->handler->handle(AddAutomationRule::fromPayload(Input::from([
             'label' => 'Second',
             'conditions' => [['type' => 'device', 'config' => ['deviceName' => 'Garmin']]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
 
         $appended = $this->repository->findAll()->getLast();
         $this->assertNotNull($appended);
@@ -68,22 +69,22 @@ class AddAutomationRuleCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('A "deviceName" is required.'));
 
-        $this->handler->handle(AddAutomationRule::fromPayload([
+        $this->handler->handle(AddAutomationRule::fromPayload(Input::from([
             'label' => 'Broken',
             'conditions' => [['type' => 'device', 'config' => ['deviceName' => '']]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
     }
 
     public function testThrowsWhenTypeIsNotRegistered(): void
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('No condition registered for type "sportType".'));
 
-        $this->handler->handle(AddAutomationRule::fromPayload([
+        $this->handler->handle(AddAutomationRule::fromPayload(Input::from([
             'label' => 'Unregistered',
             'conditions' => [['type' => 'sportType', 'config' => []]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
     }
 
     #[\Override]

@@ -10,6 +10,7 @@ use App\Domain\Activity\Collection\DismissedTripSuggestionRepository;
 use App\Domain\Activity\Collection\DismissTripSuggestion\DismissTripSuggestion;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -21,12 +22,12 @@ class DismissTripSuggestionCommandHandlerTest extends ContainerTestCase
         $this->assertEquals(ActivityIds::empty(), $dismissedTripSuggestionRepository->findActivityIds());
 
         $commandBus = $this->getContainer()->get(CommandBus::class);
-        $commandBus->dispatch(DismissTripSuggestion::fromPayload([
+        $commandBus->dispatch(DismissTripSuggestion::fromPayload(Input::from([
             'activityIds' => ['activity-1', 'activity-2'],
-        ]));
-        $commandBus->dispatch(DismissTripSuggestion::fromPayload([
+        ])));
+        $commandBus->dispatch(DismissTripSuggestion::fromPayload(Input::from([
             'activityIds' => ['activity-2', 'activity-3'],
-        ]));
+        ])));
 
         $this->assertEquals(
             ActivityIds::fromArray([
@@ -46,7 +47,7 @@ class DismissTripSuggestionCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        DismissTripSuggestion::fromPayload($payload);
+        DismissTripSuggestion::fromPayload(Input::from($payload));
     }
 
     /**

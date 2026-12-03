@@ -29,9 +29,8 @@ final readonly class AddCustomSegment extends DomainCommand implements Deseriali
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         $activityReference = $input->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.');
 
         try {

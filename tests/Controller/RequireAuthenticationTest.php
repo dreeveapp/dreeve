@@ -8,6 +8,7 @@ use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\UpdateSettings\UpdateSettings;
 use App\Infrastructure\Config\AdminAllowedIpAddresses;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -153,10 +154,10 @@ class RequireAuthenticationTest extends AdminWebTestCase
 
     public function testItTakesEffectAsSoonAsTheSettingIsSaved(): void
     {
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::SECURITY->value,
             'data' => ['requiresAuthentication' => true],
-        ]));
+        ])));
 
         $this->client->request('GET', '/');
 
@@ -171,10 +172,10 @@ class RequireAuthenticationTest extends AdminWebTestCase
         $this->client->request('GET', '/');
         $this->assertResponseRedirects('http://localhost/admin/login');
 
-        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::SECURITY->value,
             'data' => ['requiresAuthentication' => '0'],
-        ]));
+        ])));
 
         $this->client->request('GET', '/');
         $this->assertResponseIsSuccessful();

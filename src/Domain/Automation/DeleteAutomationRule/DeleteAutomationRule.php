@@ -20,10 +20,10 @@ final readonly class DeleteAutomationRule extends DomainCommand implements Deser
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            automationRuleId: AutomationRuleId::fromString(Input::from($payload)->string('automationRuleId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.')),
+            automationRuleId: AutomationRuleId::fromString($input->string('automationRuleId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.')),
         );
     }
 

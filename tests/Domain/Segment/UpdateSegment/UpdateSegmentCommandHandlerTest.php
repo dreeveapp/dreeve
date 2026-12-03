@@ -13,6 +13,7 @@ use App\Domain\Segment\SegmentType;
 use App\Domain\Segment\UpdateSegment\UpdateSegment;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Segment\SegmentBuilder;
@@ -36,11 +37,11 @@ class UpdateSegmentCommandHandlerTest extends ContainerTestCase
             ->withActivityId(ActivityId::fromUnprefixed('1'))
             ->build());
 
-        $this->commandBus->dispatch(UpdateSegment::fromPayload([
+        $this->commandBus->dispatch(UpdateSegment::fromPayload(Input::from([
             'segmentId' => 'segment-1',
             'name' => 'New name',
             'isFavourite' => true,
-        ]));
+        ])));
 
         $segment = $this->getContainer()->get(SegmentRepository::class)->find(SegmentId::fromUnprefixed('1'));
         $this->assertEquals(Name::fromString('New name'), $segment->getOriginalName());
@@ -63,21 +64,21 @@ class UpdateSegmentCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Segments imported from Strava cannot be edited.'));
 
-        $this->commandBus->dispatch(UpdateSegment::fromPayload([
+        $this->commandBus->dispatch(UpdateSegment::fromPayload(Input::from([
             'segmentId' => 'segment-1',
             'name' => 'New name',
             'isFavourite' => true,
-        ]));
+        ])));
     }
 
     public function testHandleThrowsWhenSegmentDoesNotExist(): void
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('The segment does not exist.'));
 
-        $this->commandBus->dispatch(UpdateSegment::fromPayload([
+        $this->commandBus->dispatch(UpdateSegment::fromPayload(Input::from([
             'segmentId' => 'segment-1',
             'name' => 'Old name',
-        ]));
+        ])));
     }
 
     #[\Override]

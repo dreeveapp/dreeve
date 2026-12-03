@@ -33,10 +33,8 @@ final readonly class UpdateAutomationRule extends DomainCommand implements Deser
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             automationRuleId: AutomationRuleId::fromString($input->string('automationRuleId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "automationRuleId" is required.')),
             label: $input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.'),

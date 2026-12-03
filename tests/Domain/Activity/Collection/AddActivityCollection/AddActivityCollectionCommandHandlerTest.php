@@ -14,6 +14,7 @@ use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Media\MediaItemBuilder;
@@ -22,7 +23,7 @@ class AddActivityCollectionCommandHandlerTest extends ContainerTestCase
 {
     public function testHandle(): void
     {
-        $this->getContainer()->get(CommandBus::class)->dispatch(AddActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(AddActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => '  Mallorca  ',
             'type' => 'trip',
@@ -32,7 +33,7 @@ class AddActivityCollectionCommandHandlerTest extends ContainerTestCase
             'coverMediaItem' => json_encode([
                 ['status' => 'new', 'filename' => 'cover.jpg', 'content' => base64_encode('image-content')],
             ]),
-        ]));
+        ])));
 
         $activityCollection = $this->getContainer()->get(ActivityCollectionRepository::class)->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertSame('Mallorca', $activityCollection->getName());
@@ -54,12 +55,12 @@ class AddActivityCollectionCommandHandlerTest extends ContainerTestCase
 
     public function testHandleWithoutDescription(): void
     {
-        $this->getContainer()->get(CommandBus::class)->dispatch(AddActivityCollection::fromPayload([
+        $this->getContainer()->get(CommandBus::class)->dispatch(AddActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => 'Mallorca',
             'type' => 'event',
             'description' => '   ',
-        ]));
+        ])));
 
         $activityCollection = $this->getContainer()->get(ActivityCollectionRepository::class)->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertNull($activityCollection->getDescription());

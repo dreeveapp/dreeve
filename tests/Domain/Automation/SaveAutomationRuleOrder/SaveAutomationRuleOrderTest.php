@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Automation\SaveAutomationRuleOrder;
 use App\Domain\Automation\AutomationRuleId;
 use App\Domain\Automation\SaveAutomationRuleOrder\SaveAutomationRuleOrder;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -14,9 +15,9 @@ class SaveAutomationRuleOrderTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = SaveAutomationRuleOrder::fromPayload([
+        $command = SaveAutomationRuleOrder::fromPayload(Input::from([
             'order' => ['automationRule-2', 'automationRule-1', 'automationRule-3'],
-        ]);
+        ]));
 
         $this->assertSame(
             ['automationRule-2', 'automationRule-1', 'automationRule-3'],
@@ -26,9 +27,9 @@ class SaveAutomationRuleOrderTest extends TestCase
 
     public function testEntriesAreTrimmed(): void
     {
-        $command = SaveAutomationRuleOrder::fromPayload([
+        $command = SaveAutomationRuleOrder::fromPayload(Input::from([
             'order' => ['  automationRule-2  '],
-        ]);
+        ]));
 
         $this->assertSame('automationRule-2', (string) $command->getOrderedIds()[0]);
     }
@@ -41,7 +42,7 @@ class SaveAutomationRuleOrderTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        SaveAutomationRuleOrder::fromPayload($payload);
+        SaveAutomationRuleOrder::fromPayload(Input::from($payload));
     }
 
     /**

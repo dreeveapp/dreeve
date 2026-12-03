@@ -11,6 +11,7 @@ use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Media\MediaItemBuilder;
@@ -25,13 +26,13 @@ class AddGearCommandHandlerTest extends ContainerTestCase
 
     public function testHandle(): void
     {
-        $this->commandBus->dispatch(AddGear::fromPayload([
+        $this->commandBus->dispatch(AddGear::fromPayload(Input::from([
             'name' => 'My custom gear',
             'status' => 'retired',
             'purchasePriceAmount' => '1500.00',
             'purchasePriceCurrency' => 'EUR',
             'notes' => 'Bought in Ghent',
-        ]));
+        ])));
 
         $gears = $this->gearRepository->findAll();
         $this->assertCount(1, $gears);
@@ -51,9 +52,9 @@ class AddGearCommandHandlerTest extends ContainerTestCase
 
     public function testHandleWithoutPurchasePrice(): void
     {
-        $this->commandBus->dispatch(AddGear::fromPayload([
+        $this->commandBus->dispatch(AddGear::fromPayload(Input::from([
             'name' => 'My custom gear',
-        ]));
+        ])));
 
         $gear = $this->gearRepository->findAll()->getFirst();
         $this->assertNotNull($gear);
@@ -65,12 +66,12 @@ class AddGearCommandHandlerTest extends ContainerTestCase
 
     public function testHandleWithImage(): void
     {
-        $this->commandBus->dispatch(AddGear::fromPayload([
+        $this->commandBus->dispatch(AddGear::fromPayload(Input::from([
             'name' => 'My custom gear',
             'mediaItem' => json_encode([
                 ['status' => 'new', 'filename' => 'gear.jpg', 'content' => base64_encode('image-content')],
             ]),
-        ]));
+        ])));
 
         $gear = $this->gearRepository->findAll()->getFirst();
         $this->assertNotNull($gear);

@@ -23,10 +23,10 @@ final readonly class EnrichActivity extends DomainCommand implements Deserializa
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            activityId: ActivityId::fromString(Input::from($payload)->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.')),
+            activityId: ActivityId::fromString($input->string('activityId') ?? throw CouldNotDeserializeCommand::invalidPayload('An "activityId" is required.')),
         );
     }
 

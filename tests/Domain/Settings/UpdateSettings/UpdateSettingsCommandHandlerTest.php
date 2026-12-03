@@ -13,6 +13,7 @@ use App\Infrastructure\Cache\Render\RenderCache;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Infrastructure\Cache\RenderStub;
 
@@ -33,10 +34,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             'restingHeartRateFormula' => 'heuristicAgeBased',
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::GENERAL->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::GENERAL));
     }
@@ -57,10 +58,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::APPEARANCE->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::APPEARANCE));
     }
@@ -81,10 +82,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::IMPORT->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::IMPORT));
     }
@@ -101,10 +102,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::METRICS->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::METRICS));
     }
@@ -127,10 +128,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::AI->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::AI));
     }
@@ -143,10 +144,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::NOTIFICATIONS->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::NOTIFICATIONS));
     }
@@ -157,18 +158,18 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
         $render = new RenderStub();
         $this->cacheableRenderer->render($cacheability, $render(...));
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::ZWIFT->value,
             'data' => ['level' => 100, 'racingScore' => 511],
-        ]));
+        ])));
 
         $this->cacheableRenderer->render($cacheability, $render(...));
         $this->assertEquals(1, $render->renderCount);
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::APPEARANCE->value,
             'data' => ['unitSystem' => 'imperial', 'locale' => 'nl_BE'],
-        ]));
+        ])));
 
         $this->cacheableRenderer->render($cacheability, $render(...));
         $this->assertEquals(2, $render->renderCount);
@@ -178,7 +179,7 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new CouldNotDeserializeCommand('commands must not start with a slash. (/ftp)'));
 
-        UpdateSettings::fromPayload([
+        UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::AI->value,
             'data' => [
                 'ai' => [
@@ -189,7 +190,7 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
                     ],
                 ],
             ],
-        ]);
+        ]));
     }
 
     public function testItUpdatesZwiftSettings(): void
@@ -199,10 +200,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             'racingScore' => 511,
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::ZWIFT->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::ZWIFT));
     }
@@ -217,10 +218,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::DAEMON->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::DAEMON));
     }
@@ -229,10 +230,10 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
     {
         $data = ['requiresAuthentication' => false];
 
-        $this->commandBus->dispatch(UpdateSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::SECURITY->value,
             'data' => $data,
-        ]));
+        ])));
 
         $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::SECURITY));
     }
@@ -241,24 +242,24 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new CouldNotDeserializeCommand('Unknown setting "level" for group "appearance"'));
 
-        UpdateSettings::fromPayload([
+        UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::APPEARANCE->value,
             'data' => ['unitSystem' => 'metric', 'level' => 80],
-        ]);
+        ]));
     }
 
     public function testItRejectsInvalidDaemonSettings(): void
     {
         $this->expectExceptionObject(new CouldNotDeserializeCommand('"not-a-cron" is not a valid cron expression'));
 
-        UpdateSettings::fromPayload([
+        UpdateSettings::fromPayload(Input::from([
             'group' => SettingsGroup::DAEMON->value,
             'data' => [
                 'cron' => [
                     'runStravaImportAndBuildApp' => ['expression' => 'not-a-cron', 'enabled' => true],
                 ],
             ],
-        ]);
+        ]));
     }
 
     #[\Override]

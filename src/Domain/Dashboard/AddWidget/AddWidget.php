@@ -20,10 +20,10 @@ final readonly class AddWidget extends DomainCommand implements DeserializableCo
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            widgetName: WidgetName::fromConfigValue(Input::from($payload)->string('widget') ?? throw CouldNotDeserializeCommand::invalidPayload('A "widget" is required.')),
+            widgetName: WidgetName::fromConfigValue($input->string('widget') ?? throw CouldNotDeserializeCommand::invalidPayload('A "widget" is required.')),
         );
     }
 

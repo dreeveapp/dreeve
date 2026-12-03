@@ -10,6 +10,7 @@ use App\Domain\Automation\Backfill\QueueAutomationRulesBackfill\QueueAutomationR
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\KeyValue\DbalKeyValueStore;
 use App\Infrastructure\KeyValue\Key;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -23,20 +24,20 @@ class QueueAutomationRulesBackfillCommandHandlerTest extends ContainerTestCase
     {
         $this->assertFalse($this->queue->isQueued());
 
-        $this->handler->handle(QueueAutomationRulesBackfill::fromPayload([
+        $this->handler->handle(QueueAutomationRulesBackfill::fromPayload(Input::from([
             'automationRuleIds' => ['automationRule-1', 'automationRule-2'],
             'activityIds' => ['activity-a', 'activity-b'],
-        ]));
+        ])));
 
         $this->assertTrue($this->queue->isQueued());
         $request = $this->queue->find();
         $this->assertSame(['automationRule-1', 'automationRule-2'], array_map(strval(...), $request->getAutomationRuleIds()->toArray()));
         $this->assertSame(['activity-a', 'activity-b'], array_map(strval(...), $request->getActivityIds()->toArray()));
 
-        $this->handler->handle(QueueAutomationRulesBackfill::fromPayload([
+        $this->handler->handle(QueueAutomationRulesBackfill::fromPayload(Input::from([
             'automationRuleIds' => ['3'],
             'activityIds' => ['c'],
-        ]));
+        ])));
 
         $request = $this->queue->find();
         $this->assertSame(['automationRule-3'], array_map(strval(...), $request->getAutomationRuleIds()->toArray()));
@@ -55,7 +56,7 @@ class QueueAutomationRulesBackfillCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedMessage));
 
-        QueueAutomationRulesBackfill::fromPayload($payload);
+        QueueAutomationRulesBackfill::fromPayload(Input::from($payload));
     }
 
     /**

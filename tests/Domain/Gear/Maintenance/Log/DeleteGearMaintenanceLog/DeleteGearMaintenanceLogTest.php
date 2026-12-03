@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Gear\Maintenance\Log\DeleteGearMaintenanceLog;
 use App\Domain\Gear\Maintenance\Log\DeleteGearMaintenanceLog\DeleteGearMaintenanceLog;
 use App\Domain\Gear\Maintenance\Log\GearMaintenanceLogId;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
@@ -14,9 +15,9 @@ class DeleteGearMaintenanceLogTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = DeleteGearMaintenanceLog::fromPayload([
+        $command = DeleteGearMaintenanceLog::fromPayload(Input::from([
             'gearMaintenanceLogId' => (string) GearMaintenanceLogId::fromUnprefixed('abc'),
-        ]);
+        ]));
 
         $this->assertEquals(
             GearMaintenanceLogId::fromUnprefixed('abc'),
@@ -33,6 +34,6 @@ class DeleteGearMaintenanceLogTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload('A "gearMaintenanceLogId" is required.'));
 
-        DeleteGearMaintenanceLog::fromPayload($payload);
+        DeleteGearMaintenanceLog::fromPayload(Input::from($payload));
     }
 }

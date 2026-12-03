@@ -48,9 +48,8 @@ final readonly class UpdateActivity extends DomainCommand implements Deserializa
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         $workoutType = $input->string('workoutType');
         $gearId = $input->string('gearId');
         $excludedFrom = $input->input('excludedFrom');

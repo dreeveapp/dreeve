@@ -9,6 +9,7 @@ use App\Domain\Automation\AutomationRuleId;
 use App\Domain\Automation\DbalAutomationRuleRepository;
 use App\Domain\Automation\SaveAutomationRuleOrder\SaveAutomationRuleOrder;
 use App\Domain\Automation\SaveAutomationRuleOrder\SaveAutomationRuleOrderCommandHandler;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Automation\AutomationRuleBuilder;
 
@@ -28,9 +29,9 @@ class SaveAutomationRuleOrderCommandHandlerTest extends ContainerTestCase
             );
         }
 
-        $this->handler->handle(SaveAutomationRuleOrder::fromPayload([
+        $this->handler->handle(SaveAutomationRuleOrder::fromPayload(Input::from([
             'order' => ['automationRule-c', 'automationRule-a', 'automationRule-b'],
-        ]));
+        ])));
 
         $this->assertSame(
             ['automationRule-c', 'automationRule-a', 'automationRule-b'],

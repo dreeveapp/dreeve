@@ -23,10 +23,8 @@ final readonly class UpdateRecordingDevice extends DomainCommand implements Dese
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             name: $input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'),
             purchasePrice: self::parsePurchasePrice($input),

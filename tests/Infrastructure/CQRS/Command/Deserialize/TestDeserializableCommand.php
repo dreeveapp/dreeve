@@ -5,6 +5,7 @@ namespace App\Tests\Infrastructure\CQRS\Command\Deserialize;
 use App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\ProvidesCommandName;
 use App\Infrastructure\CQRS\Command\DomainCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\String\Url;
 
 final readonly class TestDeserializableCommand extends DomainCommand implements DeserializableCommand
@@ -17,11 +18,11 @@ final readonly class TestDeserializableCommand extends DomainCommand implements 
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
         return new self(
-            message: $payload['message'],
-            url: Url::fromString($payload['url']),
+            message: $input->string('message') ?? '',
+            url: Url::fromString($input->string('url') ?? ''),
         );
     }
 

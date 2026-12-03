@@ -6,6 +6,7 @@ namespace App\Tests\Domain\Settings\UpdateAthleteSettings;
 
 use App\Domain\Settings\UpdateAthleteSettings\UpdateAthleteSettings;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +20,7 @@ class UpdateAthleteSettingsTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateAthleteSettings::fromPayload($payload);
+        UpdateAthleteSettings::fromPayload(Input::from($payload));
     }
 
     /**
@@ -87,14 +88,14 @@ class UpdateAthleteSettingsTest extends TestCase
             'maxHeartRateFormula' => 'fox',
         ];
 
-        $command = UpdateAthleteSettings::fromPayload(['athlete' => $athlete]);
+        $command = UpdateAthleteSettings::fromPayload(Input::from(['athlete' => $athlete]));
 
         $this->assertSame($athlete, $command->getAthlete());
     }
 
     public function testItNormalizesTheHeartRateFormulas(): void
     {
-        $command = UpdateAthleteSettings::fromPayload(['athlete' => [
+        $command = UpdateAthleteSettings::fromPayload(Input::from(['athlete' => [
             'birthday' => '1990-01-01',
             'firstName' => 'Jane',
             'lastName' => 'Doe',
@@ -102,7 +103,7 @@ class UpdateAthleteSettingsTest extends TestCase
             'maxHeartRateFormulaRanges' => [['on' => '2023-01-01', 'bpm' => '180']],
             'restingHeartRateFormula' => 'fixed',
             'restingHeartRateFormulaFixedValue' => '58',
-        ]]);
+        ]]));
 
         $this->assertSame([
             'birthday' => '1990-01-01',

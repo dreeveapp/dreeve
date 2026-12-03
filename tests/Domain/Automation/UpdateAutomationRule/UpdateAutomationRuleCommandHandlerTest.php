@@ -13,6 +13,7 @@ use App\Domain\Automation\UpdateAutomationRule\UpdateAutomationRule;
 use App\Domain\Automation\UpdateAutomationRule\UpdateAutomationRuleCommandHandler;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Automation\AutomationRuleBuilder;
@@ -35,14 +36,14 @@ class UpdateAutomationRuleCommandHandlerTest extends ContainerTestCase
                 ->build()
         );
 
-        $this->handler->handle(UpdateAutomationRule::fromPayload([
+        $this->handler->handle(UpdateAutomationRule::fromPayload(Input::from([
             'automationRuleId' => 'automationRule-1',
             'label' => 'After',
             'enabled' => false,
             'stopProcessing' => false,
             'conditions' => [['type' => 'device', 'config' => ['deviceName' => 'Garmin']]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
 
         $rule = $this->repository->find(AutomationRuleId::fromUnprefixed('1'));
         $this->assertSame('After', $rule->getLabel());
@@ -58,12 +59,12 @@ class UpdateAutomationRuleCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new EntityNotFound('AutomationRule "automationRule-1" not found'));
 
-        $this->handler->handle(UpdateAutomationRule::fromPayload([
+        $this->handler->handle(UpdateAutomationRule::fromPayload(Input::from([
             'automationRuleId' => 'automationRule-1',
             'label' => 'After',
             'conditions' => [['type' => 'device', 'config' => ['deviceName' => 'Garmin']]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
     }
 
     public function testThrowsWhenConfigurationIsInvalid(): void
@@ -76,12 +77,12 @@ class UpdateAutomationRuleCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('A "deviceName" is required.'));
 
-        $this->handler->handle(UpdateAutomationRule::fromPayload([
+        $this->handler->handle(UpdateAutomationRule::fromPayload(Input::from([
             'automationRuleId' => 'automationRule-1',
             'label' => 'After',
             'conditions' => [['type' => 'device', 'config' => ['deviceName' => '']]],
             'actions' => [['type' => 'setName', 'config' => ['name' => 'Commute']]],
-        ]));
+        ])));
     }
 
     #[\Override]

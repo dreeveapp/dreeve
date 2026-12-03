@@ -11,6 +11,7 @@ use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Gear\Maintenance\GearComponentBuilder;
@@ -34,7 +35,7 @@ class CreateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withLabel('DI2 Battery')
             ->build());
 
-        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload(Input::from([
             'label' => 'Brake pads',
             'notes' => ' Shimano B05S ',
             'installations' => [['parent' => 'gear:gear-b1', 'from' => '2025-01-01', 'until' => '2025-03-15', 'sportTypes' => ['Ride', 'VirtualRide']], ['parent' => 'gear:gear-g2', 'from' => '2025-03-15', 'until' => '']],
@@ -43,7 +44,7 @@ class CreateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             'maintenanceTasks' => [
                 ['label' => 'Replace', 'interval' => ['value' => 2000, 'unit' => 'km']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($gearComponentRepository->findAll()));
 
@@ -68,10 +69,10 @@ class CreateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
 
     public function testItCreatesComponentWithoutMaintenanceTasks(): void
     {
-        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload(Input::from([
             'label' => 'Wheelset',
             'installations' => [['parent' => 'gear:gear-b1']],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($this->getContainer()->get(GearComponentRepository::class)->findAll()));
 
@@ -82,7 +83,7 @@ class CreateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
 
     public function testItCreatesComponentWithImage(): void
     {
-        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload(Input::from([
             'label' => 'Brake pads',
             'installations' => [['parent' => 'gear:gear-b1']],
             'mediaItem' => json_encode([
@@ -91,7 +92,7 @@ class CreateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             'maintenanceTasks' => [
                 ['label' => 'Replace', 'interval' => ['value' => 2000, 'unit' => 'km']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($this->getContainer()->get(GearComponentRepository::class)->findAll()));
 
@@ -109,13 +110,13 @@ class CreateGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
 
     public function testItCreatesComponentWhenNoConfigExists(): void
     {
-        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(CreateGearMaintenanceComponent::fromPayload(Input::from([
             'label' => 'Brake pads',
             'installations' => [['parent' => 'gear:gear-b1']],
             'maintenanceTasks' => [
                 ['label' => 'Replace', 'interval' => ['value' => 2000, 'unit' => 'km']],
             ],
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($this->getContainer()->get(GearComponentRepository::class)->findAll()));
 

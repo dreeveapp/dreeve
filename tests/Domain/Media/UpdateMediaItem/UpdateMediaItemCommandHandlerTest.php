@@ -8,6 +8,7 @@ use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemRepository;
 use App\Domain\Media\UpdateMediaItem\UpdateMediaItem;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -26,12 +27,12 @@ class UpdateMediaItemCommandHandlerTest extends ContainerTestCase
             ->withMediaItemId(MediaItemId::fromUnprefixed('1'))
             ->build());
 
-        $this->commandBus->dispatch(UpdateMediaItem::fromPayload([
+        $this->commandBus->dispatch(UpdateMediaItem::fromPayload(Input::from([
             'mediaItemId' => 'mediaItem-1',
             'latitude' => '51.2194',
             'longitude' => '4.4025',
             'takenOn' => '2025-04-20T10:15',
-        ]));
+        ])));
 
         $mediaItem = $this->mediaItemRepository->find(MediaItemId::fromUnprefixed('1'));
         $this->assertEquals(
@@ -43,12 +44,12 @@ class UpdateMediaItemCommandHandlerTest extends ContainerTestCase
         );
         $this->assertEquals(SerializableDateTime::fromString('2025-04-20 10:15:00'), $mediaItem->getTakenOn());
 
-        $this->commandBus->dispatch(UpdateMediaItem::fromPayload([
+        $this->commandBus->dispatch(UpdateMediaItem::fromPayload(Input::from([
             'mediaItemId' => 'mediaItem-1',
             'latitude' => '',
             'longitude' => '',
             'takenOn' => '',
-        ]));
+        ])));
 
         $mediaItem = $this->mediaItemRepository->find(MediaItemId::fromUnprefixed('1'));
         $this->assertNull($mediaItem->getCoordinate());

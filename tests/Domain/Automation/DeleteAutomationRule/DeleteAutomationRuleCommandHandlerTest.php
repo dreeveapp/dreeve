@@ -8,6 +8,7 @@ use App\Domain\Automation\AutomationRuleId;
 use App\Domain\Automation\DbalAutomationRuleRepository;
 use App\Domain\Automation\DeleteAutomationRule\DeleteAutomationRule;
 use App\Domain\Automation\DeleteAutomationRule\DeleteAutomationRuleCommandHandler;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Automation\AutomationRuleBuilder;
 
@@ -30,9 +31,9 @@ class DeleteAutomationRuleCommandHandlerTest extends ContainerTestCase
                 ->build()
         );
 
-        $this->handler->handle(DeleteAutomationRule::fromPayload([
+        $this->handler->handle(DeleteAutomationRule::fromPayload(Input::from([
             'automationRuleId' => 'automationRule-1',
-        ]));
+        ])));
 
         $rules = $this->repository->findAll();
         $this->assertCount(1, $rules);
@@ -43,9 +44,9 @@ class DeleteAutomationRuleCommandHandlerTest extends ContainerTestCase
 
     public function testDeletingAnUnknownRuleIsANoOp(): void
     {
-        $this->handler->handle(DeleteAutomationRule::fromPayload([
+        $this->handler->handle(DeleteAutomationRule::fromPayload(Input::from([
             'automationRuleId' => 'automationRule-does-not-exist',
-        ]));
+        ])));
 
         $this->assertCount(0, $this->repository->findAll());
     }

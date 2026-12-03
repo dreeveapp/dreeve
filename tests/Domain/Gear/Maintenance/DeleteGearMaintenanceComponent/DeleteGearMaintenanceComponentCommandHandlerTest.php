@@ -22,6 +22,7 @@ use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\ContainerTestCase;
@@ -46,9 +47,9 @@ class DeleteGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withLabel('DI2 Battery')
             ->build());
 
-        $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-chain',
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($gearComponentRepository->findAll()));
 
@@ -68,9 +69,9 @@ class DeleteGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withLabel('DI2 Battery')
             ->build());
 
-        $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-does-not-exist',
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($gearComponentRepository->findAll()));
 
@@ -88,16 +89,16 @@ class DeleteGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withGearComponentId(GearComponentId::fromUnprefixed('di-2'))
             ->withLabel('DI2 Battery')
             ->build());
-        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(UpdateGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-di-2',
             'label' => 'DI2 Battery',
             'installations' => [['parent' => 'component:gearComponent-chain', 'until' => '2020-01-01']],
-        ]));
+        ])));
 
         try {
-            $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload([
+            $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload(Input::from([
                 'gearComponentId' => 'gearComponent-chain',
-            ]));
+            ])));
             $this->fail('Expected the deletion to be rejected');
         } catch (CouldNotProcessCommand $exception) {
             $this->assertSame('A component that has other components installed on it cannot be deleted. Retire it instead.', $exception->getMessage());
@@ -135,9 +136,9 @@ class DeleteGearMaintenanceComponentCommandHandlerTest extends ContainerTestCase
             ->withPath(MediaItemPath::fromString('gear-maintenance/old.png'))
             ->build());
 
-        $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload([
+        $this->commandBus->dispatch(DeleteGearMaintenanceComponent::fromPayload(Input::from([
             'gearComponentId' => 'gearComponent-chain',
-        ]));
+        ])));
 
         $components = Json::decode(Json::encode($this->getContainer()->get(GearComponentRepository::class)->findAll()));
         $this->assertCount(0, $components);

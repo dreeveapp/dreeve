@@ -8,6 +8,7 @@ use App\Domain\Import\DeleteFileImport\DeleteFileImport;
 use App\Domain\Import\FileImportId;
 use App\Domain\Import\FileImportRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Import\FileImportBuilder;
 
@@ -29,9 +30,9 @@ class DeleteFileImportCommandHandlerTest extends ContainerTestCase
                 ->build()
         );
 
-        $this->commandBus->dispatch(DeleteFileImport::fromPayload([
+        $this->commandBus->dispatch(DeleteFileImport::fromPayload(Input::from([
             'fileImportId' => (string) FileImportId::fromUnprefixed('1'),
-        ]));
+        ])));
 
         $this->assertSame(
             [(string) FileImportId::fromUnprefixed('2')],
@@ -47,9 +48,9 @@ class DeleteFileImportCommandHandlerTest extends ContainerTestCase
                 ->build()
         );
 
-        $this->commandBus->dispatch(DeleteFileImport::fromPayload([
+        $this->commandBus->dispatch(DeleteFileImport::fromPayload(Input::from([
             'fileImportId' => (string) FileImportId::fromUnprefixed('nope'),
-        ]));
+        ])));
 
         $this->assertSame(
             [(string) FileImportId::fromUnprefixed('1')],

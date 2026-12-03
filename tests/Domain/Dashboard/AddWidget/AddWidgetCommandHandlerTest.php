@@ -11,6 +11,7 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 
@@ -29,9 +30,9 @@ class AddWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(AddWidget::fromPayload([
+        $this->commandBus->dispatch(AddWidget::fromPayload(Input::from([
             'widget' => 'eddington',
-        ]));
+        ])));
 
         $config = Json::decode((string) $this->keyValueStore->find(Key::DASHBOARD));
 
@@ -47,9 +48,9 @@ class AddWidgetCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Dashboard widget "doesNotExist" does not exist.'));
 
-        $this->commandBus->dispatch(AddWidget::fromPayload([
+        $this->commandBus->dispatch(AddWidget::fromPayload(Input::from([
             'widget' => 'doesNotExist',
-        ]));
+        ])));
     }
 
     #[\Override]

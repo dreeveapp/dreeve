@@ -20,6 +20,7 @@ use App\Domain\Media\MediaItemRepository;
 use App\Domain\Media\MediaItems;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
@@ -42,7 +43,7 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Run',
@@ -54,7 +55,7 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             'isCommute' => 'true',
             'isGroupActivity' => 'true',
             'excludedFrom' => ['peakPowerOutputs' => 'true', 'bestEfforts' => 'true'],
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
         $this->assertSame('Updated activity', $activity->getOriginalName());
@@ -82,12 +83,12 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
             'excludedFrom' => ['peakPowerOutputs' => 'false', 'bestEfforts' => 'true'],
-        ]));
+        ])));
 
         $this->assertEquals(
             ActivityExclusions::fromArray([ActivityExclusion::BEST_EFFORTS]),
@@ -105,12 +106,12 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
             'calories' => '',
-        ]));
+        ])));
 
         $this->assertNull($this->activityRepository->find(ActivityId::fromUnprefixed('1'))->getCalories());
     }
@@ -126,11 +127,11 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
         $this->assertEquals(MediaItemIds::fromArray([MediaItemId::fromUnprefixed('existing')]), $activity->getMediaItemIds());
@@ -153,14 +154,14 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
             'mediaItems' => json_encode([
                 ['status' => 'removed', 'id' => 'mediaItem-existing'],
             ]),
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
         $this->assertTrue($activity->getMediaItemIds()->isEmpty());
@@ -180,12 +181,12 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
         ));
 
         // Unchanged images are not part of the payload, an empty list means nothing was added or removed.
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
             'mediaItems' => '[]',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
         $this->assertEquals(MediaItemIds::fromArray([MediaItemId::fromUnprefixed('existing')]), $activity->getMediaItemIds());
@@ -208,7 +209,7 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
@@ -216,7 +217,7 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
                 ['status' => 'removed', 'id' => 'mediaItem-drop'],
                 ['status' => 'new', 'filename' => 'new.jpg', 'content' => base64_encode('new-content')],
             ]),
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
         $this->assertEquals(
@@ -252,14 +253,14 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
             rawData: [],
         ));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'Updated activity',
             'sportType' => 'Ride',
             'mediaItems' => json_encode([
                 ['status' => 'removed', 'id' => 'mediaItem-someone-else'],
             ]),
-        ]));
+        ])));
 
         $activity = $this->activityRepository->find(ActivityId::fromUnprefixed('1'));
         $this->assertTrue($activity->getMediaItemIds()->isEmpty());
@@ -271,11 +272,11 @@ class UpdateActivityCommandHandlerTest extends ContainerTestCase
     {
         $this->expectExceptionObject(new EntityNotFound('Activity "activity-999" not found'));
 
-        $this->commandBus->dispatch(UpdateActivity::fromPayload([
+        $this->commandBus->dispatch(UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-999',
             'name' => 'Updated activity',
             'sportType' => 'Run',
-        ]));
+        ])));
     }
 
     #[\Override]

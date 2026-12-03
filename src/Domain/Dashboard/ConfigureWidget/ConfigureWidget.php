@@ -24,10 +24,8 @@ final readonly class ConfigureWidget extends DomainCommand implements Deserializ
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             dashboardWidgetId: DashboardWidgetId::fromString($input->string('dashboardWidgetId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "dashboardWidgetId" is required.')),
             configuration: $input->array('config') ?? ($input->has('config') ? throw CouldNotDeserializeCommand::invalidPayload('The "config" must be an object.') : []),

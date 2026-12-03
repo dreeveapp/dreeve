@@ -22,9 +22,8 @@ final readonly class UpdateGearMaintenanceLog extends DomainCommand implements D
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         $performedOn = $input->string('performedOn') ?? throw CouldNotDeserializeCommand::invalidPayload('A "performedOn" is required.');
 
         try {

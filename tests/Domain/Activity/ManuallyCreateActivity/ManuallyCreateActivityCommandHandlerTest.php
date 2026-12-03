@@ -27,6 +27,7 @@ use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
@@ -41,7 +42,7 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
 
     public function testHandle(): void
     {
-        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload([
+        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload(Input::from([
             'name' => 'My manual activity',
             'description' => 'A nice run',
             'sportType' => 'Run',
@@ -56,7 +57,7 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
             'gearId' => 'gear-1',
             'isCommute' => 'true',
             'isGroupActivity' => 'true',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->findAll()->getFirst();
         $this->assertNotNull($activity);
@@ -92,12 +93,12 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
 
     public function testHandleWithoutOptionalFields(): void
     {
-        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload([
+        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload(Input::from([
             'name' => 'My manual activity',
             'sportType' => 'Workout',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
-        ]));
+        ])));
 
         $activity = $this->activityRepository->findAll()->getFirst();
         $this->assertNotNull($activity);
@@ -120,14 +121,14 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
     {
         $this->provideAppearanceSettingsWithUnitSystem('imperial');
 
-        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload([
+        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload(Input::from([
             'name' => 'My manual activity',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['hours' => 1],
             'distance' => '10',
             'elevation' => '100',
-        ]));
+        ])));
 
         $activity = $this->activityRepository->findAll()->getFirst();
         $this->assertNotNull($activity);
@@ -139,7 +140,7 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
 
     public function testHandleStoresImages(): void
     {
-        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload([
+        $this->commandBus->dispatch(ManuallyCreateActivity::fromPayload(Input::from([
             'name' => 'My manual activity',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
@@ -147,7 +148,7 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
             'mediaItems' => Json::encode([
                 ['status' => 'new', 'filename' => 'photo.jpg', 'content' => base64_encode('binary-content')],
             ]),
-        ]));
+        ])));
 
         $activity = $this->activityRepository->findAll()->getFirst();
         $this->assertNotNull($activity);
@@ -178,12 +179,12 @@ class ManuallyCreateActivityCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(CouldNotProcessCommand::withReason('Activities can only be created manually when running in file import mode.'));
 
-        $handler->handle(ManuallyCreateActivity::fromPayload([
+        $handler->handle(ManuallyCreateActivity::fromPayload(Input::from([
             'name' => 'My manual activity',
             'sportType' => 'Run',
             'startDateTime' => '2023-10-17T16:15',
             'duration' => ['minutes' => 30],
-        ]));
+        ])));
 
         $this->assertTrue($this->activityRepository->findAll()->isEmpty());
     }

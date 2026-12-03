@@ -14,6 +14,7 @@ use App\Domain\Activity\WorkoutType;
 use App\Domain\Gear\GearId;
 use App\Domain\Media\MediaItemId;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -21,7 +22,7 @@ class UpdateActivityTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = UpdateActivity::fromPayload([
+        $command = UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My custom activity',
             'sportType' => 'Run',
@@ -33,7 +34,7 @@ class UpdateActivityTest extends TestCase
             'isCommute' => 'true',
             'isGroupActivity' => 'true',
             'excludedFrom' => ['peakPowerOutputs' => 'true'],
-        ]);
+        ]));
 
         $this->assertEquals(ActivityId::fromUnprefixed('1'), $command->getActivityId());
         $this->assertEquals(ActivityName::fromString('My custom activity'), $command->getName());
@@ -50,11 +51,11 @@ class UpdateActivityTest extends TestCase
 
     public function testFromPayloadWithoutImagesKeyLeavesImagesUntouched(): void
     {
-        $command = UpdateActivity::fromPayload([
+        $command = UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My custom activity',
             'sportType' => 'Ride',
-        ]);
+        ]));
 
         $this->assertSame([], $command->getNewMediaItems());
         $this->assertSame([], $command->getRemovedMediaItems());
@@ -63,12 +64,12 @@ class UpdateActivityTest extends TestCase
 
     public function testFromPayloadWithEmptyImages(): void
     {
-        $command = UpdateActivity::fromPayload([
+        $command = UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My custom activity',
             'sportType' => 'Ride',
             'mediaItems' => '[]',
-        ]);
+        ]));
 
         $this->assertSame([], $command->getNewMediaItems());
         $this->assertSame([], $command->getRemovedMediaItems());
@@ -76,7 +77,7 @@ class UpdateActivityTest extends TestCase
 
     public function testFromPayloadParsesNewAndRemovedMediaItemsAndIgnoresUnchanged(): void
     {
-        $command = UpdateActivity::fromPayload([
+        $command = UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My custom activity',
             'sportType' => 'Ride',
@@ -85,7 +86,7 @@ class UpdateActivityTest extends TestCase
                 ['status' => 'unchanged', 'id' => 'mediaItem-existing'],
                 ['status' => 'removed', 'id' => 'mediaItem-gone'],
             ]),
-        ]);
+        ]));
 
         $newMediaItems = $command->getNewMediaItems();
         $this->assertCount(1, $newMediaItems);
@@ -102,12 +103,12 @@ class UpdateActivityTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateActivity::fromPayload([
+        UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My custom activity',
             'sportType' => 'Ride',
             'mediaItems' => $images,
-        ]);
+        ]));
     }
 
     /**
@@ -170,7 +171,7 @@ class UpdateActivityTest extends TestCase
 
     public function testFromPayloadWithEmptyOptionalFields(): void
     {
-        $command = UpdateActivity::fromPayload([
+        $command = UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => 'My custom activity',
             'sportType' => 'Ride',
@@ -179,7 +180,7 @@ class UpdateActivityTest extends TestCase
             'deviceName' => '',
             'gearId' => '',
             'calories' => '',
-        ]);
+        ]));
 
         $this->assertNull($command->getWorkoutType());
         $this->assertNull($command->getDescription());
@@ -198,7 +199,7 @@ class UpdateActivityTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload($expectedExceptionMessage));
 
-        UpdateActivity::fromPayload($payload);
+        UpdateActivity::fromPayload(Input::from($payload));
     }
 
     /**
@@ -249,11 +250,11 @@ class UpdateActivityTest extends TestCase
 
     public function testFromPayloadTrimsName(): void
     {
-        $command = UpdateActivity::fromPayload([
+        $command = UpdateActivity::fromPayload(Input::from([
             'activityId' => 'activity-1',
             'name' => '  My custom activity  ',
             'sportType' => 'Ride',
-        ]);
+        ]));
 
         $this->assertEquals(ActivityName::fromString('My custom activity'), $command->getName());
     }

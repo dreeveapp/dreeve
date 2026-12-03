@@ -7,6 +7,7 @@ namespace App\Tests\Domain\Import\DeleteFileImport;
 use App\Domain\Import\DeleteFileImport\DeleteFileImport;
 use App\Domain\Import\FileImportId;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
+use App\Infrastructure\Serialization\Input;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
@@ -14,9 +15,9 @@ class DeleteFileImportTest extends TestCase
 {
     public function testFromPayload(): void
     {
-        $command = DeleteFileImport::fromPayload([
+        $command = DeleteFileImport::fromPayload(Input::from([
             'fileImportId' => (string) FileImportId::fromUnprefixed('abc'),
-        ]);
+        ]));
 
         $this->assertEquals(
             FileImportId::fromUnprefixed('abc'),
@@ -33,6 +34,6 @@ class DeleteFileImportTest extends TestCase
     {
         $this->expectExceptionObject(CouldNotDeserializeCommand::invalidPayload('A "fileImportId" is required.'));
 
-        DeleteFileImport::fromPayload($payload);
+        DeleteFileImport::fromPayload(Input::from($payload));
     }
 }

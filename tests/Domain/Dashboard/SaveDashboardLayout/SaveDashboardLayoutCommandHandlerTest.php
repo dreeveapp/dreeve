@@ -10,6 +10,7 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 
@@ -29,13 +30,13 @@ class SaveDashboardLayoutCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(SaveDashboardLayout::fromPayload([
+        $this->commandBus->dispatch(SaveDashboardLayout::fromPayload(Input::from([
             'layout' => [
                 ['id' => 'dashboardWidget-c', 'width' => 100],
                 ['id' => 'dashboardWidget-a', 'width' => 50],
                 ['id' => 'dashboardWidget-b', 'width' => 66],
             ],
-        ]));
+        ])));
 
         $config = Json::decode((string) $this->keyValueStore->find(Key::DASHBOARD));
 

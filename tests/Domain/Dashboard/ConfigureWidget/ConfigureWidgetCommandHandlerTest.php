@@ -11,6 +11,7 @@ use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValue;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\KeyValue\Value;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 
@@ -28,10 +29,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-streaks',
             'config' => ['subtitle' => 'Keep it up', 'sportTypesToInclude' => ['Run', 'Ride']],
-        ]));
+        ])));
 
         $this->assertEqualsCanonicalizing(
             ['title' => null, 'subtitle' => 'Keep it up', 'sportTypesToInclude' => ['Run', 'Ride']],
@@ -48,10 +49,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-mostRecentActivities',
             'config' => ['numberOfActivitiesToDisplay' => '8', 'unknownKey' => 'ignored'],
-        ]));
+        ])));
 
         $this->assertSame(
             ['numberOfActivitiesToDisplay' => 8, 'title' => null],
@@ -68,10 +69,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-streaks',
             'config' => ['subtitle' => ''],
-        ]));
+        ])));
 
         $this->assertEqualsCanonicalizing(
             ['title' => null, 'subtitle' => null, 'sportTypesToInclude' => []],
@@ -97,10 +98,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ],
         ];
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-trainingGoals',
             'config' => ['goals' => $goals],
-        ]));
+        ])));
 
         $this->assertSame(['goals' => $goals, 'title' => null], $this->storedConfigFor('dashboardWidget-trainingGoals'));
     }
@@ -116,14 +117,14 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(new CouldNotProcessCommand('The unit "minute" is not valid for goal type "distance"'));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-trainingGoals',
             'config' => ['goals' => [
                 'weekly' => [
                     ['label' => 'Ride', 'type' => 'distance', 'unit' => 'minute', 'goal' => '100', 'sportTypesToInclude' => ['Ride']],
                 ],
             ]],
-        ]));
+        ])));
     }
 
     public function testItRejectsInvalidConfigurationWithACleanMessage(): void
@@ -139,10 +140,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             'Configuration item "numberOfActivitiesToDisplay" must be set to a value of 1 or greater.'
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-mostRecentActivities',
             'config' => ['numberOfActivitiesToDisplay' => '0'],
-        ]));
+        ])));
     }
 
     public function testItStoresAndTrimsTheWidgetTitle(): void
@@ -154,10 +155,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-eddington',
             'config' => ['title' => '  My big rides  '],
-        ]));
+        ])));
 
         $this->assertSame(
             ['title' => 'My big rides'],
@@ -174,10 +175,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-eddington',
             'config' => ['title' => '   '],
-        ]));
+        ])));
 
         $this->assertSame(
             ['title' => null],
@@ -198,10 +199,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             'The widget title may not be longer than 255 characters.'
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-eddington',
             'config' => ['title' => str_repeat('a', 256)],
-        ]));
+        ])));
     }
 
     public function testItDoesNotStoreATitleForAWidgetThatRendersWithoutOne(): void
@@ -213,10 +214,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
             ])),
         ));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-introText',
             'config' => ['title' => 'Nope'],
-        ]));
+        ])));
 
         $this->assertSame([], $this->storedConfigFor('dashboardWidget-introText'));
     }
@@ -232,10 +233,10 @@ class ConfigureWidgetCommandHandlerTest extends ContainerTestCase
 
         $this->expectExceptionObject(new \RuntimeException('Dashboard widget "dashboardWidget-doesNotExist" does not exist.'));
 
-        $this->commandBus->dispatch(ConfigureWidget::fromPayload([
+        $this->commandBus->dispatch(ConfigureWidget::fromPayload(Input::from([
             'dashboardWidgetId' => 'dashboardWidget-doesNotExist',
             'config' => ['subtitle' => 'Keep it up'],
-        ]));
+        ])));
     }
 
     /**

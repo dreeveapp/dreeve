@@ -8,6 +8,7 @@ use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Settings\UpdateAthleteSettings\UpdateAthleteSettings;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Serialization\Input;
 use App\Tests\ContainerTestCase;
 
 class UpdateAthleteSettingsCommandHandlerTest extends ContainerTestCase
@@ -28,14 +29,14 @@ class UpdateAthleteSettingsCommandHandlerTest extends ContainerTestCase
             ]
         );
 
-        $this->commandBus->dispatch(UpdateAthleteSettings::fromPayload([
+        $this->commandBus->dispatch(UpdateAthleteSettings::fromPayload(Input::from([
             'athlete' => [
                 'birthday' => '1990-01-01',
                 'firstName' => 'Jane',
                 'lastName' => 'Doe',
                 'maxHeartRateFormula' => 'arena',
             ],
-        ]));
+        ])));
 
         $this->assertEquals([
             'profilePictureUrl' => 'https://example.com/picture.png',

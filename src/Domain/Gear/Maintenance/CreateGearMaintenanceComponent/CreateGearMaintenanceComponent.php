@@ -38,9 +38,8 @@ final readonly class CreateGearMaintenanceComponent extends DomainCommand implem
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
         [$newMediaItems] = self::parseMediaItems(
             input: $input,
             payloadKey: 'mediaItem',

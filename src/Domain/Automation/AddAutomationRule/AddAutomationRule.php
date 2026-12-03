@@ -31,10 +31,8 @@ final readonly class AddAutomationRule extends DomainCommand implements Deserial
     ) {
     }
 
-    public static function fromPayload(array $payload): self
+    public static function fromPayload(Input $input): self
     {
-        $input = Input::from($payload);
-
         return new self(
             label: $input->string('label') ?? throw CouldNotDeserializeCommand::invalidPayload('A non-empty "label" is required.'),
             isEnabled: $input->bool('enabled') ?? true,
