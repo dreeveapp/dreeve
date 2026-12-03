@@ -7,6 +7,7 @@ namespace App\Domain\Dashboard\Widget\TrainingGoals;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\SportType\SportTypes;
 use App\Domain\Dashboard\InvalidDashboardLayout;
+use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Collection;
 use App\Infrastructure\ValueObject\Time\DateRange;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -54,67 +55,58 @@ final class TrainingGoals extends Collection
                     throw new InvalidDashboardLayout(sprintf('"%s" property is required', $requiredKey));
                 }
 
-                if (empty($goalConfig['label'])) {
-                    throw new InvalidDashboardLayout('"label" property cannot be empty');
-                }
+                $config = Input::from($goalConfig);
+                $label = $config->string('label') ?? throw new InvalidDashboardLayout('"label" property cannot be empty');
+                $goal = $config->float('goal') ?? throw new InvalidDashboardLayout('"goal" property must be a valid number');
 
-                if (!is_numeric($goalConfig['goal'])) {
-                    throw new InvalidDashboardLayout('"goal" property must be a valid number');
-                }
+                $typeValue = $config->string('type') ?? '';
+                $type = TrainingGoalType::tryFrom($typeValue) ?? throw new InvalidDashboardLayout(sprintf('"%s" is not a valid goalType', $typeValue));
 
-                if (!$type = TrainingGoalType::tryFrom($goalConfig['type'])) {
-                    throw new InvalidDashboardLayout(sprintf('"%s" is not a valid goalType', $goalConfig['type']));
-                }
+                $unit = in_array($type, TrainingGoalType::simpleUnitRelated(), true)
+                    ? TrainingGoal::SIMPLE
+                    : $config->string('unit') ?? throw new InvalidDashboardLayout(sprintf('"unit" property is required for goal type "%s"', $type->value));
 
-                if (in_array($type, TrainingGoalType::simpleUnitRelated(), true)) {
-                    // These goal types have no unit, any configured unit is ignored.
-                    $goalConfig['unit'] = TrainingGoal::SIMPLE;
-                } elseif (empty($goalConfig['unit'])) {
-                    throw new InvalidDashboardLayout(sprintf('"unit" property is required for goal type "%s"', $type->value));
-                }
-
-                if (!is_array($goalConfig['sportTypesToInclude'])) {
-                    throw new InvalidDashboardLayout('"sportTypesToInclude" property must be an array');
-                }
-
-                if (empty($goalConfig['sportTypesToInclude'])) {
+                $sportTypesToIncludeConfig = $config->array('sportTypesToInclude') ?? throw new InvalidDashboardLayout('"sportTypesToInclude" property must be an array');
+                if ([] === $sportTypesToIncludeConfig) {
                     throw new InvalidDashboardLayout('"sportTypesToInclude" property cannot be empty');
                 }
 
                 $sportTypesToInclude = SportTypes::empty();
-                foreach ($goalConfig['sportTypesToInclude'] as $sportTypeToInclude) {
+                foreach ($sportTypesToIncludeConfig as $sportTypeToInclude) {
                     if (!$sportType = SportType::tryFrom($sportTypeToInclude)) {
                         throw new InvalidDashboardLayout(sprintf('"%s" is not a valid sport type', $sportTypeToInclude));
                     }
                     $sportTypesToInclude->add($sportType);
                 }
 
-                if (in_array($type, TrainingGoalType::lengthRelated(), true) && !in_array($goalConfig['unit'], [
+                if (in_array($type, TrainingGoalType::lengthRelated(), true) && !in_array($unit, [
                     TrainingGoal::KILOMETER,
                     TrainingGoal::METER,
                     TrainingGoal::MILES,
                     TrainingGoal::FOOT,
                 ], true)) {
-                    throw new InvalidDashboardLayout(sprintf('The unit "%s" is not valid for goal type "%s"', $goalConfig['unit'], $type->value));
+                    throw new InvalidDashboardLayout(sprintf('The unit "%s" is not valid for goal type "%s"', $unit, $type->value));
                 }
 
-                if (TrainingGoalType::MOVING_TIME === $type && !in_array($goalConfig['unit'], [
+                if (TrainingGoalType::MOVING_TIME === $type && !in_array($unit, [
                     TrainingGoal::HOUR,
                     TrainingGoal::MINUTE,
                 ], true)) {
-                    throw new InvalidDashboardLayout(sprintf('The unit "%s" is not valid for goal type "%s"', $goalConfig['unit'], $type->value));
+                    throw new InvalidDashboardLayout(sprintf('The unit "%s" is not valid for goal type "%s"', $unit, $type->value));
                 }
 
                 $restrictToDateRange = null;
-                if (array_key_exists('restrictToDateRange', $goalConfig) && (!empty($goalConfig['restrictToDateRange']['from']) || !empty($goalConfig['restrictToDateRange']['to']))) {
-                    $dateRangeConfig = $goalConfig['restrictToDateRange'];
-                    if (empty($dateRangeConfig['from']) || empty($dateRangeConfig['to'])) {
+                $dateRangeConfig = $config->input('restrictToDateRange');
+                $from = $dateRangeConfig?->string('from');
+                $to = $dateRangeConfig?->string('to');
+                if (null !== $from || null !== $to) {
+                    if (null === $from || null === $to) {
                         throw new InvalidDashboardLayout('"restrictToDateRange" requires both "from" and "to" keys');
                     }
                     try {
                         $restrictToDateRange = DateRange::fromDates(
-                            from: SerializableDateTime::fromString($dateRangeConfig['from']),
-                            till: SerializableDateTime::fromString($dateRangeConfig['to'].' 23:59:59'),
+                            from: SerializableDateTime::fromString($from),
+                            till: SerializableDateTime::fromString($to.' 23:59:59'),
                         );
                     } catch (\DateMalformedStringException) {
                         throw new InvalidDashboardLayout('"restrictToDateRange" contains invalid date values, expected format "YYYY-MM-DD"');
@@ -124,11 +116,11 @@ final class TrainingGoals extends Collection
                 }
 
                 $trainingGoals[] = TrainingGoal::create(
-                    label: $goalConfig['label'],
+                    label: $label,
                     type: $type,
                     period: $trainingGoalPeriod,
-                    goal: (float) $goalConfig['goal'],
-                    unit: $goalConfig['unit'],
+                    goal: $goal,
+                    unit: $unit,
                     sportTypesToInclude: $sportTypesToInclude,
                     restrictToDateRange: $restrictToDateRange,
                 );
