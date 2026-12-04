@@ -60,7 +60,8 @@ export default defineConfig({
 						},
 						{
 							label: 'Connectors',
-							description: 'automatically getting activities from Garmin, Polar, Wahoo, Hammerhead, Zepp, COROS, Apple Health, Google Health, MyWhoosh, iGPSPORT and Intervals.icu into Dreeve',							paths: ['connectors/**'],
+							description: 'automatically getting activities from watches, bike computers, health apps and training platforms into Dreeve',
+							paths: ['connectors/**'],
 						},
 						{
 							label: 'Integrations',
