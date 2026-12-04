@@ -130,6 +130,7 @@ export default defineConfig({
 								{
 									label: 'Connectors',
 									items: [
+										{ slug: 'connectors/overview', label: 'Overview' },
 										{ slug: 'connectors/garmin-connect', label: 'Garmin Connect' },
 										{ slug: 'connectors/polar-flow-connector', label: 'Polar Flow Connector' },
 										{ slug: 'connectors/wahoo-connector', label: 'Wahoo Connector' },
