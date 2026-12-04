@@ -14,6 +14,8 @@ interface LeafletMap
 
     public function getOverlayImageUrl(): ?string;
 
+    public function getLowResOverlayImageUrl(): ?string;
+
     /**
      * @return Coordinate[]
      */

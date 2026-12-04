@@ -52,6 +52,11 @@ final readonly class ZwiftMap implements LeafletMap
         return '/assets/images/maps/zwift-'.$this->mapName.'.webp';
     }
 
+    public function getLowResOverlayImageUrl(): string
+    {
+        return '/assets/images/maps/low-res/zwift-'.$this->mapName.'.webp';
+    }
+
     public function getBounds(): array
     {
         return $this->bounds;

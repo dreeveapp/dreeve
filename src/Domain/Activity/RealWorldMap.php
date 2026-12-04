@@ -21,6 +21,11 @@ final readonly class RealWorldMap implements LeafletMap
         return null;
     }
 
+    public function getLowResOverlayImageUrl(): ?string
+    {
+        return null;
+    }
+
     public function getBounds(): array
     {
         return [];
