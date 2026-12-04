@@ -5,7 +5,7 @@ description: "How connectors get activities from watches, bike computers, health
 
 Dreeve imports anything dropped into its `watch/` folder. A **connector** gets your activities *into* that
 folder: it periodically checks a platform for new activities, downloads the activity files
-and drops them in. Dreeve then imports them like any other file. No manual exports.
+and drops them in the `watch/` folder.
 
 ```text
 Platform → connector → watch/ → Dreeve imports it
@@ -35,9 +35,6 @@ through Dreeve's HTTP API instead of writing to the `watch/` folder.
 | [Google Health](/connectors/google-health-sync/) | Community | official API |
 | [iGPSPORT](/connectors/igpsport-sync/) | Community | unofficial API |
 | [MyWhoosh](/connectors/mywhoosh-sync/) | Community | unofficial API |
-
-An unofficial API is not documented or supported by the platform and may change without notice, so expect
-occasional breakage from those connectors.
 
 ## Community connectors
 
