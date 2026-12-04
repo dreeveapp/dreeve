@@ -111,6 +111,10 @@ final readonly class ZwiftMap implements LeafletMap
         // https://cf.veloviewer.com/js/vv.lmap.61.js
         // https://github.com/andipaetzold/zwift-data/blob/main/src/worlds.ts
         // https://cdn.zwift.com/static/images/maps/MiniMap_*.png
+        // Map images: Zwift's MiniMap PNG (names in zwift-data's worlds.ts) → `cwebp -lossless -z 9`.
+        // Paris (Champs), Scotland and France are rotated in the PNG: `magick -rotate -90` first.
+        // Makuri Islands and New York are crops of the PNG to the bounds below.
+        // Low-res variant: `vipsthumbnail --size "2048x2048>"` into low-res/ (Q=80).
         return [
             self::BOLOGNA => [
                 Coordinate::createFromLatAndLng(Latitude::fromString('44.5308037'), Longitude::fromString('11.26261748')),
