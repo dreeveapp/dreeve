@@ -1,0 +1,45 @@
+---
+title: "Connectors"
+description: "How connectors get activities from watches, bike computers, health apps and training platforms into Dreeve, and which ones exist."
+---
+
+Dreeve imports anything dropped into its `watch/` folder. A **connector** gets your activities *into* that
+folder: it periodically checks a platform for new activities, downloads the activity files
+and drops them in. Dreeve then imports them like any other file. No manual exports.
+
+```text
+Platform → connector → watch/ → Dreeve imports it
+```
+
+Each connector is a **separate container** from its own repository, added next to the `app` and `daemon`
+services in your [docker-compose.yml](/getting-started/installation/#docker-composeyml). It is not part of
+Dreeve itself, it only writes files into the folder you already mount.
+
+:::note
+**Apple Health is the exception.** There is no container: Exerzio, an iPhone app, uploads your workouts
+through Dreeve's HTTP API instead of writing to the `watch/` folder.
+:::
+
+## Available connectors
+
+| Source | Maintained by | Uses |
+|---|---|---|
+| [COROS](/connectors/coros-connector/) | Dreeve | |
+| [Garmin Connect](/connectors/garmin-connect/) | Dreeve | unofficial API |
+| [Hammerhead](/connectors/hammerhead-connector/) | Dreeve | partner API |
+| [Intervals.icu](/connectors/intervals-icu-connector/) | Dreeve | official API |
+| [Polar Flow](/connectors/polar-flow-connector/) | Dreeve | official API |
+| [Wahoo](/connectors/wahoo-connector/) | Dreeve | official API |
+| [Zepp](/connectors/zepp-connector/) | Dreeve | unofficial API |
+| [Apple Health](/connectors/apple-health/) | Community | HTTP API upload |
+| [Google Health](/connectors/google-health-sync/) | Community | official API |
+| [iGPSPORT](/connectors/igpsport-sync/) | Community | unofficial API |
+| [MyWhoosh](/connectors/mywhoosh-sync/) | Community | unofficial API |
+
+An unofficial API is not documented or supported by the platform and may change without notice, so expect
+occasional breakage from those connectors.
+
+## Community connectors
+
+Community connectors are built and maintained outside the Dreeve project. Their setup, requirements and
+support live in their own repositories, so report issues there, not on Dreeve's.
