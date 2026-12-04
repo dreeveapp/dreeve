@@ -61,15 +61,24 @@ Looking for more advanced setups?
 Check out this [Ollama Docker GitHub repository](https://github.com/mythrantic/ollama-docker).
 :::
 
-Next, download the model you want to use. For example, to run `llama3.2`:
+Next, download the model you want to use. For example, to run `qwen3:14b`, which handles tool calling well and
+runs on about 16 GB of RAM or VRAM:
 
 ```bash
-> docker compose exec ollama ollama pull llama3.2
+> docker compose exec ollama ollama pull qwen3:14b
 ```
+
+On machines with more memory, `gpt-oss:20b` is a good alternative.
+
+:::caution
+The assistant relies on tool calling to read your activities, so the model must
+[support tools](https://ollama.com/search?c=tools). Small models (around 3B, e.g. `llama3.2`) often skip the
+tools and answer generically. Use a model of about 14B or larger.
+:::
 
 Finally, enable the integration, choose the `ollama` provider, and set:
 
-* **Model**: the model you pulled, e.g. `llama3.2`.
+* **Model**: the model you pulled, e.g. `qwen3:14b`.
 * **URL**: the Ollama API root, e.g. `http://dreeve-ollama:11434/api`. Use the container name when Ollama
   runs in the same Docker network as Dreeve. The URL must include the scheme and end with `/api`.
 
