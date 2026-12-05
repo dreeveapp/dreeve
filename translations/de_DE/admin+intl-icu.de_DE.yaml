@@ -4,7 +4,7 @@
 'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.': 'Es wird jede Nacht automatisch eine Sicherungskopie erstellt. Weitere Informationen finden Sie in der {linkOpen}Dokumentation{linkClose}.'
 'A rule applies': 'Eine Regel trifft zu'
 AI: KI
-'AI provider': 'AI provider'
+'AI provider': 'KI-Anbieter'
 AM/PM: morgens/abends
 'API access': API-Zugriff
 'API key': API-Schlüssel
@@ -115,9 +115,9 @@ Clear: Leeren
 'Clear filters': 'Filter zurücksetzen'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Klicke auf die Karte, um den Mittelpunkt festzulegen, oder ziehe den Marker für die Feineinstellung.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Klicke auf die Karte, um den Ort festzulegen, oder ziehe den Marker für die Feineinstellung.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Aktiviert Mark, deinen persönlichen Trainingsassistenten. Sei vorsichtig, wenn du diese Funktion aktivierst, falls die App öffentlich zugänglich ist.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Ermöglicht KI-gestützte Standortvorschläge für Fotos. Fotos, für die du einen Standortvorschlag anforderst, werden an deinen KI-Anbieter gesendet.'
+'This location is far from the route, so the photo will not show on the activity map.': 'Dieser Ort liegt weit abseits der Route, daher wird das Foto nicht auf der Aktivitätskarte angezeigt.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Schließen
@@ -135,7 +135,7 @@ Configured: Konfiguriert
 'Configured via an environment variable and cannot be changed here.': 'Wird über eine Umgebungsvariable konfiguriert und kann hier nicht geändert werden.'
 'Configured via environment variables and cannot be changed here.': 'Wird über Umgebungsvariablen konfiguriert und kann hier nicht geändert werden.'
 'Connected sensors': 'Verbundene Sensoren'
-'Connects Dreeve to an AI provider for the features you enable.': 'Connects Dreeve to an AI provider for the features you enable.'
+'Connects Dreeve to an AI provider for the features you enable.': 'Verbinde Dreeve mit einem KI-Anbieter für die aktivierten Funktionen.'
 'Continues to next rule': 'Fortsetzung mit der nächsten Regel'
 'Copy this API key': 'Diesen API-Schlüssel kopieren'
 'Copy this MCP key': 'Diesen MCP-Schlüssel kopieren'
@@ -190,13 +190,13 @@ Edit: Bearbeiten
 'Edit component': 'Komponente bearbeiten'
 'Edit gear': 'Ausrüstung bearbeiten'
 'Edit maintenance log': 'Wartungsprotokoll bearbeiten'
-'Edit media': 'Edit media'
+'Edit media': 'Medien bearbeiten'
 'Edit recording device': 'Aufzeichnungsgerät bearbeiten'
 'Edit segment': 'Segment bearbeiten'
 Efforts: Leistungen
 'Efforts are not calculated right away. Your activities are searched for this segment during the next import run, which runs every 5 minutes.': 'Die Auswertung erfolgt nicht sofort. Deine Aktivitäten werden beim nächsten Import (alle 5 Minuten) auf dieses Segment geprüft.'
 Elevation: Höhenmeter
-Enable: Enable
+Enable: Aktivieren
 'Enable AI integration': 'KI-Integration aktivieren'
 'Enable Strava webhooks': 'Strava webhooks aktivieren'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Aktiviere die lokale Datensicherung in den Einstellungen für geplante Aktionen oder erstelle eine manuelle Datensicherung, wie in {linkOpen}der Dokumentation{linkClose} beschrieben.'
@@ -224,7 +224,7 @@ Female: Weiblich
 'File upload': 'Datei Upload'
 'File upload is only available in file import mode': 'Datei-Upload ist nur im Datei Import Modus verfügbar.'
 Filename: Dateiname
-'Fill in “Taken on” first.': 'Fill in “Taken on” first.'
+'Fill in “Taken on” first.': 'Gib zuerst “Aufnahmedatum” an.'
 Filter: Filter
 'First name': Vorname
 'Fixed value': 'Fester Wert'
@@ -245,7 +245,7 @@ General: Allgemein
 'Go to scheduled actions': 'Go to scheduled actions'
 'Group activities into trips and events, and they will appear here.': 'Gruppiere Aktivitäten zu Touren und Veranstaltungen, dann werden sie hier angezeigt.'
 'Group activity': Gruppenaktivität
-'Has images': 'Has images'
+'Has images': 'Bilder vorhanden'
 Heatmap: Heatmap
 'Hide photos for sport types': 'Fotos für Sportarten ausblenden'
 'History of cycling FTP. Needed to calculate activity stress level.': 'Verlauf der Radfahr-FTP. Wird benötigt, um das Belastungsniveau der Aktivität zu berechnen.'
@@ -295,9 +295,9 @@ Latitude: Breitengrad
 'Loading the route...': 'Route wird geladen...'
 'Local backup': 'Lokales Backup'
 Locale: Sprache
-'Locate by time': 'Locate by time'
-'Locating...': 'Locating...'
-'Location set': 'Location set'
+'Locate by time': 'Ortung nach Zeit'
+'Locating...': 'Ortung läuft...'
+'Location set': 'Standort gesetzt'
 Log: Protokoll
 'Log maintenance': 'Wartung protokollieren'
 'Long date format': 'langes Datumsformat'
@@ -341,11 +341,11 @@ Monday: Montag
 'No backups yet.': 'Keine Datensicherungen bisher.'
 'No collections added yet.': 'Noch keine Sammlungen hinzugefügt.'
 'No components yet.': 'Noch keine Komponenten vorhanden'
-'No date': 'No date'
+'No date': 'Kein Datum'
 'No file imports match the current filters.': 'Keine Dateiimporte entsprechen den aktuellen Filtern.'
 'No files imported yet.': 'Noch keine Dateien importiert'
 'No gears added yet.': 'Noch keine Ausrüstung hinzugefügt.'
-'No location': 'No location'
+'No location': 'Kein Standort'
 'No maintenance logs yet.': 'Noch keine Wartungsprotokolle vorhanden.'
 'No recording devices yet.': 'Noch keine Aufzeichnungsgeräte vorhanden.'
 'No rule applies': 'Keine Regel trifft zu'
@@ -369,7 +369,7 @@ Notifications: Benachrichtigungen
 'Number of new activities to process per import': 'Anzahl der pro Import zu verarbeitenden neuen Aktivitäten'
 'Number of tasks to display': 'Anzahl der anzuzeigenden Aufgaben'
 'Number of widgets of this type you already have configured.': 'Anzahl der bereits konfigurierten Widgets dieses Typs.'
-'Only available with: {providers}.': 'Only available with: {providers}.'
+'Only available with: {providers}.': 'Nur verügbar mit: {providers}.'
 'Only show activities with a map': 'Nur Aktivitäten mit Strecke anzeigen'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppla, da scheinst du dich verirrt zu haben! 🗺️'
 Operator: Operator
@@ -388,9 +388,9 @@ Operator: Operator
 'Parts you track maintenance for, eg: chains, cassettes, brake pads...': 'Teile, deren Wartung du verfolgst, z. B. Ketten, Kassetten, Bremsbeläge ...'
 'Passes near': 'Führt vorbei an'
 Password: Passwort
-'Paste the value above, separated by a comma from any keys you want to keep.': 'Paste the value above, separated by a comma from any keys you want to keep.'
+'Paste the value above, separated by a comma from any keys you want to keep.': 'Füge den oben stehenden Wert ein, getrennt durch ein Komma von allen Schlüsseln, die du behalten möchtest.'
 'Performed on': 'Durchgeführt am'
-'Photo location suggestions': 'Photo location suggestions'
+'Photo location suggestions': 'Vorschlag von Aufnahmeorten'
 'Photos attached to your Strava activities will not be downloaded or stored on disk. Photos that were downloaded before are kept.': 'Fotos von Strava-Aktivitäten werden nicht heruntergeladen oder auf der Festplatte gespeichert. Bereits heruntergeladene Fotos bleiben erhalten.'
 'Photos of the selected sport types are excluded from the photo gallery.': 'Fotos der ausgewählten Sportarten werden von der Fotogalerie ausgeschlossen.'
 'Pick a device you already recorded with, or type a new name.': 'Wähle ein Gerät, mit dem du bereits aufgezeichnet hast, oder gib einen neuen Namen ein.'
@@ -478,9 +478,9 @@ Security: Sicherheit
 'Sends a notification when gear maintenance is due. Requires a configured notification service.': 'Sendet eine Benachrichtigung, wenn eine Ausrüstungswartung fällig ist. Erfordert einen konfigurierten Benachrichtigungsdienst.'
 Sensors: Sensors
 'Sensors are only recorded for activities imported from FIT files. Activities from Strava, GPX or TCX never match this condition.': 'Sensoren gibt es nur für Aktivitäten die aus FIT-Dateien importiert wurden. Aktivitäten von Strava, GPX oder TCX erfüllen diese Bedingung nie.'
-'Separate several keys with a comma, so each integration can have its own key.': 'Separate several keys with a comma, so each integration can have its own key.'
+'Separate several keys with a comma, so each integration can have its own key.': 'Mehrere Schlüssel werden durch Kommas getrennt, sodass jede Integration ihren eigenen Schlüssel haben kann.'
 'Serial number, size, where you bought it, ...': 'Seriennummer, Größe, Bezugsquelle, ...'
-Services: Services
+Services: Dienste
 'Set description': 'Beschreibung festlegen'
 'Set its status to Retired instead to hide it from your active gear.': 'Setze den Status stattdessen auf Ausgemustert, um sie aus deiner aktiven Ausrüstung auszublenden.'
 'Set name': 'Name festlegen'
@@ -531,15 +531,15 @@ Source: Quelle
 'Strava refresh token': Strava-Refresh-Token
 Subtitle: Untertitel
 Success: Erfolgreich
-'Suggest with AI': 'Suggest with AI'
+'Suggest with AI': 'Vorschläge mit KI'
 Suggested: Vorgeschlagen
 'Suggested trips': 'Vorgeschlagene Touren'
-'Suggesting...': 'Suggesting...'
+'Suggesting...': 'Vorschlagen...'
 "Suggestions based on your activities that aren't in a collection yet.": "Vorschläge basierend auf Aktivitäten, die noch keiner Sammlung zugeordnet sind."
 Sunday: Sonntag
 'Supported types': 'Unterstützte Typen'
 System: System
-'Taken on': 'Taken on'
+'Taken on': 'Aufnahmedatum'
 Task: Aufgabe
 'Task name': Aufgabenname
 Tasks: Aufgaben
@@ -587,7 +587,7 @@ Tasks: Aufgaben
 'The viewport the heatmap opens on. Both the center and the zoom level are needed, leave them empty to auto-fit to your most active area.': 'Der sichtbare Bereich, in dem sich die Heatmap öffnet. Sowohl das Zentrum als auch die Zoomstufe werden benötigt. Lass sie leer, um automatisch auf deinen aktivsten Bereich zu zoomen.'
 'The width of this widget needs to be configured on the dashboard settings page. It will not automatically scale based on the number of activities you configure.make tr': 'Die Breite dieses Widgets muss auf der Dashboard-Einstellungsseite konfiguriert werden. Es wird sich nicht automatisch je nach Anzahl der konfigurierten Aktivitäten skalieren.'
 'The workout type as set on Strava (Race, Workout or Long run), empty for most activities': 'Der auf Strava eingestellte Trainingstyp (Wettkampf, Training oder Langer Lauf), bei den meisten Aktivitäten leer'
-'The “Taken on” time falls outside this activity.': 'The “Taken on” time falls outside this activity.'
+'The “Taken on” time falls outside this activity.': 'Das "Aufnahmedatum" liegt außerhalb der Aktivität.'
 'Then do this': 'Dann ausführen'
 'These rules will be applied to your existing activities on the next import cycle.': 'Diese Regeln werden beim nächsten Importvorgang auf Ihre bestehenden Aktivitäten angewendet.'
 'This action cannot be undone.': 'Diese Aktion kann nicht rückgängig gemacht werden.'
@@ -596,7 +596,7 @@ Tasks: Aufgaben
 'This component is fitted to multiple gears, pick the one you serviced.': 'Diese Komponente ist an mehreren Ausrüstungen montiert. Wähle die aus, die du gewartet hast.'
 'This only removes the import record, the imported activity is kept.': 'Dadurch wird lediglich der Importdatensatz entfernt, die importierte Aktivität bleibt erhalten.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Diese Seite zeigt jedes Mal einen anderen Schlüssel an, nur der in deiner Umgebungsdatei wird angewendet.'
-'This photo could not be read.': 'This photo could not be read.'
+'This photo could not be read.': 'Das Bild kann nicht verarbeitet werden.'
 "This value is imported from Strava and can't be edited here.": 'Dieser Wert wird von Strava importiert und kann hier nicht bearbeitet werden.'
 'This widget still needs to be configured.': 'Dieses Widget muss noch konfiguriert werden.'
 'This will discard your current dashboard layout and restore the default widgets.': 'Dadurch wird dein aktuelles Dashboard-Layout verworfen und die Standard-Widgets werden wiederhergestellt.'
@@ -653,8 +653,8 @@ Weigh-ins: Gewichtseinträge
 'You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>.': 'Du kannst Dateien auch direkt in den Ordner <code>{watchFolder}</code> kopieren oder <link>manuell eine Aktivität hinzufügen</link>.'
 'You can select up to {max} images': 'Du kannst bis zu {max} Bilder auswählen.'
 "You're currently importing from the Strava API. Set <code>{importMode}</code> to upload activity files directly, without depending on Strava's API": 'Du importierst derzeit über die Strava-API. Setze <code>{importMode}</code>, um Aktivitätsdateien direkt hochzuladen, ohne von der Strava-API abhängig zu sein.'
-'Your AI provider could not suggest a location: {error}': 'Your AI provider could not suggest a location: {error}'
-'Your AI provider could not tell where on the route this photo was taken.': 'Your AI provider could not tell where on the route this photo was taken.'
+'Your AI provider could not suggest a location: {error}': 'Dein KI-Anbieter kann keinen Standort vorschlagen: {error}'
+'Your AI provider could not tell where on the route this photo was taken.': 'Dein KI-Anbieter kann nicht ermitteln, wo das Bild auf der Route aufgenmommen wurde.'
 'Your birthday. Needed to calculate heart rate zones.': 'Dein Geburtstag. Wird benötigt, um die Herzfrequenzzonen zu berechnen.'
 'Your changes have been saved.': 'Deine Änderungen wurden gespeichert.'
 'Your current IP address, as seen by Dreeve, is {ipAddress}.': 'Deine aktuelle IP-Adresse, wie sie von Dreeve erkannt wird, ist {ipAddress}.'
@@ -686,7 +686,7 @@ exactly: genau
 'exactly at': 'genau um'
 ftp: ftp
 'greater than': 'größer als'
-'high': 'high'
+'high': 'hoch'
 'hours used': 'genutzte Stunden'
 is: ist
 'is none of': 'ist keines von'
@@ -694,9 +694,9 @@ is: ist
 'is one of': 'ist einer davon'
 'kilometers used': 'genutzte Kilometer'
 'less than': 'kleiner als'
-'low': 'low'
+'low': 'niedrig'
 'max {max} MB each': 'max {max} MB je Datei'
-'medium': 'medium'
+'medium': 'mittel'
 'miles used': 'genutzte Meilen'
 minutes: Minuten
 'on': am
@@ -709,7 +709,7 @@ then: dann
 '{count} files ready to upload': '{count} Dateien zum Hochladen bereit'
 '{count} files uploaded': '{count} Dateien hochgeladen'
 '{count} images selected': '{count} Bilder ausgewählt'
-'{count} key(s) configured': '{count} key(s) configured'
+'{count} key(s) configured': '{count} Schlüssel konfiguriert'
 '{count} rules apply': '{count} Regeln treffen zu'
 '{envVar} is set, but it is not a key this app generated, so API access stays disabled. Generate a new one and replace it.': '{envVar} ist gesetzt, aber der Schlüssel wurde nicht von dieser App generiert. Daher bleibt der API-Zugriff deaktiviert. Generiere einen neuen Schlüssel und ersetze ihn.'
 '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.': '{envVar} ist gesetzt, aber der Schlüssel wurde nicht von dieser App generiert. Daher bleibt der MCP-Server deaktiviert. Generiere einen neuen Schlüssel und ersetze ihn.'
