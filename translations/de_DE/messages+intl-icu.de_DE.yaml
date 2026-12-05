@@ -87,8 +87,8 @@ Components: Komponenten
 'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Glückwunsch! Du hast {numberOfPRs} PRs in der Aktivität.'
 'Consider reducing load': 'Belastungsreduzierung in Erwägung ziehen'
 Consistency: Konstanz
-Copied: Copied
-'Copy link': 'Copy link'
+Copied: kopiert
+'Copy link': 'Link kopieren'
 Cost: Kosten
 'Could not determine your location': 'Standortfeststellung nicht möglich'
 Country: Land
@@ -100,7 +100,7 @@ Cycling: Radfahren
 'Daily TRIMP': 'Täglicher TRIMP'
 'Daily activities': 'Tägliche Aktivitäten'
 Dance: Tanzen
-Dark: Dark
+Dark: Dunkel
 Dashboard: Dashboard
 Date: Datum
 Day: Tag
@@ -112,7 +112,7 @@ Day: Tag
 Dec: Dez
 'Decreased compared to yesterday': 'Gegenüber gestern gesunken'
 Density: Dichte
-Descent: Descent
+Descent: Abfahrt
 Details: Details
 Device: Gerät
 Disc Golf: Disc Golf
@@ -126,8 +126,8 @@ Distance: Distanz
 'Distance over time per gear': 'Distanz über Zeit pro Ausrüstung'
 'Distance per month per gear': 'Distanz pro Monat pro Ausrüstung'
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'Eine Mischung aus Radfahren, Laufen, Schwimmen und Krafttraining erhöht deinen Abwechslungs-Wert.'
-Download: Download
-'Download image': 'Download image'
+Download: Herunterladen
+'Download image': 'Bild herunterladen'
 Duration: Dauer
 'Dusting off the record books...': 'Rekordbücher werden entstaubt...'
 'E-Bike Ride': E-Bike-Fahrt
@@ -252,7 +252,7 @@ Lap: Runde
 'Last week': 'Letzte Woche'
 'Last {numberOfDays} days': 'Letzten {numberOfDays} Tage'
 Lifetime: Gesamtzeitraum
-Light: Light
+Light: Hell
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Leichte Ermüdung bei guter Bereitschaft. Eine super Balance für Qualitätstraining oder längere Einheiten'
 Load: Belastung
 'Load (CTL/ATL)': 'Belastung (CTL/ATL)'
@@ -285,7 +285,7 @@ Max: Max
 'Max square': 'Größtes Quadrat'
 May: Mai
 Medium: Mittel
-Message: Message
+Message: Nachricht
 Metric: Metrisch
 'Metrics settings': Metrik-Einstellungen
 Milestones: Meilensteine
@@ -357,7 +357,7 @@ Padel: Padel
 'Peak fresh': Topfit
 'Peak power outputs': Spitzenleistungen
 'Per {unit}': 'Pro {unit}'
-'Perceived exertion': 'Perceived exertion'
+'Perceived exertion': 'empfundene Anstrengung'
 'Personal bests': 'Persönliche Bestleistungen'
 Photo: Foto
 Photos: Fotos
@@ -422,12 +422,12 @@ Search: Suche
 "See what's new": "Neuigkeiten anzeigen"
 Segments: Segmente
 Sep: Sep
-Share: Share
+Share: Teilen
 Shifting: Schaltvorgänge
 'Show all columns': 'Alle Spalten anzeigen'
 'Show information': 'Informationen anzeigen'
 'Show my location': 'Mein Standort'
-'Show photos': 'Show photos'
+'Show photos': 'Bilder anzeigen'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Hier siehst du, wie sich deine Form (TSB) und dein A:C-Verhältnis entwickeln, wenn du komplette Ruhetage einlegst.'
 'Similar activities': 'Ähnliche Aktivitäten'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": 'Seit ich vor {numberOfDaysAgo} am {startDate} mit dem Training begonnen habe, habe ich {totalDaysOfWorkingOut} aktive Trainings- und Abenteuertage gesammelt.'
@@ -456,7 +456,7 @@ Stages: Etappen
 Status: Status
 'Streak started on {date}': 'Die Serie begann am {date}'
 Streaks: Serien
-Strong: Strong
+Strong: Stark
 Sun: So
 Sun.: So.
 Surfing: Surfen
@@ -608,8 +608,8 @@ Usage: Verwendung
 'Velo Mobile': Velomobil
 'Velo Mobiles': Velomobile
 'Very high': 'Sehr hoch'
-'Very strong': 'Very strong'
-'Very weak': 'Very weak'
+'Very strong': 'Sehr stark'
+'Very weak': 'Sehr schwach'
 'View all': 'Alle anzeigen'
 'View details': 'Details anzeigen'
 'View this month': 'Diesen Monat anzeigen'
@@ -630,7 +630,7 @@ Walks: Spaziergänge
 'Waxing the chain...': 'Kette wird gewachst...'
 'We detected following issues': 'Wir haben die folgenden Probleme festgestellt'
 "We've been busy! Check out what's new and read about any breaking changes before you update.": "Wir waren fleißig! Schau dir die Neuerungen an und informiere dich vor dem Update über mögliche inkompatible Änderungen."
-Weak: Weak
+Weak: Schwach
 Weather: Weather
 Wed: Mi
 Wed.: Mi.
@@ -653,7 +653,7 @@ World: Welt
 Year: Jahr
 Yearly: Jährlich
 'Yearly stats': 'Jährliche Statistiken'
-'Yes': 'Yes'
+'Yes': 'Ja'
 Yoga: Yoga
 "You weren't alone out there": 'Du warst nicht alleine unterwegs'
 'Your Dreeve badge': 'Dein Dreeve-Abzeichen'
