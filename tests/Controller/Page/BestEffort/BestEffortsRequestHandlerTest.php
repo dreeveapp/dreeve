@@ -51,6 +51,19 @@ class BestEffortsRequestHandlerTest extends ControllerWebTestCase
         $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
     }
 
+    public function testItShouldCacheEachWorkoutTypeSeparately(): void
+    {
+        $this->provideFullTestSet();
+
+        $this->client->request('GET', '/best-efforts?workoutType=race');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringEndsWith(
+            'best-efforts-race',
+            (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
+        );
+    }
+
     public function testItShouldExpireAtMidnight(): void
     {
         $this->provideFullTestSet();

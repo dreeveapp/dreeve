@@ -3,6 +3,35 @@
     'label': 'Best efforts'|trans
 }]} %}
 {% autoescape false %}
+    <div class="mb-4 flex justify-end">
+        <div class="filter-dropdown">
+            <button id="dropdownWorkoutTypeButton" data-dropdown="dropdownWorkoutType" data-dropdown-offset-distance="10" data-dropdown-offset-skidding="0" type="button"{% if workoutType %} class="active"{% endif %}>
+                <span>{{ "Workout type"|trans }}</span>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+            </button>
+            <div id="dropdownWorkoutType" popover="auto" data-dropdown-panel>
+                <ul aria-labelledby="dropdownWorkoutTypeButton">
+                    {% for case in enum('App\\Domain\\Activity\\WorkoutType').cases() %}
+                        <li>
+                            <div>
+                                <input type="radio" id="workoutType{{ case.value }}" name="workoutType" value="{{ case.value }}" class="peer"
+                                       {{ workoutType == case ? 'checked' }}
+                                       onchange="window.location.href = '{{ relativeUrl(path('best_efforts', {'workoutType': case.value})) }}'" />
+                                <label for="workoutType{{ case.value }}">
+                                    {{ case|trans }}
+                                </label>
+                            </div>
+                        </li>
+                    {% endfor %}
+                    <li>
+                        <a href="{{ relativeUrl(path('best_efforts')) }}" data-datatable-filter-clear="workoutType">{{ "clear"|trans }}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
     {% set activityTypes = bestEfforts.getActivityTypes() %}
     {% set periods = bestEfforts.getPeriods() %}
     {% if activityTypes|length > 1 %}

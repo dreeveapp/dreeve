@@ -296,6 +296,47 @@
             </li>
             </ol>
 </nav>
+    <div class="mb-4 flex justify-end">
+        <div class="filter-dropdown">
+            <button id="dropdownWorkoutTypeButton" data-dropdown="dropdownWorkoutType" data-dropdown-offset-distance="10" data-dropdown-offset-skidding="0" type="button">
+                <span>Workout type</span>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
+                </svg>
+            </button>
+            <div id="dropdownWorkoutType" popover="auto" data-dropdown-panel>
+                <ul aria-labelledby="dropdownWorkoutTypeButton">
+                                            <li>
+                            <div>
+                                <input type="radio" id="workoutTyperace" name="workoutType" value="race" class="peer" onchange="window.location.href = '/best-efforts?workoutType=race'">
+                                <label for="workoutTyperace">
+                                    Race
+                                </label>
+                            </div>
+                        </li>
+                                            <li>
+                            <div>
+                                <input type="radio" id="workoutTypeworkout" name="workoutType" value="workout" class="peer" onchange="window.location.href = '/best-efforts?workoutType=workout'">
+                                <label for="workoutTypeworkout">
+                                    Workout
+                                </label>
+                            </div>
+                        </li>
+                                            <li>
+                            <div>
+                                <input type="radio" id="workoutTypelongRun" name="workoutType" value="longRun" class="peer" onchange="window.location.href = '/best-efforts?workoutType=longRun'">
+                                <label for="workoutTypelongRun">
+                                    Long run
+                                </label>
+                            </div>
+                        </li>
+                                        <li>
+                        <a href="/best-efforts" data-datatable-filter-clear="workoutType">clear</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
                     <div class="tabs tabs--default">
             <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
                                     <li role="presentation">

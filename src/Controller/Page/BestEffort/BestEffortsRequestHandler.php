@@ -11,6 +11,7 @@ use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\BestEffort\BestEffortChart;
 use App\Domain\Activity\BestEffort\BestEffortPeriod;
 use App\Domain\Activity\BestEffort\BestEffortsCalculator;
+use App\Domain\Activity\WorkoutType;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Theme\Theme;
 use App\Infrastructure\Cache\Cacheability;
@@ -19,6 +20,7 @@ use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\Http\Response\HtmlResponse;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\Time\Clock\Clock;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Translation\TranslatableMessage;
@@ -41,15 +43,17 @@ final readonly class BestEffortsRequestHandler
     }
 
     #[Route(path: '/best-efforts', name: 'best_efforts', methods: ['GET'])]
-    public function handle(): HtmlResponse
+    public function handle(Request $request): HtmlResponse
     {
+        $workoutType = WorkoutType::tryFrom($request->query->getString('workoutType'));
+
         return $this->pageRenderer->render(
             cacheability: Cacheability::for(
-                cacheKey: 'best-efforts',
+                cacheKey: $workoutType instanceof WorkoutType ? 'best-efforts-'.$workoutType->value : 'best-efforts',
                 cacheTags: CacheTags::of(RootCacheTag::ACTIVITIES),
                 ttl: $this->clock->now()->getDurationUntilMidnight(),
             ),
-            render: fn (): string => $this->renderFor(),
+            render: fn (): string => $this->renderFor($workoutType),
             navigationSection: NavigationSection::BEST_EFFORTS,
             metadata: new PageMetadata(
                 title: new TranslatableMessage('Best efforts'),
@@ -57,9 +61,9 @@ final readonly class BestEffortsRequestHandler
         );
     }
 
-    private function renderFor(): string
+    private function renderFor(?WorkoutType $workoutType): string
     {
-        $bestEfforts = $this->bestEffortsCalculator->calculate();
+        $bestEfforts = $this->bestEffortsCalculator->calculate($workoutType);
         $bestEffortsCharts = [];
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
 
@@ -81,6 +85,7 @@ final readonly class BestEffortsRequestHandler
         return $this->twig->load('html/best-efforts/best-efforts.html.twig')->render([
             'bestEffortsCharts' => $bestEffortsCharts,
             'bestEfforts' => $bestEfforts,
+            'workoutType' => $workoutType,
             'activitiesPerActivityId' => $this->activityRepository->findByIds($bestEfforts->getActivityIds())->keyByActivityId(),
         ]);
     }
