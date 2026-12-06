@@ -1,3 +1,38 @@
+# [v5.9.4](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.4) - 2026-12-06
+
+## New features
+* Add a share button to activity pages
+
+
+## Improvements
+* Record files that fail to parse as failed imports
+* Improve how chat history is managed
+* Reduce the file size of Zwift world maps
+
+## Bug fixes
+* Include GPX distance calculations across trackpoints without a position.
+
+## Technical details
+* ISSUE #3140: Update muktihari/fit and consolidate version checks by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3141
+* ISSUE #3137: Add a share button with image download to the activity page by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3142
+* ISSUE #3143: Improve Docker layer caching by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3144
+* ISSUE #3145: Record files that fail to parse as failed imports by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3146
+* ISSUE #3138: Upgrade to Symfony 8.2 by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3147
+* ISSUE #3148: Manage chat history context by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3149
+* Document COROS triathlon delivery as one file per leg by @xballoy in https://github.com/dreeveapp/dreeve/pull/3153
+* ISSUE #3150: Only allow to release and heartbeat locks the process owns by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3154
+* ISSUE #3155: Generate UUIDs with symfony/uid by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3156
+* ISSUE #3157: Configure the command bus and query bus through Messenger by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3158
+* ISSUE #3160: Truncate strings with symfony/string by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3161
+* ISUE #3162: Refactor FIT and GPX parser helpers by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3163
+* ISSUE #3164: Read command payloads through Input by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3166
+* ISSUE #3164: Read config payloads and FIT/GPX helpers through Input by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3167
+* ISSUE #3165: Count GPX distance across trackpoints without a position by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3168
+* ISSUE #3169: Shrink Zwift world maps by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3171
+* German Translation by @effectpears in https://github.com/dreeveapp/dreeve/pull/3174
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.3...v5.9.4
+
 # [v5.9.3](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.3) - 2026-11-29
 
 > [!NOTE]
