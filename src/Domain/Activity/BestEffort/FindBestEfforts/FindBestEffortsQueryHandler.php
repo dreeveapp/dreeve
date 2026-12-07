@@ -49,6 +49,7 @@ final readonly class FindBestEffortsQueryHandler implements QueryHandler
                 INNER JOIN Activity ON ActivityBestEffort.activityId = Activity.activityId
                 WHERE ActivityBestEffort.sportType IN (:sportTypes)
                 AND (:distanceInMeter IS NULL OR ActivityBestEffort.distanceInMeter = :distanceInMeter)
+                AND (:workoutType IS NULL OR Activity.workoutType = :workoutType)
                 AND NOT EXISTS (SELECT 1 FROM json_each(Activity.excludedFrom) WHERE json_each.value = :excludedFrom)
                 ORDER BY ActivityBestEffort.timeInSeconds ASC,
                          Activity.startDateTime ASC,
@@ -57,6 +58,7 @@ final readonly class FindBestEffortsQueryHandler implements QueryHandler
             [
                 'sportTypes' => $sportTypes->toValues(),
                 'distanceInMeter' => $distanceInMeter,
+                'workoutType' => $query->getWorkoutType()?->value,
                 'excludedFrom' => ActivityExclusion::BEST_EFFORTS->value,
             ],
             [

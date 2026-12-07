@@ -16,6 +16,7 @@ use App\Domain\Activity\BestEffort\FindBestEfforts\FindBestEfforts;
 use App\Domain\Activity\BestEffort\FindBestEfforts\FindBestEffortsQueryHandler;
 use App\Domain\Activity\BestEffort\FindBestEfforts\FindBestEffortsResponse;
 use App\Domain\Activity\SportType\SportType;
+use App\Domain\Activity\WorkoutType;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -190,6 +191,53 @@ class FindBestEffortsQueryHandlerTest extends ContainerTestCase
         $this->assertEquals(
             ['activity-1' => SerializableDateTime::fromString('2023-01-02 10:00:00')],
             $response->getStartDateTimePerActivity()
+        );
+    }
+
+    public function testHandleFilteredOnWorkoutType(): void
+    {
+        $this->activityRepository->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('1'))
+                ->withSportType(SportType::RUN)
+                ->withWorkoutType(WorkoutType::RACE)
+                ->build(),
+            []
+        ));
+        $this->activityRepository->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('2'))
+                ->withSportType(SportType::RUN)
+                ->withWorkoutType(WorkoutType::LONG_RUN)
+                ->build(),
+            []
+        ));
+        $this->activityRepository->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('3'))
+                ->withSportType(SportType::RUN)
+                ->build(),
+            []
+        ));
+        foreach (['1', '2', '3'] as $activityId) {
+            $this->activityBestEffortRepository->add(
+                ActivityBestEffortBuilder::fromDefaults()
+                    ->withActivityId(ActivityId::fromUnprefixed($activityId))
+                    ->withSportType(SportType::RUN)
+                    ->withDistanceInMeter(Meter::from(5000))
+                    ->withTimeInSeconds(1200)
+                    ->build()
+            );
+        }
+
+        $response = $this->queryHandler->handle(new FindBestEfforts(
+            workoutType: WorkoutType::RACE,
+        ));
+        $this->assertInstanceOf(FindBestEffortsResponse::class, $response);
+
+        $this->assertEquals(
+            ['activity-1'],
+            $response->getBestEfforts()->map(fn (ActivityBestEffort $bestEffort): string => (string) $bestEffort->getActivityId())
         );
     }
 
