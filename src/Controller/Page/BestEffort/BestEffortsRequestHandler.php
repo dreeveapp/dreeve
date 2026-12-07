@@ -60,10 +60,7 @@ final readonly class BestEffortsRequestHandler
                 cacheTags: CacheTags::of(RootCacheTag::ACTIVITIES),
                 ttl: $this->clock->now()->getDurationUntilMidnight(),
             ),
-            render: fn (): string => $this->renderFor(
-                workoutType: $workoutType,
-                workoutTypes: $workoutTypes,
-            ),
+            render: fn (): string => $this->renderFor($workoutType),
             navigationSection: NavigationSection::BEST_EFFORTS,
             metadata: new PageMetadata(
                 title: new TranslatableMessage('Best efforts'),
@@ -71,16 +68,17 @@ final readonly class BestEffortsRequestHandler
         );
     }
 
-    /**
-     * @param list<WorkoutType> $workoutTypes
-     */
-    private function renderFor(?WorkoutType $workoutType, array $workoutTypes): string
+    private function renderFor(?WorkoutType $workoutType): string
     {
         $bestEfforts = $this->bestEffortsCalculator->calculate(workoutType: $workoutType);
         $bestEffortsCharts = [];
+        $workoutTypesPerActivityType = [];
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
 
         foreach ($bestEfforts->getActivityTypes() as $activityType) {
+            $workoutTypesPerActivityType[$activityType->value] = $this->queryBus->ask(
+                new FindBestEffortWorkoutTypes(activityType: $activityType)
+            )->getWorkoutTypes();
             foreach (BestEffortPeriod::cases() as $bestEffortPeriod) {
                 $bestEffortsCharts[$activityType->value][$bestEffortPeriod->value] = Json::encode(
                     BestEffortChart::create(
@@ -100,7 +98,7 @@ final readonly class BestEffortsRequestHandler
             'bestEfforts' => $bestEfforts,
             'activitiesPerActivityId' => $this->activityRepository->findByIds($bestEfforts->getActivityIds())->keyByActivityId(),
             'workoutType' => $workoutType,
-            'workoutTypes' => $workoutTypes,
+            'workoutTypesPerActivityType' => $workoutTypesPerActivityType,
         ]);
     }
 }
