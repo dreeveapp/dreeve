@@ -5,20 +5,54 @@
 {% autoescape false %}
     {% set activityTypes = bestEfforts.getActivityTypes() %}
     {% set periods = bestEfforts.getPeriods() %}
-    {% if activityTypes|length > 1 %}
-        <div class="tabs tabs--default">
-            <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
-                {% for activityType in activityTypes %}
-                    <li role="presentation">
-                        <a href="#" data-tabs-target="#bestEfforts{{ activityType.value }}" role="tab"
-                           aria-controls="bestEfforts{{ activityType.value }}">
-                            {{ activityType|trans }}
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
+    <div class="flex items-start gap-x-4">
+        {% if activityTypes|length > 1 %}
+            <div class="tabs tabs--default grow min-w-0">
+                <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
+                    {% for activityType in activityTypes %}
+                        <li role="presentation">
+                            <a href="#" data-tabs-target="#bestEfforts{{ activityType.value }}" role="tab"
+                               aria-controls="bestEfforts{{ activityType.value }}">
+                                {{ activityType|trans }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if workoutTypes is not empty %}
+            <div class="filter-dropdown ml-auto shrink-0 mb-4">
+                <button id="dropdownBestEffortsWorkoutTypeButton" data-dropdown="dropdownBestEffortsWorkoutType"
+                        class="text-primary border border-primary bg-primary-soft hover:bg-primary/20"
+                        type="button">
+                    {{ workoutType ? workoutType|trans : "Workout type"|trans }}
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                         viewBox="0 0 10 6">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="m1 1 4 4 4-4"/>
+                    </svg>
+                </button>
+                <div id="dropdownBestEffortsWorkoutType" popover="auto" data-dropdown-panel>
+                    <ul aria-labelledby="dropdownBestEffortsWorkoutTypeButton">
+                        {% if workoutType %}
+                            <li>
+                                <a href="{{ relativeUrl(path('best_efforts')) }}" class="block px-4 py-2 text-gray-500 hover:bg-gray-100">
+                                    {{ "All"|trans }}
+                                </a>
+                            </li>
+                        {% endif %}
+                        {% for availableWorkoutType in workoutTypes|filter(availableWorkoutType => availableWorkoutType != workoutType) %}
+                            <li>
+                                <a href="{{ relativeUrl(path('best_efforts', {'workoutType': availableWorkoutType.value})) }}" class="block px-4 py-2 text-gray-500 hover:bg-gray-100">
+                                    {{ availableWorkoutType|trans }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
+    </div>
     <div id="bestEffortsActivityTypeTabContent">
         {% for activityType in activityTypes %}
             <div id="bestEfforts{{ activityType.value }}" role="tabpanel" aria-labelledby="bestEfforts{{ activityType.value }}-tab">
@@ -63,7 +97,7 @@
                                             <tr class="group/row">
                                                 <th scope="row" class="sticky left-0 bg-white font-medium whitespace-nowrap">
                                                     <div>
-                                                        <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distance.toMeter().toInt()})) }}"
+                                                        <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distance.toMeter().toInt(), 'workoutType': workoutType.value ?? null})) }}"
                                                            class="font-medium text-blue-600 hover:underline">
                                                             {{ distance.isLowerThanOne() ? distance.toFloat()|round(1) : distance.toInt() }} {{ distance.getSymbol() }}
                                                         </a>

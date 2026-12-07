@@ -296,21 +296,40 @@
             </li>
             </ol>
 </nav>
-                    <div class="tabs tabs--default">
-            <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
-                                    <li role="presentation">
-                        <a href="#" data-tabs-target="#bestEffortsRide" role="tab" aria-controls="bestEffortsRide">
-                            Cycling
-                        </a>
-                    </li>
-                                    <li role="presentation">
-                        <a href="#" data-tabs-target="#bestEffortsRun" role="tab" aria-controls="bestEffortsRun">
-                            Running
-                        </a>
-                    </li>
-                            </ul>
-        </div>
-        <div id="bestEffortsActivityTypeTabContent">
+            <div class="flex items-start gap-x-4">
+                    <div class="tabs tabs--default grow min-w-0">
+                <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
+                                            <li role="presentation">
+                            <a href="#" data-tabs-target="#bestEffortsRide" role="tab" aria-controls="bestEffortsRide">
+                                Cycling
+                            </a>
+                        </li>
+                                            <li role="presentation">
+                            <a href="#" data-tabs-target="#bestEffortsRun" role="tab" aria-controls="bestEffortsRun">
+                                Running
+                            </a>
+                        </li>
+                                    </ul>
+            </div>
+                            <div class="filter-dropdown ml-auto shrink-0 mb-4">
+                <button id="dropdownBestEffortsWorkoutTypeButton" data-dropdown="dropdownBestEffortsWorkoutType" class="text-primary border border-primary bg-primary-soft hover:bg-primary/20" type="button">
+                    Workout type
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
+                    </svg>
+                </button>
+                <div id="dropdownBestEffortsWorkoutType" popover="auto" data-dropdown-panel>
+                    <ul aria-labelledby="dropdownBestEffortsWorkoutTypeButton">
+                                                                            <li>
+                                <a href="/best-efforts?workoutType=race" class="block px-4 py-2 text-gray-500 hover:bg-gray-100">
+                                    Race
+                                </a>
+                            </li>
+                                            </ul>
+                </div>
+            </div>
+            </div>
+    <div id="bestEffortsActivityTypeTabContent">
                     <div id="bestEffortsRide" role="tabpanel" aria-labelledby="bestEffortsRide-tab">
                 <ul class="tabs tabs--menu-item" id="bestEffortsPeriodTabRide" data-tabs="#bestEffortsPeriodTabContentRide" role="tablist">
                                             <li role="presentation">
