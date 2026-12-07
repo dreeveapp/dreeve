@@ -296,68 +296,73 @@
             </li>
             </ol>
 </nav>
-            <div class="flex items-start gap-x-4">
-                    <div class="tabs tabs--default grow min-w-0">
-                <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsRide" role="tab" aria-controls="bestEffortsRide">
-                                Cycling
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsRun" role="tab" aria-controls="bestEffortsRun">
-                                Running
-                            </a>
-                        </li>
-                                    </ul>
-            </div>
-                            <div class="filter-dropdown ml-auto shrink-0 mb-4">
-                <button id="dropdownBestEffortsWorkoutTypeButton" data-dropdown="dropdownBestEffortsWorkoutType" class="text-primary border border-primary bg-primary-soft hover:bg-primary/20" type="button">
-                    Workout type
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
-                    </svg>
-                </button>
-                <div id="dropdownBestEffortsWorkoutType" popover="auto" data-dropdown-panel>
-                    <ul aria-labelledby="dropdownBestEffortsWorkoutTypeButton">
-                                                                            <li>
-                                <a href="/best-efforts?workoutType=race" class="block px-4 py-2 text-gray-500 hover:bg-gray-100">
-                                    Race
+                    <div class="tabs tabs--default">
+            <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
+                                    <li role="presentation">
+                        <a href="#" data-tabs-target="#bestEffortsRide" role="tab" aria-controls="bestEffortsRide">
+                            Cycling
+                        </a>
+                    </li>
+                                    <li role="presentation">
+                        <a href="#" data-tabs-target="#bestEffortsRun" role="tab" aria-controls="bestEffortsRun">
+                            Running
+                        </a>
+                    </li>
+                            </ul>
+        </div>
+        <div id="bestEffortsActivityTypeTabContent">
+                    <div id="bestEffortsRide" role="tabpanel" aria-labelledby="bestEffortsRide-tab">
+                <div class="flex items-start gap-x-4">
+                    <ul class="tabs tabs--menu-item min-w-0" id="bestEffortsPeriodTabRide" data-tabs="#bestEffortsPeriodTabContentRide" role="tablist">
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRideallTime" role="tab" aria-controls="bestEffortsPeriodRideallTime">
+                                    All time
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRidefourWeeks" role="tab" aria-controls="bestEffortsPeriodRidefourWeeks">
+                                    4 weeks
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRidetwelveWeeks" role="tab" aria-controls="bestEffortsPeriodRidetwelveWeeks">
+                                    12 weeks
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRidesixMonths" role="tab" aria-controls="bestEffortsPeriodRidesixMonths">
+                                    6 months
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRideyear" role="tab" aria-controls="bestEffortsPeriodRideyear">
+                                    Year
                                 </a>
                             </li>
                                             </ul>
-                </div>
-            </div>
-            </div>
-    <div id="bestEffortsActivityTypeTabContent">
-                    <div id="bestEffortsRide" role="tabpanel" aria-labelledby="bestEffortsRide-tab">
-                <ul class="tabs tabs--menu-item" id="bestEffortsPeriodTabRide" data-tabs="#bestEffortsPeriodTabContentRide" role="tablist">
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRideallTime" role="tab" aria-controls="bestEffortsPeriodRideallTime">
-                                All time
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRidefourWeeks" role="tab" aria-controls="bestEffortsPeriodRidefourWeeks">
-                                4 weeks
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRidetwelveWeeks" role="tab" aria-controls="bestEffortsPeriodRidetwelveWeeks">
-                                12 weeks
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRidesixMonths" role="tab" aria-controls="bestEffortsPeriodRidesixMonths">
-                                6 months
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRideyear" role="tab" aria-controls="bestEffortsPeriodRideyear">
-                                Year
-                            </a>
-                        </li>
-                                    </ul>
+                                            <div class="filter-dropdown ml-auto shrink-0 mb-4">
+    <button id="dropdownBestEffortsWorkoutTypeRideButton" data-dropdown="dropdownBestEffortsWorkoutTypeRide" class="w-48" type="button">
+        Workout type
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
+        </svg>
+    </button>
+    <div id="dropdownBestEffortsWorkoutTypeRide" popover="auto" data-dropdown-panel class="w-48">
+        <ul aria-labelledby="dropdownBestEffortsWorkoutTypeRideButton">
+            <li>
+                <a href="/best-efforts" class="block px-4 py-2 hover:bg-gray-100 text-primary">
+                    All
+                </a>
+            </li>
+                            <li>
+                    <a href="/best-efforts?workoutType=race" class="block px-4 py-2 hover:bg-gray-100 text-gray-500">
+                        Race
+                    </a>
+                </li>
+                    </ul>
+    </div>
+</div>
+                                    </div>
                 <div id="bestEffortsPeriodTabContentRide">
                                                                                             <div id="bestEffortsPeriodRideallTime" role="tabpanel" aria-labelledby="bestEffortsPeriodRideallTime-tab">
                             <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
@@ -1521,33 +1526,57 @@
                                     </div>
             </div>
                     <div id="bestEffortsRun" role="tabpanel" aria-labelledby="bestEffortsRun-tab">
-                <ul class="tabs tabs--menu-item" id="bestEffortsPeriodTabRun" data-tabs="#bestEffortsPeriodTabContentRun" role="tablist">
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRunallTime" role="tab" aria-controls="bestEffortsPeriodRunallTime">
-                                All time
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRunfourWeeks" role="tab" aria-controls="bestEffortsPeriodRunfourWeeks">
-                                4 weeks
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRuntwelveWeeks" role="tab" aria-controls="bestEffortsPeriodRuntwelveWeeks">
-                                12 weeks
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRunsixMonths" role="tab" aria-controls="bestEffortsPeriodRunsixMonths">
-                                6 months
-                            </a>
-                        </li>
-                                            <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriodRunyear" role="tab" aria-controls="bestEffortsPeriodRunyear">
-                                Year
-                            </a>
-                        </li>
-                                    </ul>
+                <div class="flex items-start gap-x-4">
+                    <ul class="tabs tabs--menu-item min-w-0" id="bestEffortsPeriodTabRun" data-tabs="#bestEffortsPeriodTabContentRun" role="tablist">
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRunallTime" role="tab" aria-controls="bestEffortsPeriodRunallTime">
+                                    All time
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRunfourWeeks" role="tab" aria-controls="bestEffortsPeriodRunfourWeeks">
+                                    4 weeks
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRuntwelveWeeks" role="tab" aria-controls="bestEffortsPeriodRuntwelveWeeks">
+                                    12 weeks
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRunsixMonths" role="tab" aria-controls="bestEffortsPeriodRunsixMonths">
+                                    6 months
+                                </a>
+                            </li>
+                                                    <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriodRunyear" role="tab" aria-controls="bestEffortsPeriodRunyear">
+                                    Year
+                                </a>
+                            </li>
+                                            </ul>
+                                            <div class="filter-dropdown ml-auto shrink-0 mb-4">
+    <button id="dropdownBestEffortsWorkoutTypeRunButton" data-dropdown="dropdownBestEffortsWorkoutTypeRun" class="w-48" type="button">
+        Workout type
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
+        </svg>
+    </button>
+    <div id="dropdownBestEffortsWorkoutTypeRun" popover="auto" data-dropdown-panel class="w-48">
+        <ul aria-labelledby="dropdownBestEffortsWorkoutTypeRunButton">
+            <li>
+                <a href="/best-efforts" class="block px-4 py-2 hover:bg-gray-100 text-primary">
+                    All
+                </a>
+            </li>
+                            <li>
+                    <a href="/best-efforts?workoutType=race" class="block px-4 py-2 hover:bg-gray-100 text-gray-500">
+                        Race
+                    </a>
+                </li>
+                    </ul>
+    </div>
+</div>
+                                    </div>
                 <div id="bestEffortsPeriodTabContentRun">
                                                                                             <div id="bestEffortsPeriodRunallTime" role="tabpanel" aria-labelledby="bestEffortsPeriodRunallTime-tab">
                             <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">

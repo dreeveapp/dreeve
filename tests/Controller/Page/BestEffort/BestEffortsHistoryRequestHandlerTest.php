@@ -2,9 +2,19 @@
 
 namespace App\Tests\Controller\Page\BestEffort;
 
+use App\Domain\Activity\ActivityId;
+use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityType;
+use App\Domain\Activity\ActivityWithRawData;
+use App\Domain\Activity\BestEffort\ActivityBestEffortRepository;
+use App\Domain\Activity\SportType\SportType;
+use App\Domain\Activity\WorkoutType;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
+use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Controller\ControllerWebTestCase;
+use App\Tests\Domain\Activity\ActivityBuilder;
+use App\Tests\Domain\Activity\BestEffort\ActivityBestEffortBuilder;
 use App\Tests\MatchesVersionlessSnapshots;
 use App\Tests\ProvideTestData;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -17,6 +27,23 @@ class BestEffortsHistoryRequestHandlerTest extends ControllerWebTestCase
     public function testRender(): void
     {
         $this->provideFullTestSet();
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride-race'))
+                ->withStartDateTime(SerializableDateTime::fromString('2023-10-01 10:00:00'))
+                ->withSportType(SportType::RIDE)
+                ->withWorkoutType(WorkoutType::RACE)
+                ->build(),
+            []
+        ));
+        $this->getContainer()->get(ActivityBestEffortRepository::class)->add(
+            ActivityBestEffortBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride-race'))
+                ->withSportType(SportType::RIDE)
+                ->withDistanceInMeter(Meter::from(10000))
+                ->withTimeInSeconds(1500)
+                ->build()
+        );
 
         $this->client->request('GET', '/best-efforts/Ride/10000');
 
@@ -29,6 +56,54 @@ class BestEffortsHistoryRequestHandlerTest extends ControllerWebTestCase
         $this->assertResponseHeaderSame(
             'X-Dreeve-Cache-Tags',
             'settings.appearance, activities',
+        );
+        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+    }
+
+    public function testRenderFilteredOnWorkoutType(): void
+    {
+        $this->provideFullTestSet();
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride-race'))
+                ->withStartDateTime(SerializableDateTime::fromString('2023-10-01 10:00:00'))
+                ->withSportType(SportType::RIDE)
+                ->withWorkoutType(WorkoutType::RACE)
+                ->build(),
+            []
+        ));
+        $this->getContainer()->get(ActivityBestEffortRepository::class)->add(
+            ActivityBestEffortBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride-race'))
+                ->withSportType(SportType::RIDE)
+                ->withDistanceInMeter(Meter::from(10000))
+                ->withTimeInSeconds(1500)
+                ->build()
+        );
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride-workout'))
+                ->withStartDateTime(SerializableDateTime::fromString('2023-10-02 10:00:00'))
+                ->withSportType(SportType::RIDE)
+                ->withWorkoutType(WorkoutType::WORKOUT)
+                ->build(),
+            []
+        ));
+        $this->getContainer()->get(ActivityBestEffortRepository::class)->add(
+            ActivityBestEffortBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('ride-workout'))
+                ->withSportType(SportType::RIDE)
+                ->withDistanceInMeter(Meter::from(10000))
+                ->withTimeInSeconds(1400)
+                ->build()
+        );
+
+        $this->client->request('GET', '/best-efforts/Ride/10000?workoutType=race');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringEndsWith(
+            'best-efforts.Ride.10000.race',
+            (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
         $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
     }

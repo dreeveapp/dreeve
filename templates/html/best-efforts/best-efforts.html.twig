@@ -5,67 +5,38 @@
 {% autoescape false %}
     {% set activityTypes = bestEfforts.getActivityTypes() %}
     {% set periods = bestEfforts.getPeriods() %}
-    <div class="flex items-start gap-x-4">
-        {% if activityTypes|length > 1 %}
-            <div class="tabs tabs--default grow min-w-0">
-                <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
-                    {% for activityType in activityTypes %}
-                        <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEfforts{{ activityType.value }}" role="tab"
-                               aria-controls="bestEfforts{{ activityType.value }}">
-                                {{ activityType|trans }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-        {% endif %}
-        {% if workoutTypes is not empty %}
-            <div class="filter-dropdown ml-auto shrink-0 mb-4">
-                <button id="dropdownBestEffortsWorkoutTypeButton" data-dropdown="dropdownBestEffortsWorkoutType"
-                        class="text-primary border border-primary bg-primary-soft hover:bg-primary/20"
-                        type="button">
-                    {{ workoutType ? workoutType|trans : "Workout type"|trans }}
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-                         viewBox="0 0 10 6">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="m1 1 4 4 4-4"/>
-                    </svg>
-                </button>
-                <div id="dropdownBestEffortsWorkoutType" popover="auto" data-dropdown-panel>
-                    <ul aria-labelledby="dropdownBestEffortsWorkoutTypeButton">
-                        {% if workoutType %}
-                            <li>
-                                <a href="{{ relativeUrl(path('best_efforts')) }}" class="block px-4 py-2 text-gray-500 hover:bg-gray-100">
-                                    {{ "All"|trans }}
-                                </a>
-                            </li>
-                        {% endif %}
-                        {% for availableWorkoutType in workoutTypes|filter(availableWorkoutType => availableWorkoutType != workoutType) %}
-                            <li>
-                                <a href="{{ relativeUrl(path('best_efforts', {'workoutType': availableWorkoutType.value})) }}" class="block px-4 py-2 text-gray-500 hover:bg-gray-100">
-                                    {{ availableWorkoutType|trans }}
+    {% if activityTypes|length > 1 %}
+        <div class="tabs tabs--default">
+            <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
+                {% for activityType in activityTypes %}
+                    <li role="presentation">
+                        <a href="#" data-tabs-target="#bestEfforts{{ activityType.value }}" role="tab"
+                           aria-controls="bestEfforts{{ activityType.value }}">
+                            {{ activityType|trans }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    <div id="bestEffortsActivityTypeTabContent">
+        {% for activityType in activityTypes %}
+            <div id="bestEfforts{{ activityType.value }}" role="tabpanel" aria-labelledby="bestEfforts{{ activityType.value }}-tab">
+                <div class="flex items-start gap-x-4">
+                    <ul class="tabs tabs--menu-item min-w-0" id="bestEffortsPeriodTab{{ activityType.value }}" data-tabs="#bestEffortsPeriodTabContent{{ activityType.value }}" role="tablist">
+                        {% for period in periods %}
+                            <li role="presentation">
+                                <a href="#" data-tabs-target="#bestEffortsPeriod{{ activityType.value }}{{ period.value }}" role="tab"
+                                   aria-controls="bestEffortsPeriod{{ activityType.value }}{{ period.value }}">
+                                    {{  period|trans }}
                                 </a>
                             </li>
                         {% endfor %}
                     </ul>
+                    {% if workoutTypes is not empty %}
+                        {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': activityType.value} %}
+                    {% endif %}
                 </div>
-            </div>
-        {% endif %}
-    </div>
-    <div id="bestEffortsActivityTypeTabContent">
-        {% for activityType in activityTypes %}
-            <div id="bestEfforts{{ activityType.value }}" role="tabpanel" aria-labelledby="bestEfforts{{ activityType.value }}-tab">
-                <ul class="tabs tabs--menu-item" id="bestEffortsPeriodTab{{ activityType.value }}" data-tabs="#bestEffortsPeriodTabContent{{ activityType.value }}" role="tablist">
-                    {% for period in periods %}
-                        <li role="presentation">
-                            <a href="#" data-tabs-target="#bestEffortsPeriod{{ activityType.value }}{{ period.value }}" role="tab"
-                               aria-controls="bestEffortsPeriod{{ activityType.value }}{{ period.value }}">
-                                {{  period|trans }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
                 <div id="bestEffortsPeriodTabContent{{ activityType.value }}">
                     {% for period in periods %}
                         {% set bestEffortsChart = bestEffortsCharts[activityType.value][period.value] %}

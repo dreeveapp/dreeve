@@ -1,0 +1,28 @@
+<div class="filter-dropdown ml-auto shrink-0 mb-4">
+    <button id="dropdownBestEffortsWorkoutType{{ idSuffix }}Button" data-dropdown="dropdownBestEffortsWorkoutType{{ idSuffix }}"
+            class="w-48{{ workoutType ? ' active' : '' }}"
+            type="button">
+        {{ workoutType ? workoutType|trans : "Workout type"|trans }}
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+             viewBox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="m1 1 4 4 4-4"/>
+        </svg>
+    </button>
+    <div id="dropdownBestEffortsWorkoutType{{ idSuffix }}" popover="auto" data-dropdown-panel class="w-48">
+        <ul aria-labelledby="dropdownBestEffortsWorkoutType{{ idSuffix }}Button">
+            <li>
+                <a href="{{ relativeUrl(path(route, routeParameters)) }}" class="block px-4 py-2 hover:bg-gray-100 {{ workoutType ? 'text-gray-500' : 'text-primary' }}">
+                    {{ "All"|trans }}
+                </a>
+            </li>
+            {% for availableWorkoutType in workoutTypes %}
+                <li>
+                    <a href="{{ relativeUrl(path(route, routeParameters|merge({'workoutType': availableWorkoutType.value}))) }}" class="block px-4 py-2 hover:bg-gray-100 {{ availableWorkoutType == workoutType ? 'text-primary' : 'text-gray-500' }}">
+                        {{ availableWorkoutType|trans }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

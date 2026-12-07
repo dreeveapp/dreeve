@@ -1,7 +1,7 @@
 {% set distanceLabel = (distance.isLowerThanOne() ? distance.toFloat()|round(1) : distance.toInt()) ~ ' ' ~ distance.getSymbol() %}
 {% include 'html/navigation/breadcrumbs.html.twig' with {'breadcrumbs': [
     {
-        'url': 'best-efforts',
+        'url': path('best_efforts', {'workoutType': workoutType.value ?? null}),
         'label': 'Best efforts'|trans
     },
     {
@@ -9,16 +9,21 @@
         'label': (activityType|trans) ~ ' - ' ~ distanceLabel
     }]} %}
 {% autoescape false %}
-    <ul class="tabs tabs--menu-item">
-        {% for distanceForBestEffort in activityType.getDistancesForBestEffortCalculation() %}
-            <li>
-                <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distanceForBestEffort.toMeter().toInt()})) }}"
-                   class="{{ distanceForBestEffort.toMeter().toInt() == distance.toMeter().toInt() ? 'active' : '' }}">
-                    {{ distanceForBestEffort.isLowerThanOne() ? distanceForBestEffort.toFloat()|round(1) : distanceForBestEffort.toInt() }} {{ distanceForBestEffort.getSymbol() }}
-                </a>
-            </li>
-        {% endfor %}
-    </ul>
+    <div class="flex items-start gap-x-4">
+        <ul class="tabs tabs--menu-item min-w-0">
+            {% for distanceForBestEffort in activityType.getDistancesForBestEffortCalculation() %}
+                <li>
+                    <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distanceForBestEffort.toMeter().toInt(), 'workoutType': workoutType.value ?? null})) }}"
+                       class="{{ distanceForBestEffort.toMeter().toInt() == distance.toMeter().toInt() ? 'active' : '' }}">
+                        {{ distanceForBestEffort.isLowerThanOne() ? distanceForBestEffort.toFloat()|round(1) : distanceForBestEffort.toInt() }} {{ distanceForBestEffort.getSymbol() }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if workoutTypes is not empty %}
+            {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'route': 'best_efforts_history', 'routeParameters': {'activityType': activityType.value, 'distanceInMeter': distance.toMeter().toInt()}, 'idSuffix': activityType.value} %}
+        {% endif %}
+    </div>
     {% set sportTypes = history.getSportTypes() %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-4">
         <div class="mb-4 flex items-center justify-between">
