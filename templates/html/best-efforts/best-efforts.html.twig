@@ -33,8 +33,8 @@
                             </li>
                         {% endfor %}
                     </ul>
-                    {% if workoutTypes is not empty %}
-                        {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': activityType.value} %}
+                    {% if workoutTypesPerActivityType[activityType.value] is not empty %}
+                        {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'workoutTypes': workoutTypesPerActivityType[activityType.value], 'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': activityType.value} %}
                     {% endif %}
                 </div>
                 <div id="bestEffortsPeriodTabContent{{ activityType.value }}">
