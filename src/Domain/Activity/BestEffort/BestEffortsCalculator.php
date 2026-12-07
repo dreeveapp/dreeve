@@ -11,6 +11,7 @@ use App\Domain\Activity\BestEffort\FindBestEfforts\FindBestEfforts;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\SportType\SportTypeRepository;
 use App\Domain\Activity\SportType\SportTypes;
+use App\Domain\Activity\WorkoutType;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
 use App\Infrastructure\Time\Clock\Clock;
@@ -29,9 +30,11 @@ final readonly class BestEffortsCalculator
     ) {
     }
 
-    public function calculate(): BestEfforts
+    public function calculate(?WorkoutType $workoutType = null): BestEfforts
     {
-        $response = $this->queryBus->ask(new FindBestEfforts());
+        $response = $this->queryBus->ask(new FindBestEfforts(
+            workoutType: $workoutType,
+        ));
         $startDateTimePerActivity = $response->getStartDateTimePerActivity();
 
         $periodBoundaries = [];
@@ -75,11 +78,15 @@ final readonly class BestEffortsCalculator
         );
     }
 
-    public function calculateHistory(ActivityType $activityType, ConvertableToMeter $distance): BestEffortHistory
-    {
+    public function calculateHistory(
+        ActivityType $activityType,
+        ConvertableToMeter $distance,
+        ?WorkoutType $workoutType = null,
+    ): BestEffortHistory {
         $response = $this->queryBus->ask(new FindBestEfforts(
             activityType: $activityType,
             distance: $distance,
+            workoutType: $workoutType,
         ));
 
         $topPerSportType = [];
