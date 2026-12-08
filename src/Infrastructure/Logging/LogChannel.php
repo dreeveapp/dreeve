@@ -9,20 +9,20 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 enum LogChannel: string implements TranslatableInterface
 {
-    case STRAVA_API = 'strava-api';
-    case CONSOLE_OUTPUT = 'console-output';
-    case DAEMON = 'daemon';
-    case WEBHOOKS = 'webhooks';
     case ERRORS = 'errors';
+    case DAEMON = 'daemon';
+    case CONSOLE_OUTPUT = 'console-output';
+    case STRAVA_API = 'strava-api';
+    case WEBHOOKS = 'webhooks';
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
         return match ($this) {
-            self::STRAVA_API => $translator->trans('Strava API', domain: 'admin', locale: $locale),
-            self::CONSOLE_OUTPUT => $translator->trans('CLI output', domain: 'admin', locale: $locale),
-            self::DAEMON => $translator->trans('Daemon', domain: 'admin', locale: $locale),
-            self::WEBHOOKS => $translator->trans('Strava webhooks', domain: 'admin', locale: $locale),
             self::ERRORS => $translator->trans('Application errors', domain: 'admin', locale: $locale),
+            self::DAEMON => $translator->trans('Daemon', domain: 'admin', locale: $locale),
+            self::CONSOLE_OUTPUT => $translator->trans('CLI output', domain: 'admin', locale: $locale),
+            self::STRAVA_API => $translator->trans('Strava API', domain: 'admin', locale: $locale),
+            self::WEBHOOKS => $translator->trans('Strava webhooks', domain: 'admin', locale: $locale),
         };
     }
 }
