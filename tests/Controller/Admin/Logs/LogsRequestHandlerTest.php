@@ -39,6 +39,7 @@ class LogsRequestHandlerTest extends AdminWebTestCase
         $this->assertSame('/admin/logs/errors/2026-11-07', $days->eq(1)->attr('href'));
         $this->assertCount(1, $crawler->filter('ul.tabs a.active[aria-selected="true"][href="/admin/logs/errors/2026-11-08"]'));
         $this->assertStringContainsString('errors-2026-11-08.log', $crawler->filter('.font-mono.text-\[11px\]')->text());
+        $this->assertSame('/admin/logs/errors/2026-11-08/download', $crawler->filter('a[title="Download log file"]')->attr('href'));
         $this->assertSame('[2026-11-08] app.ERROR: <info>newest</info> error', $crawler->filter('pre')->text());
         $this->assertCount(0, $crawler->filter('.alert--warning'));
     }
@@ -85,6 +86,30 @@ class LogsRequestHandlerTest extends AdminWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSame(str_repeat('b', 512 * 1024), $crawler->filter('pre')->text());
         $this->assertSame('Warning Only the last 512 KB of this log file is shown.', $crawler->filter('.alert--warning')->text());
+    }
+
+    public function testItDownloadsTheFullLogFile(): void
+    {
+        $content = str_repeat('a', 1024).str_repeat('b', 512 * 1024);
+        static::getContainer()->get('file.storage')->write('logs/console-output-2026-11-08.log', $content);
+        $this->client->loginUser($this->adminUser());
+
+        $this->client->request('GET', '/admin/logs/console-output/2026-11-08/download');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame($content, $this->client->getInternalResponse()->getContent());
+        $this->assertResponseHeaderSame('Content-Type', 'text/plain; charset=UTF-8');
+        $this->assertResponseHeaderSame('Content-Length', (string) strlen($content));
+        $this->assertResponseHeaderSame('Content-Disposition', 'attachment; filename=console-output-2026-11-08.log');
+    }
+
+    public function testItCannotDownloadADayThatDoesNotExist(): void
+    {
+        $this->client->loginUser($this->adminUser());
+        $this->client->catchExceptions(false);
+
+        $this->expectExceptionObject(new EntityNotFound('Log file "errors-2026-11-07.log" not found'));
+        $this->client->request('GET', '/admin/logs/errors/2026-11-07/download');
     }
 
     public function testItCannotShowADayThatDoesNotExist(): void

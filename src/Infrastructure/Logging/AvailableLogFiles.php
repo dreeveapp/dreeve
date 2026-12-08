@@ -60,4 +60,9 @@ final readonly class AvailableLogFiles
 
         return (string) stream_get_contents($stream);
     }
+
+    public function passThrough(LogFile $logFile): void
+    {
+        fpassthru($this->fileStorage->readStream($logFile->getPath()));
+    }
 }
