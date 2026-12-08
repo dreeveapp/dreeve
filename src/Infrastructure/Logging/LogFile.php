@@ -8,6 +8,8 @@ use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class LogFile
 {
+    private const int TAIL_SIZE_IN_BYTES = 512 * 1024;
+
     private function __construct(
         private LogChannel $channel,
         private SerializableDateTime $date,
@@ -55,8 +57,13 @@ final readonly class LogFile
         return $this->sizeInBytes;
     }
 
-    public function isLargerThan(int $bytes): bool
+    public function isLargerThanTailSize(): bool
     {
-        return $this->sizeInBytes > $bytes;
+        return $this->sizeInBytes > self::TAIL_SIZE_IN_BYTES;
+    }
+
+    public function getTailOffsetInBytes(): int
+    {
+        return max(0, $this->sizeInBytes - self::TAIL_SIZE_IN_BYTES);
     }
 }

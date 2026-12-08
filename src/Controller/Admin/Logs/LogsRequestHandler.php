@@ -55,7 +55,6 @@ final readonly class LogsRequestHandler
             'logFiles' => $logFiles,
             'logFile' => $logFile,
             'content' => $logFile ? $this->availableLogFiles->readTail($logFile) : null,
-            'isTruncated' => $logFile?->isLargerThan(AvailableLogFiles::TAIL_SIZE_IN_BYTES) ?? false,
         ]));
     }
 }
