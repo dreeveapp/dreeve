@@ -12,8 +12,6 @@ use Symfony\Component\DependencyInjection\Attribute\Target;
 
 final readonly class AvailableLogFiles
 {
-    public const int TAIL_SIZE_IN_BYTES = 512 * 1024;
-
     public function __construct(
         #[Target('file.storage')]
         private FilesystemOperator $fileStorage,
@@ -54,9 +52,7 @@ final readonly class AvailableLogFiles
     public function readTail(LogFile $logFile): string
     {
         $stream = $this->fileStorage->readStream($logFile->getPath());
-        if ($logFile->isLargerThan(self::TAIL_SIZE_IN_BYTES)) {
-            fseek($stream, $logFile->getSizeInBytes() - self::TAIL_SIZE_IN_BYTES);
-        }
+        fseek($stream, $logFile->getTailOffsetInBytes());
 
         return (string) stream_get_contents($stream);
     }
