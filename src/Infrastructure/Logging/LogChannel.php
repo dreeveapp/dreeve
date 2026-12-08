@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Logging;
 
-enum LogChannel: string
+use Symfony\Contracts\Translation\TranslatableInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+enum LogChannel: string implements TranslatableInterface
 {
     case STRAVA_API = 'strava-api';
     case CONSOLE_OUTPUT = 'console-output';
@@ -12,14 +15,14 @@ enum LogChannel: string
     case WEBHOOKS = 'webhooks';
     case ERRORS = 'errors';
 
-    public function label(): string
+    public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
         return match ($this) {
-            self::STRAVA_API => 'Strava API',
-            self::CONSOLE_OUTPUT => 'CLI output',
-            self::DAEMON => 'Daemon',
-            self::WEBHOOKS => 'Strava webhooks',
-            self::ERRORS => 'Application errors',
+            self::STRAVA_API => $translator->trans('Strava API', domain: 'admin', locale: $locale),
+            self::CONSOLE_OUTPUT => $translator->trans('CLI output', domain: 'admin', locale: $locale),
+            self::DAEMON => $translator->trans('Daemon', domain: 'admin', locale: $locale),
+            self::WEBHOOKS => $translator->trans('Strava webhooks', domain: 'admin', locale: $locale),
+            self::ERRORS => $translator->trans('Application errors', domain: 'admin', locale: $locale),
         };
     }
 }

@@ -72,6 +72,7 @@ Admin: Admin
 'App subtitle': 'App Untertitel'
 'App update available notification': 'Benachrichtigung über App-Update'
 Appearance: Darstellung
+'Application errors': 'Application errors'
 Applied: Angewendet
 Apply: Anwenden
 'Apply to existing activities': 'Auf vorhandene Aktivitäten anwenden'
@@ -103,6 +104,7 @@ Birthday: Geburtstag
 'Bundle your activities into trips and events.': 'Bündele deine Aktivitäten zu Touren und Veranstaltungen.'
 'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.': 'Standardmäßig lassen sich von einer Aktivitätsseite nur die Originaldatei im FIT-, TCX- oder GPX-Format herunterladen. Originaldateien können mehr Details enthalten als auf der Seite angezeigt werden.'
 'CA certificate': 'CA Zertifikat'
+'CLI output': 'CLI output'
 'Calculate energy (kJ)': 'Energie (kJ) berechnen'
 Cancel: Abbrechen
 'Challenge name': Herausforderungsname
@@ -146,6 +148,7 @@ Configured: Konfiguriert
 'Cron expression': Cron-Ausdruck
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron-Ausdruck, der angibt, wann die Aktion ausgeführt werden soll, z. B. führt '0 14 * * *' sie jeden Tag um 14:00 Uhr aus. Siehe crontab.guru für Hilfe."
 Custom: Benutzerdefiniert
+Daemon: Daemon
 'Dashboard layout': Dashboard-Layout
 'Date & time': 'Datum & Zeit'
 'Date range': 'Datumsbereich'
@@ -346,6 +349,7 @@ Monday: Montag
 'No files imported yet.': 'Noch keine Dateien importiert'
 'No gears added yet.': 'Noch keine Ausrüstung hinzugefügt.'
 'No location': 'Kein Standort'
+'No logs yet.': 'No logs yet.'
 'No maintenance logs yet.': 'Noch keine Wartungsprotokolle vorhanden.'
 'No recording devices yet.': 'Noch keine Aufzeichnungsgeräte vorhanden.'
 'No rule applies': 'Keine Regel trifft zu'
@@ -371,6 +375,7 @@ Notifications: Benachrichtigungen
 'Number of widgets of this type you already have configured.': 'Anzahl der bereits konfigurierten Widgets dieses Typs.'
 'Only available with: {providers}.': 'Nur verügbar mit: {providers}.'
 'Only show activities with a map': 'Nur Aktivitäten mit Strecke anzeigen'
+'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppla, da scheinst du dich verirrt zu haben! 🗺️'
 Operator: Operator
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Optionales YAML für datumsbereichs- und sportartspezifische Zonen. Leer lassen, es sei denn, du weißt, dass du es brauchst.'
@@ -529,6 +534,7 @@ Source: Quelle
 'Strava client secret': Strava-Client-Secret
 'Strava import': Strava-Import
 'Strava refresh token': Strava-Refresh-Token
+'Strava webhooks': 'Strava webhooks'
 Subtitle: Untertitel
 Success: Erfolgreich
 'Suggest with AI': 'Vorschläge mit KI'

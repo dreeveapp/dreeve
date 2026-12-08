@@ -72,6 +72,7 @@ Admin: Admin
 'App subtitle': 'App subtitle'
 'App update available notification': 'App update available notification'
 Appearance: Appearance
+'Application errors': 'Application errors'
 Applied: Applied
 Apply: Apply
 'Apply to existing activities': 'Apply to existing activities'
@@ -103,6 +104,7 @@ Birthday: Birthday
 'Bundle your activities into trips and events.': 'Bundle your activities into trips and events.'
 'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.': 'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.'
 'CA certificate': 'CA certificate'
+'CLI output': 'CLI output'
 'Calculate energy (kJ)': 'Calculate energy (kJ)'
 Cancel: Cancel
 'Challenge name': 'Challenge name'
@@ -146,6 +148,7 @@ Configured: Configured
 'Cron expression': 'Cron expression'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help."
 Custom: Custom
+Daemon: Daemon
 'Dashboard layout': 'Dashboard layout'
 'Date & time': 'Date & time'
 'Date range': 'Date range'
@@ -346,6 +349,7 @@ Monday: Monday
 'No files imported yet.': 'No files imported yet.'
 'No gears added yet.': 'No gears added yet.'
 'No location': 'No location'
+'No logs yet.': 'No logs yet.'
 'No maintenance logs yet.': 'No maintenance logs yet.'
 'No recording devices yet.': 'No recording devices yet.'
 'No rule applies': 'No rule applies'
@@ -371,6 +375,7 @@ Notifications: Notifications
 'Number of widgets of this type you already have configured.': 'Number of widgets of this type you already have configured.'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Only show activities with a map'
+'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
 "Oops, looks like you've wandered off the map! 🗺️": "Oops, looks like you've wandered off the map! 🗺️"
 Operator: Operator
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.'
@@ -529,6 +534,7 @@ Source: Source
 'Strava client secret': 'Strava client secret'
 'Strava import': 'Strava import'
 'Strava refresh token': 'Strava refresh token'
+'Strava webhooks': 'Strava webhooks'
 Subtitle: Subtitle
 Success: Success
 'Suggest with AI': 'Suggest with AI'
