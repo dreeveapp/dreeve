@@ -41,7 +41,7 @@ security:
                 enable_csrf: true
             remember_me:
                 secret: '%kernel.secret%'
-                lifetime: 604800 # 7 days
+                lifetime: 2592000 # 30 days
                 path: /
             logout:
                 path: admin_logout
