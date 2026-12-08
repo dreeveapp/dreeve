@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin\Logs;
 
+use App\Domain\Import\ImportMode;
 use App\Infrastructure\Logging\AvailableLogFiles;
 use App\Infrastructure\Logging\LogChannel;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -11,6 +12,7 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\EnumRequirement;
 use Symfony\Component\Routing\Requirement\Requirement;
@@ -20,6 +22,7 @@ final readonly class DownloadLogRequestHandler
 {
     public function __construct(
         private AvailableLogFiles $availableLogFiles,
+        private ImportMode $importMode,
     ) {
     }
 
@@ -32,6 +35,10 @@ final readonly class DownloadLogRequestHandler
     )]
     public function handle(LogChannel $channel, string $date): StreamedResponse
     {
+        if (!$channel->isAvailableFor($this->importMode)) {
+            throw new NotFoundHttpException('Page not found');
+        }
+
         $logFile = $this->availableLogFiles->findFor(
             channel: $channel,
             date: SerializableDateTime::createFromFormat('!Y-m-d', $date),

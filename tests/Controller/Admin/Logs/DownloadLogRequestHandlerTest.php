@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Admin\Logs;
 
+use App\Domain\Import\ImportMode;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 
@@ -31,5 +32,16 @@ class DownloadLogRequestHandlerTest extends AdminWebTestCase
 
         $this->expectExceptionObject(new EntityNotFound('Log file "errors-2026-11-07.log" not found'));
         $this->client->request('GET', '/admin/logs/errors/2026-11-07/download');
+    }
+
+    public function testItCannotDownloadAStravaLogInFileImportMode(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        static::getContainer()->get('file.storage')->write('logs/strava-api-2026-11-08.log', 'strava');
+        $this->client->loginUser($this->adminUser());
+
+        $this->client->request('GET', '/admin/logs/strava-api/2026-11-08/download');
+
+        $this->assertResponseStatusCodeSame(404);
     }
 }

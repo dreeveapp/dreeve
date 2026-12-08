@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Admin\Logs;
 
+use App\Domain\Import\ImportMode;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use League\Flysystem\FilesystemOperator;
@@ -58,11 +59,37 @@ class LogsRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $crawler->filter('ul.tabs a[aria-selected="true"][href="/admin/logs/errors/2026-11-07"]'));
         $this->assertSame('older error', $crawler->filter('pre')->text());
         $this->assertCount(1, $crawler->filter('#drawer-navigation a[title="Logs"][aria-selected="true"]'));
+        $this->assertCount(5, $crawler->filter('nav.contextual-panel a'));
         $activeChannel = $crawler->filter('nav.contextual-panel a[aria-selected="true"]');
         $this->assertCount(1, $activeChannel);
         $this->assertSame('/admin/logs/errors', $activeChannel->attr('href'));
         $this->assertSame('Application errors', $activeChannel->text());
         $this->assertCount(1, $crawler->filter('main.md\:ml-76'));
+    }
+
+    public function testItHidesTheStravaChannelsInFileImportMode(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/logs/errors');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(
+            ['Application errors', 'Daemon', 'CLI output'],
+            $crawler->filter('nav.contextual-panel a')->each(static fn (Crawler $channel): string => $channel->text()),
+        );
+    }
+
+    public function testItCannotShowAStravaChannelInFileImportMode(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        static::getContainer()->get('file.storage')->write('logs/strava-api-2026-11-08.log', 'strava');
+        $this->client->loginUser($this->adminUser());
+
+        $this->client->request('GET', '/admin/logs/strava-api');
+
+        $this->assertResponseStatusCodeSame(404);
     }
 
     public function testItShowsTheEmptyStateWhenAChannelHasNoLogs(): void

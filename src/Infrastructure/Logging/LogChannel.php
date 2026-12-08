@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Logging;
 
+use App\Domain\Import\ImportMode;
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -23,6 +24,14 @@ enum LogChannel: string implements TranslatableInterface
             self::CONSOLE_OUTPUT => $translator->trans('CLI output', domain: 'admin', locale: $locale),
             self::STRAVA_API => $translator->trans('Strava API', domain: 'admin', locale: $locale),
             self::WEBHOOKS => $translator->trans('Strava webhooks', domain: 'admin', locale: $locale),
+        };
+    }
+
+    public function isAvailableFor(ImportMode $importMode): bool
+    {
+        return match ($this) {
+            self::STRAVA_API, self::WEBHOOKS => $importMode->isStravaApi(),
+            self::ERRORS, self::DAEMON, self::CONSOLE_OUTPUT => true,
         };
     }
 }

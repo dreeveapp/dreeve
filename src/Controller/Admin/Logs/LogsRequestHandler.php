@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin\Logs;
 
+use App\Domain\Import\ImportMode;
 use App\Infrastructure\Http\Response\HtmlResponse;
 use App\Infrastructure\Logging\AvailableLogFiles;
 use App\Infrastructure\Logging\LogChannel;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\Requirement\EnumRequirement;
@@ -22,6 +24,7 @@ final readonly class LogsRequestHandler
     public function __construct(
         private Environment $twig,
         private AvailableLogFiles $availableLogFiles,
+        private ImportMode $importMode,
         private UrlGeneratorInterface $urlGenerator,
     ) {
     }
@@ -44,6 +47,10 @@ final readonly class LogsRequestHandler
     )]
     public function handle(LogChannel $channel, ?string $date): HtmlResponse
     {
+        if (!$channel->isAvailableFor($this->importMode)) {
+            throw new NotFoundHttpException('Page not found');
+        }
+
         $logFiles = $this->availableLogFiles->findAllFor($channel);
         $logFile = null === $date ? ($logFiles[0] ?? null) : $this->availableLogFiles->findFor(
             channel: $channel,
