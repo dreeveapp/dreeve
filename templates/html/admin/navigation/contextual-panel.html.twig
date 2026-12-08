@@ -192,4 +192,20 @@
             </ul>
         </nav>
     {% endif %}
+    {% if isActiveNavItem({'/admin/logs': false}) %}
+        <nav class="contextual-panel" aria-label="{{ "Logs"|trans({}, 'admin') }}">
+            <p class="px-2 pb-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                {{ "Logs"|trans({}, 'admin') }}
+            </p>
+            <ul class="space-y-1">
+                {% for logChannel in enum('App\\Infrastructure\\Logging\\LogChannel').cases() %}
+                    <li>
+                        <a href="{{ relativeUrl(path('admin_logs_channel', {channel: logChannel.value})) }}" {{ isActiveNavItem({('/admin/logs/' ~ logChannel.value): false}) ? 'aria-selected="true"' : '' }}>
+                            {{ logChannel|trans }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
 {% endautoescape %}

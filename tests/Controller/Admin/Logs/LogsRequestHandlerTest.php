@@ -57,6 +57,12 @@ class LogsRequestHandlerTest extends AdminWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertCount(1, $crawler->filter('ul.tabs a[aria-selected="true"][href="/admin/logs/errors/2026-11-07"]'));
         $this->assertSame('older error', $crawler->filter('pre')->text());
+        $this->assertCount(1, $crawler->filter('#drawer-navigation a[title="Logs"][aria-selected="true"]'));
+        $activeChannel = $crawler->filter('nav.contextual-panel a[aria-selected="true"]');
+        $this->assertCount(1, $activeChannel);
+        $this->assertSame('/admin/logs/errors', $activeChannel->attr('href'));
+        $this->assertSame('Application errors', $activeChannel->text());
+        $this->assertCount(1, $crawler->filter('main.md\:ml-76'));
     }
 
     public function testItShowsTheEmptyStateWhenAChannelHasNoLogs(): void
