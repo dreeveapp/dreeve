@@ -11,7 +11,6 @@ final readonly class LogFile
     private const int TAIL_SIZE_IN_BYTES = 512 * 1024;
 
     private function __construct(
-        private LogChannel $channel,
         private SerializableDateTime $date,
         private string $path,
         private int $sizeInBytes,
@@ -19,22 +18,15 @@ final readonly class LogFile
     }
 
     public static function create(
-        LogChannel $channel,
         SerializableDateTime $date,
         string $path,
         int $sizeInBytes,
     ): self {
         return new self(
-            channel: $channel,
             date: $date,
             path: $path,
             sizeInBytes: $sizeInBytes,
         );
-    }
-
-    public function getChannel(): LogChannel
-    {
-        return $this->channel;
     }
 
     public function getDate(): SerializableDateTime

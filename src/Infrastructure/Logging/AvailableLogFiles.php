@@ -31,7 +31,6 @@ final readonly class AvailableLogFiles
             }
 
             $logFiles[] = LogFile::create(
-                channel: $channel,
                 date: SerializableDateTime::createFromFormat('!Y-m-d', $matches[1]),
                 path: $attributes->path(),
                 sizeInBytes: (int) $attributes->fileSize(),
