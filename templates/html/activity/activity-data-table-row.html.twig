@@ -20,13 +20,13 @@
         {{ sportType.toDisplayVelocity(activity.getAverageSpeed())|renderVelocity }}
     </td>
     <td>
-        {{ activity.getAverageHeartRate() ?? '-' }}
+        {{ activity.getAverageHeartRate() ?? '<span class="text-gray-300">-</span>' }}
     </td>
     <td>
-        {{ activity.getCalories() is not null ? activity.getCalories() ~ '<span class="text-xxs ml-px">kcal</span>' : '-' }}
+        {{ activity.getCalories() is not null ? activity.getCalories() ~ '<span class="text-xxs ml-px">kcal</span>' : '<span class="text-gray-300">-</span>' }}
     </td>
     <td>
-        {{ activity.getAveragePower() ? activity.getAveragePower() ~ '<span class="text-xxs ml-px">w</span>': '-' }}
+        {{ activity.getAveragePower() ? activity.getAveragePower() ~ '<span class="text-xxs ml-px">w</span>' : '<span class="text-gray-300">-</span>' }}
     </td>
     {% for timeInterval in timeIntervals %}
         {% set powerOutput = enrichedActivity.getBestAveragePowerForTimeInterval(timeInterval) %}
@@ -35,11 +35,11 @@
                 {{ powerOutput.getPower() }}<span class="text-xxs ml-px">w</span>
             </td>
             <td class="border-r-2">
-                {{ powerOutput.getRelativePower() ? powerOutput.getRelativePower() ~ '<span class="text-xxs ml-px">w/kg</span>' : '-' }}
+                {{ powerOutput.getRelativePower() ? powerOutput.getRelativePower() ~ '<span class="text-xxs ml-px">w/kg</span>' : '<span class="text-gray-300">-</span>' }}
             </td>
         {% else %}
-            <td class="border-l-2">-</td>
-            <td class="border-r-2">-</td>
+            <td class="border-l-2"><span class="text-gray-300">-</span></td>
+            <td class="border-r-2"><span class="text-gray-300">-</span></td>
         {% endif %}
     {% endfor %}
 </tr>
