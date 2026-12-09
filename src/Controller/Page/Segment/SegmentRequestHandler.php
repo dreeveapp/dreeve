@@ -116,8 +116,9 @@ final readonly class SegmentRequestHandler
             $enrichedActivitiesPerSegmentEffortId[(string) $segmentEffort->getId()] = $enrichedActivitiesPerActivityId[(string) $segmentEffort->getActivityId()];
         }
 
+        $fastestSegmentEffortPerActivity = $segmentEfforts->getFastestPerActivity();
         $segmentEffortsVsHeartRateChart = SegmentEffortVsHeartRateChart::create(
-            segmentEfforts: $segmentEfforts,
+            segmentEfforts: $fastestSegmentEffortPerActivity,
             sportType: $segment->getSportType(),
             unitSystem: $this->settingsRepository->appearance()->getUnitSystem(),
             translator: $this->translator
@@ -129,7 +130,7 @@ final readonly class SegmentRequestHandler
             'enrichedActivitiesPerSegmentEffortId' => $enrichedActivitiesPerSegmentEffortId,
             'segmentEffortsVsHeartRateChart' => [] !== $segmentEffortsVsHeartRateChart ? Json::encode($segmentEffortsVsHeartRateChart) : null,
             'segmentEffortsHistoryChart' => Json::encode(
-                SegmentEffortHistoryChart::create($segmentEfforts)->build()
+                SegmentEffortHistoryChart::create($fastestSegmentEffortPerActivity)->build()
             ),
             'leaflet' => $leafletMap instanceof LeafletMap ? [
                 'polylineUrl' => $this->urlGenerator->generate('segment_polylines', ['segmentId' => (string) $segment->getId()]),

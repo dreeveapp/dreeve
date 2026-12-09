@@ -2,6 +2,7 @@
 
 namespace App\Domain\Segment\SegmentEffort;
 
+use App\Domain\Activity\Math;
 use App\Infrastructure\ECharts\EChartsCallback;
 
 final readonly class SegmentEffortHistoryChart
@@ -23,13 +24,20 @@ final readonly class SegmentEffortHistoryChart
     public function build(): array
     {
         $data = [];
-
-        $minYAxisValue = 100000;
+        $elapsedTimes = [];
         foreach ($this->segmentEfforts as $segmentEffort) {
-            $segmentEffortElapsedTimeInSeconds = $segmentEffort->getElapsedTimeInSeconds();
-            $segmentEffortStartDate = $segmentEffort->getStartDateTime();
-            $data[] = [$segmentEffortStartDate->format('Y-m-d'), $segmentEffortElapsedTimeInSeconds];
-            $minYAxisValue = min($minYAxisValue, $segmentEffortElapsedTimeInSeconds);
+            $data[] = [$segmentEffort->getStartDateTime()->format('Y-m-d'), $segmentEffort->getElapsedTimeInSeconds()];
+            $elapsedTimes[] = $segmentEffort->getElapsedTimeInSeconds();
+        }
+
+        $minYAxisValue = null;
+        $maxYAxisValue = null;
+        if ([] !== $elapsedTimes) {
+            $lowerElapsedTime = Math::percentile($elapsedTimes, 2);
+            $upperElapsedTime = Math::percentile($elapsedTimes, 98);
+            $margin = max(1, ($upperElapsedTime - $lowerElapsedTime) * 0.1);
+            $minYAxisValue = max(0, floor(($lowerElapsedTime - $margin) / 5) * 5);
+            $maxYAxisValue = ceil(($upperElapsedTime + $margin) / 5) * 5;
         }
 
         return [
@@ -70,8 +78,8 @@ final readonly class SegmentEffortHistoryChart
             'yAxis' => [
                 [
                     'type' => 'value',
-                    'inverse' => true,
-                    'min' => max(0, floor($minYAxisValue / 5) * 5),
+                    'min' => $minYAxisValue,
+                    'max' => $maxYAxisValue,
                     'axisLabel' => [
                         'formatter' => EChartsCallback::formatSecondsTrimZero(),
                     ],
@@ -83,6 +91,10 @@ final readonly class SegmentEffortHistoryChart
                         '#E34902',
                     ],
                     'type' => 'scatter',
+                    'symbolSize' => 6,
+                    'itemStyle' => [
+                        'opacity' => 0.4,
+                    ],
                     'data' => $data,
                 ],
             ],

@@ -29,6 +29,24 @@ final readonly class Math
 
     /**
      * @param array<int|float> $values
+     */
+    public static function percentile(array $values, float $percentile): float
+    {
+        if ([] === $values) {
+            throw new \InvalidArgumentException('Cannot calculate percentile of empty array.');
+        }
+
+        sort($values, SORT_NUMERIC);
+
+        $position = ($percentile / 100) * (count($values) - 1);
+        $lower = (int) floor($position);
+        $upper = (int) ceil($position);
+
+        return (float) $values[$lower] + ((float) $values[$upper] - (float) $values[$lower]) * ($position - $lower);
+    }
+
+    /**
+     * @param array<int|float> $values
      *
      * @return array<int|float>
      */
