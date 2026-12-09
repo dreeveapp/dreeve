@@ -6,7 +6,7 @@
         },
         {
             'url': 'segments/' ~ segment.getId(),
-            'label': segment.getOriginalName()|ellipses(50)
+            'label': segment.getName()|ellipses(50)
         }], 'disableMargin': true} %}
     {% if importMode.isFiles() and segment.getType().isCustom() %}
         {% include 'html/navigation/admin-edit-link.html.twig' with {
@@ -21,7 +21,7 @@
     <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
             <h1 class="text-lg md:text-xl font-extrabold flex items-center gap-2">
-                <span class="line-clamp-1">{{ segment.getOriginalName() }}</span>
+                <span class="line-clamp-1">{{ segment.getName() }}</span>
                 {% if segment.isKOM() %}
                     <span class="pill pill--warning px-2.5 text-xs font-semibold">{{ "KOM"|trans }}</span>
                 {% endif %}

@@ -56,7 +56,7 @@ final class SegmentResponse extends JsonResponse
 
         return [
             'id' => (string) $segment->getId(),
-            'name' => (string) $segment->getOriginalName(),
+            'name' => (string) $segment->getName(),
             'type' => $segment->getType()->value,
             'sportType' => $segment->getSportType()->value,
             'distanceInMeter' => $segment->getDistance()->toMeter()->toInt(),

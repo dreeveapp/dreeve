@@ -10,7 +10,7 @@
                 <div data-form-error class="form-error hidden" role="alert"></div>
                 <div>
                     <label for="segment-name">{{ "Name"|trans }}</label>
-                    <input type="text" id="segment-name" name="name" required value="{{ segment.getOriginalName()|e }}">
+                    <input type="text" id="segment-name" name="name" required value="{{ segment.getName()|e }}">
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="checkbox" id="segment-is-favourite" name="isFavourite" value="true" {{ segment.isFavourite() ? 'checked' }}>
