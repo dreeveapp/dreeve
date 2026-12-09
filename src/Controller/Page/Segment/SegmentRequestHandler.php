@@ -116,18 +116,18 @@ final readonly class SegmentRequestHandler
             $enrichedActivitiesPerSegmentEffortId[(string) $segmentEffort->getId()] = $enrichedActivitiesPerActivityId[(string) $segmentEffort->getActivityId()];
         }
 
+        $segmentEffortsVsHeartRateChart = SegmentEffortVsHeartRateChart::create(
+            segmentEfforts: $segmentEfforts,
+            sportType: $segment->getSportType(),
+            unitSystem: $this->settingsRepository->appearance()->getUnitSystem(),
+            translator: $this->translator
+        )->build();
+
         return $this->twig->load('html/segment/segment.html.twig')->render([
             'segment' => $segment,
             'segmentEffortsTopTen' => $topTenSegmentEfforts,
             'enrichedActivitiesPerSegmentEffortId' => $enrichedActivitiesPerSegmentEffortId,
-            'segmentEffortsVsHeartRateChart' => Json::encode(
-                SegmentEffortVsHeartRateChart::create(
-                    segmentEfforts: $segmentEfforts,
-                    sportType: $segment->getSportType(),
-                    unitSystem: $this->settingsRepository->appearance()->getUnitSystem(),
-                    translator: $this->translator
-                )->build()
-            ),
+            'segmentEffortsVsHeartRateChart' => [] !== $segmentEffortsVsHeartRateChart ? Json::encode($segmentEffortsVsHeartRateChart) : null,
             'segmentEffortsHistoryChart' => Json::encode(
                 SegmentEffortHistoryChart::create($segmentEfforts)->build()
             ),
