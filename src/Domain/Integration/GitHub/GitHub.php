@@ -4,26 +4,27 @@ declare(strict_types=1);
 
 namespace App\Domain\Integration\GitHub;
 
-use App\Infrastructure\Serialization\Json;
-use GuzzleHttp\Client;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 final readonly class GitHub
 {
+    private HttpClientInterface $client;
+
     public function __construct(
-        private Client $client,
+        HttpClientInterface $httpClient,
     ) {
+        $this->client = $httpClient->withOptions([
+            'base_uri' => 'https://api.github.com/',
+            'max_duration' => 30,
+        ]);
     }
 
     public function getLatestRelease(): string
     {
-        $response = $this->client->request(
+        return $this->client->request(
             method: 'GET',
-            uri: 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest'
-        );
-
-        $json = $response->getBody()->getContents();
-
-        return Json::decode($json)['name'];
+            url: 'repos/dreeveapp/dreeve/releases/latest',
+        )->toArray()['name'];
     }
 
     /**
@@ -33,14 +34,10 @@ final readonly class GitHub
      */
     public function getWorkflowRuns(array $query = []): array
     {
-        $response = $this->client->request(
+        return $this->client->request(
             method: 'GET',
-            uri: 'https://api.github.com/repos/dreeveapp/dreeve/actions/runs',
-            options: ['query' => $query]
-        );
-
-        $json = $response->getBody()->getContents();
-
-        return Json::decode($json)['workflow_runs'];
+            url: 'repos/dreeveapp/dreeve/actions/runs',
+            options: ['query' => $query],
+        )->toArray()['workflow_runs'];
     }
 }

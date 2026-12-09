@@ -10,28 +10,27 @@ use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\String\Url;
 use App\Tests\Console\ConsoleCommandTestCase;
 use App\Tests\Infrastructure\CQRS\Command\Bus\SpyCommandBus;
-use GuzzleHttp\Client;
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 class AppUpdateAvailableNotificationConsoleCommandTest extends ConsoleCommandTestCase
 {
     private AppUpdateAvailableNotificationConsoleCommand $command;
     private SpyCommandBus $commandBus;
-    /**
-     * @var MockObject&Client
-     */
-    private MockObject $client;
 
     public function testExecute(): void
     {
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->with('GET', 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest')
-            ->willReturn(new Response(status: 200, body: Json::encode(['name' => 'v3.8.0'])));
+        $this->command = new AppUpdateAvailableNotificationConsoleCommand(
+            new GitHub(new MockHttpClient(
+                responseFactory: fn (string $method, string $url): MockResponse => match ([$method, $url]) {
+                    ['GET', 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest'] => new MockResponse(Json::encode(['name' => 'v3.8.0'])),
+                    default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+                },
+            )),
+            $this->commandBus,
+        );
 
         $command = $this->getCommandInApplication('app:notification:app-update-available');
         $commandTester = new CommandTester($command);
@@ -50,11 +49,15 @@ class AppUpdateAvailableNotificationConsoleCommandTest extends ConsoleCommandTes
 
     public function testExecuteWhenSameVersions(): void
     {
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->with('GET', 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest')
-            ->willReturn(new Response(status: 200, body: Json::encode(['name' => AppVersion::getSemanticVersion()])));
+        $this->command = new AppUpdateAvailableNotificationConsoleCommand(
+            new GitHub(new MockHttpClient(
+                responseFactory: fn (string $method, string $url): MockResponse => match ([$method, $url]) {
+                    ['GET', 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest'] => new MockResponse(Json::encode(['name' => AppVersion::getSemanticVersion()])),
+                    default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+                },
+            )),
+            $this->commandBus,
+        );
 
         $command = $this->getCommandInApplication('app:notification:app-update-available');
         $commandTester = new CommandTester($command);
@@ -68,12 +71,7 @@ class AppUpdateAvailableNotificationConsoleCommandTest extends ConsoleCommandTes
     {
         parent::setUp();
 
-        $this->client = $this->createMock(Client::class);
-
-        $this->command = new AppUpdateAvailableNotificationConsoleCommand(
-            new GitHub($this->client),
-            $this->commandBus = new SpyCommandBus(),
-        );
+        $this->commandBus = new SpyCommandBus();
     }
 
     protected function getConsoleCommand(): Command
