@@ -31,6 +31,30 @@ class MathTest extends TestCase
     }
 
     /**
+     * @param list<int> $values
+     */
+    #[TestWith([[7], 50, 7.0])]
+    #[TestWith([[4, 1, 3, 2], 0, 1.0])]
+    #[TestWith([[4, 1, 3, 2], 100, 4.0])]
+    #[TestWith([[4, 1, 3, 2], 50, 2.5])]
+    #[TestWith([[10, 20, 30, 40, 50], 98, 49.2])]
+    public function testPercentile(array $values, float $percentile, float $expectedResult): void
+    {
+        $this->assertEqualsWithDelta(
+            $expectedResult,
+            Math::percentile($values, $percentile),
+            0.0001,
+        );
+    }
+
+    public function testPercentileItShouldThrowWhenValuesAreEmpty(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException('Cannot calculate percentile of empty array.'));
+
+        Math::percentile([], 50);
+    }
+
+    /**
      * @param list<int>       $values
      * @param list<int|float> $expectedResult
      */
