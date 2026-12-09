@@ -204,7 +204,7 @@
                             {{ segmentEffort.getElapsedTimeFormatted() }}
                         </td>
                         <td class="text-xs">
-                            {{ loop.first ? '-' : '+' ~ segmentEffort.getElapsedTimeGapFormatted(bestEffort) }}
+                            {{ loop.first ? '<span class="text-gray-300">-</span>' : '+' ~ segmentEffort.getElapsedTimeGapFormatted(bestEffort) }}
                         </td>
                         <td class="text-left truncate">
                             {{ activity|activityLink(ellipses: 180) }}
@@ -217,13 +217,13 @@
                             {{ activity.getSportType().toDisplayVelocity(segmentEffort.getAverageSpeed())|renderVelocity }}
                         </td>
                         <td>
-                            {{ segmentEffort.getAverageHeartRate() ?? "n/a"|trans }}
+                            {{ segmentEffort.getAverageHeartRate() ?? '<span class="text-gray-300">-</span>' }}
                         </td>
                         <td>
                             {% if segmentEffort.getAverageWatts() %}
                                 {{ segmentEffort.getAverageWatts()|formatNumber(1) }}<span class="text-xxs ml-px">w</span>
                             {% else %}
-                                {{ "n/a"|trans }}
+                                <span class="text-gray-300">-</span>
                             {% endif %}
                         </td>
                         <td class="truncate">
