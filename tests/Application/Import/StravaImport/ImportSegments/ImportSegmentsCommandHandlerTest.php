@@ -28,7 +28,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
         $this->getContainer()->get(SegmentRepository::class)->add(
             SegmentBuilder::fromDefaults()
                 ->withSegmentId(SegmentId::fromUnprefixed('1'))
-                ->withName(Name::fromString('⭐️ Segment'))
+                ->withName(Name::fromString('Segment'))
                 ->withIsFavourite(false)
                 ->build()
         );
@@ -50,7 +50,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
         $commandHandler->handle(new ImportSegments($output));
         $this->assertSame(
             "Importing segments...\n"
-            ."  => [1/2] Imported segment details: \"⭐️ Segment\"\n"
+            ."  => [1/2] Imported segment details: \"Segment\"\n"
             .'<error>You reached the daily Strava API rate limit. You will need to import the rest of your data tomorrow</error>',
             (string) $output,
         );
@@ -65,7 +65,7 @@ class ImportSegmentsCommandHandlerTest extends ContainerTestCase
         $this->getContainer()->get(SegmentRepository::class)->add(
             SegmentBuilder::fromDefaults()
                 ->withSegmentId(SegmentId::fromUnprefixed('1'))
-                ->withName(Name::fromString('⭐️ Segment'))
+                ->withName(Name::fromString('Segment'))
                 ->withIsFavourite(false)
                 ->build()
         );

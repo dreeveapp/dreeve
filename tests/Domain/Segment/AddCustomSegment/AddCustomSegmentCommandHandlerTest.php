@@ -73,7 +73,7 @@ class AddCustomSegmentCommandHandlerTest extends ContainerTestCase
         $this->assertCount(1, $segments);
         $segment = $segments->getFirst();
         $this->assertInstanceOf(Segment::class, $segment);
-        $this->assertEquals(Name::fromString('Custom segment'), $segment->getOriginalName());
+        $this->assertEquals(Name::fromString('Custom segment'), $segment->getName());
         $this->assertSame(SportType::RIDE, $segment->getSportType());
         $this->assertEquals(Kilometer::from(1), $segment->getDistance());
         $this->assertSame(5.8, $segment->getAverageGradient());

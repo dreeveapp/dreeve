@@ -9,7 +9,7 @@
             {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete {name}?"|trans({
-                    '{name}': '<span class="font-semibold text-gray-900">' ~ segment.getOriginalName()|e ~ '</span>',
+                    '{name}': '<span class="font-semibold text-gray-900">' ~ segment.getName()|e ~ '</span>',
                 }, 'admin') }}
             </p>
             <p>

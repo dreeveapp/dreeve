@@ -68,7 +68,7 @@ final class SegmentEffort implements SupportsAITooling
             segmentId: $segment->getId(),
             activityId: $activityId,
             startDateTime: $startDateTime,
-            name: (string) $segment->getOriginalName(),
+            name: (string) $segment->getName(),
             elapsedTimeInSeconds: $elapsedTimeInSeconds,
             distance: $distance,
             averageWatts: $averageWatts,
