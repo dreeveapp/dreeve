@@ -138,13 +138,6 @@ services:
     Linkin\Component\DoctrineNamingStrategy\ORM\Mapping\CamelCaseNamingStrategy:
       class: Linkin\Component\DoctrineNamingStrategy\ORM\Mapping\CamelCaseNamingStrategy
 
-    GuzzleHttp\Client:
-      class: GuzzleHttp\Client
-      arguments:
-        $config:
-          connect_timeout: 5
-          timeout: 30
-
     Money\MoneyFormatter:
         factory: '@App\Infrastructure\DependencyInjection\MoneyFormatterFactory'
 

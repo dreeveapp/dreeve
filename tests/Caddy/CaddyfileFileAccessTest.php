@@ -2,11 +2,12 @@
 
 namespace App\Tests\Caddy;
 
-use GuzzleHttp\Client;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\Process\Process;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class CaddyfileFileAccessTest extends TestCase
 {
@@ -17,20 +18,20 @@ class CaddyfileFileAccessTest extends TestCase
 
     private static string $workDir;
     private static ?Process $caddy = null;
-    private static Client $http;
+    private static HttpClientInterface $http;
 
     public function testAssetsAreServedAndCached(): void
     {
-        $response = self::$http->get('/assets/app.css');
+        $response = self::$http->request('GET', '/assets/app.css');
 
         self::assertSame(200, $response->getStatusCode());
-        self::assertStringContainsString('max-age=86400', $response->getHeaderLine('Cache-Control'));
+        self::assertStringContainsString('max-age=86400', $response->getHeaders(false)['cache-control'][0] ?? '');
     }
 
     #[DataProvider('provideFilesNotServedByCaddy')]
     public function testFilesAreNotServedByCaddy(string $path): void
     {
-        $response = self::$http->get($path);
+        $response = self::$http->request('GET', $path);
 
         self::assertSame(404, $response->getStatusCode(), sprintf('Unexpected status code for "%s"', $path));
     }
@@ -70,10 +71,9 @@ class CaddyfileFileAccessTest extends TestCase
         self::$caddy->start();
         self::waitUntilListening(self::PORT);
 
-        self::$http = new Client([
+        self::$http = HttpClient::create([
             'base_uri' => sprintf('http://127.0.0.1:%d', self::PORT),
-            'http_errors' => false,
-            'allow_redirects' => false,
+            'max_redirects' => 0,
             'timeout' => 5,
         ]);
     }
