@@ -70,6 +70,7 @@ final readonly class SegmentEffortHistoryChart
             'yAxis' => [
                 [
                     'type' => 'value',
+                    'inverse' => true,
                     'min' => max(0, floor($minYAxisValue / 5) * 5),
                     'axisLabel' => [
                         'formatter' => EChartsCallback::formatSecondsTrimZero(),
