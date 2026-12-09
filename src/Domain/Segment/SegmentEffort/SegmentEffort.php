@@ -144,6 +144,11 @@ final class SegmentEffort implements SupportsAITooling
         return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()));
     }
 
+    public function getElapsedTimeGapFormatted(SegmentEffort $bestEffort): string
+    {
+        return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()) - (int) round($bestEffort->getElapsedTimeInSeconds()));
+    }
+
     public function getAverageWatts(): ?float
     {
         return $this->averageWatts;
