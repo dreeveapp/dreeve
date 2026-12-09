@@ -9,7 +9,7 @@ use League\Flysystem\UnableToWriteFile;
 
 final readonly class UnwritablePermissionChecker implements PermissionChecker
 {
-    public function ensureWriteAccess(): void
+    public function ensureWriteAccess(): never
     {
         throw new UnableToWriteFile();
     }

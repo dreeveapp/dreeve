@@ -15,7 +15,7 @@ final readonly class StoreAValueAndFailCommandHandler implements CommandHandler
     ) {
     }
 
-    public function handle(Command $command): void
+    public function handle(Command $command): never
     {
         assert($command instanceof StoreAValueAndFail);
 
