@@ -75,6 +75,7 @@ class Strava implements ResetInterface
             $response = $this->client->request($method, $path, $options);
             $headers = $response->getHeaders(false);
 
+            // Not a rate limit error, or no rate limit info available.
             if (429 === $response->getStatusCode() && ($stravaRateLimits = StravaRateLimits::fromHeaders($headers)) instanceof StravaRateLimits) {
                 if ($stravaRateLimits->dailyReadRateLimitHasBeenReached()) {
                     throw StravaRateLimitHasBeenReached::dailyReadLimit();
