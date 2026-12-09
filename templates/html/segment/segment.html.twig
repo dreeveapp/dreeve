@@ -176,115 +176,96 @@
             {% endif %}
         </section>
     {% endif %}
-    <div class="space-y-4">
-        <div class="grid grid-cols-1 gap-y-1">
-            <div class="tabs tabs--default">
-                <ul id="segmentTabs" data-tabs="#segmentTabsContent" role="tablist">
-                    <li role="presentation">
-                        <a href="#" data-tabs-target="#segmentTabsTopTen" role="tab" aria-controls="segmentTabsTopTen">
-                            {{ "Top 10"|trans }}
-                        </a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" data-tabs-target="#segmentTabsEffortHeartRateChart" role="tab" aria-controls="segmentTabsEffortHeartRateChart">
-                            {{ "Effort vs heart rate"|trans }}
-                        </a>
-                    </li>
-                    <li role="presentation">
-                        <a href="#" data-tabs-target="#segmentTabsHistoryChart" role="tab" aria-controls="segmentTabsHistoryChart">
-                            {{ "History"|trans }}
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <div id="segmentTabsContent">
-                <div id="segmentTabsTopTen" role="tabpanel" aria-labelledby="segmentTabsTopTen-tab">
-                    <div class="relative overflow-x-auto">
-                        <table class="data-table">
-                            <thead>
-                            <tr>
-                                <th scope="col" class="bg-gray-50 lg:sticky lg:left-0">
-                                    {{ "Ranking"|trans }}
-                                </th>
-                                <th scope="col" class="narrow">
-                                    <div class="flex items-center justify-center" title="{{ "Date"|trans }}">
-                                        {{ "Date"|trans }}
-                                    </div>
-                                </th>
-                                <th scope="col" class="text-left narrow">
-                                    {{ "Activity"|trans }}
-                                </th>
-                                <th scope="col" >
-                                    {{ "Time"|trans }}
-                                </th>
-                                <th scope="col" >
-                                    {{ "Speed"|trans }}
-                                </th>
-                                <th scope="col" >
-                                    {{ "HR"|trans }}
-                                </th>
-                                <th scope="col" >
-                                    {{ "Power"|trans }}
-                                </th>
-                                <th scope="col">
-                                    {{ "Gear"|trans }}
-                                </th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {% for segmentEffort in segmentEffortsTopTen %}
-                                {% set enrichedActivity = enrichedActivitiesPerSegmentEffortId[segmentEffort.getId()] %}
-                                {% set activity = enrichedActivity.getActivity() %}
-                                <tr>
-                                    <td class="truncate lg:sticky lg:left-0">
-                                        {{ loop.index }}
-                                    </td>
-                                    <td class="narrow">
-                                        <div class="flex justify-center">
-                                            <div class="w-18">{{ segmentEffort.getStartDateTime()|formatDate() }}</div>
-                                        </div>
-                                    </td>
-                                    <td class="narrow truncate">
-                                        {{ activity|activityLink(ellipses: 180) }}
-                                    </td>
-                                    <td >
-                                        {{ segmentEffort.getElapsedTimeFormatted() }}
-                                    </td>
-                                    <td>
-                                        {{ activity.getSportType().toDisplayVelocity(segmentEffort.getAverageSpeed())|renderVelocity }}
-                                    </td>
-                                    <td>
-                                        {{ segmentEffort.getAverageHeartRate() ?? 'n/a' }}
-                                    </td>
-                                    <td>
-                                        {% if segmentEffort.getAverageWatts() %}
-                                            {{ segmentEffort.getAverageWatts()|formatNumber(1) }}<span class="text-xxs ml-px">w</span>
-                                        {% else %}
-                                            {{ "n/a"|trans }}
-                                        {% endif %}
-                                    </td>
-                                    <td class="truncate">
-                                        {% set gearName = enrichedActivity.getGearName() %}
-                                        {% if gearName %}
-                                            {{ gearName }}
-                                        {% else %}
-                                            {{ "Unspecified"|trans }}
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div id="segmentTabsEffortHeartRateChart" role="tabpanel" aria-labelledby="segmentTabsEffortHeartRateChart">
-                    <div class="h-100" data-echarts-options='{{ segmentEffortsVsHeartRateChart }}'></div>
-                </div>
-                <div id="segmentTabsHistoryChart" role="tabpanel" aria-labelledby="segmentTabsHistoryChart-tab">
-                    <div class="h-100" data-echarts-options='{{ segmentEffortsHistoryChart }}'></div>
-                </div>
-            </div>
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="min-w-0 rounded-lg bg-white border border-gray-200 shadow-xs p-5 {{ not segmentEffortsVsHeartRateChart ? 'lg:col-span-2' }}">
+            <h3 class="font-bold text-gray-900 mb-2">{{ "History"|trans }}</h3>
+            <div class="h-72" data-echarts-options='{{ segmentEffortsHistoryChart }}'></div>
         </div>
-    </div>
+        {% if segmentEffortsVsHeartRateChart %}
+            <div class="min-w-0 rounded-lg bg-white border border-gray-200 shadow-xs p-5">
+                <h3 class="font-bold text-gray-900 mb-2">{{ "Effort vs heart rate"|trans }}</h3>
+                <div class="h-72" data-echarts-options='{{ segmentEffortsVsHeartRateChart }}'></div>
+            </div>
+        {% endif %}
+    </section>
+    <section class="rounded-lg bg-white border border-gray-200 shadow-xs p-5">
+        <div class="relative overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th scope="col" class="bg-gray-50 lg:sticky lg:left-0">
+                        {{ "Ranking"|trans }}
+                    </th>
+                    <th scope="col" class="narrow">
+                        <div class="flex items-center justify-center" title="{{ "Date"|trans }}">
+                            {{ "Date"|trans }}
+                        </div>
+                    </th>
+                    <th scope="col" class="text-left narrow">
+                        {{ "Activity"|trans }}
+                    </th>
+                    <th scope="col" >
+                        {{ "Time"|trans }}
+                    </th>
+                    <th scope="col" >
+                        {{ "Speed"|trans }}
+                    </th>
+                    <th scope="col" >
+                        {{ "HR"|trans }}
+                    </th>
+                    <th scope="col" >
+                        {{ "Power"|trans }}
+                    </th>
+                    <th scope="col">
+                        {{ "Gear"|trans }}
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for segmentEffort in segmentEffortsTopTen %}
+                    {% set enrichedActivity = enrichedActivitiesPerSegmentEffortId[segmentEffort.getId()] %}
+                    {% set activity = enrichedActivity.getActivity() %}
+                    <tr>
+                        <td class="truncate lg:sticky lg:left-0">
+                            {{ loop.index }}
+                        </td>
+                        <td class="narrow">
+                            <div class="flex justify-center">
+                                <div class="w-18">{{ segmentEffort.getStartDateTime()|formatDate() }}</div>
+                            </div>
+                        </td>
+                        <td class="narrow truncate">
+                            {{ activity|activityLink(ellipses: 180) }}
+                        </td>
+                        <td >
+                            {{ segmentEffort.getElapsedTimeFormatted() }}
+                        </td>
+                        <td>
+                            {{ activity.getSportType().toDisplayVelocity(segmentEffort.getAverageSpeed())|renderVelocity }}
+                        </td>
+                        <td>
+                            {{ segmentEffort.getAverageHeartRate() ?? 'n/a' }}
+                        </td>
+                        <td>
+                            {% if segmentEffort.getAverageWatts() %}
+                                {{ segmentEffort.getAverageWatts()|formatNumber(1) }}<span class="text-xxs ml-px">w</span>
+                            {% else %}
+                                {{ "n/a"|trans }}
+                            {% endif %}
+                        </td>
+                        <td class="truncate">
+                            {% set gearName = enrichedActivity.getGearName() %}
+                            {% if gearName %}
+                                {{ gearName }}
+                            {% else %}
+                                {{ "Unspecified"|trans }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>
 {% endautoescape %}

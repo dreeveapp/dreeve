@@ -104,11 +104,11 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSame(
             [['1', '01-10-23', '10s', '145']],
-            $crawler->filter('#segmentTabsTopTen tbody tr')->each(
+            $crawler->filter('table.data-table tbody tr')->each(
                 fn (Crawler $row): array => [$row->filter('td')->eq(0)->text(), $row->filter('td')->eq(1)->text(), $row->filter('td')->eq(3)->text(), $row->filter('td')->eq(5)->text()],
             ),
         );
-        $this->assertNotSame('[]', $crawler->filter('#segmentTabsEffortHeartRateChart [data-echarts-options]')->attr('data-echarts-options'));
+        $this->assertCount(2, $crawler->filter('[data-echarts-options]'));
     }
 
     public function testRenderWithoutAnyEfforts(): void
@@ -119,8 +119,8 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
         $crawler = $this->client->request('GET', '/segments/segment-10');
 
         $this->assertResponseIsSuccessful();
-        $this->assertCount(0, $crawler->filter('#segmentTabsTopTen tbody tr'));
-        $this->assertSame('[]', $crawler->filter('#segmentTabsEffortHeartRateChart [data-echarts-options]')->attr('data-echarts-options'));
+        $this->assertCount(0, $crawler->filter('table.data-table tbody tr'));
+        $this->assertCount(1, $crawler->filter('[data-echarts-options]'));
     }
 
     public function testRenderWithWindAheadLink(): void
