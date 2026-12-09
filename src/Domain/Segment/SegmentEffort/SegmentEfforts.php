@@ -31,4 +31,19 @@ final class SegmentEfforts extends Collection
 
         return $bestEffort;
     }
+
+    public function getFastestPerActivity(): self
+    {
+        $fastestPerActivity = [];
+        foreach ($this as $segmentEffort) {
+            $activityId = (string) $segmentEffort->getActivityId();
+            if (isset($fastestPerActivity[$activityId])
+                && $fastestPerActivity[$activityId]->getElapsedTimeInSeconds() <= $segmentEffort->getElapsedTimeInSeconds()) {
+                continue;
+            }
+            $fastestPerActivity[$activityId] = $segmentEffort;
+        }
+
+        return self::fromArray(array_values($fastestPerActivity));
+    }
 }

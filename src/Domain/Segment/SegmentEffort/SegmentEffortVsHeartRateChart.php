@@ -2,6 +2,7 @@
 
 namespace App\Domain\Segment\SegmentEffort;
 
+use App\Domain\Activity\Math;
 use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\UnitSystem;
@@ -46,18 +47,19 @@ final readonly class SegmentEffortVsHeartRateChart
      */
     public function build(): array
     {
-        $effortsWithHeartRate = array_values(array_filter(
-            $this->segmentEfforts->toArray(),
+        $effortsWithHeartRate = $this->segmentEfforts->filter(
             fn (SegmentEffort $effort): bool => null !== $effort->getAverageHeartRate(),
-        ));
+        );
 
-        if ([] === $effortsWithHeartRate) {
+        if ($effortsWithHeartRate->isEmpty()) {
             return [];
         }
 
         $count = count($effortsWithHeartRate);
-        $minElapsedTime = PHP_FLOAT_MAX;
-        $maxElapsedTime = PHP_FLOAT_MIN;
+        $elapsedTimes = $effortsWithHeartRate->map(static fn (SegmentEffort $effort): float => $effort->getElapsedTimeInSeconds());
+        $lowerElapsedTime = Math::percentile($elapsedTimes, 2);
+        $upperElapsedTime = Math::percentile($elapsedTimes, 98);
+        $margin = max(1, ($upperElapsedTime - $lowerElapsedTime) * 0.1);
         $minHeartRate = PHP_INT_MAX;
         $maxHeartRate = PHP_INT_MIN;
 
@@ -81,8 +83,6 @@ final readonly class SegmentEffortVsHeartRateChart
             $heartRate = $effort->getAverageHeartRate();
 
             $elapsedTime = $effort->getElapsedTimeInSeconds();
-            $minElapsedTime = min($minElapsedTime, $elapsedTime);
-            $maxElapsedTime = max($maxElapsedTime, $elapsedTime);
             $minHeartRate = min($minHeartRate, $heartRate);
             $maxHeartRate = max($maxHeartRate, $heartRate);
 
@@ -134,8 +134,8 @@ final readonly class SegmentEffortVsHeartRateChart
             'yAxis' => [
                 [
                     'type' => 'value',
-                    'min' => max(0, floor($minElapsedTime / 5) * 5),
-                    'max' => ceil($maxElapsedTime / 5) * 5,
+                    'min' => max(0, floor(($lowerElapsedTime - $margin) / 5) * 5),
+                    'max' => ceil(($upperElapsedTime + $margin) / 5) * 5,
                     'axisLabel' => [
                         'formatter' => EChartsCallback::formatSecondsTrimZero(),
                     ],
@@ -168,7 +168,10 @@ final readonly class SegmentEffortVsHeartRateChart
             'series' => [
                 [
                     'type' => 'scatter',
-                    'symbolSize' => 10,
+                    'symbolSize' => 6,
+                    'itemStyle' => [
+                        'opacity' => 0.4,
+                    ],
                     'data' => $data,
                     'encode' => [
                         'x' => 0,
