@@ -9,8 +9,8 @@ use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\GuzzleException;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class ActivityCollectionOpenGraphImage
@@ -21,7 +21,7 @@ final readonly class ActivityCollectionOpenGraphImage
     public function __construct(
         private SettingsRepository $settingsRepository,
         private TranslatorInterface $translator,
-        private Client $client,
+        private HttpClientInterface $httpClient,
         private KernelProjectDir $kernelProjectDir,
     ) {
     }
@@ -35,8 +35,8 @@ final readonly class ActivityCollectionOpenGraphImage
         $profilePicture = null;
         if ('' !== ($profilePictureUrl = (string) $general->getProfilePictureUrl())) {
             try {
-                $profilePicture = (string) $this->client->get($profilePictureUrl, ['timeout' => 3])->getBody();
-            } catch (GuzzleException) {
+                $profilePicture = $this->httpClient->request('GET', $profilePictureUrl, ['max_duration' => 3])->getContent();
+            } catch (ExceptionInterface) {
             }
         }
 
