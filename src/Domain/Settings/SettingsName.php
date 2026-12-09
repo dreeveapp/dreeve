@@ -44,8 +44,6 @@ enum SettingsName: string
     case NOTIFICATIONS = 'notifications';
     case REQUIRES_AUTHENTICATION = 'requiresAuthentication';
     case VISITORS_CAN_DOWNLOAD_ORIGINAL_FILES = 'visitorsCanDownloadOriginalFiles';
-    case ZWIFT_LEVEL = 'level';
-    case ZWIFT_RACING_SCORE = 'racingScore';
 
     public function group(): SettingsGroup
     {
@@ -66,7 +64,6 @@ enum SettingsName: string
             self::AI => SettingsGroup::AI,
             self::NOTIFICATIONS => SettingsGroup::NOTIFICATIONS,
             self::REQUIRES_AUTHENTICATION, self::VISITORS_CAN_DOWNLOAD_ORIGINAL_FILES => SettingsGroup::SECURITY,
-            self::ZWIFT_LEVEL, self::ZWIFT_RACING_SCORE => SettingsGroup::ZWIFT,
         };
     }
 

@@ -16,7 +16,6 @@ final class CachingSettingsRepository implements SettingsRepository, ResetInterf
     private ?MapsSettings $mapsSettings = null;
     private ?ImportSettings $importSettings = null;
     private ?MetricsSettings $metricsSettings = null;
-    private ?ZwiftSettings $zwiftSettings = null;
     private ?AISettings $aiSettings = null;
     private ?NotificationSettings $notificationSettings = null;
     private ?DaemonSettings $daemonSettings = null;
@@ -62,7 +61,6 @@ final class CachingSettingsRepository implements SettingsRepository, ResetInterf
         $this->mapsSettings = null;
         $this->importSettings = null;
         $this->metricsSettings = null;
-        $this->zwiftSettings = null;
         $this->aiSettings = null;
         $this->notificationSettings = null;
         $this->daemonSettings = null;
@@ -94,11 +92,6 @@ final class CachingSettingsRepository implements SettingsRepository, ResetInterf
     public function metrics(): MetricsSettings
     {
         return $this->metricsSettings ??= $this->settingsRepository->metrics();
-    }
-
-    public function zwift(): ZwiftSettings
-    {
-        return $this->zwiftSettings ??= $this->settingsRepository->zwift();
     }
 
     public function ai(): AISettings

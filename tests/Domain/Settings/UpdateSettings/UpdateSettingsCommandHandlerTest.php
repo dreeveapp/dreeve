@@ -159,8 +159,8 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
         $this->cacheableRenderer->render($cacheability, $render(...));
 
         $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
-            'group' => SettingsGroup::ZWIFT->value,
-            'data' => ['level' => 100, 'racingScore' => 511],
+            'group' => SettingsGroup::SECURITY->value,
+            'data' => ['requiresAuthentication' => false],
         ])));
 
         $this->cacheableRenderer->render($cacheability, $render(...));
@@ -191,21 +191,6 @@ class UpdateSettingsCommandHandlerTest extends ContainerTestCase
                 ],
             ],
         ]));
-    }
-
-    public function testItUpdatesZwiftSettings(): void
-    {
-        $data = [
-            'level' => 100,
-            'racingScore' => 511,
-        ];
-
-        $this->commandBus->dispatch(UpdateSettings::fromPayload(Input::from([
-            'group' => SettingsGroup::ZWIFT->value,
-            'data' => $data,
-        ])));
-
-        $this->assertEquals($data, $this->settingsRepository->findGroup(SettingsGroup::ZWIFT));
     }
 
     public function testItUpdatesDaemonSettings(): void

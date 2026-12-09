@@ -46,10 +46,10 @@ class DbalSettingsRepositoryTest extends ContainerTestCase
 
     public function testSaveGroupReplacesTheWholeGroup(): void
     {
-        $this->settingsRepository->saveGroup(SettingsGroup::ZWIFT, ['level' => 80, 'racingScore' => 495]);
-        $this->settingsRepository->saveGroup(SettingsGroup::ZWIFT, ['level' => 81]);
+        $this->settingsRepository->saveGroup(SettingsGroup::MAPS, ['polylineColor' => 'red', 'enableGreyScale' => true]);
+        $this->settingsRepository->saveGroup(SettingsGroup::MAPS, ['polylineColor' => 'blue']);
 
-        $this->assertSame(['level' => 81], $this->settingsRepository->findGroup(SettingsGroup::ZWIFT));
+        $this->assertSame(['polylineColor' => 'blue'], $this->settingsRepository->findGroup(SettingsGroup::MAPS));
     }
 
     public function testSaveGroupDoesNotTouchOtherGroups(): void
@@ -63,11 +63,11 @@ class DbalSettingsRepositoryTest extends ContainerTestCase
 
     public function testSaveGroupRejectsSettingsOfAnotherGroup(): void
     {
-        $this->settingsRepository->saveGroup(SettingsGroup::ZWIFT, ['level' => 80]);
+        $this->settingsRepository->saveGroup(SettingsGroup::APPEARANCE, ['unitSystem' => 'metric']);
 
-        $this->expectExceptionObject(new \InvalidArgumentException('Unknown setting "level" for group "maps"'));
+        $this->expectExceptionObject(new \InvalidArgumentException('Unknown setting "unitSystem" for group "maps"'));
 
-        $this->settingsRepository->saveGroup(SettingsGroup::MAPS, ['level' => 81]);
+        $this->settingsRepository->saveGroup(SettingsGroup::MAPS, ['unitSystem' => 'imperial']);
     }
 
     public function testSaveUpdatesASingleSettingAndAddsNewOnes(): void

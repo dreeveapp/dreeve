@@ -386,8 +386,6 @@ Operator: Operador
 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': 'Subtítulo opcional para exibir na barra de navegação. Útil para distinguir entre várias instâncias do aplicativo. Deixe vazio para desativar.'
 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': 'Opcional. Qualquer atividade registrada antes desta data não será importada. Deixe vazio para desativar. ⚠️ Alterar isso após a importação das atividades excluirá as atividades registradas antes desta data.'
 'Optional. Leave empty to always apply this goal.': 'Opcional. Deixe vazio para aplicar esta meta sempre.'
-'Optional. Your current Zwift level (1 or higher). Leave empty to hide the Zwift badge.': 'Opcional. Seu nível atual no Zwift (1 ou superior). Deixe vazio para ocultar o emblema do Zwift.'
-'Optional. Your current Zwift racing score (between 0 and 1000).': 'Opcional. Sua pontuação de corrida atual no Zwift (entre 0 e 1000).'
 'PHP date format documentation': 'Documentação dos formatos de data do PHP'
 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'Formato de data PHP para datas longas, ex.: F j, Y exibe January 1, 2025 (1º de janeiro de 2025).'
 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'Formato de data PHP para datas normais, ex. d-m-Y renderiza para 01-01-2025.'
@@ -671,10 +669,6 @@ Weigh-ins: 'Registros de peso'
 'Your measured resting heart rate, applied from the given date onwards.': 'Sua frequência cardíaca de repouso medida, aplicada a partir da data informada em diante.'
 Zone: Zona
 'Zoom level': 'Nível de zoom'
-Zwift: Zwift
-'Zwift level': 'Nível do Zwift'
-'Zwift profile': 'Perfil do Zwift'
-'Zwift racing score': 'Pontuação de corrida do Zwift'
 'active days': 'dias ativos'
 after: depois
 'at least': 'no mínimo'

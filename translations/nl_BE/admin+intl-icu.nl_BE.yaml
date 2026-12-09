@@ -386,8 +386,6 @@ Operator: Operator
 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': 'Optionele ondertitel om in de navigatiebalk te tonen. Handig om meerdere instanties van de app van elkaar te onderscheiden. Laat leeg om uit te schakelen.'
 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': 'Optioneel. Activiteiten die voor deze datum geregistreerd zijn, worden niet geïmporteerd. Laat leeg om uit te schakelen. ⚠️ Als je dit wijzigt nadat activiteiten geïmporteerd zijn, worden activiteiten van voor deze datum verwijderd.'
 'Optional. Leave empty to always apply this goal.': 'Optioneel. Laat leeg om dit doel altijd toe te passen.'
-'Optional. Your current Zwift level (1 or higher). Leave empty to hide the Zwift badge.': 'Optioneel. Je huidige Zwift-level (1 of hoger). Laat leeg om de Zwift-badge te verbergen.'
-'Optional. Your current Zwift racing score (between 0 and 1000).': 'Optioneel. Je huidige Zwift Racing Score (tussen 0 en 1000).'
 'PHP date format documentation': 'PHP date format documentation'
 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.'
 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'PHP-datumformaat voor normale datums, bv. d-m-Y wordt 01-01-2025.'
@@ -671,10 +669,6 @@ Weigh-ins: Weigh-ins
 'Your measured resting heart rate, applied from the given date onwards.': 'Je gemeten rusthartslag, toegepast vanaf de opgegeven datum.'
 Zone: Zone
 'Zoom level': Zoomniveau
-Zwift: Zwift
-'Zwift level': Zwift-level
-'Zwift profile': 'Zwift profile'
-'Zwift racing score': 'Zwift Racing Score'
 'active days': 'actieve dagen'
 after: na
 'at least': minstens

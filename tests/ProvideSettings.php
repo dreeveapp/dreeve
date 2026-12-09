@@ -83,12 +83,6 @@ trait ProvideSettings
             ],
         ]);
 
-        // Baseline the whole suite gets today from config/app/test/config.yaml, normalized to camelCase.
-        $settingsRepository->saveGroup(SettingsGroup::ZWIFT, [
-            'level' => 80,
-            'racingScore' => 495,
-        ]);
-
         $settingsRepository->saveGroup(SettingsGroup::NOTIFICATIONS, [
             'notifications' => [
                 'services' => [

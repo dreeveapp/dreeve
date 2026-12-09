@@ -99,7 +99,6 @@
         {% set inMaps = isActiveNavItem({'/admin/settings/maps': false}) %}
         {% set inImport = isActiveNavItem({'/admin/settings/import': false}) %}
         {% set inMetrics = isActiveNavItem({'/admin/settings/metrics': false}) %}
-        {% set inZwift = isActiveNavItem({'/admin/settings/zwift': false}) %}
         {% set inAI = isActiveNavItem({'/admin/settings/ai': false}) %}
         {% set inNotifications = isActiveNavItem({'/admin/settings/notifications': false}) %}
         {% set inDaemon = isActiveNavItem({'/admin/settings/daemon': false}) %}
@@ -177,16 +176,9 @@
                         {{ "Notifications"|trans({}, 'admin') }}
                     </a>
                 </li>
-            </ul>
-            <ul class="mt-4 space-y-1 border-t border-gray-200 pt-4">
                 <li>
                     <a href="{{ relativeUrl(path('admin_settings', {'group': 'security'})) }}" {{ inSecurity ? 'aria-selected="true"' : '' }}>
                         {{ "Security"|trans({}, 'admin') }}
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ relativeUrl(path('admin_settings', {'group': 'zwift'})) }}" {{ inZwift ? 'aria-selected="true"' : '' }}>
-                        {{ "Zwift"|trans({}, 'admin') }}
                     </a>
                 </li>
             </ul>

@@ -115,11 +115,6 @@ final readonly class DbalSettingsRepository extends DbalRepository implements Se
         return MetricsSettings::fromArray($this->findGroup(SettingsGroup::METRICS));
     }
 
-    public function zwift(): ZwiftSettings
-    {
-        return ZwiftSettings::fromArray($this->findGroup(SettingsGroup::ZWIFT));
-    }
-
     public function ai(): AISettings
     {
         return AISettings::fromArray($this->findGroup(SettingsGroup::AI));
