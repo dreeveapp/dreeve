@@ -131,7 +131,7 @@ class BestEffortsHistoryRequestHandlerTest extends ControllerWebTestCase
             $this->assertSame($label, $crawler->filter('ul.tabs--menu-item a.active')->text());
             $content = (string) $this->client->getResponse()->getContent();
             $this->assertStringContainsString('<span>Best efforts - Cycling - '.$label.'</span>', $content);
-            $this->assertStringContainsString('<div class="font-semibold text-gray-700">'.$bestTime.'</div>', $content);
+            $this->assertStringContainsString('<span class="font-semibold text-gray-900">'.$bestTime.'</span>', $content);
         }
     }
 
