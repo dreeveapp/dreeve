@@ -22,6 +22,9 @@ final class DateRangeBased implements RestingHeartRateFormula
         return new self([]);
     }
 
+    /**
+     * @return array<int, array<int, mixed>>
+     */
     public function getRanges(): array
     {
         return $this->ranges;

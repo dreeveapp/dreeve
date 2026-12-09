@@ -57,6 +57,9 @@ final readonly class ZwiftMap implements LeafletMap
         return '/assets/images/maps/low-res/zwift-'.$this->mapName.'.webp';
     }
 
+    /**
+     * @return Coordinate[]
+     */
     public function getBounds(): array
     {
         return $this->bounds;
