@@ -894,9 +894,6 @@
   .w-50 {
     width: calc(var(--spacing) * 50);
   }
-  .w-52 {
-    width: calc(var(--spacing) * 52);
-  }
   .w-72 {
     width: calc(var(--spacing) * 72);
   }
@@ -956,6 +953,9 @@
   }
   .min-w-40 {
     min-width: calc(var(--spacing) * 40);
+  }
+  .min-w-48 {
+    min-width: calc(var(--spacing) * 48);
   }
   .min-w-160 {
     min-width: calc(var(--spacing) * 160);
