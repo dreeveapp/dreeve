@@ -9,7 +9,7 @@ use App\Infrastructure\CQRS\Command\CommandHandler;
 
 final readonly class RunAnOperationCommandHandler implements CommandHandler
 {
-    public function handle(Command $command): void
+    public function handle(Command $command): never
     {
         assert($command instanceof RunAnOperation);
         throw new \RuntimeException('This is a test command and it is called');
