@@ -1,6 +1,6 @@
 {
     "id": "segment-1",
-    "name": "⭐️ Segment One",
+    "name": "Segment One",
     "sportType": "Ride",
     "distanceInKilometer": 0.1,
     "isFavourite": true,

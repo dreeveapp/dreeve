@@ -44,7 +44,7 @@ class UpdateSegmentCommandHandlerTest extends ContainerTestCase
         ])));
 
         $segment = $this->getContainer()->get(SegmentRepository::class)->find(SegmentId::fromUnprefixed('1'));
-        $this->assertEquals(Name::fromString('New name'), $segment->getOriginalName());
+        $this->assertEquals(Name::fromString('New name'), $segment->getName());
         $this->assertTrue($segment->isFavourite());
     }
 

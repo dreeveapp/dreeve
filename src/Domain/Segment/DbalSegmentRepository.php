@@ -30,7 +30,7 @@ final readonly class DbalSegmentRepository extends DbalRepository implements Seg
 
         $this->connection->executeStatement($sql, [
             'segmentId' => $segment->getId(),
-            'name' => $segment->getOriginalName(),
+            'name' => $segment->getName(),
             'sportType' => $segment->getSportType()->value,
             'distance' => $segment->getDistance()->toMeter()->toInt(),
             'maxGradient' => $segment->getMaxGradient(),
@@ -64,7 +64,7 @@ final readonly class DbalSegmentRepository extends DbalRepository implements Seg
         $startingCoordinate = $polyline?->getStartingCoordinate();
         $this->connection->executeStatement($sql, [
             'segmentId' => $segment->getId(),
-            'name' => $segment->getOriginalName(),
+            'name' => $segment->getName(),
             'isFavourite' => (int) $segment->isFavourite(),
             'detailsHaveBeenImported' => (int) $segment->detailsHaveBeenImported(),
             'polyline' => $polyline,

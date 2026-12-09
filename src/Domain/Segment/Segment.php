@@ -169,23 +169,9 @@ final class Segment implements SupportsAITooling
         return $this->segmentId;
     }
 
-    public function getOriginalName(): Name
-    {
-        return $this->name;
-    }
-
     public function getName(): Name
     {
-        $parts = [];
-        if ($this->isFavourite() && !str_contains((string) $this->name, '⭐️')) {
-            $parts[] = '⭐️';
-        }
-        if ($this->isKOM()) {
-            $parts[] = '🏔️';
-        }
-        $parts[] = $this->name;
-
-        return Name::fromString(implode(' ', $parts));
+        return $this->name;
     }
 
     public function getType(): SegmentType
@@ -367,7 +353,7 @@ final class Segment implements SupportsAITooling
         return 'https://windahead.app/#'.http_build_query(
             data: [
                 'polyline' => (string) $polyline,
-                'name' => (string) $this->getOriginalName(),
+                'name' => (string) $this->getName(),
             ],
             arg_separator: '&',
             encoding_type: PHP_QUERY_RFC3986,
