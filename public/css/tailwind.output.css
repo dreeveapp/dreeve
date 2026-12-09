@@ -747,9 +747,6 @@
   .h-96 {
     height: calc(var(--spacing) * 96);
   }
-  .h-100 {
-    height: calc(var(--spacing) * 100);
-  }
   .h-104 {
     height: calc(var(--spacing) * 104);
   }
@@ -881,9 +878,6 @@
   }
   .w-17\.5 {
     width: calc(var(--spacing) * 17.5);
-  }
-  .w-18 {
-    width: calc(var(--spacing) * 18);
   }
   .w-20 {
     width: calc(var(--spacing) * 20);
