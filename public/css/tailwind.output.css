@@ -2833,6 +2833,9 @@
     .lg\:inline {
       display: inline;
     }
+    .lg\:h-auto {
+      height: auto;
+    }
     .lg\:w-md {
       width: var(--container-md);
     }
