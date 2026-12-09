@@ -13,13 +13,11 @@ use App\Domain\Strava\StravaClientSecret;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
 use App\Tests\MatchesVersionlessSnapshots;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ResponseException;
-use GuzzleHttp\Psr7\Response;
-use GuzzleHttp\RequestOptions;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Twig\Environment;
@@ -30,7 +28,7 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
 
     private StravaOAuthRequestHandler $stravaOAuthRequestHandler;
     private Strava&MockObject $strava;
-    private Client&MockObject $client;
+    private MockHttpClient $httpClient;
 
     public function testHandleWithValidRefreshToken(): void
     {
@@ -38,15 +36,12 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->expects($this->once())
             ->method('verifyAccessToken');
 
-        $this->client
-            ->expects($this->never())
-            ->method('post');
-
         $response = $this->stravaOAuthRequestHandler->handle(new Request(query: ['code' => 'the-code']));
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame('/', $response->getTargetUrl());
         $this->assertSame(\Symfony\Component\HttpFoundation\Response::HTTP_FOUND, $response->getStatusCode());
+        $this->assertSame(0, $this->httpClient->getRequestsCount());
     }
 
     public function testHandleWithCode(): void
@@ -56,20 +51,24 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->method('verifyAccessToken')
             ->willThrowException(new InvalidStravaAccessToken());
 
-        $this->client
-            ->expects($this->once())
-            ->method('post')
-            ->with('https://www.strava.com/oauth/token', [
-                RequestOptions::FORM_PARAMS => [
-                    'grant_type' => 'authorization_code',
-                    'client_id' => 'client',
-                    'client_secret' => 'secret',
-                    'code' => 'the-code',
-                ],
-            ])
-            ->willReturn(new Response(200, [], Json::encode(['refresh_token' => 'the-token'])));
+        $tokenResponse = new MockResponse(Json::encode(['refresh_token' => 'the-token']));
+        $this->httpClient->setResponseFactory([$tokenResponse]);
 
         $this->assertMatchesHtmlSnapshot((string) $this->stravaOAuthRequestHandler->handle(new Request(query: ['code' => 'the-code']))->getContent());
+        $this->assertSame(
+            [
+                'POST',
+                'https://www.strava.com/oauth/token',
+                'grant_type=authorization_code&client_id=client&client_secret=secret&code=the-code',
+                30.0,
+            ],
+            [
+                $tokenResponse->getRequestMethod(),
+                $tokenResponse->getRequestUrl(),
+                $tokenResponse->getRequestOptions()['body'],
+                $tokenResponse->getRequestOptions()['max_duration'],
+            ],
+        );
     }
 
     public function testHandleWithCodeButAnError(): void
@@ -79,14 +78,9 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->method('verifyAccessToken')
             ->willThrowException(new InvalidStravaAccessToken());
 
-        $this->client
-            ->expects($this->once())
-            ->method('post')
-            ->willThrowException(new ResponseException(
-                message: 'The error',
-                request: new \GuzzleHttp\Psr7\Request('GET', 'uri'),
-                response: new Response(404, [], Json::encode(['error' => 'The error'])),
-            ));
+        $this->httpClient->setResponseFactory([
+            new MockResponse(Json::encode(['error' => 'The error']), ['http_code' => 404]),
+        ]);
 
         $page = new Crawler((string) $this->stravaOAuthRequestHandler->handle(new Request(query: ['code' => 'the-code']))->getContent());
 
@@ -101,11 +95,8 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->method('verifyAccessToken')
             ->willThrowException(new InvalidStravaAccessToken());
 
-        $this->client
-            ->expects($this->never())
-            ->method('post');
-
         $this->assertMatchesHtmlSnapshot((string) $this->stravaOAuthRequestHandler->handle(new Request())->getContent());
+        $this->assertSame(0, $this->httpClient->getRequestsCount());
     }
 
     public function testHandleWhenTheAccessTokenHasInsufficientScopes(): void
@@ -115,14 +106,11 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->method('verifyAccessToken')
             ->willThrowException(new InsufficientStravaAccessTokenScopes());
 
-        $this->client
-            ->expects($this->never())
-            ->method('post');
-
         $page = new Crawler((string) $this->stravaOAuthRequestHandler->handle(new Request())->getContent());
 
         $this->assertSame('Your refresh token is missing a scope', $page->filter('h2')->text());
         $this->assertCount(0, $page->filter('.text-red-800'));
+        $this->assertSame(0, $this->httpClient->getRequestsCount());
     }
 
     #[DataProvider('provideVerificationErrors')]
@@ -133,14 +121,11 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->method('verifyAccessToken')
             ->willThrowException($exception);
 
-        $this->client
-            ->expects($this->never())
-            ->method('post');
-
         $page = new Crawler((string) $this->stravaOAuthRequestHandler->handle(new Request())->getContent());
 
         $this->assertSame('Hmmm, something went wrong', $page->filter('h2')->text());
         $this->assertSame($expectedError, $page->filter('.text-red-800')->text());
+        $this->assertSame(0, $this->httpClient->getRequestsCount());
     }
 
     /**
@@ -161,7 +146,7 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             StravaClientId::fromString('client'),
             StravaClientSecret::fromString('secret'),
             $this->strava,
-            $this->client,
+            $this->httpClient,
             ImportMode::FILES,
             $this->getContainer()->get(Environment::class),
         );
@@ -170,13 +155,10 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             ->expects($this->never())
             ->method('verifyAccessToken');
 
-        $this->client
-            ->expects($this->never())
-            ->method('post');
-
         $page = new Crawler((string) $stravaOAuthRequestHandler->handle(new Request())->getContent());
 
         $this->assertSame('Strava authorization is not needed here', $page->filter('h2')->text());
+        $this->assertSame(0, $this->httpClient->getRequestsCount());
     }
 
     #[\Override]
@@ -188,7 +170,7 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
             StravaClientId::fromString('client'),
             StravaClientSecret::fromString('secret'),
             $this->strava = $this->createMock(Strava::class),
-            $this->client = $this->createMock(Client::class),
+            $this->httpClient = new MockHttpClient(),
             ImportMode::STRAVA_API,
             $this->getContainer()->get(Environment::class),
         );
