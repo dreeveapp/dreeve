@@ -160,7 +160,7 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
         $this->client->request('GET', '/segments/segment-1');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('h1 a[href="https://www.strava.com/segments/1"]');
+        $this->assertSelectorExists('a[href="https://www.strava.com/segments/1"][target="_blank"]');
     }
 
     public function testRenderWithoutStravaLinkForCustomSegment(): void
@@ -178,7 +178,7 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Custom segment');
-        $this->assertSelectorNotExists('h1 a');
+        $this->assertSelectorNotExists('a[href^="https://www.strava.com/segments/"]');
     }
 
     public function testItDoesNotSwallowTheDataTableFragment(): void
