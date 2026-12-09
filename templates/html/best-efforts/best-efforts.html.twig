@@ -42,23 +42,22 @@
                     {% for period in periods %}
                         {% set bestEffortsChart = bestEffortsCharts[activityType.value][period.value] %}
                         {% set sportTypes = bestEfforts.getSportTypesFor(period, activityType) %}
-                        <div id="bestEffortsPeriod{{ activityType.value }}{{ period.value }}" role="tabpanel" aria-labelledby="bestEffortsPeriod{{ activityType.value }}{{ period.value }}-tab">
-                            <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
-                                <div class="mb-4 h-80" data-echarts-options='{{ bestEffortsChart }}'></div>
-                            </div>
-                            <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
-                                <h3 class="mb-4 text-lg font-semibold">
-                                    {{ "Details"|trans }}
-                                </h3>
+                        <div id="bestEffortsPeriod{{ activityType.value }}{{ period.value }}" role="tabpanel" aria-labelledby="bestEffortsPeriod{{ activityType.value }}{{ period.value }}-tab" class="space-y-4">
+                            <section class="rounded-lg bg-white border border-gray-200 shadow-xs p-5">
+                                <h3 class="font-bold text-gray-900 mb-2">{{ activityType == enum('App\\Domain\\Activity\\ActivityType').RUN ? "Pace"|trans : "Speed"|trans }}</h3>
+                                <div class="h-80" data-echarts-options='{{ bestEffortsChart }}'></div>
+                            </section>
+                            <section class="rounded-lg bg-white border border-gray-200 shadow-xs p-5">
+                                <h3 class="font-bold text-gray-900 mb-2">{{ "All distances"|trans }}</h3>
                                 <div class="relative overflow-x-auto">
                                     <table class="data-table">
                                         <thead>
                                         <tr>
-                                            <th scope="col" class="sticky left-0 bg-gray-50">
-                                                {{ "Dist."|trans }}
+                                            <th scope="col" class="sticky left-0 bg-gray-50 text-left">
+                                                {{ "Distance"|trans }}
                                             </th>
                                             {% for sportType in sportTypes %}
-                                                <th scope="col">
+                                                <th scope="col" class="text-left">
                                                     {{ sportType|trans }}
                                                 </th>
                                             {% endfor %}
@@ -67,7 +66,7 @@
                                         <tbody>
                                         {% for distance in activityType.getDistancesForBestEffortCalculation() %}
                                             <tr class="group/row">
-                                                <th scope="row" class="sticky left-0 bg-white font-medium whitespace-nowrap">
+                                                <th scope="row" class="sticky left-0 bg-white font-medium whitespace-nowrap text-left">
                                                     <div>
                                                         <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distance.toMeter().toInt(), 'workoutType': workoutType.value ?? null})) }}"
                                                            class="font-medium text-blue-600 hover:underline">
@@ -79,13 +78,20 @@
                                                     {% set bestEffort = bestEfforts.for(period, sportType, distance) %}
                                                     {% if bestEffort %}
                                                         {% set activity = activitiesPerActivityId[bestEffort.getActivityId()] %}
-                                                        <td class="truncate">
-                                                            <div class="font-semibold text-gray-700">{{ bestEffort.getFormattedTime() }}</div>
-                                                            <div class="text-xs">{{ activity.getStartDate()|formatDate() }}</div>
-                                                            <div class="text-xs inline-flex">{{ activity|activityLink(ellipses: 50) }}</div>
+                                                        {% set averageVelocity = bestEffort.getAverageVelocity() %}
+                                                        <td class="text-left truncate">
+                                                            <div class="flex items-baseline gap-1.5">
+                                                                <span class="font-semibold text-gray-900">{{ bestEffort.getFormattedTime() }}</span>
+                                                                <span class="text-xs text-gray-500">&middot; {{ averageVelocity|formatVelocity }} {{ averageVelocity|velocitySymbol }}</span>
+                                                            </div>
+                                                            {{ activity|activityLink(ellipses: 50) }}
+                                                            <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                                                {{ activity.getStartDate()|formatDate('long') }}
+                                                            </div>
                                                         </td>
                                                     {% else %}
-                                                        <td class="truncate"> - </td>
+                                                        <td class="text-left truncate"><span class="text-gray-300">-</span></td>
                                                     {% endif %}
                                                 {% endfor %}
                                             </tr>
@@ -93,7 +99,7 @@
                                         </tbody>
                                     </table>
                                 </div>
-                            </div>
+                            </section>
                         </div>
                     {% endfor %}
                 </div>

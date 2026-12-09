@@ -8,6 +8,9 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
 use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
+use App\Infrastructure\Measurement\Velocity\SecPerKm;
+use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -81,6 +84,16 @@ final readonly class ActivityBestEffort
     public function getFormattedTime(): string
     {
         return $this->formatDurationAsPaddedClock($this->getTimeInSeconds());
+    }
+
+    public function getAverageVelocity(): Velocity
+    {
+        $velocity = MetersPerSecond::from($this->getDistanceInMeter()->toFloat() / $this->getTimeInSeconds());
+        if ($this->getSportType()->getVelocityDisplayPreference() instanceof SecPerKm) {
+            return $velocity->toSecPerKm();
+        }
+
+        return $this->getSportType()->toDisplaySpeed($velocity->toKmPerHour());
     }
 
     public function getBestEffortDistance(): ?ConvertableToMeter
