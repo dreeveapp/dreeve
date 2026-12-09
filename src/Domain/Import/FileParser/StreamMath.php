@@ -163,7 +163,7 @@ final readonly class StreamMath
                 continue;
             }
 
-            if (null !== $previousDistance && null !== $previousTime && $time > $previousTime) {
+            if (null !== $previousDistance && $time > $previousTime) {
                 $velocities[] = ($distance - $previousDistance) / ($time - $previousTime);
             } else {
                 $velocities[] = null;

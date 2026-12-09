@@ -186,7 +186,7 @@ final readonly class TcxFileParser implements ActivityFileParser
                     $distance = $this->floatChild($trackpoint, 'DistanceMeters');
                     $lapDistances[] = $distance;
 
-                    $streams[StreamType::TIME->value][] = (null !== $time && null !== $startTimestamp) ? $time - $startTimestamp : null;
+                    $streams[StreamType::TIME->value][] = null !== $time ? $time - $startTimestamp : null;
                     $streams[StreamType::DISTANCE->value][] = $distance;
                     $streams[StreamType::ALTITUDE->value][] = $altitude;
 

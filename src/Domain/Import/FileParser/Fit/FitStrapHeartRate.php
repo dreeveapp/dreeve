@@ -98,7 +98,7 @@ final readonly class FitStrapHeartRate
                 $anchorTimestamp = $messageTimestamp + ($message->float('fractional_timestamp') ?? 0.0);
                 $anchorEventTimestamp = (float) $eventTimestamps[0];
             }
-            if (null === $anchorTimestamp || null === $anchorEventTimestamp) {
+            if (null === $anchorTimestamp) {
                 continue;
             }
             if (count($eventTimestamps) !== count($bpms)) {

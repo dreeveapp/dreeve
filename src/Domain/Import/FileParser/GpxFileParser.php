@@ -219,7 +219,7 @@ final readonly class GpxFileParser implements ActivityFileParser
                         $cumulativeDistance += $delta;
                         $segmentDistance += $delta;
 
-                        if (null !== $previousPositionTime && $time > $previousPositionTime) {
+                        if ($time > $previousPositionTime) {
                             $instantSpeed = $delta / ($time - $previousPositionTime);
                         }
                     }
