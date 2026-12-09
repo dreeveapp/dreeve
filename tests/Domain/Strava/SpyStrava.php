@@ -11,6 +11,7 @@ use App\Domain\Segment\SegmentId;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\RateLimit\StravaRateLimits;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Domain\Strava\StravaClientId;
 use App\Domain\Strava\StravaClientSecret;
 use App\Domain\Strava\StravaRefreshToken;
@@ -19,13 +20,10 @@ use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use App\Infrastructure\ValueObject\String\Url;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ResponseException;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
 use League\Flysystem\Filesystem;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
 use Psr\Log\NullLogger;
+use Symfony\Component\HttpClient\MockHttpClient;
 
 class SpyStrava extends Strava
 {
@@ -41,7 +39,7 @@ class SpyStrava extends Strava
         private readonly KernelProjectDir $kernelProjectDir,
     ) {
         parent::__construct(
-            client: new Client(),
+            httpClient: new MockHttpClient(),
             stravaClientId: StravaClientId::fromString('clientId'),
             stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
             stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
@@ -99,15 +97,12 @@ class SpyStrava extends Strava
     #[\Override]
     public function getRateLimit(): ?StravaRateLimits
     {
-        return StravaRateLimits::fromResponse(new Response(
-            status: 200,
-            headers: [
-                'x-ratelimit-limit' => '200,2000',
-                'x-ratelimit-usage' => '20,10',
-                'x-readratelimit-limit' => '100,1000',
-                'x-readratelimit-usage' => '10,14',
-            ]
-        ));
+        return StravaRateLimits::fromHeaders([
+            'x-ratelimit-limit' => ['200,2000'],
+            'x-ratelimit-usage' => ['20,10'],
+            'x-readratelimit-limit' => ['100,1000'],
+            'x-readratelimit-usage' => ['10,14'],
+        ]);
     }
 
     #[\Override]
@@ -131,7 +126,7 @@ class SpyStrava extends Strava
     {
         if ($this->triggerExceptionOnNextCall) {
             $this->triggerExceptionOnNextCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
 
         ++$this->numberOfCallsExecuted;
@@ -148,7 +143,7 @@ class SpyStrava extends Strava
 
         if ($this->triggerExceptionOnNextActivityCall) {
             $this->triggerExceptionOnNextActivityCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
 
         if ($this->returnActivityWithoutSegmentEfforts) {
@@ -158,7 +153,7 @@ class SpyStrava extends Strava
         }
 
         if (!array_key_exists((string) $activityId, $this->activities)) {
-            throw new ResponseException(message: 'Record Not Found', request: new Request('GET', 'uri'), response: new Response(404, [], Json::encode(['message' => 'Record Not Found'])));
+            throw new StravaApiRequestFailed(message: 'Record Not Found', statusCode: 404, previous: null);
         }
 
         return $this->activities[(string) $activityId];
@@ -172,7 +167,7 @@ class SpyStrava extends Strava
 
         if ($this->triggerExceptionOnNextCall) {
             $this->triggerExceptionOnNextCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
 
         if (ActivityId::fromUnprefixed('5') == $activityId) {
@@ -201,7 +196,7 @@ class SpyStrava extends Strava
     {
         if ($this->triggerExceptionOnNextCall) {
             $this->triggerExceptionOnNextCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
         ++$this->numberOfCallsExecuted;
         $this->throw429IfMaxNumberOfCallsIsExceeded();
@@ -227,7 +222,7 @@ class SpyStrava extends Strava
     {
         if ($this->triggerExceptionOnNextCall) {
             $this->triggerExceptionOnNextCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
         ++$this->numberOfCallsExecuted;
         $this->throw429IfMaxNumberOfCallsIsExceeded();
@@ -246,7 +241,7 @@ class SpyStrava extends Strava
     {
         if ($this->triggerExceptionOnNextCall) {
             $this->triggerExceptionOnNextCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
 
         ++$this->numberOfCallsExecuted;
@@ -297,7 +292,7 @@ class SpyStrava extends Strava
     {
         if ($this->triggerExceptionOnNextCall) {
             $this->triggerExceptionOnNextCall = false;
-            throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+            throw new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         }
 
         return [

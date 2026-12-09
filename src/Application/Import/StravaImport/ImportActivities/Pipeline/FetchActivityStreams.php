@@ -9,8 +9,8 @@ use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\ActivityStreams;
 use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Infrastructure\Time\Clock\Clock;
-use GuzzleHttp\Exception\ResponseException;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
 #[AsTaggedItem(after: InitializeActivity::class)]
@@ -34,8 +34,8 @@ final readonly class FetchActivityStreams implements ActivityImportStep
 
         try {
             $stravaStreams = $this->strava->getAllActivityStreams($activityId);
-        } catch (ResponseException $exception) {
-            if (404 === $exception->getResponse()->getStatusCode()) {
+        } catch (StravaApiRequestFailed $exception) {
+            if (404 === $exception->getStatusCode()) {
                 // Streams do not exist for this activity.
                 return $context->withStreamsWereImported();
             }

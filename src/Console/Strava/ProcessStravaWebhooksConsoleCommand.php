@@ -13,11 +13,10 @@ use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\Lock\ImportDataLockIsAlreadyAcquired;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Domain\Strava\Webhook\WebhookAspectType;
 use App\Domain\Strava\Webhook\WebhookEventRepository;
 use App\Infrastructure\Doctrine\Migrations\RequiresUpToDateDatabaseSchema;
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Exception\ResponseException;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Application;
@@ -85,8 +84,8 @@ final class ProcessStravaWebhooksConsoleCommand extends Command
 
             try {
                 $this->strava->getActivity($activityId);
-            } catch (RequestException $exception) {
-                if ($exception instanceof ResponseException && 404 === $exception->getResponse()->getStatusCode()) {
+            } catch (StravaApiRequestFailed $exception) {
+                if (404 === $exception->getStatusCode()) {
                     $activityIdsToDelete->add($activityId);
                 }
                 continue;

@@ -9,11 +9,10 @@ use App\Domain\Segment\SegmentRepository;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
 use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Exception\ResponseException;
 
 final readonly class ImportSegmentsCommandHandler implements CommandHandler
 {
@@ -67,8 +66,8 @@ final readonly class ImportSegmentsCommandHandler implements CommandHandler
                 $command->getOutput()->writeln(sprintf('<error>%s</error>', $exception->getMessage()));
 
                 return;
-            } catch (RequestException $exception) {
-                if ($exception instanceof ResponseException && 404 === $exception->getResponse()->getStatusCode()) {
+            } catch (StravaApiRequestFailed $exception) {
+                if (404 === $exception->getStatusCode()) {
                     // Segment does not exist anymore. Mark as imported.
                     $this->segmentRepository->update($segment->flagDetailsAsImported());
                 }

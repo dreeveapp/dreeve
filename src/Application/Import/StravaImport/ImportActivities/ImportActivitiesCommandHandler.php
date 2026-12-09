@@ -20,12 +20,11 @@ use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\SerializableTimezone;
-use GuzzleHttp\Exception\ClientException;
-use GuzzleHttp\Exception\RequestException;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 final readonly class ImportActivitiesCommandHandler implements CommandHandler
@@ -81,7 +80,7 @@ final readonly class ImportActivitiesCommandHandler implements CommandHandler
             $command->getOutput()->writeln(sprintf('<error>%s</error>', $exception->getMessage()));
 
             return;
-        } catch (ClientException|RequestException $exception) {
+        } catch (StravaApiRequestFailed $exception) {
             $command->getOutput()->writeln(sprintf('<error>Strava API threw error: %s</error>', $exception->getMessage()));
 
             return;
@@ -149,7 +148,7 @@ final readonly class ImportActivitiesCommandHandler implements CommandHandler
                 $command->getOutput()->writeln(sprintf('<error>%s</error>', $exception->getMessage()));
 
                 return;
-            } catch (ClientException|RequestException $exception) {
+            } catch (StravaApiRequestFailed $exception) {
                 $command->getOutput()->writeln(sprintf('<error>Strava API threw error: %s</error>', $exception->getMessage()));
 
                 return;

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Domain\Strava\RateLimit;
 
-use Psr\Http\Message\ResponseInterface;
-
 final readonly class StravaRateLimits
 {
     private function __construct(
@@ -20,15 +18,18 @@ final readonly class StravaRateLimits
     ) {
     }
 
-    public static function fromResponse(ResponseInterface $response): ?self
+    /**
+     * @param array<string, list<string>> $headers
+     */
+    public static function fromHeaders(array $headers): ?self
     {
-        if (!$response->hasHeader('x-ratelimit-limit')) {
+        if (!isset($headers['x-ratelimit-limit'][0])) {
             return null;
         }
-        [$fifteenMinRateLimit, $dailyRateLimit] = explode(',', $response->getHeaderLine('x-ratelimit-limit'));
-        [$fifteenMinRateUsage, $dailyRateUsage] = explode(',', $response->getHeaderLine('x-ratelimit-usage'));
-        [$fifteenMinReadRateLimit, $dailyReadRateLimit] = explode(',', $response->getHeaderLine('x-readratelimit-limit'));
-        [$fifteenMinReadRateUsage, $dailyReadRateUsage] = explode(',', $response->getHeaderLine('x-readratelimit-usage'));
+        [$fifteenMinRateLimit, $dailyRateLimit] = explode(',', $headers['x-ratelimit-limit'][0]);
+        [$fifteenMinRateUsage, $dailyRateUsage] = explode(',', $headers['x-ratelimit-usage'][0] ?? '');
+        [$fifteenMinReadRateLimit, $dailyReadRateLimit] = explode(',', $headers['x-readratelimit-limit'][0] ?? '');
+        [$fifteenMinReadRateUsage, $dailyReadRateUsage] = explode(',', $headers['x-readratelimit-usage'][0] ?? '');
 
         return new self(
             fifteenMinRateUsage: (int) $fifteenMinRateUsage,

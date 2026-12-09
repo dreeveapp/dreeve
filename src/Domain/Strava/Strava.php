@@ -15,13 +15,12 @@ use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\Time\Clock\Clock;
 use App\Infrastructure\ValueObject\String\Url;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Exception\ResponseException;
-use GuzzleHttp\RequestOptions;
 use League\Flysystem\FilesystemOperator;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Service\ResetInterface;
 use Time\Duration;
 
@@ -34,9 +33,10 @@ class Strava implements ResetInterface
     /** @var array<mixed>|null */
     private ?array $cachedActivitiesResponse = null;
     private ?StravaRateLimits $stravaRateLimits = null;
+    private readonly HttpClientInterface $client;
 
     public function __construct(
-        private readonly Client $client,
+        HttpClientInterface $httpClient,
         #[\SensitiveParameter]
         private readonly StravaClientId $stravaClientId,
         #[\SensitiveParameter]
@@ -47,6 +47,10 @@ class Strava implements ResetInterface
         private readonly LoggerInterface $logger,
         private readonly Clock $clock,
     ) {
+        $this->client = $httpClient->withOptions([
+            'base_uri' => 'https://www.strava.com/',
+            'max_duration' => 30,
+        ]);
     }
 
     public function reset(): void
@@ -64,50 +68,38 @@ class Strava implements ResetInterface
         string $method = 'GET',
         array $options = []): string
     {
-        $options = array_merge([
-            'base_uri' => 'https://www.strava.com/',
-        ], $options);
         // An application's 15-minute limit is reset at natural 15-minute intervals corresponding to 0, 15, 30 and 45 minutes after the hour.
         $minutesUntilNextFifteenMinuteInterval = (15 - ($this->clock->now()->getMinutesWithoutLeadingZero() % 15)) + 1;
 
         try {
             $response = $this->client->request($method, $path, $options);
-        } catch (ResponseException $e) {
-            $response = $e->getResponse();
-            if (429 !== $response->getStatusCode()) {
-                // Rethrow exception if it's not a rate limit error.
-                if ($error = $response->getBody()->getContents()) {
-                    throw new ResponseException(message: $error, request: $e->getRequest(), response: $response);
+            $headers = $response->getHeaders(false);
+
+            if (429 === $response->getStatusCode() && ($stravaRateLimits = StravaRateLimits::fromHeaders($headers)) instanceof StravaRateLimits) {
+                if ($stravaRateLimits->dailyReadRateLimitHasBeenReached()) {
+                    throw StravaRateLimitHasBeenReached::dailyReadLimit();
                 }
-                throw $e;
+
+                if ($stravaRateLimits->fifteenMinReadRateLimitHasBeenReached()) {
+                    throw StravaRateLimitHasBeenReached::fifteenMinuteReadLimit($minutesUntilNextFifteenMinuteInterval);
+                }
             }
 
-            if (!($stravaRateLimits = StravaRateLimits::fromResponse($response)) instanceof StravaRateLimits) {
-                // No info about rate limits available, rethrow exception.
-                throw $e;
-            }
-
-            if ($stravaRateLimits->dailyReadRateLimitHasBeenReached()) {
-                throw StravaRateLimitHasBeenReached::dailyReadLimit();
-            }
-
-            if ($stravaRateLimits->fifteenMinReadRateLimitHasBeenReached()) {
-                throw StravaRateLimitHasBeenReached::fifteenMinuteReadLimit($minutesUntilNextFifteenMinuteInterval);
-            }
-
-            throw $e;
+            $content = $response->getContent();
+        } catch (ExceptionInterface $e) {
+            throw StravaApiRequestFailed::fromException($e);
         }
 
         $this->logger->info(new Monolog(
             $method,
             $path,
-            'x-ratelimit-limit: '.$response->getHeaderLine('x-ratelimit-limit'),
-            'x-ratelimit-usage: '.$response->getHeaderLine('x-ratelimit-usage'),
-            'x-readratelimit-limit: '.$response->getHeaderLine('x-readratelimit-limit'),
-            'x-readratelimit-usage: '.$response->getHeaderLine('x-readratelimit-usage'),
+            'x-ratelimit-limit: '.implode(', ', $headers['x-ratelimit-limit'] ?? []),
+            'x-ratelimit-usage: '.implode(', ', $headers['x-ratelimit-usage'] ?? []),
+            'x-readratelimit-limit: '.implode(', ', $headers['x-readratelimit-limit'] ?? []),
+            'x-readratelimit-usage: '.implode(', ', $headers['x-readratelimit-usage'] ?? []),
         ));
 
-        if (($stravaRateLimits = StravaRateLimits::fromResponse($response)) instanceof StravaRateLimits) {
+        if (($stravaRateLimits = StravaRateLimits::fromHeaders($headers)) instanceof StravaRateLimits) {
             $this->stravaRateLimits = $stravaRateLimits;
             if ($stravaRateLimits->fifteenMinReadRateLimitHasBeenReached()) {
                 // The next request will hit the 15-minute rate limit. Pause and make sure the import does not crash.
@@ -119,7 +111,7 @@ class Strava implements ResetInterface
             }
         }
 
-        return $response->getBody()->getContents();
+        return $content;
     }
 
     public function getRateLimit(): ?StravaRateLimits
@@ -131,7 +123,7 @@ class Strava implements ResetInterface
     {
         try {
             $accessToken = $this->getAccessToken();
-        } catch (RequestException $e) {
+        } catch (StravaApiRequestFailed $e) {
             throw new InvalidStravaAccessToken(message: $e->getMessage(), code: $e->getCode(), previous: $e);
         }
 
@@ -141,29 +133,30 @@ class Strava implements ResetInterface
                 'GET',
                 'api/v3/athlete/activities',
                 [
-                    'base_uri' => 'https://www.strava.com/',
-                    RequestOptions::HEADERS => [
+                    'headers' => [
                         'Authorization' => 'Bearer '.$accessToken,
                     ],
-                    RequestOptions::QUERY => [
+                    'query' => [
                         'per_page' => 1,
                     ],
                 ]
-            );
-        } catch (ResponseException $e) {
+            )->getContent();
+        } catch (HttpExceptionInterface $e) {
             $response = $e->getResponse();
             if (401 === $response->getStatusCode()) {
                 throw new InsufficientStravaAccessTokenScopes();
             }
 
             if (403 === $response->getStatusCode()) {
-                $body = (string) $response->getBody();
+                $body = $response->getContent(false);
                 if (str_contains($body, '"Forbidden"') && str_contains($body, '"Inactive"')) {
                     throw StravaApplicationIsInactive::create();
                 }
             }
 
-            throw $e;
+            throw StravaApiRequestFailed::fromException($e);
+        } catch (ExceptionInterface $e) {
+            throw StravaApiRequestFailed::fromException($e);
         }
     }
 
@@ -174,7 +167,7 @@ class Strava implements ResetInterface
         }
 
         $response = $this->request('oauth/token', 'POST', [
-            RequestOptions::FORM_PARAMS => [
+            'body' => [
                 'client_id' => (string) $this->stravaClientId,
                 'client_secret' => (string) $this->stravaClientSecret,
                 'grant_type' => 'refresh_token',
@@ -198,7 +191,7 @@ class Strava implements ResetInterface
     public function getAthlete(): array
     {
         return Json::decode($this->request('api/v3/athlete', 'GET', [
-            RequestOptions::HEADERS => [
+            'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),
             ],
         ]));
@@ -218,10 +211,10 @@ class Strava implements ResetInterface
         $page = 1;
         do {
             $activities = Json::decode($this->request('api/v3/athlete/activities', 'GET', [
-                RequestOptions::HEADERS => [
+                'headers' => [
                     'Authorization' => 'Bearer '.$this->getAccessToken(),
                 ],
-                RequestOptions::QUERY => [
+                'query' => [
                     'page' => $page,
                     'per_page' => 200,
                 ],
@@ -243,7 +236,7 @@ class Strava implements ResetInterface
     public function getActivity(ActivityId $activityId): array
     {
         return Json::decode($this->request('api/v3/activities/'.$activityId->toUnprefixedString(), 'GET', [
-            RequestOptions::HEADERS => [
+            'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),
             ],
         ]));
@@ -255,10 +248,10 @@ class Strava implements ResetInterface
     public function getAllActivityStreams(ActivityId $activityId): array
     {
         return Json::decode($this->request('api/v3/activities/'.$activityId->toUnprefixedString().'/streams', 'GET', [
-            RequestOptions::QUERY => [
+            'query' => [
                 'keys' => implode(',', array_map(fn (StreamType $streamType) => $streamType->value, StreamType::cases())),
             ],
-            RequestOptions::HEADERS => [
+            'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),
             ],
         ]));
@@ -270,10 +263,10 @@ class Strava implements ResetInterface
     public function getActivityPhotos(ActivityId $activityId): array
     {
         return Json::decode($this->request('api/v3/activities/'.$activityId->toUnprefixedString().'/photos', 'GET', [
-            RequestOptions::HEADERS => [
+            'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),
             ],
-            RequestOptions::QUERY => [
+            'query' => [
                 'size' => 5000,
             ],
         ]));
@@ -285,7 +278,7 @@ class Strava implements ResetInterface
     public function getGear(GearId $gearId): array
     {
         return Json::decode($this->request('api/v3/gear/'.$gearId->toUnprefixedString(), 'GET', [
-            RequestOptions::HEADERS => [
+            'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),
             ],
         ]));
@@ -297,7 +290,7 @@ class Strava implements ResetInterface
     public function getSegment(SegmentId $segmentId): array
     {
         return Json::decode($this->request('api/v3/segments/'.$segmentId->toUnprefixedString(), 'GET', [
-            RequestOptions::HEADERS => [
+            'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),
             ],
         ]));
@@ -309,7 +302,7 @@ class Strava implements ResetInterface
     public function getWebhookSubscription(): array
     {
         return Json::decode($this->request('api/v3/push_subscriptions', 'GET', [
-            RequestOptions::QUERY => [
+            'query' => [
                 'client_id' => (string) $this->stravaClientId,
                 'client_secret' => (string) $this->stravaClientSecret,
             ],
@@ -322,7 +315,7 @@ class Strava implements ResetInterface
     public function createWebhookSubscription(Url $callbackUrl, string $verifyToken): array
     {
         return Json::decode($this->request('api/v3/push_subscriptions', 'POST', [
-            RequestOptions::FORM_PARAMS => [
+            'body' => [
                 'client_id' => (string) $this->stravaClientId,
                 'client_secret' => (string) $this->stravaClientSecret,
                 'callback_url' => (string) $callbackUrl,
@@ -334,7 +327,7 @@ class Strava implements ResetInterface
     public function deleteWebhookSubscription(string $subscriptionId): void
     {
         $this->request('api/v3/push_subscriptions/'.$subscriptionId, 'DELETE', [
-            RequestOptions::QUERY => [
+            'query' => [
                 'client_id' => (string) $this->stravaClientId,
                 'client_secret' => (string) $this->stravaClientSecret,
             ],
@@ -400,10 +393,10 @@ class Strava implements ResetInterface
 
     public function downloadImage(string $uri): string
     {
-        $response = $this->client->request('GET', $uri, [
-            RequestOptions::DECODE_CONTENT => false,
-        ]);
-
-        return $response->getBody()->getContents();
+        try {
+            return $this->client->request('GET', $uri)->getContent();
+        } catch (ExceptionInterface $e) {
+            throw StravaApiRequestFailed::fromException($e);
+        }
     }
 }

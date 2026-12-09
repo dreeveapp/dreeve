@@ -10,12 +10,12 @@ use App\Domain\Media\MediaItemStorage;
 use App\Domain\Media\NewMediaItem;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
 use App\Infrastructure\ValueObject\String\Path;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
-use GuzzleHttp\Exception\RequestException;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Uri\Rfc3986\Uri;
 
@@ -90,7 +90,7 @@ final readonly class DownloadActivityImages implements ActivityImportStep
                 $this->mediaItemStorage->remove($mediaItemId);
             }
 
-            if (!$exception instanceof RequestException) {
+            if (!$exception instanceof StravaApiRequestFailed) {
                 throw $exception;
             }
         }
