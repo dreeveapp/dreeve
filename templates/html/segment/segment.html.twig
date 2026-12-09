@@ -150,24 +150,24 @@
                             <div class="text-xxs uppercase text-gray-500 tracking-wider">{{ "Speed"|trans }}</div>
                             {% set bestEffortSpeed = bestEffortActivity.getSportType().toDisplayVelocity(bestEffort.getAverageSpeed()) %}
                             <div class="flex flex-wrap items-baseline gap-x-1 mt-0.5">
-                                <span class="text-2xl font-black tracking-tight text-gray-900">{{ bestEffortSpeed|formatVelocity }}</span>
+                                <span class="text-xl font-black tracking-tight text-gray-900">{{ bestEffortSpeed|formatVelocity }}</span>
                                 <span class="text-xs font-medium text-gray-500">{{ bestEffortSpeed|velocitySymbol }}</span>
                             </div>
                         </div>
                         <div class="rounded-lg bg-gray-50 p-3">
                             <div class="text-xxs uppercase text-gray-500 tracking-wider">{{ "HR"|trans }}</div>
                             <div class="flex flex-wrap items-baseline gap-x-1 mt-0.5">
-                                <span class="text-2xl font-black tracking-tight text-gray-900">{{ bestEffort.getAverageHeartRate() ?? "n/a"|trans }}</span>
+                                <span class="text-xl font-black tracking-tight text-gray-900">{{ bestEffort.getAverageHeartRate() ?? "n/a"|trans }}</span>
                             </div>
                         </div>
                         <div class="rounded-lg bg-gray-50 p-3">
                             <div class="text-xxs uppercase text-gray-500 tracking-wider">{{ "Power"|trans }}</div>
                             <div class="flex flex-wrap items-baseline gap-x-1 mt-0.5">
                                 {% if bestEffort.getAverageWatts() %}
-                                    <span class="text-2xl font-black tracking-tight text-gray-900">{{ bestEffort.getAverageWatts()|formatNumber(1) }}</span>
+                                    <span class="text-xl font-black tracking-tight text-gray-900">{{ bestEffort.getAverageWatts()|formatNumber(1) }}</span>
                                     <span class="text-xs font-medium text-gray-500">w</span>
                                 {% else %}
-                                    <span class="text-2xl font-black tracking-tight text-gray-900">{{ "n/a"|trans }}</span>
+                                    <span class="text-xl font-black tracking-tight text-gray-900">{{ "n/a"|trans }}</span>
                                 {% endif %}
                             </div>
                         </div>
