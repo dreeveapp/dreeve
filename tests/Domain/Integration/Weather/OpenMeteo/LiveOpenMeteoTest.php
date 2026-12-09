@@ -6,45 +6,37 @@ use App\Domain\Integration\Weather\OpenMeteo\LiveOpenMeteo;
 use App\Domain\Integration\Weather\OpenMeteo\OpenMeteoArchiveApiCallHasFailed;
 use App\Domain\Integration\Weather\OpenMeteo\OpenMeteoForecastApiCallHasFailed;
 use App\Infrastructure\Serialization\Json;
-use App\Infrastructure\Time\Clock\Clock;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ServerException;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Spatie\Snapshots\MatchesSnapshots;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 class LiveOpenMeteoTest extends TestCase
 {
     use MatchesSnapshots;
 
-    private LiveOpenMeteo $liveOpenMeteo;
-    /**
-     * @var MockObject&Client
-     */
-    private MockObject $client;
-    private Clock $clock;
-
     public function testGetWeatherStats(): void
     {
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path, array $options): Response {
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('v1/forecast', $path);
-                $this->assertMatchesJsonSnapshot($options);
+        $liveOpenMeteo = new LiveOpenMeteo(
+            httpClient: new MockHttpClient(
+                responseFactory: function (string $method, string $url, array $options): MockResponse {
+                    if (['GET', 'https://api.open-meteo.com/v1/forecast', 30.0] !== [$method, strtok($url, '?'), $options['max_duration']]) {
+                        throw new \LogicException(sprintf('Unexpected request to "%s"', $url));
+                    }
+                    $this->assertMatchesJsonSnapshot(['query' => $options['query']]);
 
-                return new Response(200, [], Json::encode([]));
-            });
+                    return new MockResponse(Json::encode([]));
+                },
+            ),
+            clock: PausedClock::on(SerializableDateTime::fromString('2023-10-31')),
+        );
 
-        $this->liveOpenMeteo->getWeatherStats(
+        $liveOpenMeteo->getWeatherStats(
             coordinate: Coordinate::createFromLatAndLng(
                 Latitude::fromString('80'),
                 Longitude::fromString('100')
@@ -55,18 +47,21 @@ class LiveOpenMeteoTest extends TestCase
 
     public function testGetWeatherStatsInArchive(): void
     {
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path, array $options): Response {
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('v1/archive', $path);
-                $this->assertMatchesJsonSnapshot($options);
+        $liveOpenMeteo = new LiveOpenMeteo(
+            httpClient: new MockHttpClient(
+                responseFactory: function (string $method, string $url, array $options): MockResponse {
+                    if (['GET', 'https://archive-api.open-meteo.com/v1/archive', 30.0] !== [$method, strtok($url, '?'), $options['max_duration']]) {
+                        throw new \LogicException(sprintf('Unexpected request to "%s"', $url));
+                    }
+                    $this->assertMatchesJsonSnapshot(['query' => $options['query']]);
 
-                return new Response(200, [], Json::encode([]));
-            });
+                    return new MockResponse(Json::encode([]));
+                },
+            ),
+            clock: PausedClock::on(SerializableDateTime::fromString('2023-10-31')),
+        );
 
-        $this->liveOpenMeteo->getWeatherStats(
+        $liveOpenMeteo->getWeatherStats(
             coordinate: Coordinate::createFromLatAndLng(
                 Latitude::fromString('80'),
                 Longitude::fromString('100')
@@ -77,18 +72,22 @@ class LiveOpenMeteoTest extends TestCase
 
     public function testGetWeatherStatsWhenForecastApiIsUnavailable(): void
     {
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->willThrowException(new ServerException(
-                'Server error: 503 Service Unavailable',
-                new Request('GET', 'v1/forecast'),
-                new Response(503, [], Json::encode(['reason' => 'The service is overloaded', 'error' => true]))
-            ));
+        $liveOpenMeteo = new LiveOpenMeteo(
+            httpClient: new MockHttpClient(
+                responseFactory: fn (string $method, string $url): MockResponse => match (strtok($url, '?')) {
+                    'https://api.open-meteo.com/v1/forecast' => new MockResponse(
+                        Json::encode(['reason' => 'The service is overloaded', 'error' => true]),
+                        ['http_code' => 503],
+                    ),
+                    default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+                },
+            ),
+            clock: PausedClock::on(SerializableDateTime::fromString('2023-10-31')),
+        );
 
         $this->expectExceptionObject(new OpenMeteoForecastApiCallHasFailed());
 
-        $this->liveOpenMeteo->getWeatherStats(
+        $liveOpenMeteo->getWeatherStats(
             coordinate: Coordinate::createFromLatAndLng(
                 Latitude::fromString('80'),
                 Longitude::fromString('100')
@@ -99,36 +98,27 @@ class LiveOpenMeteoTest extends TestCase
 
     public function testGetWeatherStatsWhenArchiveApiIsUnavailable(): void
     {
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->willThrowException(new ServerException(
-                'Server error: 503 Service Unavailable',
-                new Request('GET', 'v1/archive'),
-                new Response(503, [], Json::encode(['reason' => 'The service is overloaded', 'error' => true]))
-            ));
+        $liveOpenMeteo = new LiveOpenMeteo(
+            httpClient: new MockHttpClient(
+                responseFactory: fn (string $method, string $url): MockResponse => match (strtok($url, '?')) {
+                    'https://archive-api.open-meteo.com/v1/archive' => new MockResponse(
+                        Json::encode(['reason' => 'The service is overloaded', 'error' => true]),
+                        ['http_code' => 503],
+                    ),
+                    default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+                },
+            ),
+            clock: PausedClock::on(SerializableDateTime::fromString('2023-10-31')),
+        );
 
         $this->expectExceptionObject(new OpenMeteoArchiveApiCallHasFailed());
 
-        $this->liveOpenMeteo->getWeatherStats(
+        $liveOpenMeteo->getWeatherStats(
             coordinate: Coordinate::createFromLatAndLng(
                 Latitude::fromString('80'),
                 Longitude::fromString('100')
             ),
             date: SerializableDateTime::fromString('2023-09-31'),
-        );
-    }
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->client = $this->createMock(Client::class);
-        $this->clock = PausedClock::on(SerializableDateTime::fromString('2023-10-31'));
-
-        $this->liveOpenMeteo = new LiveOpenMeteo(
-            $this->client,
-            $this->clock
         );
     }
 }
