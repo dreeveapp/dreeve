@@ -11,19 +11,18 @@
         {% endif %}
     </td>
     <td>
-        <div class="flex justify-center">
-            {% set bestEffort = segment.getBestEffort() %}
-            <div class="w-52">
-                {% if bestEffort %}
-                    {{ bestEffort.getElapsedTimeFormatted() }}
+        {% set bestEffort = segment.getBestEffort() %}
+        {% if bestEffort %}
+            <div class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <span class="text-xs text-gray-500">{{ bestEffort.getElapsedTimeFormatted() }}</span>
+                <span class="font-medium">-</span>
+                <span class="text-xs text-gray-500">{{ bestEffort.getAverageSpeed()|renderMeasurement(1) }}</span>
+                {% if bestEffort.getAverageWatts() %}
                     <span class="font-medium">-</span>
-                    {{ bestEffort.getAverageSpeed()|renderMeasurement(1) }}
-                    {% if bestEffort.getAverageWatts() %}
-                        <span class="font-medium">-</span> {{ bestEffort.getAverageWatts()|formatNumber(0) }}<span class="text-xxs ml-px">w</span>
-                    {% endif %}
+                    <span class="text-xs text-gray-500">{{ bestEffort.getAverageWatts()|formatNumber(0) }}<span class="text-xxs ml-px">w</span></span>
                 {% endif %}
             </div>
-        </div>
+        {% endif %}
     </td>
     <td>
         {{ segment.getDistance()|renderMeasurement(2) }}
