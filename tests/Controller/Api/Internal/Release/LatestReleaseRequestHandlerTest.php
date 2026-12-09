@@ -9,27 +9,23 @@ use App\Infrastructure\Cache\CacheableRenderer;
 use App\Infrastructure\Config\ManagedMode;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\ContainerTestCase;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ConnectException;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 class LatestReleaseRequestHandlerTest extends ContainerTestCase
 {
     public function testHandle(): void
     {
-        $client = $this->createMock(Client::class);
-        $client
-            ->expects($this->exactly(2))
-            ->method('request')
-            ->willReturnCallback(fn (string $method, string $uri, array $options = []): Response => match ($uri) {
-                'https://api.github.com/repos/dreeveapp/dreeve/releases/latest' => new Response(200, body: Json::encode(['name' => 'v999.0.0'])),
-                'https://api.github.com/repos/dreeveapp/dreeve/actions/runs' => new Response(200, body: Json::encode(['workflow_runs' => [
+        $client = new MockHttpClient(
+            responseFactory: fn (string $method, string $url): MockResponse => match ($url) {
+                'https://api.github.com/repos/dreeveapp/dreeve/releases/latest' => new MockResponse(Json::encode(['name' => 'v999.0.0'])),
+                'https://api.github.com/repos/dreeveapp/dreeve/actions/runs?event=push&status=completed&conclusion=success&exclude_pull_requests=true&branch=v999.0.0' => new MockResponse(Json::encode(['workflow_runs' => [
                     ['path' => '.github/workflows/ci.yml'],
                     ['path' => '.github/workflows/docker-image.yml'],
                 ]])),
-                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $uri)),
-            });
+                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+            },
+        );
 
         $handler = new LatestReleaseRequestHandler(
             new GitHub($client),
@@ -50,12 +46,12 @@ class LatestReleaseRequestHandlerTest extends ContainerTestCase
 
     public function testHandleWhenRunningTheLatestRelease(): void
     {
-        $client = $this->createMock(Client::class);
-        $client
-            ->expects($this->once())
-            ->method('request')
-            ->with('GET', 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest')
-            ->willReturn(new Response(200, body: Json::encode(['name' => AppVersion::getSemanticVersion()])));
+        $client = new MockHttpClient(
+            responseFactory: fn (string $method, string $url): MockResponse => match ([$method, $url]) {
+                ['GET', 'https://api.github.com/repos/dreeveapp/dreeve/releases/latest'] => new MockResponse(Json::encode(['name' => AppVersion::getSemanticVersion()])),
+                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+            },
+        );
 
         $handler = new LatestReleaseRequestHandler(
             new GitHub($client),
@@ -68,17 +64,15 @@ class LatestReleaseRequestHandlerTest extends ContainerTestCase
 
     public function testHandleWhenTheDockerImageIsNotPublishedYet(): void
     {
-        $client = $this->createMock(Client::class);
-        $client
-            ->expects($this->exactly(2))
-            ->method('request')
-            ->willReturnCallback(fn (string $method, string $uri, array $options = []): Response => match ($uri) {
-                'https://api.github.com/repos/dreeveapp/dreeve/releases/latest' => new Response(200, body: Json::encode(['name' => 'v999.0.0'])),
-                'https://api.github.com/repos/dreeveapp/dreeve/actions/runs' => new Response(200, body: Json::encode(['workflow_runs' => [
+        $client = new MockHttpClient(
+            responseFactory: fn (string $method, string $url): MockResponse => match (strtok($url, '?')) {
+                'https://api.github.com/repos/dreeveapp/dreeve/releases/latest' => new MockResponse(Json::encode(['name' => 'v999.0.0'])),
+                'https://api.github.com/repos/dreeveapp/dreeve/actions/runs' => new MockResponse(Json::encode(['workflow_runs' => [
                     ['path' => '.github/workflows/ci.yml'],
                 ]])),
-                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $uri)),
-            });
+                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+            },
+        );
 
         $handler = new LatestReleaseRequestHandler(
             new GitHub($client),
@@ -91,15 +85,13 @@ class LatestReleaseRequestHandlerTest extends ContainerTestCase
 
     public function testHandleWhenWorkflowRunsCannotBeFetched(): void
     {
-        $client = $this->createMock(Client::class);
-        $client
-            ->expects($this->exactly(2))
-            ->method('request')
-            ->willReturnCallback(fn (string $method, string $uri, array $options = []): Response => match ($uri) {
-                'https://api.github.com/repos/dreeveapp/dreeve/releases/latest' => new Response(200, body: Json::encode(['name' => 'v999.0.0'])),
-                'https://api.github.com/repos/dreeveapp/dreeve/actions/runs' => throw new ConnectException(message: 'Connection timed out', request: new Request('GET', $uri)),
-                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $uri)),
-            });
+        $client = new MockHttpClient(
+            responseFactory: fn (string $method, string $url): MockResponse => match (strtok($url, '?')) {
+                'https://api.github.com/repos/dreeveapp/dreeve/releases/latest' => new MockResponse(Json::encode(['name' => 'v999.0.0'])),
+                'https://api.github.com/repos/dreeveapp/dreeve/actions/runs' => new MockResponse(info: ['error' => 'Connection timed out']),
+                default => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+            },
+        );
 
         $handler = new LatestReleaseRequestHandler(
             new GitHub($client),
@@ -112,14 +104,9 @@ class LatestReleaseRequestHandlerTest extends ContainerTestCase
 
     public function testHandleWhenGitHubIsUnreachable(): void
     {
-        $client = $this->createMock(Client::class);
-        $client
-            ->expects($this->once())
-            ->method('request')
-            ->willThrowException(new ConnectException(
-                message: 'Connection timed out',
-                request: new Request('GET', 'uri'),
-            ));
+        $client = new MockHttpClient(
+            responseFactory: new MockResponse(info: ['error' => 'Connection timed out']),
+        );
 
         $handler = new LatestReleaseRequestHandler(
             new GitHub($client),
@@ -132,10 +119,9 @@ class LatestReleaseRequestHandlerTest extends ContainerTestCase
 
     public function testHandleOnAManagedInstance(): void
     {
-        $client = $this->createMock(Client::class);
-        $client
-            ->expects($this->never())
-            ->method('request');
+        $client = new MockHttpClient(
+            responseFactory: fn (string $method, string $url): MockResponse => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+        );
 
         $handler = new LatestReleaseRequestHandler(
             new GitHub($client),

@@ -12,10 +12,10 @@ use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Config\ManagedMode;
 use App\Infrastructure\Http\Response\CachePolicy;
 use App\Infrastructure\Serialization\Json;
-use GuzzleHttp\Exception\GuzzleException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Time\Duration;
 
 #[AsController]
@@ -56,7 +56,7 @@ final readonly class LatestReleaseRequestHandler
     {
         try {
             $latestRelease = $this->gitHub->getLatestRelease();
-        } catch (GuzzleException|\JsonException) {
+        } catch (ExceptionInterface) {
             return Json::encode(['latestVersion' => null, 'updateAvailable' => false]);
         }
 
@@ -80,7 +80,7 @@ final readonly class LatestReleaseRequestHandler
                 'exclude_pull_requests' => 'true',
                 'branch' => $latestRelease,
             ]);
-        } catch (GuzzleException|\JsonException) {
+        } catch (ExceptionInterface) {
             return false;
         }
 
