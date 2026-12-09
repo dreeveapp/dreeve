@@ -8,13 +8,13 @@ use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Polygon;
 use App\Infrastructure\ValueObject\String\CompressedString;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
-use GuzzleHttp\Client;
 use League\Flysystem\FilesystemOperator;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\Target;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 #[AsCommand(name: 'app:geography:build-countries-asset', description: 'Build the country boundary asset from Natural Earth')]
 final class BuildCountriesGeographyAssetConsoleCommand extends Command
@@ -26,7 +26,7 @@ final class BuildCountriesGeographyAssetConsoleCommand extends Command
 
     public function __construct(
         private readonly KernelProjectDir $kernelProjectDir,
-        private readonly Client $client,
+        private readonly HttpClientInterface $httpClient,
         #[Target('countries-geography.storage')]
         private readonly FilesystemOperator $countriesGeographyStorage,
     ) {
@@ -38,9 +38,18 @@ final class BuildCountriesGeographyAssetConsoleCommand extends Command
         $source = $this->kernelProjectDir.'/var/ne_10m_admin_0_countries.geojson';
 
         $output->writeln(sprintf('=> Downloading Natural Earth %s', self::NATURAL_EARTH_VERSION));
-        $this->client->request('GET', self::SOURCE_URL, ['sink' => $source]);
+        $response = $this->httpClient->request('GET', self::SOURCE_URL);
+        $handle = fopen($source, 'w');
+        if (false === $handle) {
+            throw new \RuntimeException(sprintf('Could not open "%s" for writing', $source));
+        }
 
         try {
+            foreach ($this->httpClient->stream($response) as $chunk) {
+                fwrite($handle, $chunk->getContent());
+            }
+            fclose($handle);
+
             $this->build($source, $output);
         } finally {
             unlink($source);
