@@ -8,11 +8,11 @@ use App\Domain\Gear\GearRepository;
 use App\Domain\Gear\GearType;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Time\Clock\Clock;
-use GuzzleHttp\Exception\ResponseException;
 
 final readonly class ImportGearCommandHandler implements CommandHandler
 {
@@ -44,7 +44,7 @@ final readonly class ImportGearCommandHandler implements CommandHandler
                 $command->getOutput()->writeln(sprintf('<error>%s</error>', $exception->getMessage()));
 
                 return;
-            } catch (ResponseException $exception) {
+            } catch (StravaApiRequestFailed $exception) {
                 $command->getOutput()->writeln(sprintf('<error>Strava API threw error: %s</error>', $exception->getMessage()));
 
                 return;

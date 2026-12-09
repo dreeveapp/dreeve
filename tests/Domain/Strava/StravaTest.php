@@ -10,6 +10,7 @@ use App\Domain\Strava\InsufficientStravaAccessTokenScopes;
 use App\Domain\Strava\InvalidStravaAccessToken;
 use App\Domain\Strava\RateLimit\StravaRateLimitHasBeenReached;
 use App\Domain\Strava\Strava;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Domain\Strava\StravaApplicationIsInactive;
 use App\Domain\Strava\StravaClientId;
 use App\Domain\Strava\StravaClientSecret;
@@ -19,39 +20,21 @@ use App\Infrastructure\ValueObject\String\Url;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use App\Tests\SpyOutput;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Exception\ResponseException;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
-use GuzzleHttp\RequestOptions;
 use League\Flysystem\FilesystemOperator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Spatie\Snapshots\MatchesSnapshots;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 class StravaTest extends TestCase
 {
     use MatchesSnapshots;
 
-    private const array TOKEN_REQUEST_OPTIONS = [
-        'base_uri' => 'https://www.strava.com/',
-        'form_params' => [
-            'client_id' => 'clientId',
-            'client_secret' => 'clientSecret',
-            'grant_type' => 'refresh_token',
-            'refresh_token' => 'refreshToken',
-        ],
-    ];
+    private const string TOKEN_REQUEST_BODY = 'client_id=clientId&client_secret=clientSecret&grant_type=refresh_token&refresh_token=refreshToken';
 
-    private Strava $strava;
-
-    /**
-     * @var MockObject&Client
-     */
-    private MockObject $client;
     /**
      * @var MockObject&FilesystemOperator
      */
@@ -72,17 +55,23 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->with(
-                'POST',
-                'oauth/token',
-            )
-        ->willReturn(new Response(200, [], Json::encode(['access_token' => 'theAccessToken'])));
+        $tokenResponse = new MockResponse(Json::encode(['access_token' => 'theAccessToken']));
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$tokenResponse]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-        $this->strava->getAccessToken();
-        $this->strava->getAccessToken();
+        $this->assertSame('theAccessToken', $strava->getAccessToken());
+        $this->assertSame('theAccessToken', $strava->getAccessToken());
+        $this->assertSame(
+            ['POST', 'https://www.strava.com/oauth/token', self::TOKEN_REQUEST_BODY, 30.0],
+            [$tokenResponse->getRequestMethod(), $tokenResponse->getRequestUrl(), $tokenResponse->getRequestOptions()['body'], $tokenResponse->getRequestOptions()['max_duration']],
+        );
     }
 
     public function testVerifyAccessToken(): void
@@ -95,31 +84,30 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path, array $options) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-                    $this->assertEquals(self::TOKEN_REQUEST_OPTIONS, $options);
+        $tokenResponse = new MockResponse(Json::encode(['access_token' => 'theAccessToken']));
+        $activitiesResponse = new MockResponse(Json::encode([]));
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$tokenResponse, $activitiesResponse]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
+        $strava->verifyAccessToken();
 
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('api/v3/athlete/activities', $path);
-                $this->assertEquals([
-                    'base_uri' => 'https://www.strava.com/',
-                    'headers' => ['Authorization' => 'Bearer theAccessToken'],
-                    'query' => ['per_page' => 1],
-                ], $options);
-
-                return new Response(200, [], Json::encode([]));
-            });
-
-        $this->strava->verifyAccessToken();
+        $this->assertSame(
+            [
+                ['POST', 'https://www.strava.com/oauth/token', self::TOKEN_REQUEST_BODY],
+                ['GET', 'https://www.strava.com/api/v3/athlete/activities?per_page=1', ['Authorization: Bearer theAccessToken']],
+            ],
+            [
+                [$tokenResponse->getRequestMethod(), $tokenResponse->getRequestUrl(), $tokenResponse->getRequestOptions()['body']],
+                [$activitiesResponse->getRequestMethod(), $activitiesResponse->getRequestUrl(), $activitiesResponse->getRequestOptions()['normalized_headers']['authorization']],
+            ],
+        );
     }
 
     public function testVerifyAccessTokenWhenTheTokenIsInvalid(): void
@@ -132,18 +120,21 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->willThrowException(new RequestException(
-                message: '',
-                request: new Request('GET', 'uri'),
-                previous: new \RuntimeException(),
-            ));
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['message' => 'Bad Request']), ['http_code' => 400]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-        $this->expectExceptionObject(new InvalidStravaAccessToken());
+        $this->expectExceptionObject(new InvalidStravaAccessToken('{"message":"Bad Request"}'));
 
-        $this->strava->verifyAccessToken();
+        $strava->verifyAccessToken();
     }
 
     public function testVerifyAccessTokenWhenTheTokenHasInsufficientScopes(): void
@@ -156,27 +147,22 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('api/v3/athlete/activities', $path);
-
-                throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(401, [], Json::encode(['error' => 'The error'])));
-            });
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['error' => 'The error']), ['http_code' => 401]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
         $this->expectExceptionObject(new InsufficientStravaAccessTokenScopes());
 
-        $this->strava->verifyAccessToken();
+        $strava->verifyAccessToken();
     }
 
     public function testVerifyAccessTokenWhenTheApplicationIsInactive(): void
@@ -189,27 +175,22 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('api/v3/athlete/activities', $path);
-
-                throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(403, [], Json::encode(['message' => 'Forbidden', 'errors' => [['resource' => 'Application', 'field' => 'Status', 'code' => 'Inactive']]])));
-            });
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['message' => 'Forbidden', 'errors' => [['resource' => 'Application', 'field' => 'Status', 'code' => 'Inactive']]]), ['http_code' => 403]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
         $this->expectExceptionObject(StravaApplicationIsInactive::create());
 
-        $this->strava->verifyAccessToken();
+        $strava->verifyAccessToken();
     }
 
     public function testVerifyAccessTokenWhenAnotherForbiddenErrorIsThrown(): void
@@ -222,36 +203,28 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $exception = new ResponseException(
-            message: 'The error',
-            request: new Request('GET', 'uri'),
-            response: new Response(403, [], Json::encode(['message' => 'Forbidden']))
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['message' => 'Forbidden']), ['http_code' => 403]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
         );
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher, $exception): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('api/v3/athlete/activities', $path);
-
-                throw $exception;
-            });
-
-        $this->expectExceptionObject($exception);
-
-        $this->strava->verifyAccessToken();
+        try {
+            $strava->verifyAccessToken();
+            $this->fail('StravaApiRequestFailed was not thrown');
+        } catch (StravaApiRequestFailed $e) {
+            $this->assertSame(['{"message":"Forbidden"}', 403], [$e->getMessage(), $e->getStatusCode()]);
+        }
     }
 
-    public function testVerifyAccessTokenWhenARandomErrorIsThrown(): void
+    public function testVerifyAccessTokenWhenATransportErrorIsThrown(): void
     {
         $this->filesystemOperator
             ->expects($this->never())
@@ -261,27 +234,25 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('log');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(info: ['error' => 'Oh no']),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('api/v3/athlete/activities', $path);
-
-                throw new \RuntimeException('Oh no');
-            });
-
-        $this->expectExceptionObject(new \RuntimeException('Oh no'));
-
-        $this->strava->verifyAccessToken();
+        try {
+            $strava->verifyAccessToken();
+            $this->fail('StravaApiRequestFailed was not thrown');
+        } catch (StravaApiRequestFailed $e) {
+            $this->assertSame(['Oh no', null], [$e->getMessage(), $e->getStatusCode()]);
+        }
     }
 
     public function testGetWhenUnexpectedError(): void
@@ -290,29 +261,29 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $this->expectException(RequestException::class);
-        $this->expectExceptionMessageIsOrContains('The error');
-
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
-            });
-
         $this->logger
             ->expects($this->once())
             ->method('info');
 
-        $this->strava->getAthlete();
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['error' => 'The error']), ['http_code' => 500]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        try {
+            $strava->getAthlete();
+            $this->fail('StravaApiRequestFailed was not thrown');
+        } catch (StravaApiRequestFailed $e) {
+            $this->assertSame(['{"error":"The error"}', 500], [$e->getMessage(), $e->getStatusCode()]);
+        }
     }
 
     public function testGetWhenUnexpectedErrorWithoutBody(): void
@@ -321,29 +292,29 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $this->expectException(RequestException::class);
-        $this->expectExceptionMessageIsOrContains('The error');
-
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                throw new RequestException(message: 'The error', request: new Request('GET', 'uri'));
-            });
-
         $this->logger
             ->expects($this->once())
             ->method('info');
 
-        $this->strava->getAthlete();
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse('', ['http_code' => 500]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        try {
+            $strava->getAthlete();
+            $this->fail('StravaApiRequestFailed was not thrown');
+        } catch (StravaApiRequestFailed $e) {
+            $this->assertSame(['HTTP 500 returned for "https://www.strava.com/api/v3/athlete".', 500], [$e->getMessage(), $e->getStatusCode()]);
+        }
     }
 
     public function testGetWhenTooManyRequestsButNoRateLimits(): void
@@ -352,29 +323,29 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $this->expectException(RequestException::class);
-        $this->expectExceptionMessageIsOrContains('The error');
-
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(429, [], Json::encode(['error' => 'The error'])));
-            });
-
         $this->logger
             ->expects($this->once())
             ->method('info');
 
-        $this->strava->getAthlete();
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['error' => 'The error']), ['http_code' => 429]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        try {
+            $strava->getAthlete();
+            $this->fail('StravaApiRequestFailed was not thrown');
+        } catch (StravaApiRequestFailed $e) {
+            $this->assertSame(['{"error":"The error"}', 429], [$e->getMessage(), $e->getStatusCode()]);
+        }
     }
 
     public function testGetWhenTooManyRequestsDailyRateLimitExceeded(): void
@@ -383,28 +354,29 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $this->expectExceptionObject(StravaRateLimitHasBeenReached::dailyReadLimit());
-
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(429, ['x-ratelimit-limit' => '200,2000', 'x-ratelimit-usage' => '1,2', 'x-readratelimit-limit' => '100,1000', 'x-readratelimit-usage' => '99,1001'], Json::encode(['error' => 'The error'])));
-            });
-
         $this->logger
             ->expects($this->once())
             ->method('info');
 
-        $this->strava->getAthlete();
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['error' => 'The error']), [
+                    'http_code' => 429,
+                    'response_headers' => ['x-ratelimit-limit' => '200,2000', 'x-ratelimit-usage' => '1,2', 'x-readratelimit-limit' => '100,1000', 'x-readratelimit-usage' => '99,1001'],
+                ]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        $this->expectExceptionObject(StravaRateLimitHasBeenReached::dailyReadLimit());
+
+        $strava->getAthlete();
     }
 
     public function testGetWhenTooManyRequestsFifteenMinuteRateLimitExceeded(): void
@@ -413,28 +385,29 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $this->expectExceptionObject(StravaRateLimitHasBeenReached::fifteenMinuteReadLimit(3));
-
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                throw new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(429, ['x-ratelimit-limit' => '200,2000', 'x-ratelimit-usage' => '1,2', 'x-readratelimit-limit' => '100,1000', 'x-readratelimit-usage' => '101,998'], Json::encode(['error' => 'The error'])));
-            });
-
         $this->logger
             ->expects($this->once())
             ->method('info');
 
-        $this->strava->getAthlete();
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['error' => 'The error']), [
+                    'http_code' => 429,
+                    'response_headers' => ['x-ratelimit-limit' => '200,2000', 'x-ratelimit-usage' => '1,2', 'x-readratelimit-limit' => '100,1000', 'x-readratelimit-usage' => '101,998'],
+                ]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        $this->expectExceptionObject(StravaRateLimitHasBeenReached::fifteenMinuteReadLimit(3));
+
+        $strava->getAthlete();
     }
 
     public function testGetFifteenRateLimitIsAboutToBeHit(): void
@@ -443,33 +416,28 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                return new Response(200, [
-                    'x-ratelimit-limit' => '200,2000',
-                    'x-ratelimit-usage' => '1,2',
-                    'x-readratelimit-limit' => '100,1000',
-                    'x-readratelimit-usage' => '99,98',
-                ], Json::encode(['weight' => 68, 'id' => 10]));
-            });
-
         $this->logger
             ->expects($this->exactly(2))
             ->method('info');
 
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse(Json::encode(['access_token' => 'theAccessToken'])),
+                new MockResponse(Json::encode(['weight' => 68, 'id' => 10]), [
+                    'response_headers' => ['x-ratelimit-limit' => '200,2000', 'x-ratelimit-usage' => '1,2', 'x-readratelimit-limit' => '100,1000', 'x-readratelimit-usage' => '99,98'],
+                ]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
         $spyOutput = new SpyOutput();
-        $this->strava->setConsoleOutput($spyOutput);
-        $this->strava->getAthlete();
+        $strava->setConsoleOutput($spyOutput);
+        $strava->getAthlete();
 
         $this->assertSame(
             '<comment>Whoa there! We are about to hit Strava’s 15-minute API rate limit. Taking a short 3-minute breather before getting back on track. Please be patient</comment>',
@@ -488,40 +456,37 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path, array $options) use ($matcher): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-                    $this->assertEquals(self::TOKEN_REQUEST_OPTIONS, $options);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('api/v3/athlete', $path);
-                $this->assertEquals([
-                    'base_uri' => 'https://www.strava.com/',
-                    'headers' => ['Authorization' => 'Bearer theAccessToken'],
-                ], $options);
-
-                return new Response(200, [
-                    'x-ratelimit-limit' => '200,2000',
-                    'x-ratelimit-usage' => '1,2',
-                    'x-readratelimit-limit' => '100,1000',
-                    'x-readratelimit-usage' => '0,0',
-                ], Json::encode(['weight' => 68, 'id' => 10]));
-            });
-
         $this->logger
             ->expects($this->exactly(2))
             ->method('info');
 
-        $this->strava->getAthlete();
-        $rateLimit = $this->strava->getRateLimit();
+        $tokenResponse = new MockResponse(Json::encode(['access_token' => 'theAccessToken']));
+        $athleteResponse = new MockResponse(Json::encode(['weight' => 68, 'id' => 10]), [
+            'response_headers' => ['x-ratelimit-limit' => '200,2000', 'x-ratelimit-usage' => '1,2', 'x-readratelimit-limit' => '100,1000', 'x-readratelimit-usage' => '0,0'],
+        ]);
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$tokenResponse, $athleteResponse]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        $this->assertSame(['weight' => 68, 'id' => 10], $strava->getAthlete());
+        $this->assertSame(
+            [
+                ['POST', 'https://www.strava.com/oauth/token', self::TOKEN_REQUEST_BODY],
+                ['GET', 'https://www.strava.com/api/v3/athlete', ['Authorization: Bearer theAccessToken']],
+            ],
+            [
+                [$tokenResponse->getRequestMethod(), $tokenResponse->getRequestUrl(), $tokenResponse->getRequestOptions()['body']],
+                [$athleteResponse->getRequestMethod(), $athleteResponse->getRequestUrl(), $athleteResponse->getRequestOptions()['normalized_headers']['authorization']],
+            ],
+        );
+
+        $rateLimit = $strava->getRateLimit();
         $this->assertSame(
             [1, 200, 0, 100, 2, 2000, 0, 1000],
             [
@@ -543,44 +508,46 @@ class StravaTest extends TestCase
 
     /**
      * @param \Closure(Strava): mixed $makeApiCall
-     * @param array<string, mixed>    $expectedOptions
      */
     #[DataProvider('provideApiEndpointCalls')]
-    public function testGetApiEndpoint(\Closure $makeApiCall, string $expectedPath, array $expectedOptions): void
+    public function testGetApiEndpoint(\Closure $makeApiCall, string $expectedUrl): void
     {
         $this->filesystemOperator
             ->expects($this->never())
             ->method('fileExists');
 
-        $matcher = $this->exactly(2);
-        $this->client
-            ->expects($matcher)
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path, array $options) use ($matcher, $expectedPath, $expectedOptions): Response {
-                if (1 === $matcher->numberOfInvocations()) {
-                    $this->assertEquals('POST', $method);
-                    $this->assertEquals('oauth/token', $path);
-                    $this->assertEquals(self::TOKEN_REQUEST_OPTIONS, $options);
-
-                    return new Response(200, [], Json::encode(['access_token' => 'theAccessToken']));
-                }
-
-                $this->assertEquals('GET', $method);
-                $this->assertEquals($expectedPath, $path);
-                $this->assertEquals($expectedOptions, $options);
-
-                return new Response(200, [], Json::encode([]));
-            });
-
         $this->logger
             ->expects($this->exactly(2))
             ->method('info');
 
-        $makeApiCall($this->strava);
+        $tokenResponse = new MockResponse(Json::encode(['access_token' => 'theAccessToken']));
+        $apiResponse = new MockResponse(Json::encode([]));
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$tokenResponse, $apiResponse]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        $makeApiCall($strava);
+
+        $this->assertSame(
+            [
+                ['POST', 'https://www.strava.com/oauth/token', self::TOKEN_REQUEST_BODY],
+                ['GET', $expectedUrl, ['Authorization: Bearer theAccessToken']],
+            ],
+            [
+                [$tokenResponse->getRequestMethod(), $tokenResponse->getRequestUrl(), $tokenResponse->getRequestOptions()['body']],
+                [$apiResponse->getRequestMethod(), $apiResponse->getRequestUrl(), $apiResponse->getRequestOptions()['normalized_headers']['authorization']],
+            ],
+        );
     }
 
     /**
-     * @return iterable<string, array{\Closure(Strava): mixed, string, array<string, mixed>}>
+     * @return iterable<string, array{\Closure(Strava): mixed, string}>
      */
     public static function provideApiEndpointCalls(): iterable
     {
@@ -590,61 +557,32 @@ class StravaTest extends TestCase
                 // Test static cache.
                 $strava->getActivities();
             },
-            'api/v3/athlete/activities',
-            [
-                'base_uri' => 'https://www.strava.com/',
-                'headers' => ['Authorization' => 'Bearer theAccessToken'],
-                'query' => ['page' => 1, 'per_page' => 200],
-            ],
+            'https://www.strava.com/api/v3/athlete/activities?page=1&per_page=200',
         ];
 
         yield 'activity' => [
             static fn (Strava $strava): array => $strava->getActivity(ActivityId::fromUnprefixed('3')),
-            'api/v3/activities/3',
-            [
-                'base_uri' => 'https://www.strava.com/',
-                'headers' => ['Authorization' => 'Bearer theAccessToken'],
-            ],
+            'https://www.strava.com/api/v3/activities/3',
         ];
 
         yield 'activity streams' => [
             static fn (Strava $strava): array => $strava->getAllActivityStreams(ActivityId::fromUnprefixed('3')),
-            'api/v3/activities/3/streams',
-            [
-                'base_uri' => 'https://www.strava.com/',
-                'query' => [
-                    'keys' => 'time,distance,latlng,altitude,velocity_smooth,heartrate,cadence,watts,temp,moving,grade_smooth',
-                ],
-                'headers' => ['Authorization' => 'Bearer theAccessToken'],
-            ],
+            'https://www.strava.com/api/v3/activities/3/streams?keys=time%2Cdistance%2Clatlng%2Caltitude%2Cvelocity_smooth%2Cheartrate%2Ccadence%2Cwatts%2Ctemp%2Cmoving%2Cgrade_smooth',
         ];
 
         yield 'activity photos' => [
             static fn (Strava $strava): array => $strava->getActivityPhotos(ActivityId::fromUnprefixed('3')),
-            'api/v3/activities/3/photos',
-            [
-                'base_uri' => 'https://www.strava.com/',
-                'headers' => ['Authorization' => 'Bearer theAccessToken'],
-                'query' => ['size' => 5000],
-            ],
+            'https://www.strava.com/api/v3/activities/3/photos?size=5000',
         ];
 
         yield 'gear' => [
             static fn (Strava $strava): array => $strava->getGear(GearId::fromUnprefixed('3')),
-            'api/v3/gear/3',
-            [
-                'base_uri' => 'https://www.strava.com/',
-                'headers' => ['Authorization' => 'Bearer theAccessToken'],
-            ],
+            'https://www.strava.com/api/v3/gear/3',
         ];
 
         yield 'segment' => [
             static fn (Strava $strava): array => $strava->getSegment(SegmentId::fromUnprefixed('3')),
-            'api/v3/segments/3',
-            [
-                'base_uri' => 'https://www.strava.com/',
-                'headers' => ['Authorization' => 'Bearer theAccessToken'],
-            ],
+            'https://www.strava.com/api/v3/segments/3',
         ];
     }
 
@@ -658,23 +596,23 @@ class StravaTest extends TestCase
             ->expects($this->once())
             ->method('info');
 
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->with(
-                'GET',
-                'api/v3/push_subscriptions',
-                [
-                    'base_uri' => 'https://www.strava.com/',
-                    RequestOptions::QUERY => [
-                        'client_id' => 'clientId',
-                        'client_secret' => 'clientSecret',
-                    ],
-                ]
-            )
-            ->willReturn(new Response(200, [], Json::encode(['id' => 12345])));
+        $response = new MockResponse(Json::encode([['id' => 12345]]));
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$response]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-        $this->strava->getWebhookSubscription();
+        $strava->getWebhookSubscription();
+
+        $this->assertSame(
+            ['GET', 'https://www.strava.com/api/v3/push_subscriptions?client_id=clientId&client_secret=clientSecret'],
+            [$response->getRequestMethod(), $response->getRequestUrl()],
+        );
     }
 
     public function testCreateWebhookSubscription(): void
@@ -687,27 +625,29 @@ class StravaTest extends TestCase
             ->expects($this->once())
             ->method('info');
 
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->with(
-                'POST',
-                'api/v3/push_subscriptions',
-                [
-                    'base_uri' => 'https://www.strava.com/',
-                    RequestOptions::FORM_PARAMS => [
-                        'client_id' => 'clientId',
-                        'client_secret' => 'clientSecret',
-                        'callback_url' => 'https://example.com/',
-                        'verify_token' => 'the-token',
-                    ],
-                ]
-            )
-            ->willReturn(new Response(200, [], Json::encode(['id' => 12345])));
+        $response = new MockResponse(Json::encode(['id' => 12345]));
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$response]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-        $this->strava->createWebhookSubscription(
+        $strava->createWebhookSubscription(
             callbackUrl: Url::fromString('https://example.com/'),
             verifyToken: 'the-token',
+        );
+
+        $this->assertSame(
+            [
+                'POST',
+                'https://www.strava.com/api/v3/push_subscriptions',
+                'client_id=clientId&client_secret=clientSecret&callback_url=https%3A%2F%2Fexample.com%2F&verify_token=the-token',
+            ],
+            [$response->getRequestMethod(), $response->getRequestUrl(), $response->getRequestOptions()['body']],
         );
     }
 
@@ -721,30 +661,36 @@ class StravaTest extends TestCase
             ->expects($this->once())
             ->method('info');
 
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->with(
-                'DELETE',
-                'api/v3/push_subscriptions/the-id',
-                [
-                    'base_uri' => 'https://www.strava.com/',
-                    RequestOptions::QUERY => [
-                        'client_id' => 'clientId',
-                        'client_secret' => 'clientSecret',
-                    ],
-                ]
-            )
-            ->willReturn(new Response(200, [], Json::encode(['id' => 12345])));
+        $response = new MockResponse('', ['http_code' => 204]);
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$response]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
-        $this->strava->deleteWebhookSubscription('the-id');
+        $strava->deleteWebhookSubscription('the-id');
+
+        $this->assertSame(
+            ['DELETE', 'https://www.strava.com/api/v3/push_subscriptions/the-id?client_id=clientId&client_secret=clientSecret'],
+            [$response->getRequestMethod(), $response->getRequestUrl()],
+        );
     }
 
     public function testGetChallengesOnTrophyCase(): void
     {
-        $this->client
-            ->expects($this->never())
-            ->method('request');
+        $strava = new Strava(
+            httpClient: new MockHttpClient(fn (string $method, string $url): MockResponse => throw new \LogicException(sprintf('Unexpected request to "%s"', $url))),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
         $this->filesystemOperator
             ->expects($this->once())
@@ -761,15 +707,21 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('info');
 
-        $challenges = $this->strava->getChallengesOnTrophyCase();
+        $challenges = $strava->getChallengesOnTrophyCase();
         $this->assertMatchesJsonSnapshot($challenges);
     }
 
     public function testGetChallengesOnTrophyCaseWhenFileNotFound(): void
     {
-        $this->client
-            ->expects($this->never())
-            ->method('request');
+        $strava = new Strava(
+            httpClient: new MockHttpClient(fn (string $method, string $url): MockResponse => throw new \LogicException(sprintf('Unexpected request to "%s"', $url))),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
         $this->filesystemOperator
             ->expects($this->once())
@@ -784,15 +736,21 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('info');
 
-        $challenges = $this->strava->getChallengesOnTrophyCase();
+        $challenges = $strava->getChallengesOnTrophyCase();
         $this->assertEmpty($challenges);
     }
 
     public function testGetChallengesOnTrophyCaseWithDefaultHtml(): void
     {
-        $this->client
-            ->expects($this->never())
-            ->method('request');
+        $strava = new Strava(
+            httpClient: new MockHttpClient(fn (string $method, string $url): MockResponse => throw new \LogicException(sprintf('Unexpected request to "%s"', $url))),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
         $this->filesystemOperator
             ->expects($this->once())
@@ -809,16 +767,22 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('info');
 
-        $challenges = $this->strava->getChallengesOnTrophyCase();
+        $challenges = $strava->getChallengesOnTrophyCase();
         $this->assertEmpty($challenges);
     }
 
     #[DataProvider('provideInvalidTrophyCaseHtml')]
     public function testGetChallengesOnTrophyCaseItShouldThrow(string $html, string $expectedExceptionMessage): void
     {
-        $this->client
-            ->expects($this->never())
-            ->method('request');
+        $strava = new Strava(
+            httpClient: new MockHttpClient(fn (string $method, string $url): MockResponse => throw new \LogicException(sprintf('Unexpected request to "%s"', $url))),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
 
         $this->filesystemOperator
             ->expects($this->once())
@@ -837,7 +801,7 @@ class StravaTest extends TestCase
 
         $this->expectExceptionObject(new \RuntimeException($expectedExceptionMessage));
 
-        $this->strava->getChallengesOnTrophyCase();
+        $strava->getChallengesOnTrophyCase();
     }
 
     /**
@@ -897,39 +861,64 @@ class StravaTest extends TestCase
             ->expects($this->never())
             ->method('fileExists');
 
-        $this->client
-            ->expects($this->once())
-            ->method('request')
-            ->willReturnCallback(function (string $method, string $path, array $options): Response {
-                $this->assertEquals('GET', $method);
-                $this->assertEquals('uri', $path);
+        $this->logger
+            ->expects($this->never())
+            ->method('info');
 
-                return new Response(200, [], '');
-            });
+        $response = new MockResponse('the-image');
+        $strava = new Strava(
+            httpClient: new MockHttpClient([$response]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        $this->assertSame('the-image', $strava->downloadImage('https://dgtzuqphqg23d.cloudfront.net/image.jpg'));
+        $this->assertSame(
+            ['GET', 'https://dgtzuqphqg23d.cloudfront.net/image.jpg'],
+            [$response->getRequestMethod(), $response->getRequestUrl()],
+        );
+    }
+
+    public function testDownloadImageWhenItFails(): void
+    {
+        $this->filesystemOperator
+            ->expects($this->never())
+            ->method('fileExists');
 
         $this->logger
             ->expects($this->never())
             ->method('info');
 
-        $this->strava->downloadImage('uri');
+        $strava = new Strava(
+            httpClient: new MockHttpClient([
+                new MockResponse('Not Found', ['http_code' => 404]),
+            ]),
+            stravaClientId: StravaClientId::fromString('clientId'),
+            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
+            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
+            filesystemOperator: $this->filesystemOperator,
+            logger: $this->logger,
+            clock: $this->clock,
+        );
+
+        try {
+            $strava->downloadImage('https://dgtzuqphqg23d.cloudfront.net/image.jpg');
+            $this->fail('StravaApiRequestFailed was not thrown');
+        } catch (StravaApiRequestFailed $e) {
+            $this->assertSame(['Not Found', 404], [$e->getMessage(), $e->getStatusCode()]);
+        }
     }
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->client = $this->createMock(Client::class);
         $this->filesystemOperator = $this->createMock(FilesystemOperator::class);
         $this->logger = $this->createMock(LoggerInterface::class);
-
-        $this->strava = new Strava(
-            client: $this->client,
-            stravaClientId: StravaClientId::fromString('clientId'),
-            stravaClientSecret: StravaClientSecret::fromString('clientSecret'),
-            stravaRefreshToken: StravaRefreshToken::fromString('refreshToken'),
-            filesystemOperator: $this->filesystemOperator,
-            logger: $this->logger,
-            clock: $this->clock = PausedClock::fromString('2025-11-02 12:43:20')
-        );
+        $this->clock = PausedClock::fromString('2025-11-02 12:43:20');
     }
 }

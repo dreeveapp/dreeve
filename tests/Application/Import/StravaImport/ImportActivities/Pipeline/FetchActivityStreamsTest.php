@@ -11,13 +11,10 @@ use App\Domain\Activity\Scan\ActivityScanType;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Strava\Strava;
-use App\Infrastructure\Serialization\Json;
+use App\Domain\Strava\StravaApiRequestFailed;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
-use GuzzleHttp\Exception\ResponseException;
-use GuzzleHttp\Psr7\Request;
-use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\MockObject\MockObject;
 
 class FetchActivityStreamsTest extends ContainerTestCase
@@ -79,7 +76,7 @@ class FetchActivityStreamsTest extends ContainerTestCase
         $this->strava
             ->expects($this->once())
             ->method('getAllActivityStreams')
-            ->willThrowException(new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(404, [], Json::encode(['error' => 'The error']))));
+            ->willThrowException(new StravaApiRequestFailed(message: 'The error', statusCode: 404, previous: null));
 
         $context = ActivityImportContext::create(
             activityId: ActivityId::fromUnprefixed('test'),
@@ -95,7 +92,7 @@ class FetchActivityStreamsTest extends ContainerTestCase
 
     public function testProcessWhenException(): void
     {
-        $theException = new ResponseException(message: 'The error', request: new Request('GET', 'uri'), response: new Response(500, [], Json::encode(['error' => 'The error'])));
+        $theException = new StravaApiRequestFailed(message: 'The error', statusCode: 500, previous: null);
         $this->strava
             ->expects($this->once())
             ->method('getAllActivityStreams')
