@@ -3,6 +3,7 @@
     'label': 'Best efforts'|trans
 }]} %}
 {% autoescape false %}
+<div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-6">
     {% set activityTypes = bestEfforts.getActivityTypes() %}
     {% set periods = bestEfforts.getPeriods() %}
     {% if activityTypes|length > 1 %}
@@ -22,7 +23,7 @@
     <div id="bestEffortsActivityTypeTabContent">
         {% for activityType in activityTypes %}
             <div id="bestEfforts{{ activityType.value }}" role="tabpanel" aria-labelledby="bestEfforts{{ activityType.value }}-tab">
-                <div class="flex items-start gap-x-4">
+                <div class="flex flex-wrap items-start gap-x-4">
                     <ul class="tabs tabs--menu-item min-w-0" id="bestEffortsPeriodTab{{ activityType.value }}" data-tabs="#bestEffortsPeriodTabContent{{ activityType.value }}" role="tablist">
                         {% for period in periods %}
                             <li role="presentation">
@@ -99,4 +100,5 @@
             </div>
         {% endfor %}
     </div>
+</div>
 {% endautoescape %}
