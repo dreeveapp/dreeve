@@ -19,7 +19,6 @@ use App\Domain\Settings\NotificationSettings;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsName;
 use App\Domain\Settings\SettingsRepository;
-use App\Domain\Settings\ZwiftSettings;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -51,7 +50,6 @@ class CachingSettingsRepositoryTest extends TestCase
         yield 'maps' => ['maps', MapsSettings::fromArray(null), fn (SettingsRepository $r): MapsSettings => $r->maps()];
         yield 'import' => ['import', ImportSettings::fromArray(null), fn (SettingsRepository $r): ImportSettings => $r->import()];
         yield 'metrics' => ['metrics', MetricsSettings::fromArray(null), fn (SettingsRepository $r): MetricsSettings => $r->metrics()];
-        yield 'zwift' => ['zwift', ZwiftSettings::fromArray(null), fn (SettingsRepository $r): ZwiftSettings => $r->zwift()];
         yield 'ai' => ['ai', AISettings::fromArray(null), fn (SettingsRepository $r): AISettings => $r->ai()];
         yield 'notifications' => ['notifications', NotificationSettings::fromArray(null), fn (SettingsRepository $r): NotificationSettings => $r->notifications()];
         yield 'daemon' => ['daemon', DaemonSettings::fromArray(null), fn (SettingsRepository $r): DaemonSettings => $r->daemon()];
@@ -70,8 +68,8 @@ class CachingSettingsRepositoryTest extends TestCase
 
         $this->assertSame(['group' => 'general'], $repository->findGroup(SettingsGroup::GENERAL));
         $this->assertSame(['group' => 'general'], $repository->findGroup(SettingsGroup::GENERAL));
-        $this->assertSame(['group' => 'zwift'], $repository->findGroup(SettingsGroup::ZWIFT));
-        $this->assertSame(['group' => 'zwift'], $repository->findGroup(SettingsGroup::ZWIFT));
+        $this->assertSame(['group' => 'maps'], $repository->findGroup(SettingsGroup::MAPS));
+        $this->assertSame(['group' => 'maps'], $repository->findGroup(SettingsGroup::MAPS));
     }
 
     public function testFindReadsASingleSettingFromTheCachedGroup(): void

@@ -12,7 +12,6 @@ use App\Domain\Activity\FindActivityTotals\FindActivityTotals;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Challenge\ChallengeRepository;
 use App\Domain\Settings\SettingsRepository;
-use App\Domain\Zwift\ZwiftLevel;
 use App\Infrastructure\Cache\Cacheability;
 use App\Infrastructure\Cache\CacheableRenderer;
 use App\Infrastructure\Cache\Tag\CacheTags;
@@ -62,31 +61,6 @@ final readonly class BadgeRequestHandler
                     translator: $this->translator,
                 ),
                 'challengesCompleted' => $this->challengeRepository->count(),
-            ]),
-        );
-
-        return CachePolicy::private()->noStore()->applyTo(
-            new SvgResponse($render->getContent() ?? '', headers: $render->getCacheHeaders()),
-        );
-    }
-
-    #[Route(path: '/badge/zwift.svg', name: 'badge_zwift', methods: ['GET'])]
-    public function zwift(): SvgResponse
-    {
-        $zwiftLevel = $this->settingsRepository->zwift()->getZwiftLevel();
-        if (!$zwiftLevel instanceof ZwiftLevel) {
-            throw new NotFoundHttpException('Not found');
-        }
-
-        $render = $this->cacheableRenderer->render(
-            cacheability: Cacheability::for(
-                cacheKey: 'badge.zwift',
-                cacheTags: CacheTags::of(RootCacheTag::SETTINGS_ZWIFT),
-            ),
-            render: fn (): string => $this->twig->load('svg/badge/svg-zwift-badge.html.twig')->render([
-                'athlete' => $this->settingsRepository->general()->getAthlete(),
-                'zwiftLevel' => $zwiftLevel,
-                'zwiftRacingScore' => $this->settingsRepository->zwift()->getZwiftRacingScore(),
             ]),
         );
 

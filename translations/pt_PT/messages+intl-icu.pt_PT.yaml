@@ -375,7 +375,6 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: Corrida
-'Racing Score': 'Pontuação de Corrida'
 'Racquet & Paddle Sports': 'Desportos de Raquete e Padel'
 'Racquet Ball': Racquetball
 Rank: Rank
@@ -658,7 +657,6 @@ Yoga: Yoga
 "You weren't alone out there": "You weren't alone out there"
 'Your Dreeve badge': 'O teu emblema do Dreeve'
 'Your PB badge': 'Medalha de Recordes'
-'Your Zwift badge': 'O teu emblema do Zwift'
 'Your badge(s)': 'O(s) teu(s) emblema(s)'
 Z1: Z1
 'Z1-2 (Low)': 'Z1-2 (Low)'
@@ -673,8 +671,6 @@ Z5: Z5
 'Zone 3': 'Zone 3'
 'Zone 4': 'Zone 4'
 'Zone 5': 'Zone 5'
-'Zwift Statistics': 'Estatísticas do Zwift'
-'Zwift badge': 'Medalha Zwift'
 'Zwift stats': 'Zwift stats'
 'Zwift world': 'Zwift world'
 activities: actividades

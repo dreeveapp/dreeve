@@ -30,8 +30,6 @@ interface SettingsRepository
 
     public function metrics(): MetricsSettings;
 
-    public function zwift(): ZwiftSettings;
-
     public function ai(): AISettings;
 
     public function notifications(): NotificationSettings;

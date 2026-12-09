@@ -5,8 +5,6 @@ namespace App\Tests\Controller\File;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
-use App\Domain\Settings\DbalSettingsRepository;
-use App\Domain\Settings\SettingsGroup;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Controller\ControllerWebTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -49,16 +47,6 @@ class BadgeRequestHandlerTest extends ControllerWebTestCase
         $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
     }
 
-    public function testRenderZwiftBadge(): void
-    {
-        $this->provideFullTestSet();
-
-        $this->client->request('GET', '/badge/zwift.svg');
-
-        $this->assertResponseIsSuccessful();
-        $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
-    }
-
     public function testRenderPersonalBestBadge(): void
     {
         $this->provideFullTestSet();
@@ -79,23 +67,10 @@ class BadgeRequestHandlerTest extends ControllerWebTestCase
         $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
     }
 
-    public function testItDoesNotResolveTheZwiftBadgeWithoutAConfiguredLevel(): void
-    {
-        $this->provideFullTestSet();
-
-        $this->getContainer()->get(DbalSettingsRepository::class)->saveGroup(SettingsGroup::ZWIFT, [
-            'level' => null,
-            'racingScore' => null,
-        ]);
-
-        $this->client->request('GET', '/badge/zwift.svg');
-
-        $this->assertResponseStatusCodeSame(404);
-    }
-
     #[TestWith(['/badge/pb/walk.svg'])]
     #[TestWith(['/badge/pb/unicycling.svg'])]
     #[TestWith(['/badge/unknown.svg'])]
+    #[TestWith(['/badge/zwift.svg'])]
     public function testItDoesNotServeAnUnknownBadge(string $path): void
     {
         $this->provideFullTestSet();

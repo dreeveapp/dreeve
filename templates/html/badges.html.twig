@@ -13,7 +13,7 @@
                 {{ "These badges are dynamically created. You can use them in any &lt;img&gt; tag"|trans }}
             </div>
         </div>
-        {% if zwiftLevel or sportTypesThatHaveBestEfforts is not empty %}
+        {% if sportTypesThatHaveBestEfforts is not empty %}
             <div class="tabs tabs--default">
                 <ul id="badgesTab" data-tabs="#badgesTabContent" role="tablist">
                     <li role="presentation">
@@ -21,20 +21,11 @@
                             {{ "User badge"|trans }}
                         </a>
                     </li>
-                    {% if sportTypesThatHaveBestEfforts is not empty %}
-                        <li role="presentation">
-                            <a href="#" data-tabs-target="#badgesTabPbBadges" role="tab" aria-controls="badgesTabPbBadges-tab">
-                                {{ "PB badges"|trans }}
-                            </a>
-                        </li>
-                    {% endif %}
-                    {% if zwiftLevel %}
-                        <li role="presentation">
-                            <a href="#" data-tabs-target="#badgesTabZwiftBadge" role="tab" aria-controls="badgesTabZwiftBadge-tab">
-                                {{ "Zwift badge"|trans }}
-                            </a>
-                        </li>
-                    {% endif %}
+                    <li role="presentation">
+                        <a href="#" data-tabs-target="#badgesTabPbBadges" role="tab" aria-controls="badgesTabPbBadges-tab">
+                            {{ "PB badges"|trans }}
+                        </a>
+                    </li>
                 </ul>
             </div>
         {% endif %}
@@ -55,14 +46,6 @@
                             <code class="text-xs text-center">&lt;img src="{{ absoluteUrl(path('badge_personal_best', {'sportType': sportType.value|lower})) }}" alt="Your PB badge"/&gt;</code>
                         </div>
                     {% endfor %}
-                </div>
-            {% endif %}
-            {% if zwiftLevel %}
-                <div id="badgesTabZwiftBadge" class="flex flex-col gap-y-3 items-center justify-between"  role="tabpanel" aria-labelledby="badgesTabZwiftBadge-tab">
-                    <div class="min-h-40 max-h-80">
-                        <img class="max-h-full" src="{{ relativeUrl(path('badge_zwift')) }}"  alt="{{ "Your Zwift badge"|trans }}"/>
-                    </div>
-                    <code class="text-xs text-center">&lt;img src="{{ absoluteUrl(path('badge_zwift')) }}" alt="Your Zwift badge"/&gt;</code>
                 </div>
             {% endif %}
         </div>

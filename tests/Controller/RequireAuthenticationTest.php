@@ -96,7 +96,6 @@ class RequireAuthenticationTest extends AdminWebTestCase
         yield 'maps settings' => ['GET', '/admin/settings/maps'];
         yield 'metrics settings' => ['GET', '/admin/settings/metrics'];
         yield 'security settings' => ['GET', '/admin/settings/security'];
-        yield 'zwift settings' => ['GET', '/admin/settings/zwift'];
     }
 
     public function testItAnswersNotFoundInsteadOfTheLoginRedirectWhenTheIpAddressIsNotAllowed(): void

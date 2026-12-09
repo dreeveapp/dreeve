@@ -13,7 +13,6 @@ enum SettingsGroup: string
     case MAPS = 'maps';
     case IMPORT = 'import';
     case METRICS = 'metrics';
-    case ZWIFT = 'zwift';
     case AI = 'ai';
     case NOTIFICATIONS = 'notifications';
     case DAEMON = 'daemon';
@@ -65,7 +64,6 @@ enum SettingsGroup: string
             self::MAPS => MapsSettings::fromArray($data),
             self::IMPORT => ImportSettings::fromArray($data),
             self::METRICS => MetricsSettings::fromArray($data),
-            self::ZWIFT => ZwiftSettings::fromArray($data),
             self::AI => AISettings::fromArray($data),
             self::NOTIFICATIONS => NotificationSettings::fromArray($data),
             self::DAEMON => DaemonSettings::fromArray($data),

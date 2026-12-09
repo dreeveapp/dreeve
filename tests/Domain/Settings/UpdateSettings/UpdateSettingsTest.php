@@ -83,14 +83,6 @@ class UpdateSettingsTest extends TestCase
             '"NotASportType" is not a valid sport type',
         ];
 
-        yield 'zwift data with a racing score above 1000' => [
-            [
-                'group' => 'zwift',
-                'data' => ['racingScore' => 1001],
-            ],
-            'ZwiftRacingScore must be a number between 0 and 1000',
-        ];
-
         yield 'maps data with an invalid polyline color' => [
             [
                 'group' => 'maps',

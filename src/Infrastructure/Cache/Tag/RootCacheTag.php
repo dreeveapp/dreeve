@@ -26,7 +26,6 @@ enum RootCacheTag: string implements CacheTag
     case SETTINGS_MAPS = 'settings.maps';
     case SETTINGS_IMPORT = 'settings.import';
     case SETTINGS_METRICS = 'settings.metrics';
-    case SETTINGS_ZWIFT = 'settings.zwift';
     case SETTINGS_AI = 'settings.ai';
     case SETTINGS_NOTIFICATIONS = 'settings.notifications';
     case SETTINGS_DAEMON = 'settings.daemon';
@@ -65,7 +64,6 @@ enum RootCacheTag: string implements CacheTag
             SettingsGroup::MAPS => self::SETTINGS_MAPS,
             SettingsGroup::IMPORT => self::SETTINGS_IMPORT,
             SettingsGroup::METRICS => self::SETTINGS_METRICS,
-            SettingsGroup::ZWIFT => self::SETTINGS_ZWIFT,
             SettingsGroup::AI => self::SETTINGS_AI,
             SettingsGroup::NOTIFICATIONS => self::SETTINGS_NOTIFICATIONS,
             SettingsGroup::DAEMON => self::SETTINGS_DAEMON,

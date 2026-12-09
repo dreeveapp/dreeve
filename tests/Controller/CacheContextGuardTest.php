@@ -58,7 +58,6 @@ class CacheContextGuardTest extends AdminWebTestCase
         'segment_polylines' => '/api/internal/segments/segment-10/polylines',
         'badge_dreeve' => '/badge/dreeve.svg',
         'badge_personal_best' => '/badge/pb/ride.svg',
-        'badge_zwift' => '/badge/zwift.svg',
     ];
 
     public function testEveryListedRouteServesARenderWithACacheKeyOfItsOwn(): void
