@@ -16,7 +16,7 @@ final class ActivityBestEffortBuilder
     private SportType $sportType = SportType::RIDE;
     private Meter $distanceInMeter;
     private int $timeInSeconds = 3600;
-    private SerializableDateTime $startDateTime;
+    private readonly SerializableDateTime $startDateTime;
 
     public function __construct()
     {
