@@ -91,7 +91,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
         );
 
-        $this->assertEquals(['red' => 17, 'green' => 24, 'blue' => 39, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
+        $this->assertEquals(['red' => 32, 'green' => 40, 'blue' => 48, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
             theme: OpenGraphImageTheme::DARK,
         )));
