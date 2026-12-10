@@ -6,20 +6,25 @@
 <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-6">
     {% set activityTypes = bestEfforts.getActivityTypes() %}
     {% set periods = bestEfforts.getPeriods() %}
-    {% if activityTypes|length > 1 %}
-        <div class="tabs tabs--default">
-            <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
-                {% for activityType in activityTypes %}
-                    <li role="presentation">
-                        <a href="#" data-tabs-target="#bestEfforts{{ activityType.value }}" role="tab"
-                           aria-controls="bestEfforts{{ activityType.value }}">
-                            {{ activityType|trans }}
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
+    <div class="flex flex-wrap items-end gap-x-4">
+        {% if activityTypes|length > 1 %}
+            <div class="tabs tabs--default grow min-w-0">
+                <ul id="bestEffortsActivityTypeTab" data-tabs="#bestEffortsActivityTypeTabContent" role="tablist">
+                    {% for activityType in activityTypes %}
+                        <li role="presentation">
+                            <a href="#" data-tabs-target="#bestEfforts{{ activityType.value }}" role="tab"
+                               aria-controls="bestEfforts{{ activityType.value }}">
+                                {{ activityType|trans }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if workoutTypes is not empty %}
+            {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'workoutTypes': workoutTypes, 'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': 'All'} %}
+        {% endif %}
+    </div>
     <div id="bestEffortsActivityTypeTabContent">
         {% for activityType in activityTypes %}
             <div id="bestEfforts{{ activityType.value }}" role="tabpanel" aria-labelledby="bestEfforts{{ activityType.value }}-tab">
@@ -61,9 +66,6 @@
                             </li>
                         {% endfor %}
                     </ul>
-                    {% if workoutTypesPerActivityType[activityType.value] is not empty %}
-                        {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'workoutTypes': workoutTypesPerActivityType[activityType.value], 'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': activityType.value} %}
-                    {% endif %}
                 </div>
                 <div id="bestEffortsPeriodTabContent{{ activityType.value }}">
                     {% for period in periods %}

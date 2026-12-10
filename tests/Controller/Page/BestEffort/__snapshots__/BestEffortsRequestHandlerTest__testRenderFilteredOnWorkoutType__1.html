@@ -297,7 +297,36 @@
             </ol>
 </nav>
 <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-6">
-                <div id="bestEffortsActivityTypeTabContent">
+            <div class="flex flex-wrap items-end gap-x-4">
+                            <div class="filter-dropdown ml-auto shrink-0 mb-4">
+    <button id="dropdownBestEffortsWorkoutTypeAllButton" data-dropdown="dropdownBestEffortsWorkoutTypeAll" class="min-w-48 active" type="button">
+        Workout type: Race
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
+        </svg>
+    </button>
+    <div id="dropdownBestEffortsWorkoutTypeAll" popover="auto" data-dropdown-panel class="w-48">
+        <ul aria-labelledby="dropdownBestEffortsWorkoutTypeAllButton">
+            <li>
+                <a href="/best-efforts" class="block px-4 py-2 hover:bg-gray-100 text-gray-500">
+                    All
+                </a>
+            </li>
+                            <li>
+                    <a href="/best-efforts?workoutType=race" class="block px-4 py-2 hover:bg-gray-100 text-primary">
+                        Race
+                    </a>
+                </li>
+                            <li>
+                    <a href="/best-efforts?workoutType=longRun" class="block px-4 py-2 hover:bg-gray-100 text-gray-500">
+                        Long run
+                    </a>
+                </li>
+                    </ul>
+    </div>
+</div>
+            </div>
+    <div id="bestEffortsActivityTypeTabContent">
                     <div id="bestEffortsRun" role="tabpanel" aria-labelledby="bestEffortsRun-tab">
                                     <section class="mb-6">
                         <h3 class="font-bold text-gray-900 mb-2">Latest records</h3>
@@ -347,34 +376,7 @@
                                 </a>
                             </li>
                                             </ul>
-                                            <div class="filter-dropdown ml-auto shrink-0 mb-4">
-    <button id="dropdownBestEffortsWorkoutTypeRunButton" data-dropdown="dropdownBestEffortsWorkoutTypeRun" class="min-w-48 active" type="button">
-        Workout type: Race
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 10 6">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"></path>
-        </svg>
-    </button>
-    <div id="dropdownBestEffortsWorkoutTypeRun" popover="auto" data-dropdown-panel class="w-48">
-        <ul aria-labelledby="dropdownBestEffortsWorkoutTypeRunButton">
-            <li>
-                <a href="/best-efforts" class="block px-4 py-2 hover:bg-gray-100 text-gray-500">
-                    All
-                </a>
-            </li>
-                            <li>
-                    <a href="/best-efforts?workoutType=race" class="block px-4 py-2 hover:bg-gray-100 text-primary">
-                        Race
-                    </a>
-                </li>
-                            <li>
-                    <a href="/best-efforts?workoutType=longRun" class="block px-4 py-2 hover:bg-gray-100 text-gray-500">
-                        Long run
-                    </a>
-                </li>
-                    </ul>
-    </div>
-</div>
-                                    </div>
+                </div>
                 <div id="bestEffortsPeriodTabContentRun">
                                                                                             <div id="bestEffortsPeriodRunallTime" role="tabpanel" aria-labelledby="bestEffortsPeriodRunallTime-tab" class="space-y-4">
                             <section class="rounded-lg bg-white border border-gray-200 shadow-xs p-5">
