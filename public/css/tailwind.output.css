@@ -2141,6 +2141,9 @@
   :is(.\*\:px-4 > *) {
     padding-inline: calc(var(--spacing) * 4);
   }
+  .not-group-has-\[input\[value\=dark\]\:checked\]\/share\:hidden:not(:is(:where(.group\/share):has(:is(input[value=dark]:checked)) *)) {
+    display: none;
+  }
   .not-last\:pb-2:not(:last-child) {
     padding-bottom: calc(var(--spacing) * 2);
   }
@@ -2221,6 +2224,9 @@
   :is(:where(.group\/add-activity):has(:is(input:placeholder-shown)) .group-has-\[input\:placeholder-shown\]\/add-activity\:hidden) {
     display: none;
   }
+  :is(:where(.group\/share):has(:is(input[value=dark]:checked)) .group-has-\[input\[value\=dark\]\:checked\]\/share\:hidden) {
+    display: none;
+  }
   :is(:where(.group\/max-hr):has(:is(option[value=dateRangeBased]:checked)) .group-has-\[option\[value\=dateRangeBased\]\:checked\]\/max-hr\:block) {
     display: block;
   }
@@ -2288,6 +2294,16 @@
     --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  :is(:where(.peer\/dark):checked ~ .peer-checked\/dark\:bg-white) {
+    background-color: var(--color-white);
+  }
+  :is(:where(.peer\/dark):checked ~ .peer-checked\/dark\:text-gray-900) {
+    color: var(--color-gray-900);
+  }
+  :is(:where(.peer\/dark):checked ~ .peer-checked\/dark\:shadow-xs) {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   :is(:where(.peer\/date):checked ~ .peer-checked\/date\:bg-white) {
     background-color: var(--color-white);
   }
@@ -2305,6 +2321,16 @@
     color: var(--color-gray-900);
   }
   :is(:where(.peer\/date-range):checked ~ .peer-checked\/date-range\:shadow-xs) {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :is(:where(.peer\/light):checked ~ .peer-checked\/light\:bg-white) {
+    background-color: var(--color-white);
+  }
+  :is(:where(.peer\/light):checked ~ .peer-checked\/light\:text-gray-900) {
+    color: var(--color-gray-900);
+  }
+  :is(:where(.peer\/light):checked ~ .peer-checked\/light\:shadow-xs) {
     --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
@@ -2338,6 +2364,16 @@
       --tw-ring-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
     }
   }
+  :is(:where(.peer\/dark):focus-visible ~ .peer-focus-visible\/dark\:ring-2) {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :is(:where(.peer\/dark):focus-visible ~ .peer-focus-visible\/dark\:ring-primary\/40) {
+    --tw-ring-color: color-mix(in srgb, #F26722 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+    }
+  }
   :is(:where(.peer\/date):focus-visible ~ .peer-focus-visible\/date\:ring-2) {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2353,6 +2389,16 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   :is(:where(.peer\/date-range):focus-visible ~ .peer-focus-visible\/date-range\:ring-primary\/40) {
+    --tw-ring-color: color-mix(in srgb, #F26722 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+    }
+  }
+  :is(:where(.peer\/light):focus-visible ~ .peer-focus-visible\/light\:ring-2) {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :is(:where(.peer\/light):focus-visible ~ .peer-focus-visible\/light\:ring-primary\/40) {
     --tw-ring-color: color-mix(in srgb, #F26722 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-ring-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
