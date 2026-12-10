@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\KeyValue;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 final readonly class KeyValue
 {
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private Key $key,
-        #[ORM\Column(type: 'text')]
+        #[ORM\Column(type: Types::TEXT)]
         private Value $value,
     ) {
     }

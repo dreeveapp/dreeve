@@ -7,6 +7,7 @@ namespace App\Domain\Activity\Route\Signature;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Geography\Grid\RouteCells;
 use App\Domain\Geography\Grid\RouteWaypoints;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -18,15 +19,15 @@ final readonly class ActivityRouteSignature
      * @param list<int> $waypoints
      */
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Column(type: 'string', length: 8)]
+        #[ORM\Column(type: Types::STRING, length: 8)]
         private string $polylineChecksum,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $cellCount,
-        #[ORM\Column(type: 'blob')]
+        #[ORM\Column(type: Types::BLOB)]
         private array $cells,
-        #[ORM\Column(type: 'blob')]
+        #[ORM\Column(type: Types::BLOB)]
         private array $waypoints,
     ) {
     }

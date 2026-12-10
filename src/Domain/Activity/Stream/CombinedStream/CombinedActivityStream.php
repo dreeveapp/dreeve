@@ -6,6 +6,7 @@ namespace App\Domain\Activity\Stream\CombinedStream;
 
 use App\Domain\Activity\ActivityId;
 use App\Infrastructure\Measurement\UnitSystem;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -18,15 +19,15 @@ final class CombinedActivityStream
      * @param array<mixed> $data
      */
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private readonly ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private readonly UnitSystem $unitSystem,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly CombinedStreamTypes $streamTypes,
-        #[ORM\Column(type: 'blob')]
+        #[ORM\Column(type: Types::BLOB)]
         private readonly array $data,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private readonly int $maxYAxisValue,
     ) {
     }

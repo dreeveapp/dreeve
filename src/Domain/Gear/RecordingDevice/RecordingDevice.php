@@ -10,6 +10,7 @@ use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\Time\Seconds;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Money\Money;
 
@@ -21,9 +22,9 @@ final class RecordingDevice
     use RecordsEvents;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly RecordingDeviceId $id,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly string $name,
         #[ORM\Embedded(class: Money::class)]
         private readonly ?Money $purchasePrice,
