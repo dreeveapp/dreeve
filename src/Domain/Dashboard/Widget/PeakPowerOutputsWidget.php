@@ -77,7 +77,7 @@ final readonly class PeakPowerOutputsWidget implements Widget, DependsOnCurrentD
             $bestAllTimePowerOutputsPerActivityType[$activityType->value] = $bestAllTimePowerOutputs;
         }
 
-        if (empty($bestAllTimePowerOutputsPerActivityType)) {
+        if ([] === $bestAllTimePowerOutputsPerActivityType) {
             return null;
         }
 
