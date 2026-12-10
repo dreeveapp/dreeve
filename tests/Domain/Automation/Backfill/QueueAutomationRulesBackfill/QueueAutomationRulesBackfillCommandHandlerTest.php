@@ -16,7 +16,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class QueueAutomationRulesBackfillCommandHandlerTest extends ContainerTestCase
 {
-    private DbalKeyValueStore $keyValueStore;
     private AutomationRulesBackfillQueue $queue;
     private QueueAutomationRulesBackfillCommandHandler $handler;
 
@@ -91,8 +90,8 @@ class QueueAutomationRulesBackfillCommandHandlerTest extends ContainerTestCase
     {
         parent::setUp();
 
-        $this->keyValueStore = new DbalKeyValueStore($this->getConnection());
-        $this->queue = new AutomationRulesBackfillQueue($this->keyValueStore);
+        $keyValueStore = new DbalKeyValueStore($this->getConnection());
+        $this->queue = new AutomationRulesBackfillQueue($keyValueStore);
         $this->handler = new QueueAutomationRulesBackfillCommandHandler($this->queue);
     }
 }

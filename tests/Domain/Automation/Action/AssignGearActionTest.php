@@ -14,7 +14,6 @@ use PHPUnit\Framework\TestCase;
 
 class AssignGearActionTest extends TestCase
 {
-    private GearRepository $gearRepository;
     private AssignGearAction $action;
 
     public function testDefaultConfiguration(): void
@@ -53,7 +52,7 @@ class AssignGearActionTest extends TestCase
     {
         parent::setUp();
 
-        $this->gearRepository = $this->createStub(GearRepository::class);
-        $this->action = new AssignGearAction($this->gearRepository);
+        $gearRepository = $this->createStub(GearRepository::class);
+        $this->action = new AssignGearAction($gearRepository);
     }
 }
