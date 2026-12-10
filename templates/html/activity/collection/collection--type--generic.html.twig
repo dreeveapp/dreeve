@@ -19,19 +19,29 @@
     <div class="grid grid-cols-1 gap-y-4">
         <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
             {% block header %}
-                <div class="flex items-center gap-2">
-                    <h1 class="flex items-center gap-2 text-lg font-semibold text-gray-900">
-                        {% set countryCodes = activityCollectionWithActivities.getCountryCodes() %}
-                        {% if countryCodes is not empty %}
-                            <span class="flex items-center gap-1">
-                                {% for countryCode in countryCodes %}
-                                    <img src="{{ countryCode|countryIcon }}" width="15" class="rounded-xs" alt="{{ countryCode|upper }}">
-                                {% endfor %}
-                            </span>
-                        {% endif %}
-                        {{ activityCollection.getName()|e }}
-                    </h1>
-                    <span class="pill pill--neutral text-xs">{{ activityCollection.getType()|trans }}</span>
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <h1 class="flex items-center gap-2 text-lg font-semibold text-gray-900">
+                            {% set countryCodes = activityCollectionWithActivities.getCountryCodes() %}
+                            {% if countryCodes is not empty %}
+                                <span class="flex items-center gap-1">
+                                    {% for countryCode in countryCodes %}
+                                        <img src="{{ countryCode|countryIcon }}" width="15" class="rounded-xs" alt="{{ countryCode|upper }}">
+                                    {% endfor %}
+                                </span>
+                            {% endif %}
+                            {{ activityCollection.getName()|e }}
+                        </h1>
+                        <span class="pill pill--neutral text-xs">{{ activityCollection.getType()|trans }}</span>
+                    </div>
+                    <div class="shrink-0">
+                        {% include 'html/component/share-dropdown.html.twig' with {
+                            id: 'activityCollectionShare',
+                            shareUrl: absoluteUrl(path('activity_collection', {'activityCollectionId': activityCollection.getId()})),
+                            shareImageUrl: relativeUrl(path('activity_collection_og_image', {'activityCollectionId': activityCollection.getId()})),
+                            downloadFilename: activityCollection.getId() ~ '.png',
+                        } only %}
+                    </div>
                 </div>
                 {% if activityCollection.getDescription() %}
                     <p class="mt-1 text-xs text-gray-500">{{ activityCollection.getDescription()|e }}</p>
