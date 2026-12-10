@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Gear\RecordingDevice;
 
 use App\Domain\Gear\RecordingDevice\RecordingDevice;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Import\FileParser;
 
 use App\Domain\Activity\Stream\StreamType;
