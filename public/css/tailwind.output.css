@@ -2714,6 +2714,9 @@
     .md\:ml-76 {
       margin-left: calc(var(--spacing) * 76);
     }
+    .md\:ml-auto {
+      margin-left: auto;
+    }
     .md\:block {
       display: block;
     }
