@@ -14,6 +14,9 @@ the feature already exists, that there's a simpler way, or that it's not a direc
 Pull requests for new features or bigger changes that were not discussed first will most likely be closed. That is
 not because the idea is bad: we just aren't ready to take it on in that shape, and we hate to see work thrown away.
 
+Pull requests with tool-generated refactors (Rector, rustor, PHP-CS-Fixer, …) are closed automatically. If you think
+a rule is worth having, open an issue to propose adding it to our Rector or PHP-CS-Fixer config instead.
+
 You don't need an issue for:
 
 - typos and small fixes in the documentation;
