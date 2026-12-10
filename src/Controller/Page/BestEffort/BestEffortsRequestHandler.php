@@ -8,6 +8,7 @@ use App\Application\Navigation\NavigationSection;
 use App\Application\PageMetadata\PageMetadata;
 use App\Application\PageRenderer;
 use App\Domain\Activity\ActivityRepository;
+use App\Domain\Activity\BestEffort\ActivityBestEffort;
 use App\Domain\Activity\BestEffort\BestEffortChart;
 use App\Domain\Activity\BestEffort\BestEffortPeriod;
 use App\Domain\Activity\BestEffort\BestEffortsCalculator;
@@ -73,12 +74,29 @@ final readonly class BestEffortsRequestHandler
         $bestEfforts = $this->bestEffortsCalculator->calculate(workoutType: $workoutType);
         $bestEffortsCharts = [];
         $workoutTypesPerActivityType = [];
+        $latestRecords = [];
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
+        $activitiesPerActivityId = $this->activityRepository->findByIds($bestEfforts->getActivityIds())->keyByActivityId();
 
         foreach ($bestEfforts->getActivityTypes() as $activityType) {
             $workoutTypesPerActivityType[$activityType->value] = $this->queryBus->ask(
                 new FindBestEffortWorkoutTypes(activityType: $activityType)
             )->getWorkoutTypes();
+            $records = $bestEfforts->allFor(
+                period: BestEffortPeriod::ALL_TIME,
+                activityType: $activityType,
+            );
+            usort(
+                $records,
+                fn (ActivityBestEffort $a, ActivityBestEffort $b): int => $activitiesPerActivityId[(string) $b->getActivityId()]->getStartDate()
+                    <=> $activitiesPerActivityId[(string) $a->getActivityId()]->getStartDate()
+            );
+            $latestRecordPerDistance = [];
+            foreach ($records as $record) {
+                $latestRecordPerDistance[$record->getDistanceInMeter()->toInt()] ??= $record;
+            }
+            $latestRecords[$activityType->value] = array_slice($latestRecordPerDistance, 0, 4);
+
             foreach (BestEffortPeriod::cases() as $bestEffortPeriod) {
                 $bestEffortsCharts[$activityType->value][$bestEffortPeriod->value] = Json::encode(
                     BestEffortChart::create(
@@ -96,7 +114,8 @@ final readonly class BestEffortsRequestHandler
         return $this->twig->load('html/best-efforts/best-efforts.html.twig')->render([
             'bestEffortsCharts' => $bestEffortsCharts,
             'bestEfforts' => $bestEfforts,
-            'activitiesPerActivityId' => $this->activityRepository->findByIds($bestEfforts->getActivityIds())->keyByActivityId(),
+            'activitiesPerActivityId' => $activitiesPerActivityId,
+            'latestRecords' => $latestRecords,
             'workoutType' => $workoutType,
             'workoutTypesPerActivityType' => $workoutTypesPerActivityType,
         ]);

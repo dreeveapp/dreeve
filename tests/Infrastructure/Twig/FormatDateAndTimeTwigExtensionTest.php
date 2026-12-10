@@ -10,6 +10,7 @@ use App\Infrastructure\Time\Format\TimeFormat;
 use App\Infrastructure\Twig\FormatDateAndTimeTwigExtension;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
+use App\Tests\Infrastructure\Time\Clock\PausedClock;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class FormatDateAndTimeTwigExtensionTest extends ContainerTestCase
@@ -71,7 +72,10 @@ class FormatDateAndTimeTwigExtensionTest extends ContainerTestCase
             'timeFormat' => $timeFormat->value,
         ]);
 
-        return new FormatDateAndTimeTwigExtension($settingsRepository);
+        return new FormatDateAndTimeTwigExtension(
+            settingsRepository: $settingsRepository,
+            clock: PausedClock::fromString('2025-02-21 16:00'),
+        );
     }
 
     /**
@@ -86,6 +90,10 @@ class FormatDateAndTimeTwigExtensionTest extends ContainerTestCase
             ['01-31-2025', SerializableDateTime::fromString('31-01-2025 15:30'), 'normal', 'm-d-y', 'm-d-Y', 'F j, Y'],
             ['Fri., 31.01.25', SerializableDateTime::fromString('31-01-2025 15:30'), 'normal', 'D., d.m.y', 'D., d.m.y', 'F j, Y'],
             ['January 31, 2025', SerializableDateTime::fromString('31-01-2025 15:30'), 'long', 'd-m-y', 'd-m-Y', 'F j, Y'],
+            ['3 weeks ago', SerializableDateTime::fromString('31-01-2025 15:30'), 'relative', 'd-m-y', 'd-m-Y', 'F j, Y'],
+            ['today', SerializableDateTime::fromString('21-02-2025 07:00'), 'relative', 'd-m-y', 'd-m-Y', 'F j, Y'],
+            ['yesterday', SerializableDateTime::fromString('20-02-2025 09:00'), 'relative', 'd-m-y', 'd-m-Y', 'F j, Y'],
+            ['yesterday', SerializableDateTime::fromString('20-02-2025 23:30'), 'relative', 'd-m-y', 'd-m-Y', 'F j, Y'],
         ];
     }
 
