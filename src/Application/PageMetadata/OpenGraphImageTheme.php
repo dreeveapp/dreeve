@@ -13,7 +13,7 @@ enum OpenGraphImageTheme: string
     {
         return match ($this) {
             self::LIGHT => 0xFFFFFF,
-            self::DARK => 0x111827,
+            self::DARK => 0x202830,
         };
     }
 
@@ -21,7 +21,7 @@ enum OpenGraphImageTheme: string
     {
         return match ($this) {
             self::LIGHT => 0x111827,
-            self::DARK => 0xFFFFFF,
+            self::DARK => 0xF0F6FC,
         };
     }
 
@@ -29,7 +29,7 @@ enum OpenGraphImageTheme: string
     {
         return match ($this) {
             self::LIGHT => 0x6B7280,
-            self::DARK => 0x9CA3AF,
+            self::DARK => 0x9198A1,
         };
     }
 }
