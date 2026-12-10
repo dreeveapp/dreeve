@@ -73,6 +73,7 @@ final readonly class ActivityBestEffortCalculator
                     distanceInMeter: $distance->toMeter(),
                     sportType: $activity->getSportType(),
                     timeInSeconds: $fastestTime,
+                    startDateTime: $activity->getStartDate(),
                 )
             );
         }

@@ -35,7 +35,6 @@ final readonly class BestEffortsCalculator
         $response = $this->queryBus->ask(new FindBestEfforts(
             workoutType: $workoutType,
         ));
-        $startDateTimePerActivity = $response->getStartDateTimePerActivity();
 
         $periodBoundaries = [];
         foreach (BestEffortPeriod::cases() as $period) {
@@ -49,7 +48,7 @@ final readonly class BestEffortsCalculator
         foreach ($response->getBestEfforts() as $bestEffort) {
             $sportType = $bestEffort->getSportType()->value;
             $distanceInMeter = $bestEffort->getDistanceInMeter()->toInt();
-            $startDateTime = $startDateTimePerActivity[(string) $bestEffort->getActivityId()];
+            $startDateTime = $bestEffort->getStartDateTime();
 
             foreach ($periodBoundaries as $periodValue => [$from, $till]) {
                 if (isset($bestEffortPerPeriod[$periodValue][$sportType][$distanceInMeter])) {

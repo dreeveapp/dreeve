@@ -137,6 +137,12 @@ class DbalActivityBestEffortRepositoryTest extends ContainerTestCase
 
     public function testFindByActivity(): void
     {
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('slowest'))
+                ->build(),
+            []
+        ));
         // Same distance for two activities, the faster one holds the record.
         $this->activityBestEffortRepository->add(
             ActivityBestEffortBuilder::fromDefaults()

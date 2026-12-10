@@ -8,7 +8,6 @@ use App\Domain\Activity\ActivityExclusion;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
-use App\Domain\Activity\BestEffort\ActivityBestEffort;
 use App\Domain\Activity\BestEffort\ActivityBestEffortRepository;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Milestone\Context\PersonalBestContext;
@@ -24,6 +23,7 @@ use App\Infrastructure\Measurement\Time\Seconds;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
+use App\Tests\Domain\Activity\BestEffort\ActivityBestEffortBuilder;
 
 class PersonalBestMilestoneDiscovererTest extends ContainerTestCase
 {
@@ -195,12 +195,12 @@ class PersonalBestMilestoneDiscovererTest extends ContainerTestCase
     private function insertBestEffort(int $activityId, SportType $sportType, int $distanceInMeter, int $timeInSeconds): void
     {
         $this->getContainer()->get(ActivityBestEffortRepository::class)->add(
-            ActivityBestEffort::create(
-                activityId: ActivityId::fromUnprefixed((string) $activityId),
-                distanceInMeter: Meter::from($distanceInMeter),
-                sportType: $sportType,
-                timeInSeconds: $timeInSeconds,
-            )
+            ActivityBestEffortBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed((string) $activityId))
+                ->withDistanceInMeter(Meter::from($distanceInMeter))
+                ->withSportType($sportType)
+                ->withTimeInSeconds($timeInSeconds)
+                ->build()
         );
     }
 }

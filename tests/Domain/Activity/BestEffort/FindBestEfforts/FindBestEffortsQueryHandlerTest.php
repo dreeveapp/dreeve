@@ -94,22 +94,15 @@ class FindBestEffortsQueryHandlerTest extends ContainerTestCase
 
         $this->assertEquals(
             [
-                ['activity-2', 1500],
-                ['activity-1', 1800],
-                ['activity-1', 3600],
+                ['activity-2', 1500, SerializableDateTime::fromString('2023-01-02 10:00:00')],
+                ['activity-1', 1800, SerializableDateTime::fromString('2023-01-01 10:00:00')],
+                ['activity-1', 3600, SerializableDateTime::fromString('2023-01-01 10:00:00')],
             ],
             $response->getBestEfforts()->map(fn (ActivityBestEffort $bestEffort): array => [
                 (string) $bestEffort->getActivityId(),
                 $bestEffort->getTimeInSeconds(),
+                $bestEffort->getStartDateTime(),
             ])
-        );
-
-        $this->assertEquals(
-            [
-                'activity-2' => SerializableDateTime::fromString('2023-01-02 10:00:00'),
-                'activity-1' => SerializableDateTime::fromString('2023-01-01 10:00:00'),
-            ],
-            $response->getStartDateTimePerActivity()
         );
 
         $response = $this->queryHandler->handle(new FindBestEfforts(ActivityType::RIDE, Kilometer::from(20)));
@@ -185,12 +178,11 @@ class FindBestEffortsQueryHandlerTest extends ContainerTestCase
         $this->assertInstanceOf(FindBestEffortsResponse::class, $response);
 
         $this->assertEquals(
-            ['activity-1'],
-            $response->getBestEfforts()->map(fn (ActivityBestEffort $bestEffort): string => (string) $bestEffort->getActivityId())
-        );
-        $this->assertEquals(
-            ['activity-1' => SerializableDateTime::fromString('2023-01-02 10:00:00')],
-            $response->getStartDateTimePerActivity()
+            [['activity-1', SerializableDateTime::fromString('2023-01-02 10:00:00')]],
+            $response->getBestEfforts()->map(fn (ActivityBestEffort $bestEffort): array => [
+                (string) $bestEffort->getActivityId(),
+                $bestEffort->getStartDateTime(),
+            ])
         );
     }
 
@@ -247,7 +239,6 @@ class FindBestEffortsQueryHandlerTest extends ContainerTestCase
         $this->assertInstanceOf(FindBestEffortsResponse::class, $response);
 
         $this->assertTrue($response->getBestEfforts()->isEmpty());
-        $this->assertEquals([], $response->getStartDateTimePerActivity());
     }
 
     #[\Override]
