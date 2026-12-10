@@ -8,6 +8,7 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\BestEffort\ActivityBestEffort;
 use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final class ActivityBestEffortBuilder
 {
@@ -15,11 +16,13 @@ final class ActivityBestEffortBuilder
     private SportType $sportType = SportType::RIDE;
     private Meter $distanceInMeter;
     private int $timeInSeconds = 3600;
+    private SerializableDateTime $startDateTime;
 
     public function __construct()
     {
         $this->activityId = ActivityId::fromUnprefixed('test');
         $this->distanceInMeter = Meter::from(10000);
+        $this->startDateTime = SerializableDateTime::fromString('2023-10-10');
     }
 
     public static function fromDefaults(): self
@@ -33,7 +36,8 @@ final class ActivityBestEffortBuilder
             activityId: $this->activityId,
             distanceInMeter: $this->distanceInMeter,
             sportType: $this->sportType,
-            timeInSeconds: $this->timeInSeconds
+            timeInSeconds: $this->timeInSeconds,
+            startDateTime: $this->startDateTime,
         );
     }
 

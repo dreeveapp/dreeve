@@ -90,8 +90,7 @@ final readonly class BestEffortsRequestHandler
             );
             usort(
                 $records,
-                fn (ActivityBestEffort $a, ActivityBestEffort $b): int => $activitiesPerActivityId[(string) $b->getActivityId()]->getStartDate()
-                    <=> $activitiesPerActivityId[(string) $a->getActivityId()]->getStartDate()
+                fn (ActivityBestEffort $a, ActivityBestEffort $b): int => $b->getStartDateTime() <=> $a->getStartDateTime()
             );
             $latestRecordPerDistance = [];
             foreach ($records as $record) {

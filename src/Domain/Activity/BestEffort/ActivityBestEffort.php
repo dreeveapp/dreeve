@@ -12,6 +12,7 @@ use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
 use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -30,6 +31,7 @@ final readonly class ActivityBestEffort
         private SportType $sportType,
         #[ORM\Column(type: Types::INTEGER)]
         private int $timeInSeconds,
+        private SerializableDateTime $startDateTime,
     ) {
     }
 
@@ -38,12 +40,14 @@ final readonly class ActivityBestEffort
         Meter $distanceInMeter,
         SportType $sportType,
         int $timeInSeconds,
+        SerializableDateTime $startDateTime,
     ): self {
         return new self(
             activityId: $activityId,
             distanceInMeter: $distanceInMeter,
             sportType: $sportType,
-            timeInSeconds: $timeInSeconds
+            timeInSeconds: $timeInSeconds,
+            startDateTime: $startDateTime,
         );
     }
 
@@ -52,12 +56,14 @@ final readonly class ActivityBestEffort
         Meter $distanceInMeter,
         SportType $sportType,
         int $timeInSeconds,
+        SerializableDateTime $startDateTime,
     ): self {
         return new self(
             activityId: $activityId,
             distanceInMeter: $distanceInMeter,
             sportType: $sportType,
-            timeInSeconds: $timeInSeconds
+            timeInSeconds: $timeInSeconds,
+            startDateTime: $startDateTime,
         );
     }
 
@@ -79,6 +85,11 @@ final readonly class ActivityBestEffort
     public function getTimeInSeconds(): int
     {
         return $this->timeInSeconds;
+    }
+
+    public function getStartDateTime(): SerializableDateTime
+    {
+        return $this->startDateTime;
     }
 
     public function getFormattedTime(): string

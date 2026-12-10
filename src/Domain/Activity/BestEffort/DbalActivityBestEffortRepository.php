@@ -12,6 +12,7 @@ use App\Domain\Activity\SportType\SportTypes;
 use App\Domain\Activity\Stream\StreamType;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Repository\DbalRepository;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Doctrine\DBAL\ArrayParameterType;
 
 final readonly class DbalActivityBestEffortRepository extends DbalRepository implements ActivityBestEffortRepository
@@ -73,7 +74,7 @@ final readonly class DbalActivityBestEffortRepository extends DbalRepository imp
 
     public function findByActivity(ActivityId $activity): ActivityBestEfforts
     {
-        $sql = 'SELECT activityId, sportType, distanceInMeter, timeInSeconds
+        $sql = 'SELECT ranked.activityId, ranked.sportType, ranked.distanceInMeter, ranked.timeInSeconds, Activity.startDateTime
                 FROM (
                     SELECT
                         activityId,
@@ -90,9 +91,10 @@ final readonly class DbalActivityBestEffortRepository extends DbalRepository imp
                         SELECT a.activityId FROM Activity a, json_each(a.excludedFrom) WHERE json_each.value = :excludedFrom
                     )
                 ) ranked
-                WHERE rn = 1
-                AND activityId = :activityId
-                ORDER BY distanceInMeter ASC';
+                INNER JOIN Activity ON Activity.activityId = ranked.activityId
+                WHERE ranked.rn = 1
+                AND ranked.activityId = :activityId
+                ORDER BY ranked.distanceInMeter ASC';
 
         return ActivityBestEfforts::fromArray(array_map(
             fn (array $result): ActivityBestEffort => ActivityBestEffort::fromState(
@@ -100,6 +102,7 @@ final readonly class DbalActivityBestEffortRepository extends DbalRepository imp
                 distanceInMeter: Meter::from($result['distanceInMeter']),
                 sportType: SportType::from($result['sportType']),
                 timeInSeconds: $result['timeInSeconds'],
+                startDateTime: SerializableDateTime::fromString($result['startDateTime']),
             ),
             $this->connection->executeQuery(
                 $sql,

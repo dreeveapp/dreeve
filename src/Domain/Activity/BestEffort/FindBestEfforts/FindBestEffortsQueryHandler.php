@@ -67,24 +67,17 @@ final readonly class FindBestEffortsQueryHandler implements QueryHandler
         )->fetchAllAssociative();
 
         $bestEfforts = ActivityBestEfforts::empty();
-        $startDateTimePerActivity = [];
 
         foreach ($results as $result) {
-            $activityId = ActivityId::fromString((string) $result['activityId']);
-
             $bestEfforts->add(ActivityBestEffort::fromState(
-                activityId: $activityId,
+                activityId: ActivityId::fromString((string) $result['activityId']),
                 distanceInMeter: Meter::from((float) $result['distanceInMeter']),
                 sportType: SportType::from((string) $result['sportType']),
                 timeInSeconds: (int) $result['timeInSeconds'],
+                startDateTime: SerializableDateTime::fromString((string) $result['startDateTime']),
             ));
-
-            $startDateTimePerActivity[(string) $activityId] = SerializableDateTime::fromString((string) $result['startDateTime']);
         }
 
-        return new FindBestEffortsResponse(
-            bestEfforts: $bestEfforts,
-            startDateTimePerActivity: $startDateTimePerActivity,
-        );
+        return new FindBestEffortsResponse($bestEfforts);
     }
 }
