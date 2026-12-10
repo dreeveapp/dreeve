@@ -50,6 +50,19 @@ final readonly class BestEfforts
         return $this->bestEffortPerPeriod[$period->value][$sportType->value][$distance->toMeter()->toInt()] ?? null;
     }
 
+    /**
+     * @return ActivityBestEffort[]
+     */
+    public function allFor(BestEffortPeriod $period, ActivityType $activityType): array
+    {
+        $bestEfforts = [];
+        foreach ($this->getSportTypesFor($period, $activityType) as $sportType) {
+            array_push($bestEfforts, ...array_values($this->bestEffortPerPeriod[$period->value][$sportType->value]));
+        }
+
+        return $bestEfforts;
+    }
+
     public function getActivityIds(): ActivityIds
     {
         $activityIds = [];

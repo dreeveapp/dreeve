@@ -5,20 +5,38 @@ declare(strict_types=1);
 namespace App\Infrastructure\Twig;
 
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\Time\Clock\Clock;
 use App\Infrastructure\Time\Format\TimeFormat;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Twig\Attribute\AsTwigFilter;
 
 final readonly class FormatDateAndTimeTwigExtension
 {
     public function __construct(
         private SettingsRepository $settingsRepository,
+        private Clock $clock,
     ) {
     }
 
     #[AsTwigFilter('formatDate')]
     public function formatDate(SerializableDateTime $date, string $formatType = 'short'): string
     {
+        if ('relative' === $formatType) {
+            $day = new Carbon($date)->startOfDay();
+            $today = new Carbon($this->clock->now())->startOfDay();
+            if ($day->eq($today)) {
+                return $day->translate('diff_today');
+            }
+
+            return $day->diffForHumans(
+                other: $today,
+                syntax: CarbonInterface::DIFF_RELATIVE_TO_NOW,
+                options: CarbonInterface::ONE_DAY_WORDS,
+            );
+        }
+
         $dateAndTimeFormat = $this->settingsRepository->appearance()->getDateAndTimeFormat();
         $dateFormat = match ($formatType) {
             'short' => $dateAndTimeFormat->getDateFormatShort(),
