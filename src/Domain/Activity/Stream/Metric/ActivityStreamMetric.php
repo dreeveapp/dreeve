@@ -6,6 +6,7 @@ namespace App\Domain\Activity\Stream\Metric;
 
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\Stream\StreamType;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -20,13 +21,13 @@ final readonly class ActivityStreamMetric
      * @param array<mixed> $data
      */
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private StreamType $streamType,
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityStreamMetricType $metricType,
-        #[ORM\Column(type: 'blob')]
+        #[ORM\Column(type: Types::BLOB)]
         private array $data,
     ) {
     }

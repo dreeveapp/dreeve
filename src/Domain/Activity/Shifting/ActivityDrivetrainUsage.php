@@ -6,6 +6,7 @@ namespace App\Domain\Activity\Shifting;
 
 use App\Domain\Activity\ActivityId;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -16,17 +17,17 @@ final readonly class ActivityDrivetrainUsage
     use ProvideTimeFormats;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private DrivetrainPosition $position,
-        #[ORM\Id, ORM\Column(type: 'integer')]
+        #[ORM\Id, ORM\Column(type: Types::INTEGER)]
         private int $gearNumber,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $teeth,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $timeInSeconds,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $shiftCount,
     ) {
     }

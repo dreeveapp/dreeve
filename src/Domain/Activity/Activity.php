@@ -32,6 +32,7 @@ use App\Infrastructure\ValueObject\Geography\Longitude;
 use App\Infrastructure\ValueObject\String\ExternalReferenceId;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\SerializableTimezone;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -48,88 +49,88 @@ final class Activity
 
     public const string DATE_TIME_FORMAT = 'Y-m-d\TH:i:s\Z';
 
-    #[ORM\Column(type: 'string', nullable: true)]
+    #[ORM\Column(type: Types::STRING, nullable: true)]
     // @phpstan-ignore-next-line
     private ActivityType $activityType;
-    #[ORM\Column(type: 'json', nullable: true)]
+    #[ORM\Column(type: Types::JSON, nullable: true)]
     // @phpstan-ignore-next-line
     private readonly array $data;
-    #[ORM\Column(type: 'boolean', nullable: true)]
+    #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
     // @phpstan-ignore-next-line
     private readonly bool $markedForDeletion;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly ActivityId $activityId,
-        #[ORM\Column(type: 'datetime_immutable')]
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
         private readonly SerializableDateTime $startDateTime,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly SportType $sportType,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly WorldType $worldType,
-        #[ORM\Column(type: 'string', options: ['default' => ImportSource::STRAVA_API->value])]
+        #[ORM\Column(type: Types::STRING, options: ['default' => ImportSource::STRAVA_API->value])]
         private readonly ImportSource $importSource,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?ExternalReferenceId $externalReferenceId,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly ActivityName $name,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?string $description,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private readonly Kilometer $distance,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private readonly Meter $elevation,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?Meter $descent,
         #[ORM\Embedded(class: Coordinate::class)]
         private readonly ?Coordinate $startingCoordinate,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $calories,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $kilojoules,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $averagePower,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $maxPower,
-        #[ORM\Column(type: 'float')]
+        #[ORM\Column(type: Types::FLOAT)]
         private readonly KmPerHour $averageSpeed,
-        #[ORM\Column(type: 'float')]
+        #[ORM\Column(type: Types::FLOAT)]
         private readonly KmPerHour $maxSpeed,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $averageHeartRate,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $maxHeartRate,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $averageCadence,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private readonly int $movingTimeInSeconds,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly int $elapsedTimeInSeconds,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?string $deviceName,
-        #[ORM\Column(type: 'json', nullable: true)]
+        #[ORM\Column(type: Types::JSON, nullable: true)]
         private readonly ?ConnectedSensors $connectedSensors,
-        #[ORM\Column(type: 'json', nullable: true)]
+        #[ORM\Column(type: Types::JSON, nullable: true)]
         private readonly MediaItemIds $mediaItemIds,
-        #[ORM\Column(type: 'text', nullable: true)]
+        #[ORM\Column(type: Types::TEXT, nullable: true)]
         private readonly ?string $polyline,
-        #[ORM\Column(type: 'json', nullable: true)]
+        #[ORM\Column(type: Types::JSON, nullable: true)]
         private readonly RouteGeography $routeGeography,
-        #[ORM\Column(type: 'json', nullable: true)]
+        #[ORM\Column(type: Types::JSON, nullable: true)]
         private readonly ?string $weather,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?GearId $gearId,
-        #[ORM\Column(type: 'boolean', nullable: true)]
+        #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
         private readonly bool $isCommute,
-        #[ORM\Column(type: 'boolean', nullable: true)]
+        #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
         private readonly bool $isGroupActivity,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?WorkoutType $workoutType,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?WorkoutRpe $workoutRpe,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $workoutFeel,
-        #[ORM\Column(type: 'json', nullable: true)]
+        #[ORM\Column(type: Types::JSON, nullable: true)]
         private readonly ActivityExclusions $excludedFrom,
     ) {
     }

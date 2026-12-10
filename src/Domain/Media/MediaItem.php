@@ -7,6 +7,7 @@ namespace App\Domain\Media;
 use App\Infrastructure\Eventing\RecordsEvents;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -18,19 +19,19 @@ final class MediaItem
     public const int MAX_DISTANCE_FROM_ROUTE_IN_METER = 300;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly MediaItemId $mediaItemId,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly MediaItemPath $path,
-        #[ORM\Column(type: 'string', enumType: MediaItemType::class)]
+        #[ORM\Column(type: Types::STRING, enumType: MediaItemType::class)]
         private readonly MediaItemType $type,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $width,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $height,
         #[ORM\Embedded(class: Coordinate::class)]
         private readonly ?Coordinate $coordinate,
-        #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
         private readonly ?SerializableDateTime $takenOn,
     ) {
     }

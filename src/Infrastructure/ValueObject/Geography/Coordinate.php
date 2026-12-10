@@ -3,15 +3,16 @@
 namespace App\Infrastructure\ValueObject\Geography;
 
 use App\Infrastructure\ValueObject\Number\FloatLiteral;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Embeddable]
 final readonly class Coordinate implements \JsonSerializable
 {
     private function __construct(
-        #[ORM\Column(type: 'float', nullable: true)]
+        #[ORM\Column(type: Types::FLOAT, nullable: true)]
         private Latitude $latitude,
-        #[ORM\Column(type: 'float', nullable: true)]
+        #[ORM\Column(type: Types::FLOAT, nullable: true)]
         private Longitude $longitude)
     {
     }

@@ -19,6 +19,7 @@ use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -33,33 +34,33 @@ final class Segment implements SupportsAITooling
     private ?SerializableDateTime $lastEffortDate = null;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly SegmentId $segmentId,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly Name $name,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly SportType $sportType,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private readonly Kilometer $distance,
-        #[ORM\Column(type: 'float')]
+        #[ORM\Column(type: Types::FLOAT)]
         private readonly float $maxGradient,
-        #[ORM\Column(type: 'boolean')]
+        #[ORM\Column(type: Types::BOOLEAN)]
         private readonly bool $isFavourite,
-        #[ORM\Column(type: 'integer', nullable: true)]
+        #[ORM\Column(type: Types::INTEGER, nullable: true)]
         private readonly ?int $climbCategory,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?string $deviceName,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?string $countryCode,
-        #[ORM\Column(type: 'boolean', nullable: true)]
+        #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
         private readonly bool $detailsHaveBeenImported,
-        #[ORM\Column(type: 'text', nullable: true)]
+        #[ORM\Column(type: Types::TEXT, nullable: true)]
         private readonly ?EncodedPolyline $polyline,
         #[ORM\Embedded(class: Coordinate::class)]
         private readonly ?Coordinate $startingCoordinate,
-        #[ORM\Column(type: 'float', nullable: true)]
+        #[ORM\Column(type: Types::FLOAT, nullable: true)]
         private readonly ?float $averageGradient,
-        #[ORM\Column(type: 'string', enumType: SegmentType::class, options: ['default' => SegmentType::IMPORTED->value])]
+        #[ORM\Column(type: Types::STRING, enumType: SegmentType::class, options: ['default' => SegmentType::IMPORTED->value])]
         private readonly SegmentType $type,
     ) {
     }

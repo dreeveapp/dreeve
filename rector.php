@@ -19,11 +19,15 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withPhpSets(php86: true)
-    ->withComposerBased(phpunit: true)
+    ->withComposerBased(
+        phpunit: true,
+        symfony: true,
+    )
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
         typeDeclarations: true,
+        doctrineCodeQuality: true,
     )
     ->withSkip([
         OrdSingleByteRector::class,

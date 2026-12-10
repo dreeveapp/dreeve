@@ -12,6 +12,7 @@ use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
 use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
 use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -21,29 +22,29 @@ final readonly class ActivitySplit implements SupportsAITooling
     use ProvideTimeFormats;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private UnitSystem $unitSystem,
-        #[ORM\Id, ORM\Column(type: 'integer')]
+        #[ORM\Id, ORM\Column(type: Types::INTEGER)]
         private int $splitNumber,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private Meter $distance,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $elapsedTimeInSeconds,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $movingTimeInSeconds,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private Meter $elevationDifference,
-        #[ORM\Column(type: 'float')]
+        #[ORM\Column(type: Types::FLOAT)]
         private MetersPerSecond $averageSpeed,
-        #[ORM\Column(type: 'float')]
+        #[ORM\Column(type: Types::FLOAT)]
         private MetersPerSecond $minAverageSpeed,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private MetersPerSecond $maxAverageSpeed,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $paceZone,
-        #[ORM\Column(type: 'float', nullable: true)]
+        #[ORM\Column(type: Types::FLOAT, nullable: true)]
         private ?SecPerKm $gapPaceInSecondsPerKm,
     ) {
     }

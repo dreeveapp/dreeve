@@ -8,9 +8,9 @@ use Doctrine\DBAL\Exception\ConnectionException;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
 use Symfony\Component\Console\Event\ConsoleTerminateEvent;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-final class DatabaseSchemaCheckConsoleSubscriber implements EventSubscriberInterface
+final class DatabaseSchemaCheckConsoleSubscriber
 {
     private bool $blocked = false;
 
@@ -19,6 +19,7 @@ final class DatabaseSchemaCheckConsoleSubscriber implements EventSubscriberInter
     ) {
     }
 
+    #[AsEventListener(event: ConsoleEvents::COMMAND)]
     public function onConsoleCommand(ConsoleCommandEvent $event): void
     {
         $command = $event->getCommand();
@@ -46,18 +47,11 @@ final class DatabaseSchemaCheckConsoleSubscriber implements EventSubscriberInter
         $this->blocked = true;
     }
 
+    #[AsEventListener(event: ConsoleEvents::TERMINATE)]
     public function onConsoleTerminate(ConsoleTerminateEvent $event): void
     {
         if ($this->blocked) {
             $event->setExitCode(0);
         }
-    }
-
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            ConsoleEvents::COMMAND => 'onConsoleCommand',
-            ConsoleEvents::TERMINATE => 'onConsoleTerminate',
-        ];
     }
 }

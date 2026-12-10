@@ -7,6 +7,7 @@ namespace App\Domain\Activity\Route\ExplorerTile;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Geography\ExplorerTile\ExplorerTiles;
 use App\Infrastructure\Eventing\RecordsEvents;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -19,9 +20,9 @@ final class ActivityExplorerTiles
      * @param list<int> $tiles
      */
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private readonly ActivityId $activityId,
-        #[ORM\Column(type: 'blob')]
+        #[ORM\Column(type: Types::BLOB)]
         private readonly array $tiles,
     ) {
     }

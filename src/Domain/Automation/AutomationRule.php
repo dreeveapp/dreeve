@@ -7,6 +7,7 @@ namespace App\Domain\Automation;
 use App\Domain\Automation\Action\ConfiguredAction\ConfiguredActions;
 use App\Domain\Automation\Condition\ConfiguredCondition\ConfiguredConditions;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -14,21 +15,21 @@ use Doctrine\ORM\Mapping as ORM;
 final readonly class AutomationRule
 {
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private AutomationRuleId $automationRuleId,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private string $label,
-        #[ORM\Column(type: 'boolean')]
+        #[ORM\Column(type: Types::BOOLEAN)]
         private bool $isEnabled,
-        #[ORM\Column(type: 'boolean')]
+        #[ORM\Column(type: Types::BOOLEAN)]
         private bool $stopProcessing,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $sortOrder,
-        #[ORM\Column(type: 'json')]
+        #[ORM\Column(type: Types::JSON)]
         private ConfiguredConditions $conditions,
-        #[ORM\Column(type: 'json')]
+        #[ORM\Column(type: Types::JSON)]
         private ConfiguredActions $actions,
-        #[ORM\Column(type: 'datetime_immutable')]
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
         private SerializableDateTime $createdOn,
     ) {
     }

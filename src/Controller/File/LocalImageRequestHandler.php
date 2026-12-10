@@ -16,6 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Time\Duration;
 
 #[AsController]
@@ -30,7 +31,7 @@ final readonly class LocalImageRequestHandler
     ) {
     }
 
-    #[Route(path: '/files/{path}', name: 'local_image', requirements: ['path' => '.+'], methods: ['GET'])]
+    #[Route(path: '/files/{path}', name: 'local_image', requirements: ['path' => Requirement::CATCH_ALL], methods: ['GET'])]
     public function handle(string $path): Response
     {
         if (!$this->findServableImage($path) instanceof Path) {
@@ -48,7 +49,7 @@ final readonly class LocalImageRequestHandler
         ));
     }
 
-    #[Route(path: '/files/activities/{filename}', name: 'activity_photo', requirements: ['filename' => '.+'], methods: ['GET'], priority: 1)]
+    #[Route(path: '/files/activities/{filename}', name: 'activity_photo', requirements: ['filename' => Requirement::CATCH_ALL], methods: ['GET'], priority: 1)]
     public function handleActivityPhoto(string $filename, Request $request): Response
     {
         $path = MediaItemDirectory::ACTIVITIES->value.'/'.$filename;
