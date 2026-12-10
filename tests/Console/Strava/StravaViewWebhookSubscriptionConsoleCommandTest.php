@@ -56,7 +56,7 @@ class StravaViewWebhookSubscriptionConsoleCommandTest extends ConsoleCommandTest
         );
         $command->run($this->createStub(Input::class), $output);
 
-        $this->assertStringContainsString('No webhook subscriptions found', $output);
+        $this->assertStringContainsString('No webhook subscriptions found', (string) $output);
     }
 
     #[\Override]
