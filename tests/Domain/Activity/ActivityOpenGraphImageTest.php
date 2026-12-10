@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Activity;
 
 use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Activity\ActivityOpenGraphImage;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
@@ -34,7 +35,10 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             httpClient: $httpClient,
             kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
         );
-        $size = getimagesizefromstring($openGraphImage->render(ActivityBuilder::fromDefaults()->build()));
+        $size = getimagesizefromstring($openGraphImage->render(
+            activity: ActivityBuilder::fromDefaults()->build(),
+            theme: OpenGraphImageTheme::LIGHT,
+        ));
 
         $this->assertIsArray($size);
         $this->assertEquals([OpenGraphImageCanvas::WIDTH, OpenGraphImageCanvas::HEIGHT, 'image/png'], [$size[0], $size[1], $size['mime']]);
@@ -55,7 +59,10 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
         );
 
         $this->assertInstanceOf(\GdImage::class, imagecreatefromstring(
-            $openGraphImage->render(ActivityBuilder::fromDefaults()->withName($name)->build())
+            $openGraphImage->render(
+                activity: ActivityBuilder::fromDefaults()->withName($name)->build(),
+                theme: OpenGraphImageTheme::LIGHT,
+            )
         ));
     }
 
@@ -69,6 +76,25 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
         yield 'a name that does not fit on two lines' => [str_repeat('Rolling Highlands ', 10)];
         yield 'a single word wider than the card' => [str_repeat('W', 60)];
         yield 'a name with emoji' => ['Morning Run 🏃‍♂️☀️'];
+    }
+
+    public function testItRendersTheDarkTheme(): void
+    {
+        $httpClient = new MockHttpClient(
+            responseFactory: fn (string $method, string $url): MockResponse => throw new \LogicException(sprintf('Unexpected request to "%s"', $url)),
+        );
+
+        $openGraphImage = new ActivityOpenGraphImage(
+            settingsRepository: $this->settingsRepository,
+            translator: $this->getContainer()->get(TranslatorInterface::class),
+            httpClient: $httpClient,
+            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+        );
+
+        $this->assertEquals(['red' => 17, 'green' => 24, 'blue' => 39, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
+            activity: ActivityBuilder::fromDefaults()->build(),
+            theme: OpenGraphImageTheme::DARK,
+        )));
     }
 
     public function testItDrawsTheProfilePicture(): void
@@ -91,7 +117,10 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
         );
 
-        $this->assertEquals(['red' => 255, 'green' => 0, 'blue' => 0, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(ActivityBuilder::fromDefaults()->build())));
+        $this->assertEquals(['red' => 255, 'green' => 0, 'blue' => 0, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
+            activity: ActivityBuilder::fromDefaults()->build(),
+            theme: OpenGraphImageTheme::LIGHT,
+        )));
     }
 
     public function testItSkipsAProfilePictureThatCannotBeFetched(): void
@@ -111,7 +140,10 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
         );
 
-        $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(ActivityBuilder::fromDefaults()->build())));
+        $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
+            activity: ActivityBuilder::fromDefaults()->build(),
+            theme: OpenGraphImageTheme::LIGHT,
+        )));
         $this->assertSame(1, $httpClient->getRequestsCount());
     }
 
@@ -132,7 +164,10 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
         );
 
-        $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(ActivityBuilder::fromDefaults()->build())));
+        $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
+            activity: ActivityBuilder::fromDefaults()->build(),
+            theme: OpenGraphImageTheme::LIGHT,
+        )));
         $this->assertSame(1, $httpClient->getRequestsCount());
     }
 
@@ -149,7 +184,10 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
         );
 
-        $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(ActivityBuilder::fromDefaults()->build())));
+        $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
+            activity: ActivityBuilder::fromDefaults()->build(),
+            theme: OpenGraphImageTheme::LIGHT,
+        )));
     }
 
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Activity;
 
 use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
@@ -24,8 +25,10 @@ final readonly class ActivityOpenGraphImage
     ) {
     }
 
-    public function render(Activity $activity): string
-    {
+    public function render(
+        Activity $activity,
+        OpenGraphImageTheme $theme,
+    ): string {
         $general = $this->settingsRepository->general();
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
 
@@ -37,7 +40,10 @@ final readonly class ActivityOpenGraphImage
             }
         }
 
-        $canvas = new OpenGraphImageCanvas($this->kernelProjectDir);
+        $canvas = new OpenGraphImageCanvas(
+            kernelProjectDir: $this->kernelProjectDir,
+            theme: $theme,
+        );
         $canvas->drawHeader(
             athleteName: (string) $general->getAthlete()->getName(),
             profilePicture: $profilePicture
@@ -51,14 +57,14 @@ final readonly class ActivityOpenGraphImage
             size: 24,
             y: 262,
             weight: 'Regular',
-            color: OpenGraphImageCanvas::MUTED,
+            color: $theme->mutedColor(),
         );
         $canvas->drawText(
             text: $activity->getName(),
             size: 48,
             y: 336,
             weight: 'Bold',
-            color: OpenGraphImageCanvas::DARK,
+            color: $theme->textColor(),
             maxLines: 2,
             lineHeight: 70,
         );

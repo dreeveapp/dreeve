@@ -54,4 +54,17 @@ class ActivityCollectionOgImageRequestHandlerTest extends ControllerWebTestCase
         $this->client->request('GET', '/collections/activityCollection-1/og-image.png');
         $this->assertResponseStatusCodeSame(404);
     }
+
+    public function testItServesTheDarkTheme(): void
+    {
+        $this->provideFullTestSet();
+        $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
+            ->withActivityIds(ActivityIds::fromArray([ActivityId::fromUnprefixed('9830227167')]))
+            ->build());
+
+        $this->client->request('GET', '/collections/activityCollection-1/og-image.png?theme=dark');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Content-Type', 'image/png');
+    }
 }
