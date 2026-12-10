@@ -42,7 +42,7 @@
                                         <span class="text-xxs font-medium text-primary whitespace-nowrap">{{ bestEffort.getStartDateTime()|formatDate('relative') }}</span>
                                     </div>
                                     <div class="flex items-baseline gap-1 mt-1">
-                                        <span class="text-2xl font-black tracking-tight text-gray-900">{{ bestEffort.getFormattedTime() }}</span>
+                                        <span class="text-xl font-black tracking-tight text-gray-900">{{ bestEffort.getFormattedTime() }}</span>
                                         <span class="text-xs font-medium text-gray-500">{{ averageVelocity|formatVelocity }} {{ averageVelocity|velocitySymbol }}</span>
                                     </div>
                                     <div class="mt-1 text-sm truncate">{{ activity|activityLink(truncate: true) }}</div>
