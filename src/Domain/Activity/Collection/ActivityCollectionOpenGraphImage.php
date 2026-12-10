@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Activity\Collection;
 
 use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
@@ -26,8 +27,10 @@ final readonly class ActivityCollectionOpenGraphImage
     ) {
     }
 
-    public function render(ActivityCollectionWithActivities $activityCollectionWithActivities): string
-    {
+    public function render(
+        ActivityCollectionWithActivities $activityCollectionWithActivities,
+        OpenGraphImageTheme $theme,
+    ): string {
         $general = $this->settingsRepository->general();
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
         $activityCollection = $activityCollectionWithActivities->getActivityCollection();
@@ -45,7 +48,10 @@ final readonly class ActivityCollectionOpenGraphImage
             $date .= ' - '.$activityCollectionWithActivities->getEndDate()->translatedFormat('F j, Y');
         }
 
-        $canvas = new OpenGraphImageCanvas($this->kernelProjectDir);
+        $canvas = new OpenGraphImageCanvas(
+            kernelProjectDir: $this->kernelProjectDir,
+            theme: $theme,
+        );
         $canvas->drawHeader(
             athleteName: (string) $general->getAthlete()->getName(),
             profilePicture: $profilePicture
@@ -59,14 +65,14 @@ final readonly class ActivityCollectionOpenGraphImage
             size: 24,
             y: 262,
             weight: 'Regular',
-            color: OpenGraphImageCanvas::MUTED,
+            color: $theme->mutedColor(),
         );
         $canvas->drawText(
             text: $activityCollection->getName(),
             size: 48,
             y: 336,
             weight: 'Bold',
-            color: OpenGraphImageCanvas::DARK,
+            color: $theme->textColor(),
             maxLines: 2,
             lineHeight: 70,
         );

@@ -10,8 +10,6 @@ final readonly class OpenGraphImageCanvas
 {
     public const int WIDTH = 1200;
     public const int HEIGHT = 630;
-    public const int DARK = 0x111827;
-    public const int MUTED = 0x6B7280;
     private const int PADDING = 72;
     private const int AVATAR_SIZE = 112;
 
@@ -19,9 +17,10 @@ final readonly class OpenGraphImageCanvas
 
     public function __construct(
         private KernelProjectDir $kernelProjectDir,
+        private OpenGraphImageTheme $theme,
     ) {
         $this->image = imagecreatetruecolor(self::WIDTH, self::HEIGHT);
-        imagefill($this->image, 0, 0, $this->color(0xFFFFFF));
+        imagefill($this->image, 0, 0, $this->color($this->theme->backgroundColor()));
         imagefilledrectangle($this->image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color(0xFC5200));
     }
 
@@ -32,7 +31,7 @@ final readonly class OpenGraphImageCanvas
             imagecopy($this->image, $avatar, self::PADDING, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE);
             $athleteX += self::AVATAR_SIZE + 28;
         }
-        imagettftext($this->image, 30, 0, $athleteX, self::PADDING + 70, $this->color(self::DARK), $this->font('Bold'), $this->withoutEmoji($athleteName));
+        imagettftext($this->image, 30, 0, $athleteX, self::PADDING + 70, $this->color($this->theme->textColor()), $this->font('Bold'), $this->withoutEmoji($athleteName));
 
         $logo = imagecreatefrompng($this->kernelProjectDir.'/public/assets/images/manifest/icon-512.png') ?: throw new \RuntimeException('Could not load the Dreeve logo');
         imagecopyresampled($this->image, $logo, self::WIDTH - self::PADDING - self::AVATAR_SIZE, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE, imagesx($logo), imagesy($logo));
@@ -53,8 +52,8 @@ final readonly class OpenGraphImageCanvas
         $columnWidth = intdiv(self::WIDTH - 2 * self::PADDING, count($stats));
         foreach (array_keys($stats) as $i => $label) {
             $x = self::PADDING + $i * $columnWidth;
-            imagettftext($this->image, 18, 0, $x, $labelY, $this->color(self::MUTED), $this->font('Regular'), mb_strtoupper($label));
-            imagettftext($this->image, $valueSize, 0, $x, $valueY, $this->color(self::DARK), $this->font('Bold'), $stats[$label]);
+            imagettftext($this->image, 18, 0, $x, $labelY, $this->color($this->theme->mutedColor()), $this->font('Regular'), mb_strtoupper($label));
+            imagettftext($this->image, $valueSize, 0, $x, $valueY, $this->color($this->theme->textColor()), $this->font('Bold'), $stats[$label]);
         }
     }
 
