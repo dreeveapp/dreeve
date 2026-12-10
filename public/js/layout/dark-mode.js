@@ -19,6 +19,14 @@ export default class DarkModeManager {
                 this.setPreference($input.value);
             });
         });
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if ((localStorage.getItem(this.storageKey) || 'system') !== 'system') {
+                return;
+            }
+
+            this.setPreference('system');
+        });
     }
 
     setPreference(preference) {
