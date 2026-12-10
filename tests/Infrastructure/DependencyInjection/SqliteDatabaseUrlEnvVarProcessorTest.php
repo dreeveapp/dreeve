@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Infrastructure\DependencyInjection;
 
 use App\Infrastructure\DependencyInjection\SqliteDatabaseUrlEnvVarProcessor;

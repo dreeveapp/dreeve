@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Console\Strava;
 
 use App\Console\Strava\StravaViewWebhookSubscriptionConsoleCommand;

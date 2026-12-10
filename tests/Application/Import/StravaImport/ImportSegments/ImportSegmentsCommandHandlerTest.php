@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Application\Import\StravaImport\ImportSegments;
 
 use App\Application\Import\StravaImport\ImportSegments\ImportSegments;
