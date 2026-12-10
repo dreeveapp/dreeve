@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Dashboard\Widget\WeekdayStats\FindWeekdayStats;
 
 use App\Domain\Activity\ActivityId;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Controller\Admin\Gear;
 
 use App\Domain\Gear\GearId;

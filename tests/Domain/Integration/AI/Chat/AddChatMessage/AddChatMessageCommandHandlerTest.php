@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Integration\AI\Chat\AddChatMessage;
 
 use App\Domain\Integration\AI\Chat\AddChatMessage\AddChatMessage;

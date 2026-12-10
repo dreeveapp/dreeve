@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Infrastructure\CQRS\Query\Bus;
 
 use App\Infrastructure\CQRS\Query\Bus\MessengerQueryBus;

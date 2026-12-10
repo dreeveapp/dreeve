@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Integration\Notification\SendNotification;
 
 use App\Domain\Integration\Notification\SendNotification\SendNotification;

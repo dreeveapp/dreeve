@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Controller\Page\Calendar;
 
 use App\Controller\Page\Calendar\MonthRequestHandler;

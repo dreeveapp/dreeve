@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Dashboard\Widget\DaytimeStats\FindDaytimeStats;
 
 use App\Domain\Activity\ActivityId;
