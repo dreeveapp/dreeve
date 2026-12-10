@@ -22,7 +22,7 @@
             </div>
         {% endif %}
         {% if workoutTypes is not empty %}
-            {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'workoutTypes': workoutTypes, 'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': 'All'} %}
+            {% include 'html/best-efforts/_workout-type-filter.html.twig' with {'workoutTypes': workoutTypes, 'route': 'best_efforts', 'routeParameters': {}, 'idSuffix': 'All', 'alignmentClass': 'md:ml-auto'} %}
         {% endif %}
     </div>
     <div id="bestEffortsActivityTypeTabContent">
