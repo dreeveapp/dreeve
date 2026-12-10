@@ -11,7 +11,7 @@ class UrlTest extends TestCase
 {
     public function testFromString(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'https://google.com',
             (string) Url::fromString('https://google.com')
         );

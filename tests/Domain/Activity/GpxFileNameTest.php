@@ -11,7 +11,7 @@ class GpxFileNameTest extends TestCase
 {
     public function testItStripsCharactersThatAreUnsafeInAFileName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             '2023-10-10-morning-ride-with-jane-doe.gpx',
             (string) GpxFileName::for(ActivityBuilder::fromDefaults()
                 ->withName('Morning ride /with\\ Jane & Doe!')

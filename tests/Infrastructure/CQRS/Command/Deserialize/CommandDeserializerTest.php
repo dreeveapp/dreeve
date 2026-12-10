@@ -26,7 +26,7 @@ class CommandDeserializerTest extends TestCase
 
         $this->assertInstanceOf(TestDeserializableCommand::class, $command);
         $this->assertEquals('Hello', $command->getMessage());
-        $this->assertEquals('https://example.com', (string) $command->getUrl());
+        $this->assertSame('https://example.com', (string) $command->getUrl());
     }
 
     public function testDeserializeWithInvalidPayload(): void

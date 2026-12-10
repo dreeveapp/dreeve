@@ -13,7 +13,7 @@ class SlugTest extends TestCase
     #[DataProvider('provideData')]
     public function testItShouldSlugify(string $input, string $expected): void
     {
-        self::assertEquals($expected, (string) Slug::fromString($input));
+        self::assertSame($expected, (string) Slug::fromString($input));
     }
 
     public function testItShouldThrowWhenEmpty(): void

@@ -287,7 +287,7 @@ class DbalActivityRepositoryTest extends ContainerTestCase
             Meter::from(9999),
             $persistedActivity->getElevation()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'updated polyline',
             (string) $persistedActivity->getEncodedPolyline()
         );

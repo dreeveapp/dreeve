@@ -23,11 +23,11 @@ class NonEmptyStringLiteralTest extends TestCase
         self::assertNull(TestNonEmptyStringLiteral::fromOptionalString());
         self::assertNull(TestNonEmptyStringLiteral::fromOptionalString(''));
         self::assertNull(TestNonEmptyStringLiteral::fromOptionalString('   '));
-        self::assertEquals(
+        self::assertSame(
             'test',
             (string) TestNonEmptyStringLiteral::fromOptionalString('test')
         );
-        self::assertEquals(
+        self::assertSame(
             'test',
             (string) TestNonEmptyStringLiteral::fromOptionalString('  test  ')
         );

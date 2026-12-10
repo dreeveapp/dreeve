@@ -11,17 +11,17 @@ class ShoutrrrUrlTest extends TestCase
 {
     public function testWithParams(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'ntfy://ntfy.sh/topic',
             (string) ShoutrrrUrl::fromString('ntfy://ntfy.sh/topic')->withParams([])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'ntfy://ntfy.sh/topic?click=the-click',
             (string) ShoutrrrUrl::fromString('ntfy://ntfy.sh/topic')->withParams(['click' => 'the-click'])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'ntfy://ntfy.sh/topic?priority=5&click=the-click',
             (string) ShoutrrrUrl::fromString('ntfy://ntfy.sh/topic?priority=5')->withParams(['click' => 'the-click'])
         );

@@ -12,7 +12,7 @@ class DateFormatTest extends TestCase
 {
     public function testFrom(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'DD., dd.MM.yy',
             (string) DateFormat::from('DD., dd.MM.yy')
         );

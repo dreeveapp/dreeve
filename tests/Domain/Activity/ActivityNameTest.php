@@ -15,7 +15,7 @@ class ActivityNameTest extends TestCase
     #[DataProvider('provideActivityTitles')]
     public function testFrom(string $expectedTitle, string $dateTime, SportType $sportType): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTitle,
             (string) ActivityName::from(
                 date: SerializableDateTime::fromString($dateTime),

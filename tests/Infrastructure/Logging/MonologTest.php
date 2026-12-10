@@ -13,7 +13,7 @@ class MonologTest extends TestCase
     {
         $monolog = new Monolog('one', 'two', 'three');
 
-        $this->assertEquals(
+        $this->assertSame(
             'one - two - three',
             (string) $monolog
         );

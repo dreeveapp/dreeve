@@ -40,7 +40,7 @@ class DailyTrainingLoadTest extends ContainerTestCase
             data: [250],
         ));
 
-        $this->assertEquals(
+        $this->assertSame(
             100,
             $this->loadOn('2023-10-10'),
         );
@@ -69,7 +69,7 @@ class DailyTrainingLoadTest extends ContainerTestCase
             data: [250],
         ));
 
-        $this->assertEquals(
+        $this->assertSame(
             105,
             $this->loadOn('2023-10-10'),
         );
@@ -88,7 +88,7 @@ class DailyTrainingLoadTest extends ContainerTestCase
             []
         ));
 
-        $this->assertEquals(
+        $this->assertSame(
             105,
             $this->loadOn('2023-10-10'),
         );
@@ -107,7 +107,7 @@ class DailyTrainingLoadTest extends ContainerTestCase
             []
         ));
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $this->loadOn('2023-10-10'),
         );
@@ -126,7 +126,7 @@ class DailyTrainingLoadTest extends ContainerTestCase
             []
         ));
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $this->loadOn('2023-10-10'),
         );

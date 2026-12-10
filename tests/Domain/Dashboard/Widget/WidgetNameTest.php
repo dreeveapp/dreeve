@@ -11,7 +11,7 @@ class WidgetNameTest extends TestCase
 {
     public function testActivityIntensityBackwardsCompatibility(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'activityGrid',
             (string) WidgetName::fromConfigValue('activityIntensity')
         );
@@ -19,7 +19,7 @@ class WidgetNameTest extends TestCase
 
     public function testYearlyDistancesBackwardsCompatibility(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'yearlyStats',
             (string) WidgetName::fromConfigValue('yearlyDistances')
         );
@@ -27,7 +27,7 @@ class WidgetNameTest extends TestCase
 
     public function testMostRecentActivitiesWithMapBackwardsCompatibility(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'mostRecentActivityCards',
             (string) WidgetName::fromConfigValue('mostRecentActivitiesWithMap')
         );
