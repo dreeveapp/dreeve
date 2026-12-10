@@ -121,7 +121,7 @@ final readonly class PowerOutputRequestHandler
             );
         }
 
-        if (empty($bestPowerOutputsPerActivityType)) {
+        if ([] === $bestPowerOutputsPerActivityType) {
             return null;
         }
 
