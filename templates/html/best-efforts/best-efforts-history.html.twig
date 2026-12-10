@@ -31,56 +31,53 @@
                 <span>{{ "Best efforts"|trans }} - {{ activityType|trans }} - {{ distanceLabel }}</span>
             </h1>
         </div>
-        <section class="rounded-lg bg-white border border-gray-200 shadow-xs p-5">
-            <h3 class="font-bold text-gray-900 mb-2">{{ "Top 10"|trans }}</h3>
-            <div class="relative overflow-x-auto">
-                <table class="data-table">
-                    <thead>
-                    <tr>
-                        <th scope="col" class="sticky left-0 bg-gray-50">
-                            <div class="flex items-center justify-center" title="{{ "Ranking"|trans }}">
-                               {{ "Rank"|trans }}
-                            </div>
+        <div class="relative overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th scope="col" class="sticky left-0 bg-gray-50">
+                        <div class="flex items-center justify-center" title="{{ "Ranking"|trans }}">
+                           {{ "Rank"|trans }}
+                        </div>
+                    </th>
+                    {% for sportType in sportTypes %}
+                        <th scope="col" class="text-left">
+                            {{ sportType|trans }}
+                        </th>
+                    {% endfor %}
+                </tr>
+                </thead>
+                <tbody>
+                {% for i in 0..9 %}
+                    <tr class="group/row">
+                        <th scope="row"
+                            class="sticky left-0 bg-white font-medium text-gray-900 whitespace-nowrap">
+                            {{ loop.index }}
                         </th>
                         {% for sportType in sportTypes %}
-                            <th scope="col" class="text-left">
-                                {{ sportType|trans }}
-                            </th>
+                            {% set bestEffort = history.getTopFor(sportType)[i] ?? null %}
+                            {% if bestEffort %}
+                                {% set activity = activitiesPerActivityId[bestEffort.getActivityId()] %}
+                                {% set averageVelocity = bestEffort.getAverageVelocity() %}
+                                <td class="text-left truncate">
+                                    <div class="flex items-baseline gap-1.5">
+                                        <span class="font-semibold text-gray-900">{{ bestEffort.getFormattedTime() }}</span>
+                                        <span class="text-xs text-gray-500">&middot; {{ averageVelocity|formatVelocity }} {{ averageVelocity|velocitySymbol }}</span>
+                                    </div>
+                                    {{ activity|activityLink(ellipses: 50) }}
+                                    <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                        {{ activity.getStartDate()|formatDate('long') }}
+                                    </div>
+                                </td>
+                            {% else %}
+                                <td class="text-left truncate"><span class="text-gray-300">-</span></td>
+                            {% endif %}
                         {% endfor %}
                     </tr>
-                    </thead>
-                    <tbody>
-                    {% for i in 0..9 %}
-                        <tr class="group/row">
-                            <th scope="row"
-                                class="sticky left-0 bg-white font-medium text-gray-900 whitespace-nowrap">
-                                {{ loop.index }}
-                            </th>
-                            {% for sportType in sportTypes %}
-                                {% set bestEffort = history.getTopFor(sportType)[i] ?? null %}
-                                {% if bestEffort %}
-                                    {% set activity = activitiesPerActivityId[bestEffort.getActivityId()] %}
-                                    {% set averageVelocity = bestEffort.getAverageVelocity() %}
-                                    <td class="text-left truncate">
-                                        <div class="flex items-baseline gap-1.5">
-                                            <span class="font-semibold text-gray-900">{{ bestEffort.getFormattedTime() }}</span>
-                                            <span class="text-xs text-gray-500">&middot; {{ averageVelocity|formatVelocity }} {{ averageVelocity|velocitySymbol }}</span>
-                                        </div>
-                                        {{ activity|activityLink(ellipses: 50) }}
-                                        <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                                            {{ activity.getStartDate()|formatDate('long') }}
-                                        </div>
-                                    </td>
-                                {% else %}
-                                    <td class="text-left truncate"><span class="text-gray-300">-</span></td>
-                                {% endif %}
-                            {% endfor %}
-                        </tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 {% endautoescape %}
