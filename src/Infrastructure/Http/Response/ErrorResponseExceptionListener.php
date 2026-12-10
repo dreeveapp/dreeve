@@ -8,7 +8,7 @@ use App\Infrastructure\Config\PlatformEnvironment;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Http\HttpStatusCode;
 use App\Infrastructure\Http\ServerErrorLogger;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
@@ -17,7 +17,7 @@ use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Twig\Environment;
 
-final readonly class ErrorResponseExceptionListener implements EventSubscriberInterface
+final readonly class ErrorResponseExceptionListener
 {
     public function __construct(
         private PlatformEnvironment $platformEnvironment,
@@ -26,6 +26,7 @@ final readonly class ErrorResponseExceptionListener implements EventSubscriberIn
     ) {
     }
 
+    #[AsEventListener(event: KernelEvents::EXCEPTION, priority: -32)]
     public function onKernelException(ExceptionEvent $event): void
     {
         // Symfony's own error page carries the stack trace.
@@ -61,13 +62,5 @@ final readonly class ErrorResponseExceptionListener implements EventSubscriberIn
 
         $event->allowCustomResponseCode();
         $event->setResponse($response);
-    }
-
-    /**
-     * @codeCoverageIgnore
-     */
-    public static function getSubscribedEvents(): array
-    {
-        return [KernelEvents::EXCEPTION => [['onKernelException', -32]]];
     }
 }

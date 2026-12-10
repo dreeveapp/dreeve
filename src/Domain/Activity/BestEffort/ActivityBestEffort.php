@@ -9,6 +9,7 @@ use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -18,13 +19,13 @@ final readonly class ActivityBestEffort
     use ProvideTimeFormats;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'integer')]
+        #[ORM\Id, ORM\Column(type: Types::INTEGER)]
         private Meter $distanceInMeter,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private SportType $sportType,
-        #[ORM\Column(type: 'integer')]
+        #[ORM\Column(type: Types::INTEGER)]
         private int $timeInSeconds,
     ) {
     }

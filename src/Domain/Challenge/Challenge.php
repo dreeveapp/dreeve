@@ -5,6 +5,7 @@ namespace App\Domain\Challenge;
 use App\Domain\Integration\AI\SupportsAITooling;
 use App\Infrastructure\Eventing\RecordsEvents;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -14,17 +15,17 @@ final class Challenge implements SupportsAITooling
     use RecordsEvents;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly ChallengeId $challengeId,
-        #[ORM\Column(type: 'datetime_immutable')]
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
         private readonly SerializableDateTime $createdOn,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly string $name,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?string $logoUrl,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?string $localLogoUrl,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly string $slug,
     ) {
     }

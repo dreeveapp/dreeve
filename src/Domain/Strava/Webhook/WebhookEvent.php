@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Strava\Webhook;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -13,13 +14,13 @@ final readonly class WebhookEvent
      * @param array<string, mixed> $payload
      */
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private string $objectId,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private string $objectType,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private WebhookAspectType $aspectType,
-        #[ORM\Column(type: 'json')]
+        #[ORM\Column(type: Types::JSON)]
         private array $payload,
     ) {
     }

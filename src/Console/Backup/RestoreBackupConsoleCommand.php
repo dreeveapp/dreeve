@@ -28,7 +28,7 @@ final class RestoreBackupConsoleCommand extends Command
 
     public function __construct(
         private readonly KernelProjectDir $kernelProjectDir,
-        #[Autowire('%env(DATABASE_DIRECTORY)%')]
+        #[Autowire(env: 'DATABASE_DIRECTORY')]
         private readonly string $databaseDirectory,
         private readonly ProcessFactory $processFactory,
         private readonly RenderCache $renderCache,

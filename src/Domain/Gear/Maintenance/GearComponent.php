@@ -17,6 +17,7 @@ use App\Domain\Media\MediaItemId;
 use App\Infrastructure\Eventing\RecordsEvents;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Money\Currency;
 use Money\Money;
@@ -27,25 +28,25 @@ final class GearComponent implements \JsonSerializable
 {
     use RecordsEvents;
 
-    #[ORM\Column(type: 'json')]
+    #[ORM\Column(type: Types::JSON)]
     private readonly MaintenanceTasks $maintenanceTasks;
 
     private ?MediaItem $mediaItem = null;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(name: 'gearComponentId', type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(name: 'gearComponentId', type: Types::STRING, unique: true)]
         private readonly GearComponentId $id,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly Name $label,
-        #[ORM\Column(type: 'json')]
+        #[ORM\Column(type: Types::JSON)]
         private readonly GearComponentInstallations $installations,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?MediaItemId $mediaItemId,
         #[ORM\Embedded(class: Money::class)]
         private readonly ?Money $purchasePrice,
-        #[ORM\Column(type: 'boolean')]
+        #[ORM\Column(type: Types::BOOLEAN)]
         private readonly bool $isRetired,
-        #[ORM\Column(type: 'text', nullable: true)]
+        #[ORM\Column(type: Types::TEXT, nullable: true)]
         private readonly ?string $notes,
     ) {
         $this->maintenanceTasks = MaintenanceTasks::empty();

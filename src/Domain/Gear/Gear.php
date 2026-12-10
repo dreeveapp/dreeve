@@ -17,6 +17,7 @@ use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Money\Money;
 
@@ -31,18 +32,18 @@ final class Gear implements SupportsAITooling
     private ?MediaItem $mediaItem = null;
 
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string', unique: true)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, unique: true)]
         private readonly GearId $gearId,
-        #[ORM\Column(type: 'datetime_immutable')]
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
         private readonly SerializableDateTime $createdOn,
         private readonly Meter $distanceInMeter,
-        #[ORM\Column(type: 'string')]
+        #[ORM\Column(type: Types::STRING)]
         private readonly string $name,
-        #[ORM\Column(type: 'boolean')]
+        #[ORM\Column(type: Types::BOOLEAN)]
         private readonly bool $isRetired,
-        #[ORM\Column(type: 'string', enumType: GearType::class, options: ['default' => GearType::IMPORTED->value])]
+        #[ORM\Column(type: Types::STRING, enumType: GearType::class, options: ['default' => GearType::IMPORTED->value])]
         private readonly GearType $type,
-        #[ORM\Column(type: 'string', nullable: true)]
+        #[ORM\Column(type: Types::STRING, nullable: true)]
         private readonly ?MediaItemId $mediaItemId,
         private readonly Seconds $movingTime,
         private readonly Meter $elevation,
@@ -52,7 +53,7 @@ final class Gear implements SupportsAITooling
         private readonly ?ActivityType $mainActivityType,
         #[ORM\Embedded(class: Money::class)]
         private readonly ?Money $purchasePrice,
-        #[ORM\Column(type: 'text', nullable: true)]
+        #[ORM\Column(type: Types::TEXT, nullable: true)]
         private readonly ?string $notes,
     ) {
     }

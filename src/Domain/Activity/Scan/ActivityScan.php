@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Activity\Scan;
 
 use App\Domain\Activity\ActivityId;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -13,11 +14,11 @@ use Doctrine\ORM\Mapping as ORM;
 final readonly class ActivityScan
 {
     private function __construct(
-        #[ORM\Id, ORM\Column(type: 'string')]
+        #[ORM\Id, ORM\Column(type: Types::STRING)]
         private ActivityId $activityId,
-        #[ORM\Id, ORM\Column(type: 'string', enumType: ActivityScanType::class)]
+        #[ORM\Id, ORM\Column(type: Types::STRING, enumType: ActivityScanType::class)]
         private ActivityScanType $type,
-        #[ORM\Id, ORM\Column(type: 'string', options: ['default' => ''])]
+        #[ORM\Id, ORM\Column(type: Types::STRING, options: ['default' => ''])]
         private string $subjectId,
     ) {
     }
