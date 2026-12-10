@@ -8,6 +8,7 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
 use Rector\DeadCode\Rector\Property\RemoveUnusedPrivatePropertyRector;
 use Rector\Php85\Rector\FuncCall\OrdSingleByteRector;
+use Rector\PHPUnit\CodeQuality\Rector\StmtsAwareInterface\DeclareStrictTypesTestsRector;
 
 return RectorConfig::configure()
     ->withCache(
@@ -29,6 +30,9 @@ return RectorConfig::configure()
         typeDeclarations: true,
         doctrineCodeQuality: true,
     )
+    ->withRules([
+        DeclareStrictTypesTestsRector::class,
+    ])
     ->withSkip([
         OrdSingleByteRector::class,
         ThrowWithPreviousExceptionRector::class,

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Rewind\FindGroupActivityCount;
 
 use App\Domain\Activity\ActivityId;

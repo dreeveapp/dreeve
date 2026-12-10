@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Domain\Gear\RecordingDevice\FindRecordingDeviceUsagePerMonth;
 
 use App\Domain\Activity\ActivityId;

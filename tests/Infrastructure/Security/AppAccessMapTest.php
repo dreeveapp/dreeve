@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Infrastructure\Security;
 
 use App\Domain\Settings\SecuritySettings;
