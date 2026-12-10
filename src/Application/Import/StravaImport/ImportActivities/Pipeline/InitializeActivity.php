@@ -52,8 +52,8 @@ final readonly class InitializeActivity implements ActivityImportStep
                 ->withMovingTimeInSeconds($rawStravaData['moving_time'] ?? 0)
                 ->withElevation(Meter::from($rawStravaData['total_elevation_gain']))
                 ->withStartingCoordinate(Coordinate::createFromOptionalLatAndLng(
-                    Latitude::fromOptionalString($rawStravaData['start_latlng'][0] ?? null),
-                    Longitude::fromOptionalString($rawStravaData['start_latlng'][1] ?? null),
+                    Latitude::fromOptionalString((string) ($rawStravaData['start_latlng'][0] ?? '')),
+                    Longitude::fromOptionalString((string) ($rawStravaData['start_latlng'][1] ?? '')),
                 ))
                 ->withPolyline($rawStravaData['map']['summary_polyline'] ?? null)
                 ->withGear($gearId)

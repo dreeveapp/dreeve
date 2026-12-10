@@ -161,8 +161,8 @@ final class Activity
             elevation: Meter::from(round($rawData['total_elevation_gain'])),
             descent: null,
             startingCoordinate: Coordinate::createFromOptionalLatAndLng(
-                Latitude::fromOptionalString($rawData['start_latlng'][0] ?? null),
-                Longitude::fromOptionalString($rawData['start_latlng'][1] ?? null),
+                Latitude::fromOptionalString((string) ($rawData['start_latlng'][0] ?? '')),
+                Longitude::fromOptionalString((string) ($rawData['start_latlng'][1] ?? '')),
             ),
             calories: (int) ($rawData['calories'] ?? 0),
             kilojoules: isset($rawData['kilojoules']) ? (int) $rawData['kilojoules'] : null,
@@ -486,7 +486,7 @@ final class Activity
 
     public function getOriginalName(): string
     {
-        return $this->name;
+        return (string) $this->name;
     }
 
     public function getName(): string
@@ -1019,9 +1019,9 @@ final class Activity
             'zwiftWorld' => $this->isZwiftRide() ? $this->getRouteGeography()->getStartingPointState() : null,
             'isCommute' => $this->isCommute() ? 'true' : 'false',
             'isGroupActivity' => $this->isGroupActivity() ? 'true' : 'false',
-            'gear' => $this->getGearIdIncludingNone(),
+            'gear' => (string) $this->getGearIdIncludingNone(),
             'workoutType' => $this->getWorkoutType()?->value,
-            'device' => $this->getDeviceId(),
+            'device' => (string) $this->getDeviceId(),
             'distance' => (int) round($this->getDistance()->toUnitSystem($unitSystem)->toFloat() * 10), // We don't want to filter on float values, but integers instead.
             'elevation' => (int) round($this->getElevation()->toUnitSystem($unitSystem)->toFloat() * 10),
         ]);

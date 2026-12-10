@@ -193,7 +193,7 @@ class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
         $activityRepository->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('1'))
-                ->withName(Name::fromString('#sfs-chain-lubed'))
+                ->withName('#sfs-chain-lubed')
                 ->withGearId($gear->getId())
                 ->withStartDateTime(SerializableDateTime::fromString('2025-01-01 00:00:00'))
                 ->build(),
@@ -202,7 +202,7 @@ class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
         $activityRepository->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('10'))
-                ->withName(Name::fromString('#sfs-chain-lubed'))
+                ->withName('#sfs-chain-lubed')
                 ->withGearId(GearId::fromUnprefixed('retired'))
                 ->withStartDateTime(SerializableDateTime::fromString('2025-01-01 00:00:00'))
                 ->build(),
@@ -229,7 +229,7 @@ class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
         $activityRepository->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('4'))
-                ->withName(Name::fromString('#sfs-chain-lubed wrong'))
+                ->withName('#sfs-chain-lubed wrong')
                 ->withGearId(GearId::random())
                 ->withStartDateTime(SerializableDateTime::fromString('2025-01-01 00:00:00'))
                 ->build(),
