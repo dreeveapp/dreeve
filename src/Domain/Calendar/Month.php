@@ -98,26 +98,26 @@ final readonly class Month
 
     public function isBefore(Month $other): bool
     {
-        if ($this->getYear() < $other->getYear()) {
+        if ($this->year < $other->getYear()) {
             return true;
         }
-        if ($this->getYear() > $other->getYear()) {
+        if ($this->year > $other->getYear()) {
             return false;
         }
 
-        return $this->getMonth() < $other->getMonth();
+        return $this->month < $other->getMonth();
     }
 
     public function isAfter(Month $other): bool
     {
-        if ($this->getYear() > $other->getYear()) {
+        if ($this->year > $other->getYear()) {
             return true;
         }
-        if ($this->getYear() < $other->getYear()) {
+        if ($this->year < $other->getYear()) {
             return false;
         }
 
-        return $this->getMonth() > $other->getMonth();
+        return $this->month > $other->getMonth();
     }
 
     public function getFrom(): SerializableDateTime

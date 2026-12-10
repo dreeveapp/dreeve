@@ -57,7 +57,7 @@ final readonly class Athlete implements SupportsAITooling
 
     public function getAgeInYears(SerializableDateTime $on): int
     {
-        return $this->getBirthDate()->diff($on)->y;
+        return $this->birthDate->diff($on)->y;
     }
 
     public function getRestingHeartRate(SerializableDateTime $on): int

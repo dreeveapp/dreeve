@@ -85,11 +85,11 @@ final readonly class DataTableRow implements \JsonSerializable
     {
         return [
             'active' => true,
-            'searchables' => implode(' ', $this->getSearchables()),
-            'filterables' => $this->getFilterables(),
-            'summables' => $this->getSummables(),
-            'sort' => $this->getSortValues(),
-            'markup' => $this->getMarkup(),
+            'searchables' => implode(' ', $this->searchables),
+            'filterables' => $this->filterables,
+            'summables' => $this->summables,
+            'sort' => $this->sortValues,
+            'markup' => $this->markup,
         ];
     }
 }

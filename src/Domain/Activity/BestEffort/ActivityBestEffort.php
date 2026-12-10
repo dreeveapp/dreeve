@@ -79,14 +79,14 @@ final readonly class ActivityBestEffort
 
     public function getFormattedTime(): string
     {
-        return $this->formatDurationAsPaddedClock($this->getTimeInSeconds());
+        return $this->formatDurationAsPaddedClock($this->timeInSeconds);
     }
 
     public function getBestEffortDistance(): ?ConvertableToMeter
     {
-        $bestEffortDistances = $this->getSportType()->getActivityType()->getDistancesForBestEffortCalculation();
+        $bestEffortDistances = $this->sportType->getActivityType()->getDistancesForBestEffortCalculation();
         foreach ($bestEffortDistances as $bestEffortDistance) {
-            if ($this->getDistanceInMeter()->toInt() !== $bestEffortDistance->toMeter()->toInt()) {
+            if ($this->distanceInMeter->toInt() !== $bestEffortDistance->toMeter()->toInt()) {
                 continue;
             }
 

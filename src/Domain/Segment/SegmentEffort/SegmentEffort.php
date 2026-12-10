@@ -141,12 +141,12 @@ final class SegmentEffort implements SupportsAITooling
 
     public function getElapsedTimeFormatted(): string
     {
-        return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()));
+        return $this->formatDurationAsClock((int) round($this->elapsedTimeInSeconds));
     }
 
     public function getElapsedTimeGapFormatted(SegmentEffort $bestEffort): string
     {
-        return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()) - (int) round($bestEffort->getElapsedTimeInSeconds()));
+        return $this->formatDurationAsClock((int) round($this->elapsedTimeInSeconds) - (int) round($bestEffort->getElapsedTimeInSeconds()));
     }
 
     public function getAverageWatts(): ?float
@@ -156,10 +156,10 @@ final class SegmentEffort implements SupportsAITooling
 
     public function getAverageSpeed(): KmPerHour
     {
-        if ($this->getElapsedTimeInSeconds() <= 0) {
+        if ($this->elapsedTimeInSeconds <= 0) {
             return KmPerHour::zero();
         }
-        $averageSpeed = $this->getDistance()->toMeter()->toFloat() / $this->getElapsedTimeInSeconds();
+        $averageSpeed = $this->distance->toMeter()->toFloat() / $this->elapsedTimeInSeconds;
 
         return MetersPerSecond::from($averageSpeed)->toKmPerHour();
     }
@@ -200,15 +200,15 @@ final class SegmentEffort implements SupportsAITooling
     public function exportForAITooling(): array
     {
         return [
-            'id' => $this->getId()->toUnprefixedString(),
-            'segmentId' => $this->getSegmentId()->toUnprefixedString(),
-            'startDateTime' => $this->getStartDateTime()->format('Y-m-d'),
-            'name' => $this->getName(),
-            'distanceInKilometer' => $this->getDistance(),
-            'averageWatts' => $this->getAverageWatts(),
-            'averageHeatRate' => $this->getAverageHeartRate(),
-            'maxHeartRate' => $this->getMaxHeartRate(),
-            'rank' => $this->getRank(),
+            'id' => $this->segmentEffortId->toUnprefixedString(),
+            'segmentId' => $this->segmentId->toUnprefixedString(),
+            'startDateTime' => $this->startDateTime->format('Y-m-d'),
+            'name' => $this->name,
+            'distanceInKilometer' => $this->distance,
+            'averageWatts' => $this->averageWatts,
+            'averageHeatRate' => $this->averageHeartRate,
+            'maxHeartRate' => $this->maxHeartRate,
+            'rank' => $this->rank,
         ];
     }
 }

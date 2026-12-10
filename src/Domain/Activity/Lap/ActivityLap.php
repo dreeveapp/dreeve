@@ -146,7 +146,7 @@ final readonly class ActivityLap implements SupportsAITooling
 
     public function getMovingTimeFormatted(): string
     {
-        return $this->formatDurationAsClock($this->getMovingTimeInSeconds());
+        return $this->formatDurationAsClock($this->movingTimeInSeconds);
     }
 
     public function getDistance(): Meter
@@ -156,17 +156,17 @@ final readonly class ActivityLap implements SupportsAITooling
 
     public function getDistanceInKilometer(): Kilometer
     {
-        return $this->getDistance()->toKilometer();
+        return $this->distance->toKilometer();
     }
 
     public function getPaceInSecPerKm(): SecPerKm
     {
-        return $this->getAverageSpeed()->toSecPerKm();
+        return $this->averageSpeed->toSecPerKm();
     }
 
     public function getPaceInSecPer100Meter(): SecPer100Meter
     {
-        return $this->getAverageSpeed()->toSecPerKm()->toSecPer100Meter();
+        return $this->averageSpeed->toSecPerKm()->toSecPer100Meter();
     }
 
     public function getAverageSpeed(): MetersPerSecond
@@ -176,8 +176,8 @@ final readonly class ActivityLap implements SupportsAITooling
 
     public function getRelativePacePercentage(): float
     {
-        $minAverageSpeed = $this->getMinAverageSpeed()->toFloat();
-        $maxAverageSpeed = $this->getMaxAverageSpeed()->toFloat();
+        $minAverageSpeed = $this->minAverageSpeed->toFloat();
+        $maxAverageSpeed = $this->maxAverageSpeed->toFloat();
 
         if ($maxAverageSpeed <= 0.0) {
             return 0.0;
@@ -189,7 +189,7 @@ final readonly class ActivityLap implements SupportsAITooling
 
         $min = $minAverageSpeed * 0.85;
         $max = $maxAverageSpeed * 1.05;
-        $averageSpeed = $this->getAverageSpeed()->toFloat();
+        $averageSpeed = $this->averageSpeed->toFloat();
 
         $relative = ($averageSpeed - $min) / ($max - $min) * 100;
         $relative = clamp($relative, 0, 100);
@@ -228,15 +228,15 @@ final readonly class ActivityLap implements SupportsAITooling
     public function exportForAITooling(): array
     {
         return [
-            'id' => $this->getLapId()->toUnprefixedString(),
-            'lapNumber' => $this->getLapNumber(),
-            'elapsedTimeInSeconds' => $this->getElapsedTimeInSeconds(),
-            'movingTimeInSeconds' => $this->getMovingTimeInSeconds(),
-            'distanceInMeter' => $this->getDistance(),
-            'averageSpeedInMetersPerSecond' => $this->getAverageSpeed(),
-            'maxSpeedInMetersPerSecond' => $this->getMaxSpeed(),
-            'elevationDifferenceInMeter' => $this->getElevationDifference(),
-            'averageHeartRate' => $this->getAverageHeartRate(),
+            'id' => $this->lapId->toUnprefixedString(),
+            'lapNumber' => $this->lapNumber,
+            'elapsedTimeInSeconds' => $this->elapsedTimeInSeconds,
+            'movingTimeInSeconds' => $this->movingTimeInSeconds,
+            'distanceInMeter' => $this->distance,
+            'averageSpeedInMetersPerSecond' => $this->averageSpeed,
+            'maxSpeedInMetersPerSecond' => $this->maxSpeed,
+            'elevationDifferenceInMeter' => $this->elevationDifference,
+            'averageHeartRate' => $this->averageHeartRate,
         ];
     }
 }

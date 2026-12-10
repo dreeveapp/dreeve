@@ -15,8 +15,8 @@ final readonly class TimeInHeartRateZones
         private int $timeInZoneFour,
         private int $timeInZoneFive,
     ) {
-        $this->totalTimeInSeconds = $this->getTimeInZoneOne() + $this->getTimeInZoneTwo()
-            + $this->getTimeInZoneThree() + $this->getTimeInZoneFour() + $this->getTimeInZoneFive();
+        $this->totalTimeInSeconds = $this->timeInZoneOne + $this->timeInZoneTwo
+            + $this->timeInZoneThree + $this->timeInZoneFour + $this->timeInZoneFive;
     }
 
     public static function create(
@@ -42,7 +42,7 @@ final readonly class TimeInHeartRateZones
 
     public function getPercentageInZoneOne(): float
     {
-        return round($this->calculatePercentage($this->getTimeInZoneOne()), 1);
+        return round($this->calculatePercentage($this->timeInZoneOne), 1);
     }
 
     public function getTimeInZoneTwo(): int
@@ -52,7 +52,7 @@ final readonly class TimeInHeartRateZones
 
     public function getPercentageInZoneTwo(): float
     {
-        return round($this->calculatePercentage($this->getTimeInZoneTwo()), 1);
+        return round($this->calculatePercentage($this->timeInZoneTwo), 1);
     }
 
     public function getTimeInZoneThree(): int
@@ -62,7 +62,7 @@ final readonly class TimeInHeartRateZones
 
     public function getPercentageInZoneThree(): float
     {
-        return round($this->calculatePercentage($this->getTimeInZoneThree()), 1);
+        return round($this->calculatePercentage($this->timeInZoneThree), 1);
     }
 
     public function getTimeInZoneFour(): int
@@ -72,7 +72,7 @@ final readonly class TimeInHeartRateZones
 
     public function getPercentageInZoneFour(): float
     {
-        return round($this->calculatePercentage($this->getTimeInZoneFour()), 1);
+        return round($this->calculatePercentage($this->timeInZoneFour), 1);
     }
 
     public function getTimeInZoneFive(): int
@@ -82,7 +82,7 @@ final readonly class TimeInHeartRateZones
 
     public function getPercentageInZoneFive(): float
     {
-        return round($this->calculatePercentage($this->getTimeInZoneFive()), 1);
+        return round($this->calculatePercentage($this->timeInZoneFive), 1);
     }
 
     public function getTotalTimeInSeconds(): int
@@ -92,25 +92,25 @@ final readonly class TimeInHeartRateZones
 
     public function getPercentageInLowZones(): float
     {
-        return $this->calculatePercentage($this->getTimeInZoneOne() + $this->getTimeInZoneTwo());
+        return $this->calculatePercentage($this->timeInZoneOne + $this->timeInZoneTwo);
     }
 
     public function getPercentageInMediumZone(): float
     {
-        return $this->calculatePercentage($this->getTimeInZoneThree());
+        return $this->calculatePercentage($this->timeInZoneThree);
     }
 
     public function getPercentageInHighZones(): float
     {
-        return $this->calculatePercentage($this->getTimeInZoneFour() + $this->getTimeInZoneFive());
+        return $this->calculatePercentage($this->timeInZoneFour + $this->timeInZoneFive);
     }
 
     private function calculatePercentage(int $number): float
     {
-        if (0 === $this->getTotalTimeInSeconds()) {
+        if (0 === $this->totalTimeInSeconds) {
             return 0;
         }
 
-        return $number / $this->getTotalTimeInSeconds() * 100;
+        return $number / $this->totalTimeInSeconds * 100;
     }
 }

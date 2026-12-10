@@ -58,6 +58,6 @@ final readonly class RouteSummary
 
     public function getNumberOfCountries(): int
     {
-        return count($this->getCountries());
+        return count($this->countries);
     }
 }

@@ -64,10 +64,10 @@ final readonly class LeafletConfig implements \JsonSerializable
     public function jsonSerialize(): array
     {
         return [
-            'polylineColor' => $this->getPolylineColor(),
-            'tileLayerUrls' => $this->getTileLayerUrls(),
-            'enableGreyScale' => $this->enableGreyScale(),
-            'requireCtrlToZoom' => $this->requireCtrlToZoom(),
+            'polylineColor' => $this->polylineColor,
+            'tileLayerUrls' => $this->tileLayerUrls,
+            'enableGreyScale' => $this->enableGreyScale,
+            'requireCtrlToZoom' => $this->requireCtrlToZoom,
         ];
     }
 }

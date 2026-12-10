@@ -54,6 +54,6 @@ final readonly class Coordinate implements \JsonSerializable
      */
     public function jsonSerialize(): array
     {
-        return [$this->getLatitude(), $this->getLongitude()];
+        return [$this->latitude, $this->longitude];
     }
 }

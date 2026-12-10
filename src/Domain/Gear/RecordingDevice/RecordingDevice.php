@@ -89,7 +89,7 @@ final class RecordingDevice
 
     public function getTimeTrackedFormatted(): string
     {
-        return $this->formatDurationAsHumanString($this->getTimeTracked()->toInt());
+        return $this->formatDurationAsHumanString($this->timeTracked->toInt());
     }
 
     public function getDistanceTracked(): Kilometer
@@ -114,20 +114,20 @@ final class RecordingDevice
 
     public function getRelativeCostPerHour(): ?Money
     {
-        $timeTrackedInHours = $this->getTimeTracked()->toHour()->toInt();
+        $timeTrackedInHours = $this->timeTracked->toHour()->toInt();
 
-        return $this->getPurchasePrice()?->divide($timeTrackedInHours > 0 ? $timeTrackedInHours : 1);
+        return $this->purchasePrice?->divide($timeTrackedInHours > 0 ? $timeTrackedInHours : 1);
     }
 
     public function getRelativeCostPerWorkout(): ?Money
     {
-        return $this->getPurchasePrice()?->divide($this->getNumberOfWorkouts() > 0 ? $this->getNumberOfWorkouts() : 1);
+        return $this->purchasePrice?->divide($this->numberOfWorkouts > 0 ? $this->numberOfWorkouts : 1);
     }
 
     public function getRelativeCostPerDistanceUnit(UnitSystem $unitSystem): ?Money
     {
-        $distance = $this->getDistanceTracked()->toUnitSystem($unitSystem)->toInt();
+        $distance = $this->distanceTracked->toUnitSystem($unitSystem)->toInt();
 
-        return $this->getPurchasePrice()?->divide($distance > 0 ? $distance : 1);
+        return $this->purchasePrice?->divide($distance > 0 ? $distance : 1);
     }
 }

@@ -86,12 +86,12 @@ final readonly class StravaRateLimits
     public function fifteenMinReadRateLimitHasBeenReached(): bool
     {
         // Consider the limit reached when only 1 request is remaining to avoid hitting the actual limit.
-        return $this->getFifteenMinReadRateUsage() >= ($this->getFifteenMinReadRateLimit() - 1);
+        return $this->fifteenMinReadRateUsage >= ($this->fifteenMinReadRateLimit - 1);
     }
 
     public function dailyReadRateLimitHasBeenReached(): bool
     {
         // Consider the limit reached when only 1 request is remaining to avoid hitting the actual limit.
-        return $this->getDailyReadRateUsage() >= ($this->getDailyReadRateLimit() - 1);
+        return $this->dailyReadRateUsage >= ($this->dailyReadRateLimit - 1);
     }
 }

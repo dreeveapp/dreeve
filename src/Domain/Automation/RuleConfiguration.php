@@ -95,6 +95,6 @@ final class RuleConfiguration implements \JsonSerializable
      */
     public function jsonSerialize(): array
     {
-        return $this->toArray();
+        return $this->configuration;
     }
 }

@@ -38,7 +38,7 @@ final readonly class AthleteWeight implements \JsonSerializable
 
     public function getWeightInKg(): Kilogram
     {
-        return $this->getWeight()->toKilogram();
+        return $this->weight->toKilogram();
     }
 
     /**

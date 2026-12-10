@@ -54,23 +54,23 @@ final readonly class HeartRateZone
     public function getFromPercentage(int $athleteMaxHeartRate): int
     {
         if (HeartRateZoneMode::RELATIVE === $this->mode) {
-            return $this->getFrom();
+            return $this->from;
         }
 
-        return (int) round($this->getFrom() / $athleteMaxHeartRate * 100);
+        return (int) round($this->from / $athleteMaxHeartRate * 100);
     }
 
     public function getToPercentage(int $athleteMaxHeartRate): int
     {
-        if (!$this->getTo()) {
+        if (!$this->to) {
             return 10000;
         }
 
         if (HeartRateZoneMode::RELATIVE === $this->mode) {
-            return $this->getTo();
+            return $this->to;
         }
 
-        return (int) round($this->getTo() / $athleteMaxHeartRate * 100);
+        return (int) round($this->to / $athleteMaxHeartRate * 100);
     }
 
     /**
@@ -79,11 +79,11 @@ final readonly class HeartRateZone
     public function getRangeInBpm(int $athleteMaxHeartRate): array
     {
         if (HeartRateZoneMode::ABSOLUTE === $this->mode) {
-            return [$this->getFrom(), $this->getTo() ?? 10000];
+            return [$this->from, $this->to ?? 10000];
         }
 
-        $percentageFrom = $this->getFrom() / 100;
-        $percentageTo = $this->getTo() ? $this->getTo() / 100 : 100;
+        $percentageFrom = $this->from / 100;
+        $percentageTo = $this->to ? $this->to / 100 : 100;
 
         return [(int) floor($athleteMaxHeartRate * $percentageFrom), (int) ceil($athleteMaxHeartRate * $percentageTo)];
     }

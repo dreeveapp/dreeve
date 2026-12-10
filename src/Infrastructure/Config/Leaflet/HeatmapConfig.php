@@ -55,9 +55,9 @@ final readonly class HeatmapConfig implements \JsonSerializable
     public function jsonSerialize(): array
     {
         return [
-            ...$this->getLeafletConfig()->jsonSerialize(),
-            'initialCenter' => $this->getInitialCenter(),
-            'initialZoom' => $this->getInitialZoom()?->getValue(),
+            ...$this->leafletConfig->jsonSerialize(),
+            'initialCenter' => $this->initialCenter,
+            'initialZoom' => $this->initialZoom?->getValue(),
         ];
     }
 }

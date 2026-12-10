@@ -48,7 +48,7 @@ final readonly class Week implements \JsonSerializable
     public function jsonSerialize(): array
     {
         return [
-            'from' => $this->getFrom()->format('Y-m-d'),
+            'from' => $this->date->format('Y-m-d'),
             'to' => $this->getTo()->format('Y-m-d'),
         ];
     }
