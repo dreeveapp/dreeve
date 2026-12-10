@@ -9,9 +9,9 @@ use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Component\Clock\MockClock;
 use Time\Duration;
 
-class PausedClock implements Clock
+readonly class PausedClock implements Clock
 {
-    private function __construct(private readonly MockClock $clock)
+    private function __construct(private MockClock $clock)
     {
     }
 
