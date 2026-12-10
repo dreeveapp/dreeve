@@ -1,0 +1,24 @@
+name: 'close-automated-refactors'
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+permissions:
+  pull-requests: write
+jobs:
+  close:
+    name: Close tool-generated refactor PRs
+    if: >-
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+      && github.event.pull_request.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close when the description names a refactoring tool
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$PR_BODY" | grep -qiE 'generated (with|by) (rustor|rector|php-cs-fixer)'; then
+            gh pr close "$PR_NUMBER" --comment "Thanks, but tool-generated refactors are not accepted here. If you think a rule is worth having, please open an issue to propose adding it to our Rector or PHP-CS-Fixer config. See [CONTRIBUTING.md](https://github.com/dreeveapp/dreeve/blob/master/CONTRIBUTING.md)."
+          fi
