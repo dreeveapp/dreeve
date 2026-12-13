@@ -58,6 +58,7 @@ final readonly class TcxFileParser implements ActivityFileParser
 
         $sportType = SportTypeName::fromString((string) $activityXml['Sport'])->toSportType() ?? SportType::WORKOUT;
         $deviceName = $this->stringChild($activityXml->Creator, 'Name');
+        $notes = trim($this->stringChild($activityXml, 'Notes') ?? '');
 
         [$laps, $streams, $startTimestamp] = $this->parseLapsAndStreams($activityXml);
 
@@ -101,7 +102,7 @@ final readonly class TcxFileParser implements ActivityFileParser
             importSource: ImportSource::TCX_FILE,
             externalReferenceId: ExternalReferenceId::fromString($file->getPath()->getFilename()),
             name: ActivityName::from($startDateTime, $sportType),
-            description: null,
+            description: '' !== $notes ? $notes : null,
             distance: Kilometer::from(round($activityLaps->sum(static fn (ActivityLap $lap): float => $lap->getDistance()->toFloat()) / 1000, 3)),
             elevation: Meter::from(round($activityLaps->sum(static fn (ActivityLap $lap): float => $lap->getElevationDifference()->toFloat()))),
             descent: Meter::from(round(StreamMath::descent($streams[StreamType::ALTITUDE->value]))),
