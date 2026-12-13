@@ -46,6 +46,10 @@
           </Trackpoint>
         </Track>
       </Lap>
+      <Notes>
+        Running in circles
+        Second line
+      </Notes>
       <Creator>
         <Name>Garmin Edge 530</Name>
       </Creator>

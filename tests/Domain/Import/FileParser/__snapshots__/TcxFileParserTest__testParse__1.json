@@ -10,7 +10,7 @@
         "importSource": "tcxFile",
         "externalReferenceId": "activity.tcx",
         "name": "Night Ride",
-        "description": "",
+        "description": "Running in circles\n        Second line",
         "distance": 50,
         "elevation": 10,
         "descent": 0,
