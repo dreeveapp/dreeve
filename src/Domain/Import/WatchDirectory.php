@@ -45,8 +45,7 @@ final readonly class WatchDirectory
         return $this->listFiles()
             ->filter(fn (StorageAttributes $file): bool => SupportedFileExtension::tryFrom(
                 Path::fromString($file->path())->getExtension()
-            ) instanceof SupportedFileExtension)
-            ->sortByPath();
+            ) instanceof SupportedFileExtension);
     }
 
     /**
@@ -55,7 +54,8 @@ final readonly class WatchDirectory
     public function listFiles(): DirectoryListing
     {
         return $this->defaultStorage->listContents(self::FOLDER_NAME, false)
-            ->filter(fn (StorageAttributes $attributes): bool => $attributes->isFile());
+            ->filter(fn (StorageAttributes $attributes): bool => $attributes->isFile())
+            ->sortByPath();
     }
 
     public function readFile(Path $filePath): string

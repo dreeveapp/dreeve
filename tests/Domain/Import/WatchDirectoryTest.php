@@ -54,18 +54,18 @@ class WatchDirectoryTest extends TestCase
         $this->assertFalse($this->watchDirectory->hasFilesThatCanBeProcessed());
     }
 
-    public function testListFilesOnlyReturnsFiles(): void
+    public function testListFilesOnlyReturnsFilesSortedByPath(): void
     {
-        $this->filesystem->write('watch/ride.fit', 'raw-fit-bytes');
         $this->filesystem->write('watch/run.tcx', 'raw-tcx-bytes');
+        $this->filesystem->write('watch/race-2-cycling.fit', 'raw-fit-bytes');
+        $this->filesystem->write('watch/race-1-swimming.fit', 'raw-fit-bytes');
         $this->filesystem->createDirectory('watch/nested');
 
         $paths = $this->watchDirectory->listFiles()
             ->map(fn (StorageAttributes $file): string => $file->path())
             ->toArray();
-        sort($paths);
 
-        $this->assertSame(['watch/ride.fit', 'watch/run.tcx'], $paths);
+        $this->assertSame(['watch/race-1-swimming.fit', 'watch/race-2-cycling.fit', 'watch/run.tcx'], $paths);
     }
 
     public function testListFilesThatCanBeProcessedOnlyListsSupportedFilesSortedByPath(): void
