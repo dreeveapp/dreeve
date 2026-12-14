@@ -142,6 +142,20 @@ func buildLeg(activity *filedef.Activity, sessions []*mesgdef.Session, index int
 	session := sessions[index]
 	inLeg := func(t time.Time) bool { return legAt(sessions, t) == index }
 
+	records := within(activity.Records, func(m *mesgdef.Record) time.Time { return m.Timestamp }, inLeg)
+	startDistance := basetype.Uint32Invalid
+	for i, record := range records {
+		if record.Distance == basetype.Uint32Invalid {
+			continue
+		}
+		if startDistance == basetype.Uint32Invalid {
+			startDistance = record.Distance
+		}
+		shifted := *record
+		shifted.Distance -= min(startDistance, record.Distance)
+		records[i] = &shifted
+	}
+
 	leg := &filedef.Activity{
 		FileId:            activity.FileId,
 		DeveloperDataIds:  activity.DeveloperDataIds,
@@ -160,7 +174,7 @@ func buildLeg(activity *filedef.Activity, sessions []*mesgdef.Session, index int
 			SetType(typedef.ActivityManual).
 			SetEvent(typedef.EventActivity).
 			SetEventType(typedef.EventTypeStop),
-		Records:      within(activity.Records, func(m *mesgdef.Record) time.Time { return m.Timestamp }, inLeg),
+		Records:      records,
 		Laps:         within(activity.Laps, func(m *mesgdef.Lap) time.Time { return m.StartTime }, inLeg),
 		Lengths:      within(activity.Lengths, func(m *mesgdef.Length) time.Time { return m.StartTime }, inLeg),
 		Events:       within(activity.Events, func(m *mesgdef.Event) time.Time { return m.Timestamp }, inLeg),
