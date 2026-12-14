@@ -15,14 +15,18 @@ use App\Domain\Activity\Scan\ActivityScanRepository;
 use App\Domain\Activity\Scan\ActivityScanType;
 use App\Domain\Activity\Shifting\ActivityDrivetrainUsageRepository;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
+use App\Domain\Import\ActivityFileName;
 use App\Domain\Import\FileImport;
 use App\Domain\Import\FileImportId;
 use App\Domain\Import\FileImportRepository;
 use App\Domain\Import\FileImportStatus;
 use App\Domain\Import\FileParser\CouldNotParseActivityFile;
+use App\Domain\Import\FileParser\FitFileSplitter;
 use App\Domain\Import\FileParser\RawActivityFile;
 use App\Domain\Import\FileParser\UnsupportedFileType;
+use App\Domain\Import\InvalidActivityFileName;
 use App\Domain\Import\Lock\ImportDataLock;
+use App\Domain\Import\SupportedFileExtension;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
@@ -45,6 +49,7 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
         private ActivityDrivetrainUsageRepository $activityDrivetrainUsageRepository,
         private FileImportRepository $fileImportRepository,
         private ImportDataLock $importDataLock,
+        private FitFileSplitter $fitFileSplitter,
         private Clock $clock,
     ) {
     }
@@ -59,6 +64,41 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
             $output->writeln('  => No "watch" directory found, nothing to import');
 
             return;
+        }
+
+        foreach ($this->watchDirectory->listFiles()->toArray() as $item) {
+            $filePath = $this->watchDirectory->getAbsolutePathFor($item);
+            if (SupportedFileExtension::FIT->value !== $filePath->getExtension()) {
+                continue;
+            }
+
+            $this->importDataLock->heartbeat();
+            $legs = $this->fitFileSplitter->split($this->watchDirectory->readFile($filePath));
+            if ([] === $legs) {
+                continue;
+            }
+
+            try {
+                $legFileNames = array_map(
+                    static fn (int $index, array $leg): ActivityFileName => ActivityFileName::fromString(
+                        sprintf('%s-%d-%s.fit', $filePath->getFilenameWithoutExtension(), $index + 1, $leg['sport'])
+                    ),
+                    array_keys($legs),
+                    $legs,
+                );
+            } catch (InvalidActivityFileName) {
+                continue;
+            }
+
+            foreach ($legs as $index => $leg) {
+                $this->watchDirectory->writeFile(
+                    filename: $legFileNames[$index],
+                    contents: $leg['contents'],
+                );
+            }
+            $this->watchDirectory->deleteFile($filePath);
+
+            $output->writeln(sprintf('  => Split "%s" into %d activity files', $filePath->getFilename(), count($legs)));
         }
 
         $countImported = 0;

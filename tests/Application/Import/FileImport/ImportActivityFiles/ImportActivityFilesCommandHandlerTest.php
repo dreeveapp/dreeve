@@ -19,6 +19,7 @@ use App\Domain\Activity\ImportSource;
 use App\Domain\Activity\Lap\ActivityLapRepository;
 use App\Domain\Activity\Scan\ActivityScanRepository;
 use App\Domain\Activity\Scan\ActivityScanType;
+use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Import\FileImportStatus;
@@ -192,6 +193,78 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
     {
         yield 'an unsupported extension' => ['notes.txt'];
         yield 'no extension' => ['notes'];
+    }
+
+    public function testHandleSplitsMultiSportFitFileIntoOneActivityPerLeg(): void
+    {
+        $this->watchStorage->write('watch/race.fit', $this->fixture('activity-multisport.fit'));
+
+        $output = new SpyOutput();
+        $importedActivities = ImportedActivities::empty();
+        $this->handler->handle(new ImportActivityFiles($output, $importedActivities));
+
+        $activities = $importedActivities->toArray();
+        usort($activities, static fn (Activity $a, Activity $b): int => $a->getStartDate() <=> $b->getStartDate());
+        $this->assertSame(
+            [
+                [SportType::OPEN_WATER_SWIM, '2024-06-01 10:00:00'],
+                [SportType::RIDE, '2024-06-01 10:01:22'],
+                [SportType::RUN, '2024-06-01 10:03:09'],
+            ],
+            array_map(
+                static fn (Activity $activity): array => [$activity->getSportType(), $activity->getStartDate()->format('Y-m-d H:i:s')],
+                $activities,
+            ),
+        );
+
+        $fileImports = $this->getConnection()
+            ->executeQuery('SELECT originalFilename, status FROM FileImport ORDER BY originalFilename ASC')
+            ->fetchAllKeyValue();
+        $this->assertSame(
+            [
+                'race-1-swimming.fit' => FileImportStatus::SUCCESS->value,
+                'race-2-cycling.fit' => FileImportStatus::SUCCESS->value,
+                'race-3-running.fit' => FileImportStatus::SUCCESS->value,
+            ],
+            $fileImports,
+        );
+        $this->assertFalse($this->watchStorage->fileExists('watch/race.fit'));
+
+        $this->assertStringContainsString('  => Split "race.fit" into 3 activity files', (string) $output);
+        foreach (array_keys($fileImports) as $filename) {
+            $this->assertStringContainsString(sprintf('Imported "%s" as activity', $filename), (string) $output);
+        }
+
+        $this->watchStorage->write('watch/race.fit', $this->fixture('activity-multisport.fit'));
+
+        $output = new SpyOutput();
+        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+
+        foreach (array_keys($fileImports) as $filename) {
+            $this->assertStringContainsString(sprintf('Skipping "%s", activity was already imported', $filename), (string) $output);
+        }
+        $this->assertStringContainsString('Imported 0, skipped 3, failed 0 activity file(s)', (string) $output);
+    }
+
+    public function testHandleDoesNotSplitWhenLegFileNamesWouldBeInvalid(): void
+    {
+        $filename = str_repeat('a', 194).'.fit';
+        $this->watchStorage->write('watch/'.$filename, $this->fixture('activity-multisport.fit'));
+        $this->watchStorage->write('watch/ride.tcx', $this->fixture('activity.tcx'));
+
+        $output = new SpyOutput();
+        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+
+        $fileImports = array_column(
+            $this->getConnection()->executeQuery('SELECT * FROM FileImport')->fetchAllAssociative(),
+            null,
+            'originalFilename',
+        );
+        $this->assertCount(2, $fileImports);
+        $this->assertSame(FileImportStatus::FAILED->value, $fileImports[$filename]['status']);
+        $this->assertStringContainsString('Multi-sport FIT file', $fileImports[$filename]['errorMessage']);
+        $this->assertSame(FileImportStatus::SUCCESS->value, $fileImports['ride.tcx']['status']);
+        $this->assertStringNotContainsString('Split "', (string) $output);
     }
 
     public function testHandleRecordsFailureForCorruptFiles(): void
