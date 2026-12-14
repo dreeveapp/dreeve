@@ -92,7 +92,7 @@ final readonly class MeasurementTwigExtension
     {
         $pace = $pace->toUnitSystem($this->settingsRepository->appearance()->getUnitSystem());
 
-        return $this->formatDurationAsClock($pace->toInt());
+        return $this->formatDurationAsClock((int) round($pace->toFloat()));
     }
 
     #[AsTwigFilter('formatVelocity')]
