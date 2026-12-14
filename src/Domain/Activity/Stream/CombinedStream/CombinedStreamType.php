@@ -60,7 +60,7 @@ enum CombinedStreamType: string implements TranslatableInterface
             CombinedStreamType::WATTS => 'watt',
             CombinedStreamType::PACE => $unitSystem->paceSymbol(),
             CombinedStreamType::ALTITUDE => $unitSystem->elevationSymbol(),
-            CombinedStreamType::VELOCITY => $sportType->speedSymbol($unitSystem),
+            CombinedStreamType::VELOCITY => $sportType->getVelocityUnit()->speedSymbol($unitSystem),
             CombinedStreamType::TEMP => $unitSystem->temperatureSymbol(),
             default => throw new \RuntimeException('Suffix not supported for '.$this->value),
         };

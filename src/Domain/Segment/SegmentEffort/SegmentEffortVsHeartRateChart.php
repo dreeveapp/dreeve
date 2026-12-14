@@ -70,7 +70,7 @@ final readonly class SegmentEffortVsHeartRateChart
         $velocityUnit = match (true) {
             $preference instanceof SecPer100Meter => '/100m',
             $preference instanceof SecPerKm => $this->unitSystem->paceSymbol(),
-            default => $this->sportType->speedSymbol($this->unitSystem),
+            default => $this->sportType->getVelocityUnit()->speedSymbol($this->unitSystem),
         };
 
         $data = [];
@@ -78,7 +78,7 @@ final readonly class SegmentEffortVsHeartRateChart
             $velocity = match (true) {
                 $preference instanceof SecPer100Meter => $this->formatDurationAsPaddedClock((int) round($effort->getPaceInSecPer100Meter()->toFloat())),
                 $preference instanceof SecPerKm => $this->formatDurationAsPaddedClock((int) round($effort->getPaceInSecPerKm()->toFloat())),
-                default => (string) round($this->sportType->toDisplaySpeed($effort->getAverageSpeed())->toUnitSystem($this->unitSystem)->toFloat(), 1),
+                default => (string) round($this->sportType->getVelocityUnit()->toSpeed($effort->getAverageSpeed())->toUnitSystem($this->unitSystem)->toFloat(), 1),
             };
             $heartRate = $effort->getAverageHeartRate();
 

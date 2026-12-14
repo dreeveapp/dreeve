@@ -136,19 +136,9 @@ enum SportType: string implements TranslatableInterface
         return $distance;
     }
 
-    public function toDisplaySpeed(KmPerHour $speed): Knot|KmPerHour
-    {
-        return $this->getVelocityUnit()->toSpeed($speed);
-    }
-
     public function distanceSymbol(UnitSystem $unitSystem): string
     {
         return $this->toDisplayDistance(Kilometer::from(1))->toUnitSystem($unitSystem)->getSymbol();
-    }
-
-    public function speedSymbol(UnitSystem $unitSystem): string
-    {
-        return $this->getVelocityUnit()->speedSymbol($unitSystem);
     }
 
     public function getDistancePrecision(): int

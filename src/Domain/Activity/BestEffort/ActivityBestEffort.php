@@ -104,7 +104,7 @@ final readonly class ActivityBestEffort
             return $velocity->toSecPerKm();
         }
 
-        return $this->getSportType()->toDisplaySpeed($velocity->toKmPerHour());
+        return $this->getSportType()->getVelocityUnit()->toSpeed($velocity->toKmPerHour());
     }
 
     public function getBestEffortDistance(): ?ConvertableToMeter

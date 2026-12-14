@@ -64,7 +64,7 @@ final readonly class BestEffortChart
         foreach ($sportTypes as $sportType) {
             $sportTypeName = $sportType->trans($this->translator);
             $showsPace = $sportType->getVelocityDisplayPreference() instanceof SecPerKm;
-            $velocityUnit = $showsPace ? $this->unitSystem->paceSymbol() : $sportType->speedSymbol($this->unitSystem);
+            $velocityUnit = $showsPace ? $this->unitSystem->paceSymbol() : $sportType->getVelocityUnit()->speedSymbol($this->unitSystem);
             $yAxisName = $velocityUnit;
 
             $data = [];
@@ -84,7 +84,7 @@ final readonly class BestEffortChart
                     $value = (int) round($velocity->toSecPerKm()->toUnitSystem($this->unitSystem)->toFloat());
                     $formattedValue = $this->formatDurationAsPaddedClock($value);
                 } else {
-                    $value = round($sportType->toDisplaySpeed($velocity->toKmPerHour())->toUnitSystem($this->unitSystem)->toFloat(), 1);
+                    $value = round($sportType->getVelocityUnit()->toSpeed($velocity->toKmPerHour())->toUnitSystem($this->unitSystem)->toFloat(), 1);
                     $formattedValue = (string) $value;
                 }
 
