@@ -70,7 +70,7 @@ final readonly class SegmentEffortVsHeartRateChart
         $data = [];
         foreach ($effortsWithHeartRate as $index => $effort) {
             $velocity = $velocityUnit->isPace()
-                ? $this->formatDurationAsPaddedClock((int) round($velocityUnit->convert($effort->getAverageSpeed())->toFloat()))
+                ? $this->formatDurationAsPaddedClock((int) round($velocityUnit->convert($effort->getAverageSpeed())->toUnitSystem($this->unitSystem)->toFloat()))
                 : (string) round($velocityUnit->convert($effort->getAverageSpeed())->toUnitSystem($this->unitSystem)->toFloat(), 1);
             $heartRate = $effort->getAverageHeartRate();
 
