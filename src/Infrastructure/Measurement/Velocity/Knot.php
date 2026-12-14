@@ -6,10 +6,9 @@ namespace App\Infrastructure\Measurement\Velocity;
 
 use App\Infrastructure\Measurement\Length\NauticalMile;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class Knot implements Unit, Velocity
+final readonly class Knot implements Velocity
 {
     use ProvideMeasurementUnit;
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Velocity;
 
-use App\Infrastructure\Measurement\Unit;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 
-interface Velocity extends Unit
+interface Velocity extends ConvertableToUnitSystem
 {
 }

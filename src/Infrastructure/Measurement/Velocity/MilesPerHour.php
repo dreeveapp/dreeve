@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Velocity;
 
-use App\Infrastructure\Measurement\Imperial;
 use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
+use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class MilesPerHour implements Unit, Imperial, Velocity
+final readonly class MilesPerHour implements Velocity
 {
     use ProvideMeasurementUnit;
 
@@ -23,8 +22,12 @@ final readonly class MilesPerHour implements Unit, Imperial, Velocity
         return KmPerHour::from($this->value * Mile::FACTOR_TO_KM);
     }
 
-    public function toMetric(): Unit
+    public function toUnitSystem(UnitSystem $unitSystem): MilesPerHour|KmPerHour
     {
+        if (UnitSystem::IMPERIAL === $unitSystem) {
+            return $this;
+        }
+
         return $this->toKmH();
     }
 }

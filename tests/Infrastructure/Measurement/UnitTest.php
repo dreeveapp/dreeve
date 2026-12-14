@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Measurement;
 
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\Length\Foot;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
@@ -68,8 +69,8 @@ class UnitTest extends TestCase
             [Kilogram::from(4.535923700000001), Pound::from(10)->toKilogram()],
             [MilesPerHour::from(6.2137119223733395), KmPerHour::from(10)->toMph()],
             [KmPerHour::from(16.09344), MilesPerHour::from(10)->toKmH()],
-            [Celsius::from(-12.22), Fahrenheit::from(10)->toMetric()],
-            [Fahrenheit::from(10), Celsius::from(-12.22)->toImperial()],
+            [Celsius::from(-12.22), Fahrenheit::from(10)->toUnitSystem(UnitSystem::METRIC)],
+            [Fahrenheit::from(10), Celsius::from(-12.22)->toUnitSystem(UnitSystem::IMPERIAL)],
             [KmPerHour::from(57.6), MetersPerSecond::from(16)->toKmPerHour()],
             [SecPerKm::from(62.5), MetersPerSecond::from(16)->toSecPerKm()],
             [MetersPerSecond::from(125), SecPerKm::from(8)->toMetersPerSecond()],
@@ -79,28 +80,27 @@ class UnitTest extends TestCase
             [Meter::from(1852), NauticalMile::from(1)->toMeter()],
             [Knot::from(0.5399568), KmPerHour::from(1)->toKnots()],
             [KmPerHour::from(1.852), Knot::from(1)->toKmPerHour()],
-            [Kilogram::zero(), Pound::zero()->toMetric()],
-            [Pound::zero(), Kilogram::zero()->toImperial()],
-            [Kilometer::zero(), Mile::zero()->toMetric()],
-            [Mile::zero(), Kilometer::zero()->toImperial()],
+            [Kilogram::zero(), Pound::zero()->toUnitSystem(UnitSystem::METRIC)],
+            [Pound::zero(), Kilogram::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
+            [Kilometer::zero(), Mile::zero()->toUnitSystem(UnitSystem::METRIC)],
             [Kilometer::zero(), Kilometer::zero()->toUnitSystem(UnitSystem::METRIC)],
             [Mile::zero(), Kilometer::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
             [Meter::zero(), Meter::zero()->toUnitSystem(UnitSystem::METRIC)],
             [Foot::zero(), Meter::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
-            [Fahrenheit::from(32), Celsius::zero()->toImperial()],
-            [Celsius::from(-17.78), Fahrenheit::zero()->toMetric()],
-            [SecPerKm::from(186.41135767120016), SecPerMile::from(300)->toMetric()],
+            [Fahrenheit::from(32), Celsius::zero()->toUnitSystem(UnitSystem::IMPERIAL)],
+            [Celsius::from(-17.78), Fahrenheit::zero()->toUnitSystem(UnitSystem::METRIC)],
+            [SecPerKm::from(186.41135767120016), SecPerMile::from(300)->toUnitSystem(UnitSystem::METRIC)],
             [SecPerKm::from(186.41135767120016), SecPerMile::from(300)->toSecPerKm()],
-            [SecPerKm::from(0), SecPerMile::from(0)->toMetric()],
+            [SecPerKm::from(0), SecPerMile::from(0)->toUnitSystem(UnitSystem::METRIC)],
             [MetersPerSecond::from(3.333), SecPerKm::from(300)->toMetersPerSecond()],
             [MetersPerSecond::from(0), SecPerKm::from(0)->toMetersPerSecond()],
-            [SecPerMile::from(482.80320000000006), SecPerKm::from(300)->toImperial()],
-            [SecPerMile::from(0), SecPerKm::from(0)->toImperial()],
+            [SecPerMile::from(482.80320000000006), SecPerKm::from(300)->toUnitSystem(UnitSystem::IMPERIAL)],
+            [SecPerMile::from(0), SecPerKm::from(0)->toUnitSystem(UnitSystem::IMPERIAL)],
         ];
     }
 
-    #[DataProvider('provideNauticalMeasurements')]
-    public function testNauticalUnitsAreNeverConverted(NauticalMile|Knot $measurement): void
+    #[DataProvider('provideUnitSystemAgnosticMeasurements')]
+    public function testUnitSystemAgnosticUnitsAreNeverConverted(ConvertableToUnitSystem $measurement): void
     {
         foreach (UnitSystem::cases() as $unitSystem) {
             $this->assertSame(
@@ -111,13 +111,15 @@ class UnitTest extends TestCase
     }
 
     /**
-     * @return list<array{NauticalMile|Knot}>
+     * @return list<array{ConvertableToUnitSystem}>
      */
-    public static function provideNauticalMeasurements(): array
+    public static function provideUnitSystemAgnosticMeasurements(): array
     {
         return [
             [NauticalMile::from(10)],
             [Knot::from(10)],
+            [MetersPerSecond::from(10)],
+            [SecPer100Meter::from(90)],
         ];
     }
 

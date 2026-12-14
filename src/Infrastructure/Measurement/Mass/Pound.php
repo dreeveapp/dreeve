@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Mass;
 
-use App\Infrastructure\Measurement\Imperial;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
+use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class Pound implements Weight, Imperial
+final readonly class Pound implements Weight, ConvertableToUnitSystem
 {
     use ProvideMeasurementUnit;
 
@@ -19,13 +19,17 @@ final readonly class Pound implements Weight, Imperial
         return 'lb';
     }
 
-    public function toMetric(): Unit
-    {
-        return $this->toKilogram();
-    }
-
     public function toKilogram(): Kilogram
     {
         return Kilogram::from($this->value * self::FACTOR_TO_KG);
+    }
+
+    public function toUnitSystem(UnitSystem $unitSystem): Pound|Kilogram
+    {
+        if (UnitSystem::IMPERIAL === $unitSystem) {
+            return $this;
+        }
+
+        return $this->toKilogram();
     }
 }

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Length;
 
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class NauticalMile implements ConvertableToMeter
+final readonly class NauticalMile implements ConvertableToMeter, ConvertableToUnitSystem
 {
     use ProvideMeasurementUnit;
 
