@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Measurement\Velocity;
 
 use App\Infrastructure\Measurement\Imperial;
-use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
 use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
@@ -21,7 +21,7 @@ final readonly class SecPerMile implements Pace, Imperial
 
     public function toSecPerKm(): SecPerKm
     {
-        return SecPerKm::from($this->value * Kilometer::FACTOR_TO_MILES);
+        return SecPerKm::from($this->value / Mile::FACTOR_TO_KM);
     }
 
     public function toUnitSystem(UnitSystem $unitSystem): Pace

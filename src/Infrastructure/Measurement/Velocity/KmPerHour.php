@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Measurement\Velocity;
 
 use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Measurement\Metric;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
 use App\Infrastructure\Measurement\Unit;
@@ -21,7 +22,7 @@ final readonly class KmPerHour implements Unit, Metric, Velocity
 
     public function toMph(): MilesPerHour
     {
-        return MilesPerHour::from($this->value * Kilometer::FACTOR_TO_MILES);
+        return MilesPerHour::from($this->value / Mile::FACTOR_TO_KM);
     }
 
     public function toKnots(): Knot

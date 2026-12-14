@@ -20,7 +20,7 @@ final readonly class Meter implements ConvertableToMeter, Metric
 
     public function toFoot(): Foot
     {
-        return Foot::from($this->value * 3.2805);
+        return Foot::from($this->value / Foot::FACTOR_TO_METER);
     }
 
     public function toKilometer(): Kilometer

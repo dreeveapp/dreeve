@@ -19,7 +19,7 @@ final readonly class Kilogram implements Weight, Metric
 
     public function toPound(): Pound
     {
-        return Pound::from($this->value * 2.20462);
+        return Pound::from($this->value / Pound::FACTOR_TO_KG);
     }
 
     public function toImperial(): Unit

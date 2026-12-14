@@ -12,6 +12,8 @@ final readonly class Foot implements Unit, Imperial
 {
     use ProvideMeasurementUnit;
 
+    public const float FACTOR_TO_METER = 0.3048;
+
     public function getSymbol(): string
     {
         return 'ft';
@@ -19,7 +21,7 @@ final readonly class Foot implements Unit, Imperial
 
     public function toMeter(): Meter
     {
-        return Meter::from($this->value * 0.3048);
+        return Meter::from($this->value * self::FACTOR_TO_METER);
     }
 
     public function toMetric(): Unit

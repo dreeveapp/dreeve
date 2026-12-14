@@ -12,6 +12,8 @@ final readonly class Pound implements Weight, Imperial
 {
     use ProvideMeasurementUnit;
 
+    public const float FACTOR_TO_KG = 0.45359237;
+
     public function getSymbol(): string
     {
         return 'lb';
@@ -24,6 +26,6 @@ final readonly class Pound implements Weight, Imperial
 
     public function toKilogram(): Kilogram
     {
-        return Kilogram::from($this->value * 0.45359237);
+        return Kilogram::from($this->value * self::FACTOR_TO_KG);
     }
 }

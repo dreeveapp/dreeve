@@ -17,6 +17,7 @@ use App\Domain\Gear\Maintenance\Task\Progress\EveryXDistanceUsedProgressCalculat
 use App\Domain\Gear\Maintenance\Task\Progress\MaintenanceTaskProgress;
 use App\Domain\Gear\Maintenance\Task\Progress\ProgressCalculationContext;
 use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -96,7 +97,7 @@ class EveryXDistanceUsedProgressCalculationTest extends ContainerTestCase
     public static function provideIntervalUnits(): iterable
     {
         yield 'kilometers' => [IntervalUnit::EVERY_X_KILOMETERS_USED, MaintenanceTaskProgress::from(250, 1000, '250 km', '750 km')];
-        yield 'miles' => [IntervalUnit::EVERY_X_MILES_USED, MaintenanceTaskProgress::from(250 * Kilometer::FACTOR_TO_MILES, 1000, '155 mi', '844 mi')];
+        yield 'miles' => [IntervalUnit::EVERY_X_MILES_USED, MaintenanceTaskProgress::from(250 / Mile::FACTOR_TO_KM, 1000, '155 mi', '844 mi')];
     }
 
     /**
