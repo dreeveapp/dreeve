@@ -6,12 +6,10 @@ namespace App\Infrastructure\Measurement\Velocity;
 
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Mile;
-use App\Infrastructure\Measurement\Metric;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class KmPerHour implements Unit, Metric, Velocity
+final readonly class KmPerHour implements Velocity
 {
     use ProvideMeasurementUnit;
 
@@ -33,11 +31,6 @@ final readonly class KmPerHour implements Unit, Metric, Velocity
     public function toMetersPerSecond(): MetersPerSecond
     {
         return MetersPerSecond::from(round($this->value * 0.2777777778, 3));
-    }
-
-    public function toImperial(): Unit
-    {
-        return $this->toMph();
     }
 
     public function toUnitSystem(UnitSystem $unitSystem): KmPerHour|MilesPerHour

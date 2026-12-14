@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace App\Infrastructure\Twig;
 
 use App\Domain\Settings\SettingsRepository;
-use App\Infrastructure\Measurement\Imperial;
-use App\Infrastructure\Measurement\Metric;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\Time\Seconds;
 use App\Infrastructure\Measurement\Unit;
-use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\Pace;
 use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
 use App\Infrastructure\Measurement\Velocity\SecPerKm;
@@ -35,12 +33,8 @@ final readonly class MeasurementTwigExtension
     #[AsTwigFilter('convertMeasurement')]
     public function convertMeasurement(Unit $measurement): Unit
     {
-        $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
-        if (UnitSystem::IMPERIAL === $unitSystem && $measurement instanceof Metric) {
-            return $measurement->toImperial();
-        }
-        if (UnitSystem::METRIC === $unitSystem && $measurement instanceof Imperial) {
-            return $measurement->toMetric();
+        if ($measurement instanceof ConvertableToUnitSystem) {
+            return $measurement->toUnitSystem($this->settingsRepository->appearance()->getUnitSystem());
         }
 
         return $measurement;

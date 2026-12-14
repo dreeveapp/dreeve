@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Infrastructure\Measurement\Velocity;
 
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
+use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class MetersPerSecond implements Unit, Velocity
+final readonly class MetersPerSecond implements Velocity
 {
     use ProvideMeasurementUnit;
 
@@ -28,5 +28,10 @@ final readonly class MetersPerSecond implements Unit, Velocity
         }
 
         return SecPerKm::from(round(1000 / $this->value, 3));
+    }
+
+    public function toUnitSystem(UnitSystem $unitSystem): self
+    {
+        return $this;
     }
 }

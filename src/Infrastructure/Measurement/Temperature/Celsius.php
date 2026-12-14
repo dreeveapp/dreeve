@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Temperature;
 
-use App\Infrastructure\Measurement\Metric;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class Celsius implements Unit, Metric
+final readonly class Celsius implements ConvertableToUnitSystem
 {
     use ProvideMeasurementUnit;
 
@@ -29,11 +28,6 @@ final readonly class Celsius implements Unit, Metric
             return $this;
         }
 
-        return $this->toFahrenheit();
-    }
-
-    public function toImperial(): Unit
-    {
         return $this->toFahrenheit();
     }
 }

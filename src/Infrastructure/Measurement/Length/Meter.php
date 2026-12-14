@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Measurement\Length;
 
-use App\Infrastructure\Measurement\Metric;
+use App\Infrastructure\Measurement\ConvertableToUnitSystem;
 use App\Infrastructure\Measurement\ProvideMeasurementUnit;
-use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 
-final readonly class Meter implements ConvertableToMeter, Metric
+final readonly class Meter implements ConvertableToMeter, ConvertableToUnitSystem
 {
     use ProvideMeasurementUnit;
 
@@ -34,11 +33,6 @@ final readonly class Meter implements ConvertableToMeter, Metric
             return $this;
         }
 
-        return $this->toFoot();
-    }
-
-    public function toImperial(): Unit
-    {
         return $this->toFoot();
     }
 
