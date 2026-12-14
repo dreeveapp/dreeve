@@ -18,6 +18,7 @@ use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
 use App\Infrastructure\Http\Response\HtmlResponse;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
+use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -28,6 +29,8 @@ use Twig\Environment;
 #[AsController]
 final readonly class BestEffortsHistoryRequestHandler
 {
+    use ProvideMeasurementFormats;
+
     private const string BASE_PATH = 'best-efforts';
 
     public function __construct(
@@ -62,7 +65,7 @@ final readonly class BestEffortsHistoryRequestHandler
             $workoutType = null;
         }
 
-        $distanceLabel = sprintf('%s %s', $distance->isLowerThanOne() ? round($distance->toFloat(), 1) : $distance->toInt(), $distance->getSymbol());
+        $distanceLabel = sprintf('%s %s', $this->formatDistance($distance), $distance->getSymbol());
 
         return $this->pageRenderer->render(
             cacheability: Cacheability::for(

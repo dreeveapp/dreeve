@@ -38,7 +38,7 @@
                                 {% set averageVelocity = bestEffort.getAverageVelocity() %}
                                 <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-xs">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="text-xxs uppercase tracking-wider font-semibold text-gray-500">{{ distance.isLowerThanOne() ? distance.toFloat()|round(1) : distance.toInt() }} {{ distance.getSymbol() }} &middot; {{ bestEffort.getSportType()|transSingular }}</span>
+                                        <span class="text-xxs uppercase tracking-wider font-semibold text-gray-500">{{ distance|formatDistance }} {{ distance.getSymbol() }} &middot; {{ bestEffort.getSportType()|transSingular }}</span>
                                         <span class="text-xxs font-medium text-primary whitespace-nowrap">{{ bestEffort.getStartDateTime()|formatDate('relative') }}</span>
                                     </div>
                                     <div class="flex items-baseline gap-1 mt-1">
@@ -99,7 +99,7 @@
                                                     <div>
                                                         <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distance.toMeter().toInt(), 'workoutType': workoutType.value ?? null})) }}"
                                                            class="font-medium text-blue-600 hover:underline">
-                                                            {{ distance.isLowerThanOne() ? distance.toFloat()|round(1) : distance.toInt() }} {{ distance.getSymbol() }}
+                                                            {{ distance|formatDistance }} {{ distance.getSymbol() }}
                                                         </a>
                                                     </div>
                                                 </th>

@@ -1,4 +1,4 @@
-{% set distanceLabel = (distance.isLowerThanOne() ? distance.toFloat()|round(1) : distance.toInt()) ~ ' ' ~ distance.getSymbol() %}
+{% set distanceLabel = distance|formatDistance ~ ' ' ~ distance.getSymbol() %}
 {% include 'html/navigation/breadcrumbs.html.twig' with {'breadcrumbs': [
     {
         'url': path('best_efforts', {'workoutType': workoutType.value ?? null}),
@@ -15,7 +15,7 @@
                 <li>
                     <a href="{{ relativeUrl(path('best_efforts_history', {'activityType': activityType.value, 'distanceInMeter': distanceForBestEffort.toMeter().toInt(), 'workoutType': workoutType.value ?? null})) }}"
                        class="{{ distanceForBestEffort.toMeter().toInt() == distance.toMeter().toInt() ? 'active' : '' }}">
-                        {{ distanceForBestEffort.isLowerThanOne() ? distanceForBestEffort.toFloat()|round(1) : distanceForBestEffort.toInt() }} {{ distanceForBestEffort.getSymbol() }}
+                        {{ distanceForBestEffort|formatDistance }} {{ distanceForBestEffort.getSymbol() }}
                     </a>
                 </li>
             {% endfor %}

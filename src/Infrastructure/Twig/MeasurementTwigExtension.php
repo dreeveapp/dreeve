@@ -23,6 +23,7 @@ final readonly class MeasurementTwigExtension
 {
     use ProvideMeasurementFormats {
         formatNumber as private formatNumberFromTrait;
+        formatDistance as private formatDistanceFromTrait;
     }
     use ProvideTimeFormats;
 
@@ -155,6 +156,12 @@ final readonly class MeasurementTwigExtension
     public function formatNumber(?float $number, int $precision): string
     {
         return $this->formatNumberFromTrait($number, $precision);
+    }
+
+    #[AsTwigFilter('formatDistance')]
+    public function formatDistance(Unit $distance): string
+    {
+        return $this->formatDistanceFromTrait($distance);
     }
 
     #[AsTwigFilter('formatSeconds')]
