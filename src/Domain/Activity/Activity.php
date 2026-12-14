@@ -607,7 +607,7 @@ final class Activity
 
     public function getAverageSpeedInDisplayUnit(): Knot|KmPerHour
     {
-        return $this->getSportType()->toDisplaySpeed($this->getAverageSpeed());
+        return $this->getSportType()->getVelocityUnit()->toSpeed($this->getAverageSpeed());
     }
 
     public function getPaceInSecPerKm(): SecPerKm
@@ -634,7 +634,7 @@ final class Activity
 
     public function getMaxSpeedInDisplayUnit(): Knot|KmPerHour
     {
-        return $this->getSportType()->toDisplaySpeed($this->getMaxSpeed());
+        return $this->getSportType()->getVelocityUnit()->toSpeed($this->getMaxSpeed());
     }
 
     public function getAverageHeartRate(): ?int

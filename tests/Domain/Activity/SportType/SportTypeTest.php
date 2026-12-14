@@ -85,7 +85,7 @@ class SportTypeTest extends ContainerTestCase
             foreach (UnitSystem::cases() as $unitSystem) {
                 $snapshot[$sportType->value][$unitSystem->value] = [
                     'distance' => $sportType->distanceSymbol($unitSystem),
-                    'speed' => $sportType->speedSymbol($unitSystem),
+                    'speed' => $sportType->getVelocityUnit()->speedSymbol($unitSystem),
                     'distancePrecision' => $sportType->getDistancePrecision(),
                 ];
             }

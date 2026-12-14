@@ -155,7 +155,7 @@ final readonly class ActivityStreamCombiner
                 if (0 !== $value && 0.0 !== $value) {
                     $value = match ($combinedStreamType) {
                         CombinedStreamType::ALTITUDE => round(Meter::from($value)->toUnitSystem($unitSystem)->toFloat(), 2),
-                        CombinedStreamType::VELOCITY => round($sportType->toDisplaySpeed(MetersPerSecond::from($value)->toKmPerHour())->toUnitSystem($unitSystem)->toFloat(), 1),
+                        CombinedStreamType::VELOCITY => round($sportType->getVelocityUnit()->toSpeed(MetersPerSecond::from($value)->toKmPerHour())->toUnitSystem($unitSystem)->toFloat(), 1),
                         CombinedStreamType::PACE => MetersPerSecond::from($value)->toSecPerKm()->toUnitSystem($unitSystem)->toInt(),
                         CombinedStreamType::STEPS_PER_MINUTE => $value * 2,
                         CombinedStreamType::WATTS => round($value),
