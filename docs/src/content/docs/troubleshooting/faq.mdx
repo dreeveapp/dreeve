@@ -36,11 +36,11 @@ No. `IMPORT_MODE` is either `files` or `stravaApi`, you can switch between them 
 <details>
 <summary>Can I import a multi-sport <code>.fit</code> file (triathlon, brick workout)?</summary>
 
-No. Dreeve imports **one activity per file**. A `.fit` file that contains multiple sport legs (a triathlon
-recorded as swim → transition → bike → run, for example) is rejected, the import will fail.
+Yes. A `.fit` file that contains multiple sport legs (a triathlon recorded as swim → transition → bike →
+transition → run, for example) is split during import, and each leg is imported as its own activity.
 
-Export each leg as its own file and import those separately. Most platforms let you split a multi-sport
-activity into its individual activities before exporting.
+Transitions are left out. Only the per-leg files are kept, not the original combined file, so keep your own
+copy if you want to hold on to it.
 
 </details>
 
