@@ -46,6 +46,8 @@ class ProvideMeasurementFormatsTest extends TestCase
             [99.99, 1, '100.0'],
             [100.4, 1, '100'],
             [1234.56, 1, "1\u{00A0}235"],
+            [-12.44, 1, '-12.4'],
+            [-100.4, 1, '-100'],
         ];
     }
 
