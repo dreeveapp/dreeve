@@ -9,7 +9,6 @@ use App\Domain\Activity\Stream\Metric\ActivityStreamMetricType;
 use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Exception\EntityNotFound;
-use App\Infrastructure\Measurement\Velocity\Pace;
 use App\Infrastructure\Serialization\Json;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -82,8 +81,6 @@ final readonly class DistributionChartsBuilder
 
         $velocityDistribution = $valueDistributionMetrics->filterOnStreamType(StreamType::VELOCITY)?->getData() ?? [];
         if ([] !== $velocityDistribution) {
-            $velocityUnitPreference = $activity->getSportType()->getVelocityDisplayPreference();
-
             $velocityDistributionChart = VelocityDistributionChart::create(
                 velocityData: $velocityDistribution,
                 averageSpeed: $activity->getAverageSpeed(),
@@ -93,10 +90,9 @@ final readonly class DistributionChartsBuilder
 
             if (!is_null($velocityDistributionChart)) {
                 $distributionCharts[] = [
-                    'title' => match (true) {
-                        $velocityUnitPreference instanceof Pace => $this->translator->trans('Pace'),
-                        default => $this->translator->trans('Speed'),
-                    },
+                    'title' => $activity->getSportType()->getVelocityUnit()->isPace()
+                        ? $this->translator->trans('Pace')
+                        : $this->translator->trans('Speed'),
                     'data' => Json::encode($velocityDistributionChart),
                 ];
             }

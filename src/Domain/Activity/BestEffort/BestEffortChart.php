@@ -10,7 +10,6 @@ use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -63,7 +62,7 @@ final readonly class BestEffortChart
 
         foreach ($sportTypes as $sportType) {
             $sportTypeName = $sportType->trans($this->translator);
-            $showsPace = $sportType->getVelocityDisplayPreference() instanceof SecPerKm;
+            $showsPace = $sportType->getVelocityUnit()->isPace();
             $velocityUnit = $showsPace ? $this->unitSystem->paceSymbol() : $sportType->getVelocityUnit()->speedSymbol($this->unitSystem);
             $yAxisName = $velocityUnit;
 

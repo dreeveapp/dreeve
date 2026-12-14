@@ -6,8 +6,6 @@ use App\Domain\Activity\Math;
 use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -63,23 +61,17 @@ final readonly class SegmentEffortVsHeartRateChart
         $minHeartRate = PHP_INT_MAX;
         $maxHeartRate = PHP_INT_MIN;
 
-        $preference = $this->sportType->getVelocityDisplayPreference();
-        $velocityLabel = $preference instanceof SecPer100Meter || $preference instanceof SecPerKm
+        $velocityUnit = $this->sportType->getVelocityUnit();
+        $velocityLabel = $velocityUnit->isPace()
             ? $this->translator->trans('Pace')
             : $this->translator->trans('Speed');
-        $velocityUnit = match (true) {
-            $preference instanceof SecPer100Meter => '/100m',
-            $preference instanceof SecPerKm => $this->unitSystem->paceSymbol(),
-            default => $this->sportType->getVelocityUnit()->speedSymbol($this->unitSystem),
-        };
+        $velocitySymbol = $velocityUnit->symbol($this->unitSystem);
 
         $data = [];
         foreach ($effortsWithHeartRate as $index => $effort) {
-            $velocity = match (true) {
-                $preference instanceof SecPer100Meter => $this->formatDurationAsPaddedClock((int) round($effort->getPaceInSecPer100Meter()->toFloat())),
-                $preference instanceof SecPerKm => $this->formatDurationAsPaddedClock((int) round($effort->getPaceInSecPerKm()->toFloat())),
-                default => (string) round($this->sportType->getVelocityUnit()->toSpeed($effort->getAverageSpeed())->toUnitSystem($this->unitSystem)->toFloat(), 1),
-            };
+            $velocity = $velocityUnit->isPace()
+                ? $this->formatDurationAsPaddedClock((int) round($velocityUnit->convert($effort->getAverageSpeed())->toFloat()))
+                : (string) round($velocityUnit->convert($effort->getAverageSpeed())->toUnitSystem($this->unitSystem)->toFloat(), 1);
             $heartRate = $effort->getAverageHeartRate();
 
             $elapsedTime = $effort->getElapsedTimeInSeconds();
@@ -97,7 +89,7 @@ final readonly class SegmentEffortVsHeartRateChart
                     $heartRate,
                     htmlspecialchars($velocityLabel),
                     $velocity,
-                    htmlspecialchars($velocityUnit),
+                    htmlspecialchars($velocitySymbol),
                     htmlspecialchars($this->translator->trans('Time')),
                     $this->formatDurationAsPaddedClock((int) $elapsedTime),
                 ),
