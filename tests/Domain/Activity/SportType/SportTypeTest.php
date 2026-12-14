@@ -32,15 +32,14 @@ class SportTypeTest extends ContainerTestCase
         foreach (SportType::cases() as $sportType) {
             $snapshot[$sportType->value] = $sportType->getVelocityDisplayPreference()::class;
 
-            $this->assertInstanceOf($sportType->getVelocityDisplayPreference()::class, $sportType->toDisplayVelocity(KmPerHour::from(10)));
-            $this->assertSame($sportType->getVelocityDisplayPreference() instanceof Pace, $sportType->displaysPace());
+            $this->assertInstanceOf($sportType->getVelocityDisplayPreference()::class, $sportType->getVelocityUnit()->convert(KmPerHour::from(10)));
             $this->assertSame($sportType->getVelocityDisplayPreference() instanceof Pace, $sportType->getVelocityUnit()->isPace());
         }
         $this->assertMatchesJsonSnapshot($snapshot);
 
-        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm(), SportType::RUN->toDisplayVelocity(KmPerHour::from(10)));
-        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter(), SportType::POOL_SWIM->toDisplayVelocity(KmPerHour::from(10)));
-        $this->assertEquals(KmPerHour::from(10)->toKnots(), SportType::SAIL->toDisplayVelocity(KmPerHour::from(10)));
+        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm(), SportType::RUN->getVelocityUnit()->convert(KmPerHour::from(10)));
+        $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter(), SportType::POOL_SWIM->getVelocityUnit()->convert(KmPerHour::from(10)));
+        $this->assertEquals(KmPerHour::from(10)->toKnots(), SportType::SAIL->getVelocityUnit()->convert(KmPerHour::from(10)));
 
         $this->assertSame(VelocityUnit::KM_PER_HOUR, SportType::RIDE->getVelocityUnit());
         $this->assertSame(VelocityUnit::KNOT, SportType::SAIL->getVelocityUnit());

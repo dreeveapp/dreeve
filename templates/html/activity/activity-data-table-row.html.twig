@@ -17,7 +17,7 @@
         {{ activity.getMovingTimeFormatted() }}
     </td>
     <td>
-        {{ sportType.toDisplayVelocity(activity.getAverageSpeed())|renderVelocity }}
+        {{ sportType.getVelocityUnit().convert(activity.getAverageSpeed())|renderVelocity }}
     </td>
     <td>
         {{ activity.getAverageHeartRate() ?? '<span class="text-gray-300">-</span>' }}

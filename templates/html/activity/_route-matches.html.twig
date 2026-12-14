@@ -17,7 +17,7 @@
                     <input type="radio" name="routeMatchSort" id="routeMatchSortDate" data-sort-option="date" class="sr-only peer/date">
                     <label for="routeMatchSortDate" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/date:bg-white peer-checked/date:text-gray-900 peer-checked/date:shadow-xs peer-focus-visible/date:ring-2 peer-focus-visible/date:ring-primary/40">{{ "Recent"|trans }}</label>
                     <input type="radio" name="routeMatchSort" id="routeMatchSortSpeed" data-sort-option="speed" class="sr-only peer/speed">
-                    <label for="routeMatchSortSpeed" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/speed:bg-white peer-checked/speed:text-gray-900 peer-checked/speed:shadow-xs peer-focus-visible/speed:ring-2 peer-focus-visible/speed:ring-primary/40">{% if routeMatches.getFirst().getSportType().displaysPace() %}{{ "Pace"|trans }}{% else %}{{ "Speed"|trans }}{% endif %}</label>
+                    <label for="routeMatchSortSpeed" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/speed:bg-white peer-checked/speed:text-gray-900 peer-checked/speed:shadow-xs peer-focus-visible/speed:ring-2 peer-focus-visible/speed:ring-primary/40">{% if routeMatches.getFirst().getSportType().getVelocityUnit().isPace() %}{{ "Pace"|trans }}{% else %}{{ "Speed"|trans }}{% endif %}</label>
                 </div>
             </div>
             <div class="mt-3 flex flex-col gap-2 max-h-125 overflow-y-auto p-1">
@@ -60,8 +60,8 @@
             <div class="text-sm font-bold text-gray-900">{{ routeMatch.getDistance()|renderMeasurement(2) }}</div>
         </div>
         <div>
-            <div class="text-xxs uppercase text-gray-400 tracking-wider">{% if routeMatch.getSportType().displaysPace() %}{{ "Pace"|trans }}{% else %}{{ "Speed"|trans }}{% endif %}</div>
-            <div class="text-sm font-bold text-gray-900">{{ routeMatch.getSportType().toDisplayVelocity(routeMatch.getAverageSpeed())|renderVelocity }}</div>
+            <div class="text-xxs uppercase text-gray-400 tracking-wider">{% if routeMatch.getSportType().getVelocityUnit().isPace() %}{{ "Pace"|trans }}{% else %}{{ "Speed"|trans }}{% endif %}</div>
+            <div class="text-sm font-bold text-gray-900">{{ routeMatch.getSportType().getVelocityUnit().convert(routeMatch.getAverageSpeed())|renderVelocity }}</div>
         </div>
     </div>
     {% endautoescape %}

@@ -32,11 +32,11 @@
                     <span class="text-lg font-black tracking-tight text-gray-900">{{ activity.getMovingTimeFormatted() }}</span>
                 </div>
             </div>
-            {% set averageVelocity = activity.getSportType().toDisplayVelocity(activity.getAverageSpeed()) %}
+            {% set averageVelocity = activity.getSportType().getVelocityUnit().convert(activity.getAverageSpeed()) %}
             <div class="bg-white rounded-lg p-2.5 border border-gray-200 shadow-xs">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-xxs uppercase tracking-wider font-semibold text-gray-500">
-                        {% if activity.getSportType().displaysPace() %}{{ "Avg pace"|trans }}{% else %}{{ "Avg speed"|trans }}{% endif %}
+                        {% if activity.getSportType().getVelocityUnit().isPace() %}{{ "Avg pace"|trans }}{% else %}{{ "Avg speed"|trans }}{% endif %}
                     </span>
                     <div class="size-5 rounded-md bg-primary-soft text-primary flex items-center justify-center">
                         {{ svg('speed', 'size-3') }}
