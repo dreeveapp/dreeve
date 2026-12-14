@@ -1,0 +1,997 @@
+{
+    "race-1-swimming.fit": [
+        {
+            "name": "file_id",
+            "fields": {
+                "manufacturer": 1,
+                "product": 4024,
+                "serial_number": 1234567890,
+                "time_created": 1086163200,
+                "type": 4
+            }
+        },
+        {
+            "name": "workout",
+            "fields": {
+                "sport": 18,
+                "wkt_name": "Olympic Tri"
+            }
+        },
+        {
+            "name": "sport",
+            "fields": {
+                "name": "Triathlon",
+                "sport": 18
+            }
+        },
+        {
+            "name": "device_info",
+            "fields": {
+                "device_index": 0,
+                "manufacturer": 1,
+                "product": 4024,
+                "serial_number": 1234567890,
+                "timestamp": 1086163200
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 0,
+                "enhanced_speed": 1.2,
+                "position_lat": 119305840,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163200
+            }
+        },
+        {
+            "name": "event",
+            "fields": {
+                "event": 0,
+                "event_type": 0,
+                "timestamp": 1086163200
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 6,
+                "enhanced_speed": 1.2,
+                "position_lat": 119307033,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163205
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 12,
+                "enhanced_speed": 1.2,
+                "position_lat": 119308226,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163210
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 18,
+                "enhanced_speed": 1.2,
+                "position_lat": 119309419,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163215
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 24,
+                "enhanced_speed": 1.2,
+                "position_lat": 119310612,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163220
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 30,
+                "enhanced_speed": 1.2,
+                "position_lat": 119311805,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163225
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 36,
+                "enhanced_speed": 1.2,
+                "position_lat": 119312998,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163230
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 42,
+                "enhanced_speed": 1.2,
+                "position_lat": 119314191,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163235
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 48,
+                "enhanced_speed": 1.2,
+                "position_lat": 119315384,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163240
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 54,
+                "enhanced_speed": 1.2,
+                "position_lat": 119316577,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163245
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 60,
+                "enhanced_speed": 1.2,
+                "position_lat": 119317770,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163250
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 66,
+                "enhanced_speed": 1.2,
+                "position_lat": 119318963,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163255
+            }
+        },
+        {
+            "name": "activity",
+            "fields": {
+                "event": 26,
+                "event_type": 1,
+                "num_sessions": 1,
+                "timestamp": 1086163260,
+                "total_timer_time": 60,
+                "type": 0
+            }
+        },
+        {
+            "name": "session",
+            "fields": {
+                "event": 8,
+                "event_type": 1,
+                "first_lap_index": 0,
+                "message_index": 0,
+                "num_laps": 1,
+                "sport": 5,
+                "start_time": 1086163200,
+                "sub_sport": 18,
+                "timestamp": 1086163260,
+                "total_distance": 72,
+                "total_elapsed_time": 60,
+                "total_timer_time": 60
+            }
+        },
+        {
+            "name": "lap",
+            "fields": {
+                "event": 9,
+                "event_type": 1,
+                "message_index": 0,
+                "sport": 5,
+                "start_time": 1086163200,
+                "timestamp": 1086163260,
+                "total_distance": 72,
+                "total_elapsed_time": 60,
+                "total_timer_time": 60
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 72,
+                "enhanced_speed": 1.2,
+                "position_lat": 119320156,
+                "position_long": 119304647,
+                "speed": 1.2,
+                "timestamp": 1086163260
+            }
+        },
+        {
+            "name": "event",
+            "fields": {
+                "event": 0,
+                "event_type": 4,
+                "timestamp": 1086163260
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    1
+                ],
+                "filtered_bpm": [
+                    128
+                ],
+                "timestamp": 1086163200
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ],
+                "filtered_bpm": [
+                    128,
+                    128,
+                    128,
+                    129,
+                    129,
+                    129,
+                    129,
+                    129,
+                    130,
+                    130
+                ]
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21
+                ],
+                "filtered_bpm": [
+                    130,
+                    130,
+                    130,
+                    131,
+                    131,
+                    131,
+                    131,
+                    131,
+                    132,
+                    132
+                ]
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31
+                ],
+                "filtered_bpm": [
+                    132,
+                    132,
+                    132,
+                    133,
+                    133,
+                    133,
+                    133,
+                    133,
+                    134,
+                    134
+                ]
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                    40,
+                    41
+                ],
+                "filtered_bpm": [
+                    134,
+                    134,
+                    134,
+                    135,
+                    135,
+                    135,
+                    135,
+                    135,
+                    136,
+                    136
+                ]
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    42,
+                    43,
+                    44,
+                    45,
+                    46,
+                    47,
+                    48,
+                    49,
+                    50,
+                    51
+                ],
+                "filtered_bpm": [
+                    136,
+                    136,
+                    136,
+                    137,
+                    137,
+                    137,
+                    137,
+                    137,
+                    138,
+                    138
+                ]
+            }
+        },
+        {
+            "name": "hr",
+            "fields": {
+                "event_timestamp": [
+                    52,
+                    53,
+                    54,
+                    55,
+                    56,
+                    57,
+                    58,
+                    59,
+                    60,
+                    61
+                ],
+                "filtered_bpm": [
+                    138,
+                    138,
+                    138,
+                    139,
+                    139,
+                    139,
+                    139,
+                    139,
+                    140,
+                    140
+                ]
+            }
+        }
+    ],
+    "race-2-cycling.fit": [
+        {
+            "name": "file_id",
+            "fields": {
+                "manufacturer": 1,
+                "product": 4024,
+                "serial_number": 1234567890,
+                "time_created": 1086163200,
+                "type": 4
+            }
+        },
+        {
+            "name": "workout",
+            "fields": {
+                "sport": 18,
+                "wkt_name": "Olympic Tri"
+            }
+        },
+        {
+            "name": "sport",
+            "fields": {
+                "name": "Triathlon",
+                "sport": 18
+            }
+        },
+        {
+            "name": "device_info",
+            "fields": {
+                "device_index": 0,
+                "manufacturer": 1,
+                "product": 4024,
+                "serial_number": 1234567890,
+                "timestamp": 1086163200
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 112,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119327314,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163282
+            }
+        },
+        {
+            "name": "event",
+            "fields": {
+                "event": 0,
+                "event_type": 0,
+                "timestamp": 1086163282
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 157,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119328508,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163287
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 202,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119329701,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163292
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 247,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119330894,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163297
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 292,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119332087,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163302
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 337,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119333280,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163307
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 382,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119334473,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163312
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 427,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119335666,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163317
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 472,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119336859,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163322
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 517,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119338052,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163327
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 562,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119339245,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163332
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 607,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119340438,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163337
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 652,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119341631,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163342
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 697,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119342824,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163347
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 742,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119344017,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163352
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 787,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119345210,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163357
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 832,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119346403,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163362
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 877,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119347596,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163367
+            }
+        },
+        {
+            "name": "activity",
+            "fields": {
+                "event": 26,
+                "event_type": 1,
+                "num_sessions": 1,
+                "timestamp": 1086163372,
+                "total_timer_time": 90,
+                "type": 0
+            }
+        },
+        {
+            "name": "session",
+            "fields": {
+                "event": 8,
+                "event_type": 1,
+                "first_lap_index": 2,
+                "message_index": 2,
+                "num_laps": 1,
+                "sport": 2,
+                "start_time": 1086163282,
+                "sub_sport": 7,
+                "timestamp": 1086163372,
+                "total_distance": 810,
+                "total_elapsed_time": 90,
+                "total_timer_time": 90
+            }
+        },
+        {
+            "name": "lap",
+            "fields": {
+                "event": 9,
+                "event_type": 1,
+                "message_index": 2,
+                "sport": 2,
+                "start_time": 1086163282,
+                "timestamp": 1086163372,
+                "total_distance": 810,
+                "total_elapsed_time": 90,
+                "total_timer_time": 90
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 922,
+                "enhanced_speed": 9,
+                "heart_rate": 140,
+                "position_lat": 119348789,
+                "position_long": 119304647,
+                "speed": 9,
+                "timestamp": 1086163372
+            }
+        },
+        {
+            "name": "event",
+            "fields": {
+                "event": 0,
+                "event_type": 4,
+                "timestamp": 1086163372
+            }
+        }
+    ],
+    "race-3-running.fit": [
+        {
+            "name": "file_id",
+            "fields": {
+                "manufacturer": 1,
+                "product": 4024,
+                "serial_number": 1234567890,
+                "time_created": 1086163200,
+                "type": 4
+            }
+        },
+        {
+            "name": "workout",
+            "fields": {
+                "sport": 18,
+                "wkt_name": "Olympic Tri"
+            }
+        },
+        {
+            "name": "sport",
+            "fields": {
+                "name": "Triathlon",
+                "sport": 18
+            }
+        },
+        {
+            "name": "device_info",
+            "fields": {
+                "device_index": 0,
+                "manufacturer": 1,
+                "product": 4024,
+                "serial_number": 1234567890,
+                "timestamp": 1086163200
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 952,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119354755,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163389
+            }
+        },
+        {
+            "name": "event",
+            "fields": {
+                "event": 0,
+                "event_type": 0,
+                "timestamp": 1086163389
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 969.5,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119355948,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163394
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 987,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119357141,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163399
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1004.5,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119358334,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163404
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1022,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119359527,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163409
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1039.5,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119360720,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163414
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1057,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119361913,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163419
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1074.5,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119363106,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163424
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1092,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119364299,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163429
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1109.5,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119365492,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163434
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1127,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119366685,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163439
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1144.5,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119367878,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163444
+            }
+        },
+        {
+            "name": "activity",
+            "fields": {
+                "event": 26,
+                "event_type": 1,
+                "num_sessions": 1,
+                "timestamp": 1086163449,
+                "total_timer_time": 60,
+                "type": 0
+            }
+        },
+        {
+            "name": "session",
+            "fields": {
+                "event": 8,
+                "event_type": 1,
+                "first_lap_index": 4,
+                "message_index": 4,
+                "num_laps": 1,
+                "sport": 1,
+                "start_time": 1086163389,
+                "sub_sport": 2,
+                "timestamp": 1086163449,
+                "total_distance": 210,
+                "total_elapsed_time": 60,
+                "total_timer_time": 60
+            }
+        },
+        {
+            "name": "lap",
+            "fields": {
+                "event": 9,
+                "event_type": 1,
+                "message_index": 4,
+                "sport": 1,
+                "start_time": 1086163389,
+                "timestamp": 1086163449,
+                "total_distance": 210,
+                "total_elapsed_time": 60,
+                "total_timer_time": 60
+            }
+        },
+        {
+            "name": "record",
+            "fields": {
+                "distance": 1162,
+                "enhanced_speed": 3.5,
+                "heart_rate": 155,
+                "position_lat": 119369071,
+                "position_long": 119304647,
+                "speed": 3.5,
+                "timestamp": 1086163449
+            }
+        },
+        {
+            "name": "event",
+            "fields": {
+                "event": 0,
+                "event_type": 4,
+                "timestamp": 1086163449
+            }
+        }
+    ]
+}
