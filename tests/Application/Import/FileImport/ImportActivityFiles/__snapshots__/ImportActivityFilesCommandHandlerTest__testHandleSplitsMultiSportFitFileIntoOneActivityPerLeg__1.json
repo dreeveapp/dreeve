@@ -460,7 +460,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 112,
+                "distance": 0,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119327314,
@@ -480,7 +480,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 157,
+                "distance": 45,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119328508,
@@ -492,7 +492,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 202,
+                "distance": 90,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119329701,
@@ -504,7 +504,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 247,
+                "distance": 135,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119330894,
@@ -516,7 +516,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 292,
+                "distance": 180,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119332087,
@@ -528,7 +528,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 337,
+                "distance": 225,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119333280,
@@ -540,7 +540,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 382,
+                "distance": 270,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119334473,
@@ -552,7 +552,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 427,
+                "distance": 315,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119335666,
@@ -564,7 +564,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 472,
+                "distance": 360,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119336859,
@@ -576,7 +576,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 517,
+                "distance": 405,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119338052,
@@ -588,7 +588,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 562,
+                "distance": 450,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119339245,
@@ -600,7 +600,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 607,
+                "distance": 495,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119340438,
@@ -612,7 +612,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 652,
+                "distance": 540,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119341631,
@@ -624,7 +624,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 697,
+                "distance": 585,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119342824,
@@ -636,7 +636,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 742,
+                "distance": 630,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119344017,
@@ -648,7 +648,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 787,
+                "distance": 675,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119345210,
@@ -660,7 +660,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 832,
+                "distance": 720,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119346403,
@@ -672,7 +672,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 877,
+                "distance": 765,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119347596,
@@ -726,7 +726,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 922,
+                "distance": 810,
                 "enhanced_speed": 9,
                 "heart_rate": 140,
                 "position_lat": 119348789,
@@ -782,7 +782,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 952,
+                "distance": 0,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119354755,
@@ -802,7 +802,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 969.5,
+                "distance": 17.5,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119355948,
@@ -814,7 +814,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 987,
+                "distance": 35,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119357141,
@@ -826,7 +826,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1004.5,
+                "distance": 52.5,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119358334,
@@ -838,7 +838,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1022,
+                "distance": 70,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119359527,
@@ -850,7 +850,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1039.5,
+                "distance": 87.5,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119360720,
@@ -862,7 +862,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1057,
+                "distance": 105,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119361913,
@@ -874,7 +874,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1074.5,
+                "distance": 122.5,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119363106,
@@ -886,7 +886,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1092,
+                "distance": 140,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119364299,
@@ -898,7 +898,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1109.5,
+                "distance": 157.5,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119365492,
@@ -910,7 +910,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1127,
+                "distance": 175,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119366685,
@@ -922,7 +922,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1144.5,
+                "distance": 192.5,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119367878,
@@ -976,7 +976,7 @@
         {
             "name": "record",
             "fields": {
-                "distance": 1162,
+                "distance": 210,
                 "enhanced_speed": 3.5,
                 "heart_rate": 155,
                 "position_lat": 119369071,
