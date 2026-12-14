@@ -136,16 +136,6 @@ enum SportType: string implements TranslatableInterface
         return $distance;
     }
 
-    public function displaysPace(): bool
-    {
-        return $this->getVelocityUnit()->isPace();
-    }
-
-    public function toDisplayVelocity(KmPerHour $speed): Velocity
-    {
-        return $this->getVelocityUnit()->convert($speed);
-    }
-
     public function toDisplaySpeed(KmPerHour $speed): Knot|KmPerHour
     {
         return $this->getVelocityUnit()->toSpeed($speed);

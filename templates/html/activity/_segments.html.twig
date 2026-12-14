@@ -29,7 +29,7 @@
                             <div>
                                 <div class="text-xxs uppercase text-gray-400 tracking-wider">{{ "Speed"|trans }}</div>
                                 <div class="text-sm font-bold text-gray-900">
-                                    {{ sportType.toDisplayVelocity(segmentEffort.getAverageSpeed())|renderVelocity }}
+                                    {{ sportType.getVelocityUnit().convert(segmentEffort.getAverageSpeed())|renderVelocity }}
                                 </div>
                             </div>
                             {% if segmentEffort.getAverageWatts() %}
