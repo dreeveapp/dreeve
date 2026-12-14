@@ -42,6 +42,10 @@ class MeasurementTwigExtensionTest extends ContainerTestCase
             '10:00',
             $extension->formatPace(SecPerKm::from(600))
         );
+        $this->assertEquals(
+            '5:00',
+            $extension->formatPace(SecPerKm::from(299.8))
+        );
     }
 
     #[DataProvider('provideVelocities')]
