@@ -13,7 +13,7 @@ final readonly class SecPer100Meter implements Pace
 
     public function getSymbol(): string
     {
-        return 'sec/100m';
+        return '/100m';
     }
 
     public function toUnitSystem(UnitSystem $unitSystem): self

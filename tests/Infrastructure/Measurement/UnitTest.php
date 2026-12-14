@@ -150,9 +150,9 @@ class UnitTest extends TestCase
         yield 'MilesPerHour' => [MilesPerHour::from(300), 'mph', '300'];
         yield 'MetersPerSecond' => [MetersPerSecond::from(300), 'm/s', '300'];
         yield 'Knot' => [Knot::from(30), 'kn', '30'];
-        yield 'SecPerKm' => [SecPerKm::from(300), 'sec/km', '300'];
-        yield 'SecPerMile' => [SecPerMile::from(150), 'sec/mi', '150'];
-        yield 'SecPer100Meter' => [SecPer100Meter::from(90), 'sec/100m', '90'];
+        yield 'SecPerKm' => [SecPerKm::from(300), '/km', '300'];
+        yield 'SecPerMile' => [SecPerMile::from(150), '/mi', '150'];
+        yield 'SecPer100Meter' => [SecPer100Meter::from(90), '/100m', '90'];
         yield 'Hour' => [Hour::from(2), 'h', '2'];
         yield 'Minute' => [Minute::from(3), 'min', '3'];
         yield 'Seconds' => [Seconds::from(4), 's', '4'];

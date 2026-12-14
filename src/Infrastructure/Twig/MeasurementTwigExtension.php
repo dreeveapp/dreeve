@@ -10,8 +10,6 @@ use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\Time\Seconds;
 use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\Velocity\Pace;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Twig\Attribute\AsTwigFilter;
@@ -103,11 +101,7 @@ final readonly class MeasurementTwigExtension
     #[AsTwigFilter('velocitySymbol')]
     public function velocitySymbol(Velocity $velocity): string
     {
-        return match (true) {
-            $velocity instanceof SecPer100Meter => '/100m',
-            $velocity instanceof SecPerKm => $this->getUnitSymbol('pace'),
-            default => $this->measurementSymbol($velocity),
-        };
+        return $this->measurementSymbol($velocity);
     }
 
     #[AsTwigFilter('renderVelocity')]

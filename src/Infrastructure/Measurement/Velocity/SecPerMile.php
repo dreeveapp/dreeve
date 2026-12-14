@@ -14,7 +14,7 @@ final readonly class SecPerMile implements Pace
 
     public function getSymbol(): string
     {
-        return 'sec/mi';
+        return '/mi';
     }
 
     public function toSecPerKm(): SecPerKm
