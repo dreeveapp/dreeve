@@ -9,7 +9,6 @@ use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\Length\ConvertableToMeter;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -100,7 +99,7 @@ final readonly class ActivityBestEffort
     public function getAverageVelocity(): Velocity
     {
         $velocity = MetersPerSecond::from($this->getDistanceInMeter()->toFloat() / $this->getTimeInSeconds());
-        if ($this->getSportType()->getVelocityDisplayPreference() instanceof SecPerKm) {
+        if ($this->getSportType()->getVelocityUnit()->isPace()) {
             return $velocity->toSecPerKm();
         }
 

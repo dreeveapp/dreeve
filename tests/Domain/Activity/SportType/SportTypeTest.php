@@ -8,7 +8,6 @@ use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
 use App\Infrastructure\Measurement\Velocity\Pace;
-use App\Infrastructure\Measurement\Velocity\VelocityUnit;
 use App\Tests\ContainerTestCase;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -26,25 +25,19 @@ class SportTypeTest extends ContainerTestCase
         $this->assertMatchesJsonSnapshot($snapshot);
     }
 
-    public function testGetVelocityDisplayPreference(): void
+    public function testGetVelocityUnit(): void
     {
         $snapshot = [];
         foreach (SportType::cases() as $sportType) {
-            $snapshot[$sportType->value] = $sportType->getVelocityDisplayPreference()::class;
+            $snapshot[$sportType->value] = $sportType->getVelocityUnit()->name;
 
-            $this->assertInstanceOf($sportType->getVelocityDisplayPreference()::class, $sportType->getVelocityUnit()->convert(KmPerHour::from(10)));
-            $this->assertSame($sportType->getVelocityDisplayPreference() instanceof Pace, $sportType->getVelocityUnit()->isPace());
+            $this->assertSame($sportType->getVelocityUnit()->convert(KmPerHour::from(10)) instanceof Pace, $sportType->getVelocityUnit()->isPace());
         }
         $this->assertMatchesJsonSnapshot($snapshot);
 
         $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm(), SportType::RUN->getVelocityUnit()->convert(KmPerHour::from(10)));
         $this->assertEquals(KmPerHour::from(10)->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter(), SportType::POOL_SWIM->getVelocityUnit()->convert(KmPerHour::from(10)));
         $this->assertEquals(KmPerHour::from(10)->toKnots(), SportType::SAIL->getVelocityUnit()->convert(KmPerHour::from(10)));
-
-        $this->assertSame(VelocityUnit::KM_PER_HOUR, SportType::RIDE->getVelocityUnit());
-        $this->assertSame(VelocityUnit::KNOT, SportType::SAIL->getVelocityUnit());
-        $this->assertSame(VelocityUnit::SEC_PER_KM, SportType::RUN->getVelocityUnit());
-        $this->assertSame(VelocityUnit::SEC_PER_100_METER, SportType::POOL_SWIM->getVelocityUnit());
     }
 
     public function testSupportsShiftingStats(): void

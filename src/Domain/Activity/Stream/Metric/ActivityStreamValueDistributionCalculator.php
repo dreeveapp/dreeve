@@ -10,10 +10,8 @@ use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\StreamType;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Measurement\Velocity\Knot;
 use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
+use App\Infrastructure\Measurement\Velocity\VelocityUnit;
 
 final readonly class ActivityStreamValueDistributionCalculator
 {
@@ -62,28 +60,20 @@ final readonly class ActivityStreamValueDistributionCalculator
                 $valueDistribution = array_count_values(array_filter($stream->getData(), fn (mixed $item): bool => !is_null($item)));
                 ksort($valueDistribution);
             } elseif (StreamType::VELOCITY === $streamType) {
-                $velocityUnitPreference = $sportType->getVelocityDisplayPreference();
+                $velocityUnit = $sportType->getVelocityUnit();
                 $filteredValues = array_filter($stream->getData(), fn (mixed $item): bool => !is_null($item));
 
-                $convertedValues = match (true) {
-                    $velocityUnitPreference instanceof SecPer100Meter => array_map(
+                $convertedValues = match ($velocityUnit) {
+                    VelocityUnit::SEC_PER_100_METER => array_map(
                         fn (float $item): int => (int) round(MetersPerSecond::from($item)->toSecPerKm()->toSecPer100Meter()->toFloat()),
                         $filteredValues
                     ),
-                    $velocityUnitPreference instanceof SecPerKm => array_map(
+                    VelocityUnit::SEC_PER_KM => array_map(
                         fn (float $item): int => (int) round(MetersPerSecond::from($item)->toSecPerKm()->toUnitSystem($unitSystem)->toFloat()),
                         $filteredValues
                     ),
-                    $velocityUnitPreference instanceof Knot => array_map(
-                        fn (float $item): int => (int) round(MetersPerSecond::from($item)->toKmPerHour()->toKnots()->toFloat()),
-                        $filteredValues
-                    ),
-                    UnitSystem::IMPERIAL === $unitSystem => array_map(
-                        fn (float $item): int => (int) round(MetersPerSecond::from($item)->toKmPerHour()->toMph()->toFloat()),
-                        $filteredValues
-                    ),
-                    default => array_map(
-                        fn (float $item): int => (int) round(MetersPerSecond::from($item)->toKmPerHour()->toFloat()),
+                    VelocityUnit::KM_PER_HOUR, VelocityUnit::KNOT => array_map(
+                        fn (float $item): int => (int) round($velocityUnit->toSpeed(MetersPerSecond::from($item)->toKmPerHour())->toUnitSystem($unitSystem)->toFloat()),
                         $filteredValues
                     ),
                 };

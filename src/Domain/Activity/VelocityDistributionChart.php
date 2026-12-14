@@ -7,10 +7,7 @@ namespace App\Domain\Activity;
 use App\Domain\Activity\SportType\SportType;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
-use App\Infrastructure\Measurement\Velocity\Knot;
-use App\Infrastructure\Measurement\Velocity\Pace;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
+use App\Infrastructure\Measurement\Velocity\VelocityUnit;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 
 final readonly class VelocityDistributionChart
@@ -59,15 +56,10 @@ final readonly class VelocityDistributionChart
         $maxVelocity = (int) ceil(max($velocities) / 10) * 10;
 
         [$step, $xAxisValues, $data] = $this->distributeOverSteps($velocityData, $minVelocity, $maxVelocity);
-        $velocityUnitPreference = $this->sportType->getVelocityDisplayPreference();
+        $velocityUnit = $this->sportType->getVelocityUnit();
         $yAxisMax = max($data) * 1.2;
 
-        $steppedTarget = match (true) {
-            $velocityUnitPreference instanceof SecPer100Meter => $this->averageSpeed->toMetersPerSecond()->toSecPerKm()->toSecPer100Meter()->toFloat(),
-            $velocityUnitPreference instanceof SecPerKm => $this->averageSpeed->toMetersPerSecond()->toSecPerKm()->toUnitSystem($this->unitSystem)->toFloat(),
-            $velocityUnitPreference instanceof Knot => $this->averageSpeed->toKnots()->toFloat(),
-            default => $this->averageSpeed->toUnitSystem($this->unitSystem)->toFloat(),
-        };
+        $steppedTarget = $velocityUnit->convert($this->averageSpeed)->toUnitSystem($this->unitSystem)->toFloat();
 
         $xAxisValueAverageVelocity = array_search($this->findClosestSteppedValue(
             min: $minVelocity,
@@ -76,12 +68,12 @@ final readonly class VelocityDistributionChart
             target: $steppedTarget
         ), $xAxisValues, true);
 
-        $convertedAverageVelocity = match (true) {
-            $velocityUnitPreference instanceof SecPerKm => $this->formatDurationAsClock((int) round($steppedTarget)),
+        $convertedAverageVelocity = match ($velocityUnit) {
+            VelocityUnit::SEC_PER_KM => $this->formatDurationAsClock((int) round($steppedTarget)),
             default => round($steppedTarget, 1),
         };
 
-        if ($velocityUnitPreference instanceof Pace) {
+        if ($velocityUnit->isPace()) {
             $xAxisValues = array_map(
                 $this->formatDurationAsClock(...),
                 $xAxisValues,

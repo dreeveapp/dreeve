@@ -8,11 +8,6 @@ use App\Domain\Activity\ActivityType;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\NauticalMile;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Measurement\Velocity\KmPerHour;
-use App\Infrastructure\Measurement\Velocity\Knot;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
-use App\Infrastructure\Measurement\Velocity\Velocity;
 use App\Infrastructure\Measurement\Velocity\VelocityUnit;
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -114,16 +109,6 @@ enum SportType: string implements TranslatableInterface
         return match ($this) {
             self::POOL_SWIM, self::OPEN_WATER_SWIM => VelocityUnit::SEC_PER_100_METER,
             default => VelocityUnit::KM_PER_HOUR,
-        };
-    }
-
-    public function getVelocityDisplayPreference(): Velocity
-    {
-        return match ($this->getVelocityUnit()) {
-            VelocityUnit::KM_PER_HOUR => KmPerHour::zero(),
-            VelocityUnit::KNOT => Knot::zero(),
-            VelocityUnit::SEC_PER_KM => SecPerKm::zero(),
-            VelocityUnit::SEC_PER_100_METER => SecPer100Meter::zero(),
         };
     }
 

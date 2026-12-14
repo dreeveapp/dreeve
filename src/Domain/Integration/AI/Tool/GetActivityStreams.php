@@ -14,9 +14,7 @@ use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\Measurement\Velocity\Knot;
-use App\Infrastructure\Measurement\Velocity\SecPer100Meter;
-use App\Infrastructure\Measurement\Velocity\SecPerKm;
+use App\Infrastructure\Measurement\Velocity\VelocityUnit;
 
 final readonly class GetActivityStreams implements AITool
 {
@@ -105,7 +103,7 @@ final readonly class GetActivityStreams implements AITool
         }
 
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
-        $velocityDisplayPreference = $activity->getSportType()->getVelocityDisplayPreference();
+        $velocityUnit = $activity->getSportType()->getVelocityUnit();
         $valueDistributionMetrics = $this->activityStreamMetricRepository->findByActivityIdAndMetricType(
             activityId: $activityId,
             metricType: ActivityStreamMetricType::VALUE_DISTRIBUTION,
@@ -135,12 +133,11 @@ final readonly class GetActivityStreams implements AITool
                     StreamType::HEART_RATE => 'bpm',
                     StreamType::WATTS => 'watts',
                     StreamType::CADENCE => 'rpm',
-                    default => match (true) {
-                        $velocityDisplayPreference instanceof SecPer100Meter => 'secondsPer100Meter',
-                        $velocityDisplayPreference instanceof SecPerKm => UnitSystem::IMPERIAL === $unitSystem ? 'secondsPerMile' : 'secondsPerKilometer',
-                        $velocityDisplayPreference instanceof Knot => 'knots',
-                        UnitSystem::IMPERIAL === $unitSystem => 'milesPerHour',
-                        default => 'kilometerPerHour',
+                    default => match ($velocityUnit) {
+                        VelocityUnit::SEC_PER_100_METER => 'secondsPer100Meter',
+                        VelocityUnit::SEC_PER_KM => UnitSystem::IMPERIAL === $unitSystem ? 'secondsPerMile' : 'secondsPerKilometer',
+                        VelocityUnit::KNOT => 'knots',
+                        VelocityUnit::KM_PER_HOUR => UnitSystem::IMPERIAL === $unitSystem ? 'milesPerHour' : 'kilometerPerHour',
                     },
                 },
                 'columns' => ['from', 'to', 'timeInSeconds'],
