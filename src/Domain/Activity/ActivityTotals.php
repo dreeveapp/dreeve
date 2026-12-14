@@ -68,34 +68,34 @@ final readonly class ActivityTotals
         return $this->totals->getFirstActivityStartDate() ?? throw new \RuntimeException('No activities found');
     }
 
-    public function getDailyAverage(): Kilometer
+    public function getDailyAverage(): string
     {
         $diff = $this->getStartDate()->diff($this->now);
         if (0 === $diff->days) {
-            return Kilometer::zero();
+            return $this->formatDurationAsHoursAndMinutes(0);
         }
 
-        return Kilometer::from($this->getDistance()->toFloat() / $diff->days);
+        return $this->formatDurationAsHoursAndMinutes((int) round($this->totals->getTotalMovingTimeInSeconds() / $diff->days));
     }
 
-    public function getWeeklyAverage(): Kilometer
+    public function getWeeklyAverage(): string
     {
         $diff = $this->getStartDate()->diff($this->now);
         if (0 === $diff->days) {
-            return Kilometer::zero();
+            return $this->formatDurationAsHoursAndMinutes(0);
         }
 
-        return Kilometer::from($this->getDistance()->toFloat() / ceil($diff->days / 7));
+        return $this->formatDurationAsHoursAndMinutes((int) round($this->totals->getTotalMovingTimeInSeconds() / ceil($diff->days / 7)));
     }
 
-    public function getMonthlyAverage(): Kilometer
+    public function getMonthlyAverage(): string
     {
         $diff = $this->getStartDate()->diff($this->now);
         if (0 === $diff->days) {
-            return Kilometer::zero();
+            return $this->formatDurationAsHoursAndMinutes(0);
         }
 
-        return Kilometer::from($this->getDistance()->toFloat() / (($diff->y * 12) + $diff->m + 1));
+        return $this->formatDurationAsHoursAndMinutes((int) round($this->totals->getTotalMovingTimeInSeconds() / (($diff->y * 12) + $diff->m + 1)));
     }
 
     public function getTotalDaysSinceFirstActivity(): string
