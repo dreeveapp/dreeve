@@ -55,7 +55,7 @@ final readonly class ActivityTotals
 
     public function getMovingTimeFormatted(): string
     {
-        return $this->formatDurationAsHumanString($this->totals->getTotalMovingTimeInSeconds());
+        return $this->formatDurationAsHoursAndMinutes($this->totals->getTotalMovingTimeInSeconds());
     }
 
     public function getMovingTimeInHours(): int

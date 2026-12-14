@@ -56,6 +56,7 @@ class ActivityTotalsTest extends ContainerTestCase
         $this->assertEquals(300, $activityTotals->getCalories());
         $this->assertEquals(10, $activityTotals->getTotalActivities());
         $this->assertEquals(36, $activityTotals->getMovingTimeInHours());
+        $this->assertSame('36h', $activityTotals->getMovingTimeFormatted());
         $this->assertEquals(7, $activityTotals->getTotalDaysOfWorkingOut());
         $this->assertSame('1h 30m', $activityTotals->getDailyAverage());
         $this->assertSame('9h', $activityTotals->getWeeklyAverage());
