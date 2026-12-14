@@ -7,6 +7,7 @@ namespace App\Domain\Activity\BestEffort;
 use App\Domain\Activity\ActivityType;
 use App\Domain\Theme\Theme;
 use App\Infrastructure\ECharts\EChartsCallback;
+use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Measurement\Unit;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Measurement\Velocity\MetersPerSecond;
@@ -15,6 +16,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class BestEffortChart
 {
+    use ProvideMeasurementFormats;
     use ProvideTimeFormats;
 
     private function __construct(
@@ -152,7 +154,7 @@ final readonly class BestEffortChart
                         'show' => false,
                     ],
                     'data' => array_map(
-                        $this->formatDistance(...),
+                        fn (Unit $distance): string => sprintf('%s%s', $this->formatDistance($distance), $distance->getSymbol()),
                         $distances
                     ),
                 ],
@@ -160,10 +162,5 @@ final readonly class BestEffortChart
             'yAxis' => $yAxis,
             'series' => $series,
         ];
-    }
-
-    private function formatDistance(Unit $distance): string
-    {
-        return sprintf('%s%s', $distance->isLowerThanOne() ? round($distance->toFloat(), 1) : $distance->toInt(), $distance->getSymbol());
     }
 }

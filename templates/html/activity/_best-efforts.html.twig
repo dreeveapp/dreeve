@@ -11,7 +11,7 @@
                     {% set distance = bestEffort.getBestEffortDistance() %}
                     <div class="bg-white rounded-xl px-4 py-2.5 border border-gray-200">
                         <div class="text-xxs uppercase font-semibold text-gray-500">
-                            {{ distance.isLowerThanOne() ? distance.toFloat()|round(1) : distance.toInt() }}{{ distance.getSymbol() }}
+                            {{ distance|formatDistance }}{{ distance.getSymbol() }}
                         </div>
                         <div class="text-lg font-black text-gray-900">
                             {{ bestEffort.getFormattedTime() }}

@@ -15,6 +15,11 @@ trait ProvideMeasurementFormats
         );
     }
 
+    public function formatDistance(Unit $distance): string
+    {
+        return (string) round($distance->toFloat(), $distance->toFloat() < 1 ? 1 : 0);
+    }
+
     public function formatNumber(?float $number, int $precision): string
     {
         if (is_null($number)) {
