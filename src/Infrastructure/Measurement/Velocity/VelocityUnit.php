@@ -41,11 +41,7 @@ enum VelocityUnit
 
     public function symbol(UnitSystem $unitSystem): string
     {
-        return match ($this) {
-            self::SEC_PER_KM => $unitSystem->paceSymbol(),
-            self::SEC_PER_100_METER => '/100m',
-            self::KM_PER_HOUR, self::KNOT => $this->speedSymbol($unitSystem),
-        };
+        return $this->convert(KmPerHour::zero())->toUnitSystem($unitSystem)->getSymbol();
     }
 
     public function speedSymbol(UnitSystem $unitSystem): string

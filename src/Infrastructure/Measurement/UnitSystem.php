@@ -14,6 +14,7 @@ use App\Infrastructure\Measurement\Temperature\Celsius;
 use App\Infrastructure\Measurement\Temperature\Fahrenheit;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
 use App\Infrastructure\Measurement\Velocity\MilesPerHour;
+use App\Infrastructure\Measurement\Velocity\SecPerKm;
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -111,11 +112,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function paceSymbol(): string
     {
-        if (UnitSystem::METRIC === $this) {
-            return '/km';
-        }
-
-        return '/mi';
+        return SecPerKm::zero()->toUnitSystem($this)->getSymbol();
     }
 
     public function getSvgIcon(): string
