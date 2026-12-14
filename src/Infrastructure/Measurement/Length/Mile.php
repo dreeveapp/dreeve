@@ -12,7 +12,7 @@ final readonly class Mile implements ConvertableToMeter, Imperial
 {
     use ProvideMeasurementUnit;
 
-    public const float FACTOR_TO_KM = 1.60934;
+    public const float FACTOR_TO_KM = 1.609344;
 
     public function getSymbol(): string
     {

@@ -13,7 +13,6 @@ final readonly class Kilometer implements ConvertableToMeter, Metric
 {
     use ProvideMeasurementUnit;
 
-    public const float FACTOR_TO_MILES = 0.621371;
     public const float FACTOR_TO_NAUTICAL_MILES = 0.5399568;
 
     public function getSymbol(): string
@@ -23,7 +22,7 @@ final readonly class Kilometer implements ConvertableToMeter, Metric
 
     public function toMiles(): Mile
     {
-        return Mile::from($this->value * self::FACTOR_TO_MILES);
+        return Mile::from($this->value / Mile::FACTOR_TO_KM);
     }
 
     public function toNauticalMiles(): NauticalMile

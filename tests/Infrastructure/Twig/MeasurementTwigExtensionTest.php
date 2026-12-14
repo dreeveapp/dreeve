@@ -135,7 +135,7 @@ class MeasurementTwigExtensionTest extends ContainerTestCase
         return [
             [Meter::from(3.048), UnitSystem::METRIC, Foot::from(10)],
             [Meter::from(10), UnitSystem::METRIC, Meter::from(10)],
-            [Foot::from(9.998964), UnitSystem::IMPERIAL, Meter::from(3.048)],
+            [Foot::from(10), UnitSystem::IMPERIAL, Meter::from(3.048)],
             [Foot::from(10), UnitSystem::IMPERIAL, Foot::from(10)],
         ];
     }
