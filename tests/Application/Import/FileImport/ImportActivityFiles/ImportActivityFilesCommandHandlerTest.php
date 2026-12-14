@@ -29,6 +29,8 @@ use App\Infrastructure\Cache\CacheableRenderer;
 use App\Infrastructure\Cache\Render\RenderCache;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
+use App\Infrastructure\Process\SymfonyProcessFactory;
+use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\String\CompressedString;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use App\Tests\ContainerTestCase;
@@ -36,9 +38,12 @@ use App\Tests\Infrastructure\Cache\RenderStub;
 use App\Tests\SpyOutput;
 use League\Flysystem\FilesystemOperator;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Spatie\Snapshots\MatchesSnapshots;
 
 class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
 {
+    use MatchesSnapshots;
+
     private ImportActivityFilesCommandHandler $handler;
     private FilesystemOperator $watchStorage;
     private CacheableRenderer $cacheableRenderer;
@@ -216,6 +221,18 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
                 $activities,
             ),
         );
+
+        $decodedLegs = [];
+        foreach ($this->getConnection()->executeQuery('SELECT originalFilename, fileContents FROM FileImport ORDER BY originalFilename ASC')->fetchAllKeyValue() as $filename => $fileContents) {
+            $process = new SymfonyProcessFactory()->create(['fit-tool']);
+            $process->setInput(CompressedString::fromCompressed($fileContents)->uncompress());
+            $process->mustRun();
+            $decodedLegs[$filename] = array_map(
+                static fn (string $line): array => Json::decode($line),
+                array_values(array_filter(explode("\n", $process->getOutput()))),
+            );
+        }
+        $this->assertMatchesJsonSnapshot(Json::encode($decodedLegs));
 
         $fileImports = $this->getConnection()
             ->executeQuery('SELECT originalFilename, status FROM FileImport ORDER BY originalFilename ASC')
