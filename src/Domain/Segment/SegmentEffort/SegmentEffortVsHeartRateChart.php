@@ -68,7 +68,7 @@ final readonly class SegmentEffortVsHeartRateChart
             ? $this->translator->trans('Pace')
             : $this->translator->trans('Speed');
         $velocityUnit = match (true) {
-            $preference instanceof SecPer100Meter => '/'.SecPerKm::zero()->getSymbol(),
+            $preference instanceof SecPer100Meter => '/100m',
             $preference instanceof SecPerKm => $this->unitSystem->paceSymbol(),
             default => $this->sportType->speedSymbol($this->unitSystem),
         };
