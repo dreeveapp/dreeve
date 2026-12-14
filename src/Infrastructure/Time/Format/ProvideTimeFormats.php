@@ -13,6 +13,22 @@ trait ProvideTimeFormats
         return CarbonInterval::seconds($timeInSeconds)->cascade()->forHumans(['short' => true, 'minimumUnit' => 'minute']);
     }
 
+    public function formatDurationAsHoursAndMinutes(int $timeInSeconds): string
+    {
+        $hours = intdiv($timeInSeconds, 3600);
+        $minutes = intdiv($timeInSeconds % 3600, 60);
+
+        if (!$hours) {
+            return $minutes.'m';
+        }
+
+        if (!$minutes) {
+            return $hours.'h';
+        }
+
+        return sprintf('%dh %dm', $hours, $minutes);
+    }
+
     public function formatDurationAsClock(int $timeInSeconds): string
     {
         $interval = CarbonInterval::seconds($timeInSeconds)->cascade();
