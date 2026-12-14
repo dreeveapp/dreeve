@@ -26,7 +26,7 @@ trait ProvideMeasurementFormats
             return '0';
         }
 
-        $precision = $number < 100 ? $precision : 0;
+        $precision = abs($number) < 100 ? $precision : 0;
 
         return number_format(round($number, $precision), $precision, '.', "\u{00A0}");
     }
