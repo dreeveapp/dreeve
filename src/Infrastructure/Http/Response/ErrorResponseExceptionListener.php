@@ -5,15 +5,12 @@ declare(strict_types=1);
 namespace App\Infrastructure\Http\Response;
 
 use App\Infrastructure\Config\PlatformEnvironment;
-use App\Infrastructure\Exception\EntityNotFound;
-use App\Infrastructure\Http\HttpStatusCode;
+use App\Infrastructure\Http\ExceptionStatusCodeResolver;
 use App\Infrastructure\Http\ServerErrorLogger;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Twig\Environment;
 
@@ -23,6 +20,7 @@ final readonly class ErrorResponseExceptionListener
         private PlatformEnvironment $platformEnvironment,
         private Environment $twig,
         private ServerErrorLogger $serverErrorLogger,
+        private ExceptionStatusCodeResolver $exceptionStatusCodeResolver,
     ) {
     }
 
@@ -35,19 +33,11 @@ final readonly class ErrorResponseExceptionListener
         }
 
         $exception = $event->getThrowable();
-
-        $statusCode = match (true) {
-            $exception instanceof NotFoundHttpException,
-            $exception instanceof EntityNotFound => HttpStatusCode::NOT_FOUND,
-            $exception instanceof \InvalidArgumentException,
-            $exception instanceof BadRequestException => HttpStatusCode::BAD_REQUEST,
-            $exception instanceof TooManyRequestsHttpException => HttpStatusCode::TOO_MANY_REQUESTS,
-            default => HttpStatusCode::INTERNAL_SERVER_ERROR,
-        };
+        $statusCode = $this->exceptionStatusCodeResolver->resolve($exception);
 
         $errorReference = $this->serverErrorLogger->log(
             exception: $exception,
-            statusCode: $statusCode->value,
+            statusCode: $statusCode,
             request: $event->getRequest()
         );
 
@@ -55,10 +45,14 @@ final readonly class ErrorResponseExceptionListener
         $response = str_starts_with($path, '/api/internal/') || str_starts_with($path, '/badge/')
             ? new Response('')
             : new HtmlResponse($this->twig->render('html/error/error.html.twig', [
-                'statusCode' => $statusCode->value,
+                'statusCode' => $statusCode,
                 'errorReference' => $errorReference,
             ]));
-        $response->setStatusCode($statusCode->value);
+        $response->setStatusCode($statusCode);
+
+        if ($exception instanceof HttpExceptionInterface) {
+            $response->headers->add($exception->getHeaders());
+        }
 
         $event->allowCustomResponseCode();
         $event->setResponse($response);

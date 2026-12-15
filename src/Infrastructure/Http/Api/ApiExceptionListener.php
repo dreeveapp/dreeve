@@ -6,9 +6,9 @@ namespace App\Infrastructure\Http\Api;
 
 use App\Infrastructure\Config\PlatformEnvironment;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Http\ExceptionStatusCodeResolver;
 use App\Infrastructure\Http\ServerErrorLogger;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -21,6 +21,7 @@ final readonly class ApiExceptionListener
     public function __construct(
         private PlatformEnvironment $platformEnvironment,
         private ServerErrorLogger $serverErrorLogger,
+        private ExceptionStatusCodeResolver $exceptionStatusCodeResolver,
     ) {
     }
 
@@ -34,14 +35,7 @@ final readonly class ApiExceptionListener
         }
 
         $exception = $event->getThrowable();
-
-        $statusCode = match (true) {
-            $exception instanceof HttpExceptionInterface => $exception->getStatusCode(),
-            $exception instanceof EntityNotFound => Response::HTTP_NOT_FOUND,
-            $exception instanceof \InvalidArgumentException,
-            $exception instanceof BadRequestException => Response::HTTP_BAD_REQUEST,
-            default => Response::HTTP_INTERNAL_SERVER_ERROR,
-        };
+        $statusCode = $this->exceptionStatusCodeResolver->resolve($exception);
 
         $this->serverErrorLogger->log(
             exception: $exception,

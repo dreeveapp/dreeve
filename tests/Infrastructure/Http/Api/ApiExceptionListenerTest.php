@@ -6,6 +6,7 @@ namespace App\Tests\Infrastructure\Http\Api;
 
 use App\Infrastructure\Config\PlatformEnvironment;
 use App\Infrastructure\Http\Api\ApiExceptionListener;
+use App\Infrastructure\Http\ExceptionStatusCodeResolver;
 use App\Infrastructure\Http\ServerErrorLogger;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Infrastructure\ValueObject\Identifier\FakeUuidFactory;
@@ -36,7 +37,7 @@ class ApiExceptionListenerTest extends TestCase
             new NotFoundHttpException('Not found'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $this->assertNull($event->getResponse());
     }
@@ -62,7 +63,7 @@ class ApiExceptionListenerTest extends TestCase
             new NotFoundHttpException('No route found'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -83,7 +84,7 @@ class ApiExceptionListenerTest extends TestCase
             new MethodNotAllowedHttpException(['POST'], 'Method Not Allowed'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -100,7 +101,7 @@ class ApiExceptionListenerTest extends TestCase
             new UnauthorizedHttpException('Bearer realm="Dreeve"', 'Invalid token'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -118,7 +119,7 @@ class ApiExceptionListenerTest extends TestCase
             new \InvalidArgumentException('The file name is not valid.'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -138,7 +139,7 @@ class ApiExceptionListenerTest extends TestCase
             new UnsupportedMediaTypeHttpException('Unsupported format.'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -158,7 +159,7 @@ class ApiExceptionListenerTest extends TestCase
             new \RuntimeException('SQLSTATE[HY000]: near "SELECT"'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::PROD, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -178,7 +179,7 @@ class ApiExceptionListenerTest extends TestCase
             new \RuntimeException('Something exploded'),
         );
 
-        new ApiExceptionListener(PlatformEnvironment::DEV, $this->serverErrorLogger)->onKernelException($event);
+        new ApiExceptionListener(PlatformEnvironment::DEV, $this->serverErrorLogger, new ExceptionStatusCodeResolver())->onKernelException($event);
 
         $response = $event->getResponse();
         $this->assertNotNull($response);
@@ -207,6 +208,7 @@ class ApiExceptionListenerTest extends TestCase
         new ApiExceptionListener(
             PlatformEnvironment::PROD,
             new ServerErrorLogger($logger, new FakeUuidFactory()),
+            new ExceptionStatusCodeResolver(),
         )->onKernelException($event);
     }
 
