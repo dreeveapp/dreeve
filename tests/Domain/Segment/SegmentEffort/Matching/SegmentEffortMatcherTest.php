@@ -86,6 +86,37 @@ class SegmentEffortMatcherTest extends TestCase
         );
     }
 
+    public function testMatchSkipsPointsWithoutGpsFix(): void
+    {
+        $streams = Json::decode(file_get_contents(__DIR__.'/fixtures/exact-pass.json') ?: '');
+        foreach ([5, 20, 50, 60] as $index) {
+            $streams['latlng'][$index] = null;
+        }
+
+        $matchedEfforts = new SegmentEffortMatcher()->match(
+            segment: SegmentBuilder::fromDefaults()
+                ->withDistance(Kilometer::from(1))
+                ->withPolyline(EncodedPolyline::fromString('_}gvH_glW?sk@{Ro^'))
+                ->build(),
+            latLng: $streams['latlng'],
+            time: $streams['time'],
+            distance: $streams['distance'],
+            watts: $streams['watts'],
+            heartRate: $streams['heartrate'],
+        );
+
+        $this->assertEquals(
+            [new MatchedEffort(
+                startIndex: 37,
+                elapsedTimeInSeconds: 125.0,
+                averageWatts: 209.6,
+                averageHeartRate: 145,
+                maxHeartRate: 149,
+            )],
+            $matchedEfforts,
+        );
+    }
+
     public function testMatchWithoutStreamData(): void
     {
         $this->assertSame([], new SegmentEffortMatcher()->match(

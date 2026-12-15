@@ -19,11 +19,11 @@ final readonly class SegmentEffortMatcher
     private const float STATIONARY_THRESHOLD_IN_METERS = 1.0;
 
     /**
-     * @param array<int, array{float, float}> $latLng
-     * @param array<int, int|float>           $time
-     * @param array<int, int|float>           $distance
-     * @param array<int, int|float|null>      $watts
-     * @param array<int, int|float|null>      $heartRate
+     * @param array<int, array{float, float}|null> $latLng
+     * @param array<int, int|float>                $time
+     * @param array<int, int|float>                $distance
+     * @param array<int, int|float|null>           $watts
+     * @param array<int, int|float|null>           $heartRate
      *
      * @return list<MatchedEffort>
      */
@@ -49,9 +49,28 @@ final readonly class SegmentEffortMatcher
         $latLng = array_values($latLng);
         $time = array_values($time);
         $distance = array_values($distance);
+        $watts = array_values($watts);
+        $heartRate = array_values($heartRate);
         $numberOfPoints = min(count($latLng), count($time), count($distance));
+
+        $withGpsFix = array_filter(
+            array_slice($latLng, 0, $numberOfPoints),
+            static fn (?array $point): bool => null !== $point,
+        );
+        $validIndexes = array_keys($withGpsFix);
+        $numberOfPoints = count($validIndexes);
         if ($numberOfPoints < 2) {
             return [];
+        }
+
+        $latLng = array_values($withGpsFix);
+        $time = array_map(static fn (int $index): int|float => $time[$index], $validIndexes);
+        $distance = array_map(static fn (int $index): int|float => $distance[$index], $validIndexes);
+        if ([] !== $watts) {
+            $watts = array_map(static fn (int $index): int|float|null => $watts[$index] ?? null, $validIndexes);
+        }
+        if ([] !== $heartRate) {
+            $heartRate = array_map(static fn (int $index): int|float|null => $heartRate[$index] ?? null, $validIndexes);
         }
 
         $segmentStart = $checkpoints[0];
@@ -82,7 +101,7 @@ final readonly class SegmentEffortMatcher
             }
 
             $matchedEfforts[] = new MatchedEffort(
-                startIndex: $startIndex,
+                startIndex: $validIndexes[$startIndex],
                 elapsedTimeInSeconds: (float) ($time[$endIndex] - $time[$startIndex]),
                 averageWatts: ($averageWatts = $this->average($watts, $startIndex, $endIndex)) !== null ? round($averageWatts, 1) : null,
                 averageHeartRate: ($averageHeartRate = $this->average($heartRate, $startIndex, $endIndex)) !== null ? (int) round($averageHeartRate) : null,
