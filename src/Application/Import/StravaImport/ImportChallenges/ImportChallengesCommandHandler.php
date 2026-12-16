@@ -5,6 +5,7 @@ namespace App\Application\Import\StravaImport\ImportChallenges;
 use App\Domain\Challenge\Challenge;
 use App\Domain\Challenge\ChallengeId;
 use App\Domain\Challenge\ChallengeRepository;
+use App\Domain\Media\MediaItemDirectory;
 use App\Domain\Strava\Strava;
 use App\Infrastructure\CQRS\Command\Command;
 use App\Infrastructure\CQRS\Command\CommandHandler;
@@ -86,7 +87,7 @@ final readonly class ImportChallengesCommandHandler implements CommandHandler
                 slug: $stravaChallenge['url'],
             );
             if ($url = $challenge->getLogoUrl()) {
-                $fileSystemPath = sprintf('challenges/%s.png', $this->uuidFactory->random());
+                $fileSystemPath = sprintf('%s/%s.png', MediaItemDirectory::CHALLENGES->value, $this->uuidFactory->random());
                 try {
                     $this->fileStorage->write(
                         $fileSystemPath,
