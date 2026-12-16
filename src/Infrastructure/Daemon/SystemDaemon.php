@@ -31,6 +31,7 @@ final class SystemDaemon implements Daemon
     use ConsoleOutputAware;
 
     private const string CRON_EVERY_5_MINUTES = '*/5 * * * *';
+    private const string CRON_EVERY_5_MINUTES_OFFSET_BY_2 = '2-59/5 * * * *';
     private const string CRON_DAILY = '0 4 * * *';
 
     public function __construct(
@@ -83,7 +84,7 @@ final class SystemDaemon implements Daemon
             $jobs[] = [
                 'key' => 'runAutomationRulesBackfill',
                 'mutexTtl' => 300,
-                'expression' => self::CRON_EVERY_5_MINUTES,
+                'expression' => self::CRON_EVERY_5_MINUTES_OFFSET_BY_2,
                 'command' => sprintf('bin/console %s', RunAutomationRulesBackfillConsoleCommand::NAME),
             ];
         }
