@@ -42,10 +42,10 @@ class PathTest extends TestCase
     #[DataProvider('provideImagePaths')]
     public function testItShouldTellWhetherThePathIsAServableImage(
         string $path,
-        bool $expectedContainsTraversal,
+        bool $expectedIsCanonical,
         bool $expectedIsSupportedImage,
     ): void {
-        self::assertSame($expectedContainsTraversal, Path::fromString($path)->containsTraversal());
+        self::assertSame($expectedIsCanonical, Path::fromString($path)->isCanonical());
         self::assertSame($expectedIsSupportedImage, Path::fromString($path)->isSupportedImage());
     }
 
@@ -54,11 +54,16 @@ class PathTest extends TestCase
      */
     public static function provideImagePaths(): iterable
     {
-        yield 'valid png' => ['activities/photo.png', false, true];
-        yield 'uppercase extension' => ['activities/PHOTO.JPG', false, true];
-        yield 'traversal' => ['../database/photo.png', true, true];
-        yield 'gif' => ['activities/photo.gif', false, false];
-        yield 'svg' => ['activities/photo.svg', false, false];
+        yield 'valid png' => ['activities/photo.png', true, true];
+        yield 'uppercase extension' => ['activities/PHOTO.JPG', true, true];
+        yield 'traversal' => ['../database/photo.png', false, true];
+        yield 'empty segment' => ['activities//photo.png', false, true];
+        yield 'current directory segment' => ['./activities/photo.png', false, true];
+        yield 'leading slash' => ['/activities/photo.png', false, true];
+        yield 'backslash' => ['.\\activities/photo.png', false, true];
+        yield 'trailing slash' => ['activities/photo.png/', false, true];
+        yield 'gif' => ['activities/photo.gif', true, false];
+        yield 'svg' => ['activities/photo.svg', true, false];
     }
 
     /**

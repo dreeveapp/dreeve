@@ -91,7 +91,7 @@ final readonly class LocalImageRequestHandler
     {
         $image = Path::fromString($path);
 
-        if ($image->containsTraversal() || !$image->isSupportedImage() || !$this->fileStorage->fileExists($path)) {
+        if (!$image->isCanonical() || !$image->isSupportedImage() || !$this->fileStorage->fileExists($path)) {
             return null;
         }
 
