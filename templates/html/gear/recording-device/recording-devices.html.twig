@@ -16,7 +16,6 @@
         label: "Manage"|trans({}, 'admin')
     } %}
 </div>
-{% autoescape false %}
     <!-- GEAR SUB MENU -->
     {% include 'html/gear/gear-sub-menu.html.twig' with {activeMenuItem: 'recordingDevices'} %}
     <!-- RECORDING DEVICES -->
@@ -36,10 +35,8 @@
             {{ _self.deviceRow(device, deviceUsage.getFor(device.getName()), totalMovingTime, lastTwelveMonths, unitSystem) }}
         {% endfor %}
     </div>
-{% endautoescape %}
 
 {% macro deviceRow(device, usage, totalMovingTime, lastTwelveMonths, unitSystem) %}
-    {% autoescape false %}
         {% include 'html/gear/_usage-row.html.twig' with {
             name: device.getName(),
             subtitle: usage.getSportTypes()|map(sportType => sportType|trans)|join(', ') ~ ' · ' ~ device.getNumberOfWorkouts() ~ ' ' ~ "workouts"|trans,
@@ -58,5 +55,4 @@
             relativeCostPerHour: device.getRelativeCostPerHour(),
             relativeCostPerWorkout: device.getRelativeCostPerWorkout()
         } only %}
-    {% endautoescape %}
 {% endmacro %}

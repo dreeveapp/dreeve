@@ -10,7 +10,6 @@
         label: "Manage"|trans({}, 'admin')
     } %}
 </div>
-{% autoescape false %}
     <!-- ALL ACTIVITIES -->
     <div class="grid grid-cols-1">
         <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
@@ -103,7 +102,7 @@
                     <div class="flex items-center justify-between gap-x-2 text-xs text-gray-700">
                         <div>
                             {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ activityTotals.getTotalActivities() ~ '</span>' %}
-                            {{ "{numberOfResults} results"|trans({'{numberOfResults}': numberOfResults}) }}
+                            {{ "{numberOfResults} results"|trans({'{numberOfResults}': numberOfResults})|raw }}
                         </div>
                         <a href="#" class="hidden font-medium text-primary hover:underline" data-dataTable-reset>{{ "Clear all filters"|trans }}</a>
                     </div>
@@ -278,4 +277,3 @@
             </div>
         </div>
     </div>
-{% endautoescape %}

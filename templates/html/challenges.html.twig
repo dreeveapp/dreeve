@@ -2,7 +2,6 @@
     'url': 'challenges',
     'label': 'Challenges'|trans
 }]} %}
-{% autoescape false %}
     <!-- CHALLENGES -->
     {% for month,challenges in challengesGroupedPerMonth %}
         <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
@@ -12,12 +11,10 @@
             </h3>
             <div class="grid gap-4 grid-cols-8 xl:grid-cols-12">
                 {% for challenge in challenges %}
-                    {% set tooltipContent = challenge.getName()|replace({'"':'\''}) %}
-                    <a href="{{ challenge.getUrl() }}" title="{{ tooltipContent }}">
-                        <img src="{{ placeholderImage() }}" data-src="{{ relativeUrl(challenge.getLocalLogoUrl()) }}" alt="{{ tooltipContent }}" class="lazy h-auto max-w-full rounded-lg" />
+                    <a href="{{ challenge.getUrl() }}" title="{{ challenge.getName() }}">
+                        <img src="{{ placeholderImage() }}" data-src="{{ relativeUrl(challenge.getLocalLogoUrl()) }}" alt="{{ challenge.getName() }}" class="lazy h-auto max-w-full rounded-lg" />
                     </a>
                 {% endfor %}
             </div>
         </div>
     {% endfor %}
-{% endautoescape %}

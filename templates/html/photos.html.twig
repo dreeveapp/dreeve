@@ -2,7 +2,6 @@
     'url': 'photos',
     'label': 'Photos'|trans
 }]} %}
-{% autoescape false %}
 <div class="grid grid-cols-1 gap-y-2 photo-wall-wrapper">
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         <form class="flex flex-col gap-y-2 mb-2" autocomplete="off">
@@ -18,7 +17,7 @@
         <div class="flex items-center justify-between gap-x-2 text-xs text-gray-700">
             <div>
                 {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ totalPhotoCount ~ '</span>' %}
-                {{ "{numberOfResults} photos"|trans({'{numberOfResults}': numberOfResults}) }}
+                {{ "{numberOfResults} photos"|trans({'{numberOfResults}': numberOfResults})|raw }}
             </div>
             <a href="#" class="hidden font-medium text-primary hover:underline" data-dataTable-reset>{{ "Clear all filters"|trans }}</a>
         </div>
@@ -54,4 +53,3 @@
         </div>
     </div>
 </div>
-{% endautoescape %}

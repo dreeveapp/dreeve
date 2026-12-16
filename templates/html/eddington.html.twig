@@ -33,7 +33,6 @@
         } %}
     </div>
 </div>
-{% autoescape false %}
      <div class="grid grid-cols-1 gap-4">
          <div id="eddingtonUnitSystemTabContent">
              {% for unitSystem in activeUnitSystem.casesWithPreferredFirst() %}
@@ -139,4 +138,3 @@
              {% endfor %}
          </div>
      </div>
- {% endautoescape %}

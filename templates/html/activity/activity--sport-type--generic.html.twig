@@ -19,7 +19,6 @@
         </span>
     </div>
 </div>
-{% autoescape false %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-6">
         <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
@@ -203,7 +202,7 @@
                     </div>
                     <div class="bg-gray-50 rounded-lg p-3 flex gap-x-2 items-center justify-between">
                         <span class="text-xs text-gray-500">{{ "Calories"|trans }}</span>
-                        <span class="text-sm font-bold text-gray-900">{{ activity.getCalories() is not null ? activity.getCalories() ~ ' <span class="text-xxs font-medium text-gray-400">kcal</span>' : '-' }}</span>
+                        <span class="text-sm font-bold text-gray-900">{% if activity.getCalories() is not null %}{{ activity.getCalories() }} <span class="text-xxs font-medium text-gray-400">kcal</span>{% else %}-{% endif %}</span>
                     </div>
                     {% if activity.getKilojoules() %}
                         <div class="bg-gray-50 rounded-lg p-3 flex gap-x-2 items-center justify-between">
@@ -253,7 +252,7 @@
                         } %}
                         <a id="{{ mediaItem.getId() }}" class="shrink-0 h-32 rounded-lg overflow-hidden" href="{{ relativeUrl(imagePath) }}"
                            data-light-gallery-element="{{ lightGalleryElement|json_encode|e('html_attr') }}">
-                            <img src="{{ placeholderImage() }}" data-src="{{ relativeUrl(imagePath) }}" alt="{{ activity.getSanitizedName() }}" class="h-full w-auto block lazy" />
+                            <img src="{{ placeholderImage() }}" data-src="{{ relativeUrl(imagePath) }}" alt="{{ activity.getName() }}" class="h-full w-auto block lazy" />
                         </a>
                     {% endfor %}
                 </div>
@@ -478,4 +477,3 @@
             </section>
         {% endif %}
     </div>
-{% endautoescape %}

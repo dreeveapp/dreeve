@@ -96,6 +96,25 @@ class ActivityRequestHandlerTest extends AdminWebTestCase
         $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
     }
 
+    public function testRenderEscapesTheActivityName(): void
+    {
+        $this->provideFullTestSet();
+        $activityId = ActivityId::fromUnprefixed('123456789');
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            activity: ActivityBuilder::fromDefaults()
+                ->withActivityId($activityId)
+                ->withName('<img src=x onerror=alert(1)>')
+                ->build(),
+            rawData: [],
+        ));
+
+        $this->client->request('GET', '/activities/'.$activityId);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', '<img src=x onerror=alert(1)>');
+        $this->assertSelectorNotExists('img[onerror]');
+    }
+
     public function testRenderForAVirtualRide(): void
     {
         $this->provideFullTestSet();

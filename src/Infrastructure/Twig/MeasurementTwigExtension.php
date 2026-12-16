@@ -47,7 +47,7 @@ final readonly class MeasurementTwigExtension
         return $this->formatNumber($measurementInScalar, $precision);
     }
 
-    #[AsTwigFilter('renderMeasurement')]
+    #[AsTwigFilter('renderMeasurement', isSafe: ['html'])]
     public function renderMeasurement(Unit $measurement, int $precision, ?string $symbolSuffix = null): string
     {
         $convertedMeasurement = $this->convertMeasurement($measurement);
@@ -104,7 +104,7 @@ final readonly class MeasurementTwigExtension
         return $this->measurementSymbol($velocity);
     }
 
-    #[AsTwigFilter('renderVelocity')]
+    #[AsTwigFilter('renderVelocity', isSafe: ['html'])]
     public function renderVelocity(Velocity $velocity): string
     {
         if (!$velocity instanceof Pace) {

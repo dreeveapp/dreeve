@@ -6,6 +6,8 @@ namespace App\Tests\Controller\Page;
 
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\Route\ExplorerTile\ActivityExplorerTilesRepository;
+use App\Domain\Gear\GearId;
+use App\Domain\Gear\GearRepository;
 use App\Domain\Geography\ExplorerTile\ExplorerTileGrid;
 use App\Domain\Geography\ExplorerTile\ExplorerTiles;
 use App\Tests\Controller\ControllerWebTestCase;
@@ -44,6 +46,21 @@ class MilestonesRequestHandlerTest extends ControllerWebTestCase
         );
         $this->assertResponseHeaderSame('X-Dreeve-Cache-Tags', 'settings.appearance, activities, gear, settings.metrics, activity.route');
         $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+    }
+
+    public function testRenderEscapesGearNames(): void
+    {
+        $this->provideFullTestSet();
+        $gearRepository = $this->getContainer()->get(GearRepository::class);
+        $gearRepository->update(
+            $gearRepository->find(GearId::fromUnprefixed('b12659861'))->withName('<img src=x onerror=alert(1)>')
+        );
+
+        $this->client->request('GET', '/milestones');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('body', 'total distance using <img src=x onerror=alert(1)>');
+        $this->assertSelectorNotExists('img[onerror]');
     }
 
     #[\Override]
