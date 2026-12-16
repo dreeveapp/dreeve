@@ -5,7 +5,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: overviewUrl} %}
         {% block title %}{{ gearMaintenanceLog ? "Edit maintenance log"|trans({}, 'admin') : "Register maintenance"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}"
                   data-redirect="{{ overviewUrl }}"
                   class="flex flex-col gap-4">
@@ -79,7 +78,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

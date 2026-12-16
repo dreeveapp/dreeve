@@ -1,7 +1,6 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
     {% set dashboardUrl = relativeUrl(path('admin_settings_dashboard')) %}
-    {% autoescape false %}
         <form data-dashboard-layout-form data-save-command="{{ saveLayoutCommand }}" class="p-4 sm:p-6 bg-white border border-gray-200 rounded-lg shadow-xs">
             <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
                 <div>
@@ -88,5 +87,4 @@
                 </form>
             {% endfor %}
         </div>
-    {% endautoescape %}
 {% endblock main %}

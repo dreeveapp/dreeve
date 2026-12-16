@@ -6,16 +6,14 @@
             <input type="hidden" name="segmentId" value="{{ segment.getId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete {name}?"|trans({
                     '{name}': '<span class="font-semibold text-gray-900">' ~ segment.getName()|e ~ '</span>',
-                }, 'admin') }}
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "All efforts on this segment are deleted as well. This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

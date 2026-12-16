@@ -5,7 +5,6 @@
         {% block title %}{{ "Delete gear"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
             {% if isInUse %}
-                {% autoescape false %}
                 <div class="flex items-start gap-3">
                     <span class="grid place-items-center size-10 shrink-0 rounded-full bg-yellow-100 text-yellow-600" aria-hidden="true">
                         <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -16,14 +15,13 @@
                         <p>
                             {{ "{name} can't be deleted because it is still linked to activities, maintenance or automation rules."|trans({
                                 '{name}': gearName,
-                            }, 'admin') }}
+                            }, 'admin')|raw }}
                         </p>
                         <p>
                             {{ "Set its status to Retired instead to hide it from your active gear."|trans({}, 'admin') }}
                         </p>
                     </div>
                 </div>
-                {% endautoescape %}
             {% else %}
                 {{ parent() }}
             {% endif %}
@@ -32,16 +30,14 @@
             <input type="hidden" name="gearId" value="{{ gear.getId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete {name}?"|trans({
                     '{name}': gearName,
-                }, 'admin') }}
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

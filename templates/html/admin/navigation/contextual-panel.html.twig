@@ -1,4 +1,3 @@
-{% autoescape false %}
     {% if isActiveNavItem({'/admin/gear': false}) %}
         {% set inMaintenanceLog = isActiveNavItem({'/admin/gear/maintenance-logs': false}) %}
         {% set inMaintenanceConfig = isActiveNavItem({'/admin/gear/maintenance-config': false}) %}
@@ -200,4 +199,3 @@
             </ul>
         </nav>
     {% endif %}
-{% endautoescape %}

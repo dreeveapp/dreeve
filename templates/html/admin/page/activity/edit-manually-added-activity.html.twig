@@ -11,7 +11,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: overviewUrl, modalSize: 'max-w-3xl'} %}
         {% block title %}{{ activity ? "Edit activity"|trans({}, 'admin') : "Add activity"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ overviewUrl }}" class="flex flex-col gap-4">
                 {% if activity %}
                     <input type="hidden" name="activityId" value="{{ activity.getId() }}">
@@ -132,7 +131,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

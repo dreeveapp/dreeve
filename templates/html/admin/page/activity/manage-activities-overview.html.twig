@@ -1,6 +1,5 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
-    {% autoescape false %}
     {% set overviewUrl = path('admin_manage_activity_overview', app.request.query.all) %}
     <div class="group/bulk-delete p-4 bg-white border border-gray-200 rounded-lg shadow-xs" data-checkbox-toggle-scope>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -273,5 +272,4 @@
             'pagination': overview.getPagination(),
         } only %}
     </div>
-    {% endautoescape %}
 {% endblock main %}

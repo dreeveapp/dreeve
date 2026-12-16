@@ -1,6 +1,5 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
-    {% autoescape false %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         <div class="mb-4">
             <h3 class="text-lg font-semibold">{{ "Test automation rules"|trans({}, 'admin') }}</h3>
@@ -80,5 +79,4 @@
             </div>
         {% endif %}
     </div>
-    {% endautoescape %}
 {% endblock main %}

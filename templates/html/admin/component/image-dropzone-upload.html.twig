@@ -1,4 +1,3 @@
-{% autoescape false %}
     {% set extensions = extensions ?? supportedImageExtensions() %}
     {% set maxImages = maxImages ?? 1 %}
     {% set maxFileSize = maxFileSize ?? 15 %}
@@ -54,7 +53,7 @@
                 {{ "{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images"|trans({
                     '{strongOpen}': strongOpen,
                     '{strongClose}': strongClose
-                }, 'admin') }}
+                }, 'admin')|raw }}
             </span>
             <span class="mt-0.5 text-xs text-gray-400">
                 {{ "Supported types"|trans({}, 'admin') }}:
@@ -100,4 +99,3 @@
             <button type="button" data-clear-btn class="hidden btn--secondary">{{ "Clear"|trans({}, 'admin') }}</button>
         </div>
     </div>
-{% endautoescape %}

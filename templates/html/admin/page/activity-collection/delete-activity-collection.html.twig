@@ -6,16 +6,14 @@
             <input type="hidden" name="activityCollectionId" value="{{ activityCollection.getId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete {name}?"|trans({
                     '{name}': '<span class="font-semibold text-gray-900">' ~ activityCollection.getName()|e ~ '</span>',
-                }, 'admin') }}
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "Its activities are not deleted. This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

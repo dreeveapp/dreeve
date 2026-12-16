@@ -15,22 +15,20 @@
             {% endfor %}
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {% if isBulk %}
                     {{ "Are you sure you want to delete {count} activities?"|trans({
                         '{count}': '<span class="font-semibold text-gray-900">' ~ activities|length ~ '</span>',
-                    }, 'admin') }}
+                    }, 'admin')|raw }}
                 {% else %}
                     {{ "Are you sure you want to delete {name}?"|trans({
-                        '{name}': '<span class="font-semibold text-gray-900">' ~ (activities|first).getName() ~ '</span>',
-                    }, 'admin') }}
+                        '{name}': '<span class="font-semibold text-gray-900">' ~ (activities|first).getName()|e ~ '</span>',
+                    }, 'admin')|raw }}
                 {% endif %}
             </p>
             <p>
                 {{ "This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
         {% block after_message %}
             {% if isBulk %}

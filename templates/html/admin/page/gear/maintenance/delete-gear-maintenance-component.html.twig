@@ -6,16 +6,14 @@
             <input type="hidden" name="gearComponentId" value="{{ component.getId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete the {component} component?"|trans({
-                    '{component}': '<span class="font-semibold text-gray-900">' ~ component.getLabel() ~ '</span>',
-                }, 'admin') }}
+                    '{component}': '<span class="font-semibold text-gray-900">' ~ component.getLabel()|e ~ '</span>',
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "All associated maintenance tasks and logs will be removed. This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

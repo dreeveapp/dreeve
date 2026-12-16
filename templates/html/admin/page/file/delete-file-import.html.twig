@@ -6,11 +6,10 @@
             <input type="hidden" name="fileImportId" value="{{ fileImport.getFileImportId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete the import of {name}?"|trans({
-                    '{name}': '<span class="font-semibold text-gray-900">' ~ fileImport.getOriginalFilename() ~ '</span>'
-                }, 'admin') }}
+                    '{name}': '<span class="font-semibold text-gray-900">' ~ fileImport.getOriginalFilename()|e ~ '</span>'
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "This only removes the import record, the imported activity is kept."|trans({}, 'admin') }}
@@ -18,7 +17,6 @@
             <p>
                 {{ "This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

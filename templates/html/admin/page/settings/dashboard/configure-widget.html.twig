@@ -2,9 +2,8 @@
 {% block main %}
     {% set dashboardUrl = relativeUrl(path('admin_settings_dashboard')) %}
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: dashboardUrl, modalSize: configuredWidget.hasWideConfigurationForm() ? 'max-w-3xl' : 'max-w-lg'} %}
-        {% block title %}{% autoescape false %}{{ "Configure {widget}"|trans({'{widget}': configuredWidget.getAdminLabel()}, 'admin') }}{% endautoescape %}{% endblock %}
+        {% block title %}{{ "Configure {widget}"|trans({'{widget}': configuredWidget.getAdminLabel()}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ dashboardUrl }}" class="flex flex-col gap-4">
                 <input type="hidden" name="dashboardWidgetId" value="{{ configuredWidget.getId() }}">
                 <div data-form-error class="form-error hidden" role="alert"></div>
@@ -30,7 +29,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

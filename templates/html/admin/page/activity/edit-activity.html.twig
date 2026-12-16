@@ -5,7 +5,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: returnUrl, modalSize: 'max-w-3xl'} %}
         {% block title %}{{ "Edit activity"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ returnUrl }}" class="flex flex-col gap-4">
                 <input type="hidden" name="activityId" value="{{ activity.getId() }}">
                 <div data-form-error class="form-error hidden" role="alert"></div>
@@ -131,7 +130,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

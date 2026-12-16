@@ -4,7 +4,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: overviewUrl} %}
         {% block title %}{{ "Edit segment"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ overviewUrl }}" class="flex flex-col gap-4">
                 <input type="hidden" name="segmentId" value="{{ segment.getId() }}">
                 <div data-form-error class="form-error hidden" role="alert"></div>
@@ -25,7 +24,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

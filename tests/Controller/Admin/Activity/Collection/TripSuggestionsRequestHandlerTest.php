@@ -33,7 +33,7 @@ class TripSuggestionsRequestHandlerTest extends AdminWebTestCase
                 ->withActivityId(ActivityId::fromUnprefixed($activityId))
                 ->withStartDateTime(SerializableDateTime::fromString($startDate.' 10:00:00'))
                 ->withStartingCoordinate(Coordinate::createFromLatAndLng(Latitude::fromString('39.90'), Longitude::fromString('3.00')))
-                ->withRouteGeography(RouteGeography::create(['country_code' => 'ES', 'city' => 'Pollença']))
+                ->withRouteGeography(RouteGeography::create(['country_code' => 'ES', 'city' => "Cap d'Artruix"]))
                 ->build(), []));
         }
         $this->client->loginUser($this->adminUser());
@@ -48,7 +48,7 @@ class TripSuggestionsRequestHandlerTest extends AdminWebTestCase
         $this->assertSame('1', $crawler->filter('nav.contextual-panel[aria-label="Activity collections"] a[aria-selected="true"] span')->text());
         $suggestion = $crawler->filter('details');
         $this->assertSame(
-            [['10-04-2024 - 12-04-2024', '2', 'Pollença', 'Create collection Dismiss']],
+            [['10-04-2024 - 12-04-2024', '2', "Cap d'Artruix", 'Create collection Dismiss']],
             $suggestion->each(
                 static fn (Crawler $row): array => $row->filter('summary > div')->each(static fn (Crawler $cell): string => preg_replace('/\s+/', ' ', trim($cell->text())) ?? ''),
             ),
