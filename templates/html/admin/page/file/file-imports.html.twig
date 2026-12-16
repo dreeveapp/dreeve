@@ -1,11 +1,10 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
-    {% autoescape false %}
     {% set overviewUrl = path('admin_file_imports', app.request.query.all) %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         {% embed 'html/admin/component/gated-panel.html.twig' with { 'locked': not importMode.isFiles() } %}
-            {% block lockTitle %}{% autoescape false %}{{ "File imports are only available in file import mode"|trans({}, 'admin') }}{% endautoescape %}{% endblock %}
-            {% block content %}{% autoescape false %}
+            {% block lockTitle %}{{ "File imports are only available in file import mode"|trans({}, 'admin') }}{% endblock %}
+            {% block content %}
                 <h3 class="text-lg font-semibold mb-4">
                     {{ "File imports"|trans({}, 'admin') }}
                 </h3>
@@ -196,8 +195,7 @@
                     'total': overview.getTotal(),
                     'pagination': overview.getPagination(),
                 } only %}
-            {% endautoescape %}{% endblock %}
+            {% endblock %}
         {% endembed %}
     </div>
-    {% endautoescape %}
 {% endblock main %}

@@ -97,6 +97,22 @@ class ManageSegmentOverviewRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $crawler->filter('a.btn--secondary[href$="/admin/segments"]'));
     }
 
+    public function testEscapesTheSegmentName(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        $this->getContainer()->get(SegmentRepository::class)->add(SegmentBuilder::fromDefaults()
+            ->withSegmentId(SegmentId::fromUnprefixed('1'))
+            ->withName(Name::fromString('"><img src=x onerror=alert(1)>'))
+            ->build());
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/segments');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('"><img src=x onerror=alert(1)>', $crawler->filter('table.data-table tbody')->text());
+        $this->assertSelectorNotExists('img[onerror]');
+    }
+
     public function testRendersTheFilteredEmptyState(): void
     {
         $this->withImportMode(ImportMode::FILES);

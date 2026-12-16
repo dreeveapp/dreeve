@@ -11,7 +11,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: overviewUrl, modalSize: 'max-w-3xl'} %}
         {% block title %}{{ (rule and not isCopy) ? "Edit automation rule"|trans({}, 'admin') : "Add automation rule"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ overviewUrl }}" class="flex flex-col gap-4">
                 {% if rule and not isCopy %}
                     <input type="hidden" name="automationRuleId" value="{{ rule.getId() }}">
@@ -108,7 +107,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

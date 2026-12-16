@@ -5,7 +5,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: relativeUrl(path('admin_manage_gear_overview'))} %}
         {% block title %}{{ gear ? "Edit gear"|trans({}, 'admin') : "Add gear"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ relativeUrl(path('admin_manage_gear_overview')) }}" class="flex flex-col gap-4">
             {% if gear %}
                 <input type="hidden" name="gearId" value="{{ gear.getId() }}">
@@ -65,7 +64,6 @@
                 </button>
             </div>
         </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

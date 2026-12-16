@@ -1,10 +1,9 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
-    {% autoescape false %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         {% embed 'html/admin/component/gated-panel.html.twig' with { 'locked': not importMode.isFiles() } %}
-            {% block lockTitle %}{% autoescape false %}{{ "Automation rules are only available in file import mode"|trans({}, 'admin') }}{% endautoescape %}{% endblock %}
-            {% block content %}{% autoescape false %}
+            {% block lockTitle %}{{ "Automation rules are only available in file import mode"|trans({}, 'admin') }}{% endblock %}
+            {% block content %}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
                 <h3 class="text-lg font-semibold">{{ "Automation rules"|trans({}, 'admin') }}</h3>
@@ -82,8 +81,7 @@
                 {% endfor %}
             </div>
         {% endif %}
-            {% endautoescape %}{% endblock %}
+            {% endblock %}
         {% endembed %}
     </div>
-    {% endautoescape %}
 {% endblock main %}

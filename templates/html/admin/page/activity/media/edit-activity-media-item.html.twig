@@ -12,7 +12,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: returnUrl, modalSize: 'max-w-3xl'} %}
         {% block title %}{{ "Edit media"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ returnUrl }}" class="flex flex-col gap-4">
                 <input type="hidden" name="mediaItemId" value="{{ mediaItem.getId() }}">
                 <div data-form-error class="form-error hidden" role="alert"></div>
@@ -77,7 +76,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

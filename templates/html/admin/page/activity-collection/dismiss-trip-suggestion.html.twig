@@ -8,7 +8,6 @@
             {% endfor %}
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             {% set dates = tripSuggestion.getStartDate()|formatDate('normal') %}
             {% if tripSuggestion.getStartDate() != tripSuggestion.getEndDate() %}
                 {% set dates = dates ~ ' - ' ~ tripSuggestion.getEndDate()|formatDate('normal') %}
@@ -16,12 +15,11 @@
             <p>
                 {{ "Are you sure you want to dismiss the trip of {dates}?"|trans({
                     '{dates}': '<span class="font-semibold text-gray-900">' ~ dates|e ~ '</span>',
-                }, 'admin') }}
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "It will not be suggested again. Its activities are not deleted."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
         {% block submit_label %}{{ "Dismiss"|trans({}, 'admin') }}{% endblock %}
         {% block submit_loading_label %}{{ "Dismissing..."|trans({}, 'admin') }}{% endblock %}

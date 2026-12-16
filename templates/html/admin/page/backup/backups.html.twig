@@ -1,6 +1,5 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
-    {% autoescape false %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         <h3 class="text-lg font-semibold mb-4">
             {{ "Backups"|trans({}, 'admin') }}
@@ -119,5 +118,4 @@
             </table>
         </div>
     </div>
-    {% endautoescape %}
 {% endblock main %}

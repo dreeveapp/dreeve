@@ -17,7 +17,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: configUrl, modalSize: 'max-w-3xl'} %}
         {% block title %}{{ component ? "Edit component"|trans({}, 'admin') : "Add component"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}"
                   data-redirect="{{ configUrl }}"
                   class="flex flex-col gap-4">
@@ -167,7 +166,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

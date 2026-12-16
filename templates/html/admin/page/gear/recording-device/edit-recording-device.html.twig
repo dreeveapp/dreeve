@@ -3,7 +3,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: relativeUrl(path('admin_manage_recording_devices_overview'))} %}
         {% block title %}{{ "Edit recording device"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ relativeUrl(path('admin_manage_recording_devices_overview')) }}" class="flex flex-col gap-4">
                 <input type="hidden" name="name" value="{{ recordingDevice.getName() }}">
                 <div data-form-error class="form-error hidden" role="alert"></div>
@@ -35,7 +34,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

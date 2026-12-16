@@ -359,6 +359,24 @@ class ManageActivityOverviewRequestHandlerTest extends AdminWebTestCase
         $this->assertStringContainsString('/admin/activities/add', (string) $crawler->filter('a:contains("Add activity")')->attr('href'));
     }
 
+    public function testEscapesTheActivityName(): void
+    {
+        static::getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('1'))
+                ->withName('"><img src=x onerror=alert(1)>')
+                ->build(),
+            [],
+        ));
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/activities');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('"><img src=x onerror=alert(1)>', $crawler->filter('table.data-table tbody')->text());
+        $this->assertSelectorNotExists('img[onerror]');
+    }
+
     #[\Override]
     protected function shouldSeedActivity(): bool
     {

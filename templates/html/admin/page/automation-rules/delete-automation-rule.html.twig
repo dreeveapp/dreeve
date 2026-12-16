@@ -6,16 +6,14 @@
             <input type="hidden" name="automationRuleId" value="{{ automationRule.getId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete the {rule} rule?"|trans({
-                    '{rule}': '<span class="font-semibold text-gray-900">' ~ automationRule.getLabel() ~ '</span>',
-                }, 'admin') }}
+                    '{rule}': '<span class="font-semibold text-gray-900">' ~ automationRule.getLabel()|e ~ '</span>',
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "Deleting a rule does not revert changes it already made to activities. This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

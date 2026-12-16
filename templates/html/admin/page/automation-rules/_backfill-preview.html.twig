@@ -1,4 +1,3 @@
-{% autoescape false %}
 <form data-dispatch-command="{{ queueCommand }}"
       data-redirect="{{ relativeUrl(path('admin_manage_automation_rules_overview')) }}">
     {% for automationRuleId in selectedAutomationRuleIds %}
@@ -62,4 +61,3 @@
         <span class="text-xs text-red-600" data-form-error></span>
     </div>
 </form>
-{% endautoescape %}

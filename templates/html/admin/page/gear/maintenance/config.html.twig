@@ -1,7 +1,6 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
     {% set returnUrl = redirectUrl('') %}
-    {% autoescape false %}
     <div class="flex flex-col gap-4">
         {% if warnings is not empty %}
             <div class="alert alert--warning" role="alert">
@@ -145,5 +144,4 @@
             </div>
         </div>
     </div>
-    {% endautoescape %}
 {% endblock main %}

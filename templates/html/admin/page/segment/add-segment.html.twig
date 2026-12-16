@@ -13,7 +13,6 @@
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: relativeUrl(path('admin_manage_segment_overview')), modalSize: 'max-w-3xl'} %}
         {% block title %}{{ "Add segment"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
-            {% autoescape false %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ relativeUrl(path('admin_manage_segment_overview')) }}" class="flex flex-col gap-4">
                 <div data-form-error class="form-error hidden" role="alert"></div>
                 <div class="flex items-start gap-2 rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-600" role="note">
@@ -71,7 +70,6 @@
                     </button>
                 </div>
             </form>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}

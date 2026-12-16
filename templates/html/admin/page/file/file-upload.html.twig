@@ -1,12 +1,11 @@
 {% extends "html/admin/page/template.html.twig" %}
 {% block main %}
-    {% autoescape false %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         {% set codeOpen = '<code class="font-mono text-[0.85em] bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded">' %}
         {% set codeClose = '</code>' %}
         {% embed 'html/admin/component/gated-panel.html.twig' with { 'locked': not importMode.isFiles() } %}
-            {% block lockTitle %}{% autoescape false %}{{ "File upload is only available in file import mode"|trans({}, 'admin') }}{% endautoescape %}{% endblock %}
-            {% block content %}{% autoescape false %}
+            {% block lockTitle %}{{ "File upload is only available in file import mode"|trans({}, 'admin') }}{% endblock %}
+            {% block content %}
                 <h3 class="text-lg font-semibold">
                     {{ "Upload activity files"|trans({}, 'admin') }}
                 </h3>
@@ -15,7 +14,7 @@
                         '{fit}': codeOpen ~ '.fit' ~ codeClose,
                         '{tcx}': codeOpen ~ '.tcx' ~ codeClose,
                         '{gpx}': codeOpen ~ '.gpx' ~ codeClose
-                    }, 'admin') }}
+                    }, 'admin')|raw }}
                 </p>
                 <form id="upload-form" class="flex flex-col mt-8"
                       data-supported-file-extensions='{{ supportedFileExtensions|e('html_attr') }}' data-translations='{{ {
@@ -45,7 +44,7 @@
                             {{ "{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files"|trans({
                                 '{strongOpen}': strongOpen,
                                 '{strongClose}': strongClose
-                            }, 'admin') }}
+                            }, 'admin')|raw }}
                         </span>
                         <span class="mt-0.5 text-xs text-gray-400">
                             {{ "Supported types"|trans({}, 'admin') }}:
@@ -104,8 +103,7 @@
                         link: {tag: 'a', attr: {href: relativeUrl(path('admin_add_activity')), class: 'font-medium text-blue-600 hover:underline'}},
                     }, arguments: {watchFolder: 'watch'}, domain: 'admin') }}
                 </div>
-            {% endautoescape %}{% endblock %}
+            {% endblock %}
         {% endembed %}
     </div>
-    {% endautoescape %}
 {% endblock main %}

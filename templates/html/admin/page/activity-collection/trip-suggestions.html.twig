@@ -2,7 +2,6 @@
 {% block main %}
     {% set suggestionsUrl = relativeUrl(path('admin_activity_collection_trip_suggestions')) %}
     {% set gridColumns = 'grid-cols-[minmax(0,1fr)_auto_0.75rem] lg:grid-cols-[14rem_6rem_minmax(0,1fr)_auto_0.75rem]' %}
-    {% autoescape false %}
     <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
         <div class="mb-4">
             <h3 class="text-lg font-semibold">{{ "Suggested trips"|trans({}, 'admin') }}</h3>
@@ -49,7 +48,7 @@
                                 {{ tripSuggestion.getActivityIds()|length }}
                             </div>
                             <div class="hidden lg:block text-sm text-gray-500 truncate">
-                                {{ tripSuggestion.getPlaces()|map(place => place|e)|join(', ') }}
+                                {{ tripSuggestion.getPlaces()|join(', ') }}
                             </div>
                             <div class="flex items-center gap-3">
                                 <form data-dispatch-command="{{ addActivityCollectionCommand }}" data-redirect="{{ relativeUrlWithRedirectTo(path('admin_edit_activity_collection', {activityCollectionId: suggestion.activityCollectionId}), suggestionsUrl) }}" class="inline-flex">
@@ -116,5 +115,4 @@
             </div>
         {% endif %}
     </div>
-    {% endautoescape %}
 {% endblock main %}

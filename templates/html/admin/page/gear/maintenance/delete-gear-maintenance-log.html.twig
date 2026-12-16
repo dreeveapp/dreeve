@@ -6,19 +6,17 @@
             <input type="hidden" name="gearMaintenanceLogId" value="{{ gearMaintenanceLog.getGearMaintenanceLogId() }}">
         {% endblock %}
         {% block message %}
-            {% autoescape false %}
             <p>
                 {{ "Are you sure you want to delete {task} on {component} for {gear}, performed on {date}?"|trans({
-                    '{task}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getTaskLabel() ~ '</span>',
-                    '{component}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getComponentLabel() ~ '</span>',
-                    '{gear}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getGearName() ~ '</span>',
-                    '{date}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getPerformedOn()|formatDate('normal') ~ '</span>',
-                }, 'admin') }}
+                    '{task}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getTaskLabel()|e ~ '</span>',
+                    '{component}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getComponentLabel()|e ~ '</span>',
+                    '{gear}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getGearName()|e ~ '</span>',
+                    '{date}': '<span class="font-semibold text-gray-900">' ~ gearMaintenanceLog.getPerformedOn()|formatDate('normal')|e ~ '</span>',
+                }, 'admin')|raw }}
             </p>
             <p>
                 {{ "This action cannot be undone."|trans({}, 'admin') }}
             </p>
-            {% endautoescape %}
         {% endblock %}
     {% endembed %}
 {% endblock main %}
