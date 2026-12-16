@@ -10,7 +10,6 @@
         label: "Manage"|trans({}, 'admin')
     } %}
 </div>
-{% autoescape false %}
     <!-- GEAR SUB MENU -->
     {% include 'html/gear/gear-sub-menu.html.twig' with {activeMenuItem: 'gear'} %}
     <!-- GEAR -->
@@ -94,10 +93,8 @@
             </div>
         </div>
     </div>
-{% endautoescape %}
 
 {% macro gearRow(gear, usage, totalMovingTime, lastTwelveMonths, unitSystem) %}
-    {% autoescape false %}
         {% include 'html/gear/_usage-row.html.twig' with {
             name: gear.getOriginalName(),
             subtitle: usage.getSportTypes()|map(sportType => sportType|trans)|join(', ') ~ ' · ' ~ gear.getNumberOfActivities() ~ ' ' ~ "workouts"|trans,
@@ -119,5 +116,4 @@
             relativeCostPerHour: gear.getRelativeCostPerHour(),
             relativeCostPerWorkout: gear.getRelativeCostPerWorkout()
         } only %}
-    {% endautoescape %}
 {% endmacro %}

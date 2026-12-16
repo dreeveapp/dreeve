@@ -183,6 +183,23 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
         $this->assertSelectorNotExists('a[href^="https://www.strava.com/segments/"]');
     }
 
+    public function testRenderEscapesTheSegmentName(): void
+    {
+        $this->provideFullTestSet();
+        $this->getContainer()->get(SegmentRepository::class)->add(
+            SegmentBuilder::fromDefaults()
+                ->withSegmentId(SegmentId::fromUnprefixed('20'))
+                ->withName(Name::fromString('<img src=x onerror=alert(1)>'))
+                ->build()
+        );
+
+        $this->client->request('GET', '/segments/segment-20');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', '<img src=x onerror=alert(1)>');
+        $this->assertSelectorNotExists('img[onerror]');
+    }
+
     public function testItDoesNotSwallowTheDataTableFragment(): void
     {
         $this->provideFullTestSet();

@@ -128,17 +128,17 @@
     {% elseif milestoneCategory == categoryEnum.GEAR_DISTANCE %}
         {{ "{threshold} total distance using {gearName}"|trans({
             '{threshold}': context.getThreshold()|renderMeasurement(0),
-            '{gearName}': context.getGearName()
+            '{gearName}': context.getGearName()|e
         })|raw }}
     {% elseif milestoneCategory == categoryEnum.GEAR_ELEVATION %}
         {{ "{threshold} total elevation using {gearName}"|trans({
             '{threshold}': context.getThreshold()|renderMeasurement(0),
-            '{gearName}': context.getGearName()
+            '{gearName}': context.getGearName()|e
         })|raw }}
     {% elseif milestoneCategory == categoryEnum.GEAR_MOVING_TIME %}
         {{ "{threshold} hours using {gearName}"|trans({
             '{threshold}': context.getThreshold().toFloat()|formatNumber(0),
-            '{gearName}': context.getGearName()
+            '{gearName}': context.getGearName()|e
         })|raw }}
     {% elseif milestoneCategory == categoryEnum.EXPLORER_TILES_MAX_SQUARE %}
         {{ "Reached a {size}×{size} max square"|trans({'{size}': context.getSize()}) }}

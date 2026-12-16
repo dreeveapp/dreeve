@@ -16,7 +16,6 @@
         } %}
     {% endif %}
 </div>
-{% autoescape false %}
 <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-6">
     <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
@@ -217,7 +216,7 @@
                             {{ activity.getSportType().getVelocityUnit().convert(segmentEffort.getAverageSpeed())|renderVelocity }}
                         </td>
                         <td>
-                            {{ segmentEffort.getAverageHeartRate() ?? '<span class="text-gray-300">-</span>' }}
+                            {% if segmentEffort.getAverageHeartRate() is not null %}{{ segmentEffort.getAverageHeartRate() }}{% else %}<span class="text-gray-300">-</span>{% endif %}
                         </td>
                         <td>
                             {% if segmentEffort.getAverageWatts() %}
@@ -253,4 +252,3 @@
         {% endif %}
     </section>
 </div>
-{% endautoescape %}

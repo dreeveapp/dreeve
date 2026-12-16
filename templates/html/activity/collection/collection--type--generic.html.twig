@@ -15,7 +15,6 @@
         title: "Edit this activity collection"|trans
     } %}
 </div>
-{% autoescape false %}
     <div class="grid grid-cols-1 gap-y-4">
         <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
             {% block header %}
@@ -222,7 +221,7 @@
                                 </td>
                                 <td>
                                     {% set weather = activity.getWeather() %}
-                                    {{ weather ? weather.getWeatherCodeDescription() ~ ', ' ~ weather.getTemperatureInCelsius()|renderMeasurement(0) : '-' }}
+                                    {% if weather %}{{ weather.getWeatherCodeDescription() }}, {{ weather.getTemperatureInCelsius()|renderMeasurement(0) }}{% else %}-{% endif %}
                                 </td>
                             </tr>
                         {% endfor %}
@@ -232,4 +231,3 @@
             </details>
         {% endblock %}
     </div>
-{% endautoescape %}

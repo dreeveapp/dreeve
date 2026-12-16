@@ -1,7 +1,6 @@
 {% extends "html/activity/activity--sport-type--generic.html.twig" %}
 
 {% block mainStatsOnTop %}
-    {% autoescape false %}
         <section>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div class="bg-white rounded-lg p-3 border border-gray-200 shadow-xs">
@@ -71,11 +70,9 @@
                 </a>
             </div>
         </section>
-    {% endautoescape %}
 {% endblock mainStatsOnTop %}
 
 {% block splitsAndLaps %}
-    {% autoescape false %}
         <section>
             <div class="flex items-center justify-between mb-3">
                 <h3 class="font-bold text-gray-900">{{ "Splits"|trans }}</h3>
@@ -163,5 +160,4 @@
                 {% endif %}
             </div>
         </section>
-    {% endautoescape %}
 {% endblock splitsAndLaps %}

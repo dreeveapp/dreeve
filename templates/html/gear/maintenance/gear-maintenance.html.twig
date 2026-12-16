@@ -28,7 +28,6 @@
     </div>
 </div>
 {% block content %}
-    {% autoescape false %}
         <!-- GEAR SUB MENU -->
         {% include 'html/gear/gear-sub-menu.html.twig' with {activeMenuItem: 'gearMaintenance'} %}
         <div class="grid grid-cols-1 gap-4">
@@ -94,5 +93,4 @@
                 </div>
             {% endif %}
         </div>
-    {% endautoescape %}
 {% endblock %}
