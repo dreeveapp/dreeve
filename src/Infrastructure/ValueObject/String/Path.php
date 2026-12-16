@@ -33,9 +33,13 @@ final readonly class Path extends NonEmptyStringLiteral
         return pathinfo((string) $this, PATHINFO_BASENAME);
     }
 
-    public function containsTraversal(): bool
+    public function isCanonical(): bool
     {
-        return str_contains((string) $this, '..');
+        if (str_contains((string) $this, '\\')) {
+            return false;
+        }
+
+        return [] === array_intersect(explode('/', (string) $this), ['', '.', '..']);
     }
 
     public function isSupportedImage(): bool

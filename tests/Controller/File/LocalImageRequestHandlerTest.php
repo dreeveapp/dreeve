@@ -161,6 +161,7 @@ class LocalImageRequestHandlerTest extends ContainerTestCase
         $this->fileStorage->write('logs/strava.log', 'secret', []);
         $this->fileStorage->write('strava-challenge-history.html', '<html></html>', []);
         $this->fileStorage->write('gear/logo.svg', '<svg></svg>', []);
+        $this->fileStorage->write('activities/photo.png', self::PNG_BYTES, []);
 
         $handler = $this->handler(demoModeIsEnabled: false, loggedIn: false);
 
@@ -178,6 +179,9 @@ class LocalImageRequestHandlerTest extends ContainerTestCase
         yield 'path traversal' => ['../database/dreeve.db'];
         yield 'missing file' => ['gear/missing.png'];
         yield 'svg' => ['gear/logo.svg'];
+        yield 'leading slash' => ['/activities/photo.png'];
+        yield 'current directory segment' => ['./activities/photo.png'];
+        yield 'backslash' => ['.\\activities/photo.png'];
     }
 
     private function handler(bool $demoModeIsEnabled, bool $loggedIn): LocalImageRequestHandler
