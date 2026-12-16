@@ -23,6 +23,11 @@ services:
     App\Domain\Strava\Strava:
         class: App\Tests\Domain\Strava\SpyStrava
 
+    cache.rate_limiter:
+        class: Symfony\Component\Cache\Adapter\ArrayAdapter
+        autowire: false
+        autoconfigure: false
+
     clock:
         class: Symfony\Component\Clock\MockClock
         arguments: [ '2023-10-17 16:15:04' ]

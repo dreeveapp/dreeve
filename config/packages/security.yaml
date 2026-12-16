@@ -39,6 +39,7 @@ security:
                 check_path: admin_login
                 default_target_path: admin_file_upload
                 enable_csrf: true
+            login_throttling: ~
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 2592000 # 30 days
