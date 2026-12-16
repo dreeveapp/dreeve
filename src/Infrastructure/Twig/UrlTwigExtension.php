@@ -105,7 +105,7 @@ final readonly class UrlTwigExtension
             $this->toRelativeUrl($this->urlGenerator->generate('activity', ['activityId' => (string) $activity->getId()])),
             $activityIcon,
             $truncate ? 'truncate' : '',
-            $ellipses ? $this->stringTwigExtension->doEllipses($activityTitle, $ellipses) : $activityTitle
+            htmlspecialchars($ellipses ? $this->stringTwigExtension->doEllipses($activityTitle, $ellipses) : $activityTitle)
         );
     }
 
@@ -126,7 +126,7 @@ final readonly class UrlTwigExtension
             '<a href="%s" class="flex items-center gap-x-1 font-medium text-blue-600 hover:underline">%s<span class="truncate">%s</span></a>',
             $this->toRelativeUrl($this->urlGenerator->generate('segment', ['segmentId' => (string) $segment->getId()])),
             $segmentIcon,
-            $this->stringTwigExtension->doEllipses((string) $segmentTitle, 50)
+            htmlspecialchars($this->stringTwigExtension->doEllipses((string) $segmentTitle, 50))
         );
     }
 }

@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Api\Internal\Activity;
 
+use App\Domain\Activity\ActivityRepository;
+use App\Domain\Activity\ActivityWithRawData;
+use App\Infrastructure\Serialization\Json;
 use App\Tests\Controller\ControllerWebTestCase;
+use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\ProvideTestData;
 use Spatie\Snapshots\MatchesSnapshots;
 
@@ -38,6 +42,23 @@ class ActivityDataTableRequestHandlerTest extends ControllerWebTestCase
 
         $this->assertResponseStatusCodeSame(304);
         $this->assertSame('', $this->client->getResponse()->getContent());
+    }
+
+    public function testRenderEscapesActivityNames(): void
+    {
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            activity: ActivityBuilder::fromDefaults()
+                ->withName('<img src=x onerror=alert(1)>')
+                ->build(),
+            rawData: [],
+        ));
+
+        $this->client->request('GET', '/api/internal/activities/data-table');
+
+        $this->assertResponseIsSuccessful();
+        $markup = Json::decode((string) $this->client->getResponse()->getContent())[0]['markup'];
+        $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $markup);
+        $this->assertStringNotContainsString('<img', $markup);
     }
 
     #[\Override]
