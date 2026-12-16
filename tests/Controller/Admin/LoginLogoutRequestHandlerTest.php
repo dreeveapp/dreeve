@@ -64,6 +64,28 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $crawler->filter('.text-red-700'));
     }
 
+    public function testLoginIsThrottledAfterTooManyFailedAttempts(): void
+    {
+        for ($attempt = 1; $attempt <= 5; ++$attempt) {
+            $crawler = $this->client->request('GET', '/admin/login');
+            $this->client->submit($crawler->filter('form')->form([
+                '_username' => self::ADMIN_USERNAME,
+                '_password' => 'wrong-password',
+            ]));
+        }
+
+        $crawler = $this->client->request('GET', '/admin/login');
+        $this->client->submit($crawler->filter('form')->form([
+            '_username' => self::ADMIN_USERNAME,
+            '_password' => self::ADMIN_PASSWORD,
+        ]));
+
+        $this->assertResponseRedirects('/admin/login');
+
+        $crawler = $this->client->followRedirect();
+        $this->assertStringContainsString('Too many failed login attempts', $crawler->filter('.text-red-700')->text());
+    }
+
     public function testLoggingOutRedirectsToTheLoginPage(): void
     {
         $this->client->loginUser($this->adminUser());

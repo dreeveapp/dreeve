@@ -70,6 +70,7 @@
         "symfony/messenger": "8.2.*",
         "symfony/monolog-bundle": "^4.0",
         "symfony/process": "8.2.*",
+        "symfony/rate-limiter": "8.2.*",
         "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.2.*",
         "symfony/translation": "8.2.*",
