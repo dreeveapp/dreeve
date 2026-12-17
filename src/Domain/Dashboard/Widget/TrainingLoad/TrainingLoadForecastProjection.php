@@ -56,7 +56,7 @@ final class TrainingLoadForecastProjection
             }
 
             $this->forecast[] = [
-                'day' => $this->now->modify(sprintf('+ %d days', $day)),
+                'day' => $this->now->addDays($day),
                 'tsb' => TSB::of($tsb),
                 'acRatio' => AcRatio::of($acRatio),
             ];

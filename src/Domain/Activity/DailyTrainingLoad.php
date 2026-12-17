@@ -8,7 +8,6 @@ use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\Measurement\Time\Seconds;
 use App\Infrastructure\ValueObject\Time\DateRange;
-use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final readonly class DailyTrainingLoad
 {
@@ -24,8 +23,8 @@ final readonly class DailyTrainingLoad
      */
     public function calculateForDateRange(DateRange $dateRange): array
     {
-        $from = SerializableDateTime::fromString($dateRange->getFrom()->format('Y-m-d').' 00:00:00');
-        $till = SerializableDateTime::fromString($dateRange->getTill()->modify('+1 day')->format('Y-m-d').' 00:00:00');
+        $from = $dateRange->getFrom()->startOfDay();
+        $till = $dateRange->getTill()->addDays(1)->startOfDay();
 
         $activitiesPerDay = [];
         foreach ($this->enrichedActivityRepository->findByDateRange($from, $till) as $enrichedActivity) {
@@ -33,7 +32,7 @@ final readonly class DailyTrainingLoad
         }
 
         $loadPerDay = [];
-        for ($day = $from; $day < $till; $day = $day->modify('+1 day')) {
+        for ($day = $from; $day < $till; $day = $day->addDays(1)) {
             $on = $day->format('Y-m-d');
             $loadPerDay[$on] = $this->calculateForDay($activitiesPerDay[$on] ?? []);
         }

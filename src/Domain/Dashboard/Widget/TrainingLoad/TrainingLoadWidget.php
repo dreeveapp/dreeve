@@ -66,14 +66,14 @@ final readonly class TrainingLoadWidget implements Widget, DependsOnCurrentDay
         );
 
         $intensities = $this->dailyTrainingLoad->calculateForDateRange(DateRange::fromDates(
-            from: $now->modify('- '.(TrainingLoadChart::NUMBER_OF_DAYS_TO_DISPLAY + TrainingLoadChart::EMA_WARMUP_DAYS).' days'),
+            from: $now->subDays(TrainingLoadChart::NUMBER_OF_DAYS_TO_DISPLAY + TrainingLoadChart::EMA_WARMUP_DAYS),
             till: $now,
         ));
 
         $trainingMetrics = TrainingMetrics::create($intensities);
 
         $numberOfRestDays = $this->queryBus->ask(new FindNumberOfRestDays(DateRange::fromDates(
-            from: $now->modify('-6 days'),
+            from: $now->subDays(6),
             till: $now,
         )))->getNumberOfRestDays();
 
