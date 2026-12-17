@@ -87,10 +87,11 @@ final readonly class BadgeRequestHandler
         $render = $this->cacheableRenderer->render(
             cacheability: Cacheability::for(
                 cacheKey: sprintf('badge.pb.%s%s', $sportType, ImageTheme::DARK === $theme ? '.dark' : ''),
-                cacheTags: CacheTags::of(RootCacheTag::ACTIVITIES),
+                cacheTags: CacheTags::of(RootCacheTag::ACTIVITIES, RootCacheTag::SETTINGS_GENERAL),
             ),
             render: fn (): string => $this->twig->load('svg/badge/svg-pb-badge.html.twig')->render([
                 'theme' => $theme,
+                'athlete' => $this->settingsRepository->general()->getAthlete(),
                 'sportType' => $sportTypeWithBestEfforts,
                 'period' => BestEffortPeriod::ALL_TIME,
                 'bestEfforts' => $bestEfforts,
