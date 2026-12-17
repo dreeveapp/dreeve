@@ -42,8 +42,15 @@ RUN set -eux; \
         xml \
         xmlreader \
         xmlwriter \
-        pcntl \
-        zstd;
+        pcntl;
+
+# hadolint ignore=DL3018
+RUN set -eux; \
+	apk add --no-cache --virtual .zstd-build-deps $PHPIZE_DEPS zstd-dev; \
+	curl -fsSL -o pie.phar https://github.com/php/pie/releases/download/1.5.5/pie.phar; \
+	php -d memory_limit=1024M pie.phar install kjdev/zstd; \
+	rm pie.phar; \
+	apk del .zstd-build-deps
 
 # Install Shoutrrr.
 ARG TARGETARCH
