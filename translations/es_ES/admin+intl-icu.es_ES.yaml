@@ -422,7 +422,7 @@ Radius: Radio
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Registrar mantenimiento'
 'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for 7 days': 'Recordarme durante 7 días'
+'Remember me for {days} days': 'Recordarme durante {days} días'
 Remove: Quitar
 'Remove Eddington': 'Quitar Eddington'
 'Remove action': 'Quitar acción'

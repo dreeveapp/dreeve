@@ -422,7 +422,7 @@ Radius: Radius
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Wartung erfassen'
 'Register this URL as the redirect URI with your identity provider.': 'Registriere diese URL bei deinem Identitätsanbieter als Redirect-URI.'
-'Remember me for 7 days': 'Für 7 Tage angemeldet bleiben'
+'Remember me for {days} days': 'Für {days} Tage angemeldet bleiben'
 Remove: Entfernen
 'Remove Eddington': 'Eddington entfernen'
 'Remove action': 'Aktion entfernen'

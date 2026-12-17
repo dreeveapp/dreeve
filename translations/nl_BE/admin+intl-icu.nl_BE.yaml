@@ -422,7 +422,7 @@ Radius: Straal
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Onderhoud registreren'
 'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for 7 days': 'Onthoud mij 7 dagen'
+'Remember me for {days} days': 'Onthoud mij {days} dagen'
 Remove: Verwijderen
 'Remove Eddington': 'Eddington verwijderen'
 'Remove action': 'Actie verwijderen'

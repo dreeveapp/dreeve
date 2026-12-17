@@ -22,6 +22,7 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $crawler->filter('input[name="_password"]'));
         $this->assertCount(1, $crawler->filter('input[name="_csrf_token"]'));
         $this->assertCount(0, $crawler->filter('a[href$="/admin/login/oidc"]'));
+        $this->assertSame('Remember me for 30 days', $crawler->filter('input[name="_remember_me"] + span')->text());
     }
 
     public function testAuthenticatedUsersAreRedirectedAwayFromTheLoginPage(): void
