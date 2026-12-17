@@ -26,7 +26,7 @@ class EddingtonRequestHandlerTest extends AdminWebTestCase
             (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
         $this->assertResponseHeaderSame('X-Dreeve-Cache-Tags', 'settings.appearance, activities, settings.metrics');
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     #[\Override]
