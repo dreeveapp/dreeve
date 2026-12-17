@@ -810,9 +810,6 @@
   .min-h-16 {
     min-height: calc(var(--spacing) * 16);
   }
-  .min-h-40 {
-    min-height: calc(var(--spacing) * 40);
-  }
   .min-h-64 {
     min-height: calc(var(--spacing) * 64);
   }
@@ -899,6 +896,9 @@
   }
   .w-92 {
     width: calc(var(--spacing) * 92);
+  }
+  .w-\[440px\] {
+    width: 440px;
   }
   .w-auto {
     width: auto;
@@ -2141,6 +2141,9 @@
   :is(.\*\:px-4 > *) {
     padding-inline: calc(var(--spacing) * 4);
   }
+  .not-group-has-\[input\[value\=dark\]\:checked\]\/badge\:hidden:not(:is(:where(.group\/badge):has(:is(input[value=dark]:checked)) *)) {
+    display: none;
+  }
   .not-group-has-\[input\[value\=dark\]\:checked\]\/share\:hidden:not(:is(:where(.group\/share):has(:is(input[value=dark]:checked)) *)) {
     display: none;
   }
@@ -2222,6 +2225,9 @@
     visibility: visible;
   }
   :is(:where(.group\/add-activity):has(:is(input:placeholder-shown)) .group-has-\[input\:placeholder-shown\]\/add-activity\:hidden) {
+    display: none;
+  }
+  :is(:where(.group\/badge):has(:is(input[value=dark]:checked)) .group-has-\[input\[value\=dark\]\:checked\]\/badge\:hidden) {
     display: none;
   }
   :is(:where(.group\/share):has(:is(input[value=dark]:checked)) .group-has-\[input\[value\=dark\]\:checked\]\/share\:hidden) {

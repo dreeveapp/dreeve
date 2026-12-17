@@ -296,13 +296,21 @@
             </li>
             </ol>
 </nav>
-    <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-4">
-        <div class="mb-4">
-            <h1 class="flex items-center text-lg font-semibold text-gray-900">
-                Your badge(s)
-            </h1>
-            <div class="text-xs font-normal text-gray-500">
-                These badges are dynamically created. You can use them in any &lt;img&gt; tag
+    <div class="group/badge p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-4">
+        <div class="mb-4 flex items-start justify-between gap-x-4">
+            <div>
+                <h1 class="flex items-center text-lg font-semibold text-gray-900">
+                    Your badge(s)
+                </h1>
+                <div class="text-xs font-normal text-gray-500">
+                    These badges are dynamically created. You can use them in any &lt;img&gt; tag
+                </div>
+            </div>
+            <div role="group" aria-label="Theme" class="shrink-0 inline-flex items-center bg-gray-100 rounded-lg p-0.5 text-xxs font-medium">
+                <input type="radio" name="badgesTheme" id="badgesThemeLight" value="light" class="sr-only peer/light" checked>
+                <label for="badgesThemeLight" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/light:bg-white peer-checked/light:text-gray-900 peer-checked/light:shadow-xs peer-focus-visible/light:ring-2 peer-focus-visible/light:ring-primary/40">Light</label>
+                <input type="radio" name="badgesTheme" id="badgesThemeDark" value="dark" class="sr-only peer/dark">
+                <label for="badgesThemeDark" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/dark:bg-white peer-checked/dark:text-gray-900 peer-checked/dark:shadow-xs peer-focus-visible/dark:ring-2 peer-focus-visible/dark:ring-primary/40">Dark</label>
             </div>
         </div>
                     <div class="tabs tabs--default">
@@ -320,25 +328,39 @@
                 </ul>
             </div>
                 <div id="badgesTabContent">
-            <div id="badgesTabUserBadge" class="flex flex-col gap-y-3 items-center justify-between" role="tabpanel" aria-labelledby="badgesTabUserBadge-tab">
-                <div class="min-h-40 max-h-80">
-                    <img class="max-h-full" src="/badge/dreeve.svg" alt="Your Dreeve badge">
-                </div>
-                <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/dreeve.svg" alt="Your Dreeve badge"/&gt;</code>
+            <div id="badgesTabUserBadge" class="flex flex-col items-center" role="tabpanel" aria-labelledby="badgesTabUserBadge-tab">
+                <div class="flex flex-col gap-y-3 items-center">
+    <div class="group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="/badge/dreeve.svg" alt="Your Dreeve badge">
+        <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/dreeve.svg" alt="Your Dreeve badge"/&gt;</code>
+    </div>
+    <div class="not-group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="/badge/dreeve.svg?theme=dark" alt="Your Dreeve badge">
+        <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/dreeve.svg?theme=dark" alt="Your Dreeve badge"/&gt;</code>
+    </div>
+</div>
             </div>
                             <div id="badgesTabPbBadges" class="grid grid-cols-1 lg:grid-cols-2 gap-4" role="tabpanel" aria-labelledby="badgesTabPbBadges-tab">
-                                            <div class="flex flex-col gap-y-3 items-center justify-between">
-                            <div class="min-h-40 max-h-80">
-                                <img class="max-h-full" src="/badge/pb/ride.svg" alt="Your PB badge">
-                            </div>
-                            <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/pb/ride.svg" alt="Your PB badge"/&gt;</code>
-                        </div>
-                                            <div class="flex flex-col gap-y-3 items-center justify-between">
-                            <div class="min-h-40 max-h-80">
-                                <img class="max-h-full" src="/badge/pb/virtualride.svg" alt="Your PB badge">
-                            </div>
-                            <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/pb/virtualride.svg" alt="Your PB badge"/&gt;</code>
-                        </div>
+                                            <div class="flex flex-col gap-y-3 items-center">
+    <div class="group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="/badge/pb/ride.svg" alt="Your PB badge">
+        <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/pb/ride.svg" alt="Your PB badge"/&gt;</code>
+    </div>
+    <div class="not-group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="/badge/pb/ride.svg?theme=dark" alt="Your PB badge">
+        <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/pb/ride.svg?theme=dark" alt="Your PB badge"/&gt;</code>
+    </div>
+</div>
+                                            <div class="flex flex-col gap-y-3 items-center">
+    <div class="group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="/badge/pb/virtualride.svg" alt="Your PB badge">
+        <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/pb/virtualride.svg" alt="Your PB badge"/&gt;</code>
+    </div>
+    <div class="not-group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="/badge/pb/virtualride.svg?theme=dark" alt="Your PB badge">
+        <code class="text-xs text-center">&lt;img src="http://localhost:8080/badge/pb/virtualride.svg?theme=dark" alt="Your PB badge"/&gt;</code>
+    </div>
+</div>
                                     </div>
                     </div>
     </div>
