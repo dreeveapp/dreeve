@@ -15,6 +15,7 @@ use App\Domain\Dashboard\Widget\WidgetConfiguration;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Snapshots\MatchesSnapshots;
 
 class ChallengeConsistencyWidgetTest extends ContainerTestCase
@@ -25,6 +26,14 @@ class ChallengeConsistencyWidgetTest extends ContainerTestCase
 
     public function testRender(): void
     {
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('0'))
+                ->withStartDateTime(SerializableDateTime::fromString('2022-06-03 00:00:00'))
+                ->withSportType(SportType::RIDE)
+                ->build(),
+            []
+        ));
         $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
             ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('1'))
@@ -51,12 +60,37 @@ class ChallengeConsistencyWidgetTest extends ContainerTestCase
 
     public function testGuardValidConfigurationItShouldThrow(): void
     {
-        $configuration = WidgetConfiguration::empty()->add('challenges', [
-            ['label' => 'Ride', 'type' => 'distance', 'unit' => 'km', 'goal' => 200, 'sportTypesToInclude' => ['lol']],
-        ]);
+        $configuration = WidgetConfiguration::empty()
+            ->add('monthsToDisplay', 24)
+            ->add('challenges', [
+                ['label' => 'Ride', 'type' => 'distance', 'unit' => 'km', 'goal' => 200, 'sportTypesToInclude' => ['lol']],
+            ]);
 
         $this->expectExceptionObject(new InvalidDashboardLayout('"lol" is not a valid sport type'));
         $this->widget->guardValidConfiguration($configuration);
+    }
+
+    #[DataProvider('provideInvalidMonthsToDisplayConfigurations')]
+    public function testGuardValidConfigurationForMonthsToDisplayItShouldThrow(WidgetConfiguration $configuration, string $expectedMessage): void
+    {
+        $this->expectExceptionObject(new InvalidDashboardLayout($expectedMessage));
+        $this->widget->guardValidConfiguration($configuration);
+    }
+
+    public static function provideInvalidMonthsToDisplayConfigurations(): \Generator
+    {
+        yield 'missing "monthsToDisplay" key' => [
+            WidgetConfiguration::empty(),
+            'Configuration item "monthsToDisplay" is required for ChallengeConsistencyWidget.',
+        ];
+        yield 'invalid "monthsToDisplay" key' => [
+            WidgetConfiguration::empty()->add('monthsToDisplay', '24'),
+            'Configuration item "monthsToDisplay" must be an integer.',
+        ];
+        yield 'too small "monthsToDisplay" key' => [
+            WidgetConfiguration::empty()->add('monthsToDisplay', 0),
+            'Configuration item "monthsToDisplay" must be set to a value of 1 or greater.',
+        ];
     }
 
     #[\Override]

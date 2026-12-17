@@ -9,6 +9,7 @@ use App\Domain\Calendar\Months;
 use App\Domain\Challenge\Consistency\ConsistencyChallengeCalculator;
 use App\Domain\Challenge\Consistency\ConsistencyChallenges;
 use App\Domain\Dashboard\DashboardWidgetId;
+use App\Domain\Dashboard\InvalidDashboardLayout;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
@@ -16,7 +17,7 @@ use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-final readonly class ChallengeConsistencyWidget implements Widget, HasWideConfigurationForm
+final readonly class ChallengeConsistencyWidget implements Widget, HasWideConfigurationForm, DependsOnCurrentDay
 {
     public function __construct(
         private TranslatorInterface $translator,
@@ -49,18 +50,32 @@ final readonly class ChallengeConsistencyWidget implements Widget, HasWideConfig
     public function getDefaultConfiguration(): WidgetConfiguration
     {
         return WidgetConfiguration::empty()
+            ->add('monthsToDisplay', 24)
             ->add('challenges', ConsistencyChallenges::getDefaultConfig());
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
+        if (!$configuration->exists('monthsToDisplay')) {
+            throw new InvalidDashboardLayout('Configuration item "monthsToDisplay" is required for ChallengeConsistencyWidget.');
+        }
+        if (!is_int($configuration->get('monthsToDisplay'))) {
+            throw new InvalidDashboardLayout('Configuration item "monthsToDisplay" must be an integer.');
+        }
+        if ($configuration->get('monthsToDisplay') < 1) {
+            throw new InvalidDashboardLayout('Configuration item "monthsToDisplay" must be set to a value of 1 or greater.');
+        }
         ConsistencyChallenges::fromConfig(Input::from($configuration->toArray()));
     }
 
     public function render(DashboardWidgetId $dashboardWidgetId, SerializableDateTime $now, WidgetConfiguration $configuration): string
     {
+        /** @var int $monthsToDisplay */
+        $monthsToDisplay = $configuration->get('monthsToDisplay');
+        $firstActivityStartDate = $this->queryBus->ask(new FindFirstActivityStartDate())->getStartDate();
+        $firstMonthToDisplay = $now->startOfMonth()->subMonths($monthsToDisplay - 1);
         $allMonths = Months::create(
-            startDate: $this->queryBus->ask(new FindFirstActivityStartDate())->getStartDate(),
+            startDate: $firstActivityStartDate->isAfter($firstMonthToDisplay) ? $firstActivityStartDate : $firstMonthToDisplay,
             endDate: $now
         );
         $consistencyChallenges = ConsistencyChallenges::fromConfig(Input::from($configuration->toArray()));
