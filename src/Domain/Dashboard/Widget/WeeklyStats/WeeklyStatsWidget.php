@@ -56,11 +56,21 @@ final readonly class WeeklyStatsWidget implements Widget, DependsOnCurrentDay
     public function getDefaultConfiguration(): WidgetConfiguration
     {
         return WidgetConfiguration::empty()
+            ->add('weeksToDisplay', 52)
             ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
+        if (!$configuration->exists('weeksToDisplay')) {
+            throw new InvalidDashboardLayout('Configuration item "weeksToDisplay" is required for WeeklyStatsWidget.');
+        }
+        if (!is_int($configuration->get('weeksToDisplay'))) {
+            throw new InvalidDashboardLayout('Configuration item "weeksToDisplay" must be an integer.');
+        }
+        if ($configuration->get('weeksToDisplay') < 1) {
+            throw new InvalidDashboardLayout('Configuration item "weeksToDisplay" must be set to a value of 1 or greater.');
+        }
         if (!$configuration->exists('metricsDisplayOrder')) {
             throw new InvalidDashboardLayout('Configuration item "metricsDisplayOrder" is required for WeeklyStatsWidget.');
         }
@@ -80,7 +90,14 @@ final readonly class WeeklyStatsWidget implements Widget, DependsOnCurrentDay
     public function render(DashboardWidgetId $dashboardWidgetId, SerializableDateTime $now, WidgetConfiguration $configuration): string
     {
         $weeklyDistanceTimeCharts = $weeksPerActivityType = [];
-        $activitiesPerActivityType = $this->activityRepository->findAll()->groupByActivityType($this->activityTypeRepository->findAll());
+        /** @var int $weeksToDisplay */
+        $weeksToDisplay = $configuration->get('weeksToDisplay');
+        /** @var SerializableDateTime $from */
+        $from = $now->modify('monday this week')->setTime(0, 0)->modify(sprintf('-%d weeks', $weeksToDisplay - 1));
+        $activitiesPerActivityType = $this->activityRepository->findByDateRange(
+            from: $from,
+            till: $now->setTime(0, 0)->modify('+1 day'),
+        )->groupByActivityType($this->activityTypeRepository->findAll());
 
         /** @var string[] $metricsDisplayOrder */
         $metricsDisplayOrder = $configuration->get('metricsDisplayOrder');
