@@ -34,6 +34,7 @@ use App\Tests\Domain\Gear\Maintenance\GearComponentBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
 use App\Tests\MatchesVersionlessSnapshots;
 use Money\Money;
+use Symfony\Component\DomCrawler\Crawler;
 
 class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
 {
@@ -170,7 +171,7 @@ class GearMaintenanceRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $notFitted);
         $this->assertSame(
             ['Spare wheelset', 'Summer wheelset'],
-            $notFitted->filter('h5')->each(static fn ($heading): string => trim($heading->text())),
+            $notFitted->filter('h5')->each(static fn (Crawler $heading): string => trim($heading->text())),
         );
     }
 
