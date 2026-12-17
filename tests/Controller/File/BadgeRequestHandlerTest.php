@@ -44,7 +44,7 @@ class BadgeRequestHandlerTest extends ControllerWebTestCase
         );
         $this->assertResponseHeaderSame(
             'X-Dreeve-Cache-Tags',
-            'settings.appearance, activities, challenges, settings.general',
+            'settings.appearance, activities, settings.general',
         );
         $this->assertMatchesXmlSnapshot((string) $this->client->getResponse()->getContent());
     }
