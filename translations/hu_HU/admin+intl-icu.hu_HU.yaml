@@ -376,6 +376,7 @@ Notifications: Notifications
 'Number of new activities to process per import': 'Importálásonként feldolgozandó új tevékenységek száma'
 'Number of tasks to display': 'Megjelenítendő feladatok száma'
 'Number of weeks to display': 'Number of weeks to display'
+'Number of years to display': 'Number of years to display'
 'Number of widgets of this type you already have configured.': 'Az ilyen típusú, már beállított widgetek száma.'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Csak térképpel rendelkező tevékenységek megjelenítése'

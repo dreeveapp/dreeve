@@ -47,12 +47,17 @@ final readonly class FindYearlyStatsPerDayQueryHandler implements QueryHandler
                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
                         ) AS cumulativeElevation
                 FROM Activity
+                WHERE startDateTime >= :from
                 GROUP BY startDate, activityType
                 ORDER BY startDate DESC;
                 SQL;
 
         $response = FindYearlyStatsPerDayResponse::empty();
-        if (!$results = $this->connection->executeQuery($sql)->fetchAllAssociative()) {
+        $results = $this->connection->executeQuery(
+            $sql,
+            ['from' => $query->getFrom()->format('Y-m-d H:i:s')],
+        )->fetchAllAssociative();
+        if (!$results) {
             return $response;
         }
 

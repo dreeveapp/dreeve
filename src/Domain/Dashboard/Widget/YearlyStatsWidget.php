@@ -19,6 +19,7 @@ use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use App\Infrastructure\ValueObject\Time\Year;
 use App\Infrastructure\ValueObject\Time\Years;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -56,17 +57,20 @@ final readonly class YearlyStatsWidget implements Widget, DependsOnCurrentDay
     public function getDefaultConfiguration(): WidgetConfiguration
     {
         return WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 10)
+            ->add('yearsToDisplay', 10)
             ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
-        if (!$configuration->exists('enableLastXYearsByDefault')) {
-            throw new InvalidDashboardLayout('Configuration item "enableLastXYearsByDefault" is required for YearlyDistancesWidget.');
+        if (!$configuration->exists('yearsToDisplay')) {
+            throw new InvalidDashboardLayout('Configuration item "yearsToDisplay" is required for YearlyDistancesWidget.');
         }
-        if (!is_int($configuration->get('enableLastXYearsByDefault'))) {
-            throw new InvalidDashboardLayout('Configuration item "enableLastXYearsByDefault" must be an integer.');
+        if (!is_int($configuration->get('yearsToDisplay'))) {
+            throw new InvalidDashboardLayout('Configuration item "yearsToDisplay" must be an integer.');
+        }
+        if ($configuration->get('yearsToDisplay') < 1) {
+            throw new InvalidDashboardLayout('Configuration item "yearsToDisplay" must be set to a value of 1 or greater.');
         }
         if (!$configuration->exists('metricsDisplayOrder')) {
             throw new InvalidDashboardLayout('Configuration item "metricsDisplayOrder" is required for YearlyDistancesWidget.');
@@ -88,19 +92,23 @@ final readonly class YearlyStatsWidget implements Widget, DependsOnCurrentDay
     {
         $yearlyStatChartsPerContext = [];
         $yearlyStatistics = [];
+        $yearsToDisplay = $configuration->get('yearsToDisplay');
+        assert(is_int($yearsToDisplay));
+
+        $firstYearToDisplay = $now->startOfYear()->subYears($yearsToDisplay - 1);
+        $firstActivityStartDate = $this->queryBus->ask(new FindFirstActivityStartDate())->getStartDate();
         $allYears = Years::create(
-            startDate: $this->queryBus->ask(new FindFirstActivityStartDate())->getStartDate(),
+            startDate: $firstActivityStartDate->isAfter($firstYearToDisplay) ? $firstActivityStartDate : $firstYearToDisplay,
             endDate: $now
         );
 
         $yearlyStats = $this->queryBus->ask(new FindYearlyStats());
-        $yearlyStatsPerDay = $this->queryBus->ask(new FindYearlyStatsPerDay());
-
-        $enableLastXYearsByDefault = $configuration->get('enableLastXYearsByDefault');
-        assert(is_int($enableLastXYearsByDefault));
+        $yearlyStatsPerDay = $this->queryBus->ask(new FindYearlyStatsPerDay(from: $firstYearToDisplay));
 
         foreach ($this->activityTypeRepository->findAll() as $activityType) {
-            $uniqueYears = $yearlyStats->getUniqueYearsFor($activityType);
+            $uniqueYears = $yearlyStats->getUniqueYearsFor($activityType)->filter(
+                static fn (Year $year): bool => $year->toInt() >= $firstYearToDisplay->getYear(),
+            );
             if ($uniqueYears->isEmpty()) {
                 continue;
             }
@@ -119,7 +127,6 @@ final readonly class YearlyStatsWidget implements Widget, DependsOnCurrentDay
                         unitSystem: $this->settingsRepository->appearance()->getUnitSystem(),
                         translator: $this->translator,
                         now: $now,
-                        enableLastXYearsByDefault: $enableLastXYearsByDefault
                     )->build()
                 );
             }

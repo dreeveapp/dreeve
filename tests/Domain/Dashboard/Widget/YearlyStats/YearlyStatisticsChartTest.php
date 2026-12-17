@@ -61,7 +61,6 @@ class YearlyStatisticsChartTest extends TestCase
                 unitSystem: UnitSystem::METRIC,
                 translator: $translator,
                 now: $now,
-                enableLastXYearsByDefault: 10,
             );
 
             $data = $chart->build()['series'][0]['data'];
