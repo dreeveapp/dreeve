@@ -1,11 +1,20 @@
 {% set darkParams = routeParams|merge({'theme': 'dark'}) %}
-<div class="flex flex-col gap-y-3 items-center">
-    <div class="group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
-        <img class="w-[440px] max-w-full" src="{{ relativeUrl(path(route, routeParams)) }}" alt="{{ alt }}"/>
-        <code class="text-xs text-center">&lt;img src="{{ absoluteUrl(path(route, routeParams)) }}" alt="{{ alt }}"/&gt;</code>
-    </div>
-    <div class="not-group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
-        <img class="w-[440px] max-w-full" src="{{ relativeUrl(path(route, darkParams)) }}" alt="{{ alt }}"/>
-        <code class="text-xs text-center">&lt;img src="{{ absoluteUrl(path(route, darkParams)) }}" alt="{{ alt }}"/&gt;</code>
-    </div>
+{% set variants = [
+    {'params': routeParams, 'visibility': 'group-has-[input[value=dark]:checked]/badge:hidden'},
+    {'params': darkParams, 'visibility': 'not-group-has-[input[value=dark]:checked]/badge:hidden'}
+] %}
+<div class="flex min-w-0 flex-col gap-y-3 items-center">
+    {% for variant in variants %}
+        {% set snippet = '<img src="' ~ absoluteUrl(path(route, variant.params)) ~ '" alt="' ~ alt ~ '"/>' %}
+        <div class="{{ variant.visibility }} flex w-[440px] max-w-full flex-col gap-y-3 items-center">
+            <img class="w-full" src="{{ relativeUrl(path(route, variant.params)) }}" alt="{{ alt }}"/>
+            <div class="flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
+                <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-gray-800">{{ snippet }}</code>
+                <button type="button" data-copy-to-clipboard="{{ snippet|e('html_attr') }}" class="unstyled cursor-pointer group/copy shrink-0 grid place-items-center text-xs font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 shadow-xs rounded-lg px-3 py-1 transition">
+                    <span class="col-start-1 row-start-1 group-data-[copied]/copy:invisible">{{ "Copy"|trans }}</span>
+                    <span class="col-start-1 row-start-1 invisible group-data-[copied]/copy:visible">{{ "Copied"|trans }}</span>
+                </button>
+            </div>
+        </div>
+    {% endfor %}
 </div>
