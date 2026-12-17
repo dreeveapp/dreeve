@@ -374,10 +374,12 @@ Notifications: Notifications
 'Number of milestones to display': 'Megjelenítendő mérföldkövek száma'
 'Number of new activities to process per import': 'Importálásonként feldolgozandó új tevékenységek száma'
 'Number of tasks to display': 'Megjelenítendő feladatok száma'
+'Number of weeks to display': 'Number of weeks to display'
 'Number of widgets of this type you already have configured.': 'Az ilyen típusú, már beállított widgetek száma.'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Csak térképpel rendelkező tevékenységek megjelenítése'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
+'Only this many of the most recent weeks are shown.': 'Only this many of the most recent weeks are shown.'
 "Oops, looks like you've wandered off the map! 🗺️": 'Hoppá, úgy tűnik, letértél a térképről! 🗺️'
 Operator: Operátor
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Opcionális YAML a dátumtartomány- és sporttípus-specifikus zónákhoz. Hagyd üresen, hacsak nem tudod biztosan, hogy szükséged van rá.'
