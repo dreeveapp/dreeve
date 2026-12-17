@@ -66,7 +66,7 @@ final readonly class CustomSegmentScanner
                     segmentEffortId: SegmentEffortId::random(),
                     segment: $segment,
                     activityId: $activityId,
-                    startDateTime: $activityStartDate->modify(sprintf('+%d seconds', (int) $time[$matchedEffort->getStartIndex()])),
+                    startDateTime: $activityStartDate->addSeconds((int) $time[$matchedEffort->getStartIndex()]),
                     elapsedTimeInSeconds: $matchedEffort->getElapsedTimeInSeconds(),
                     distance: $segment->getDistance(),
                     averageWatts: $matchedEffort->getAverageWatts(),

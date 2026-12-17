@@ -100,7 +100,7 @@ final class TrainingGoals extends Collection
                     try {
                         $restrictToDateRange = DateRange::fromDates(
                             from: SerializableDateTime::fromString($from),
-                            till: SerializableDateTime::fromString($to.' 23:59:59'),
+                            till: SerializableDateTime::fromString($to)->endOfDay(),
                         );
                     } catch (\DateMalformedStringException) {
                         throw new InvalidDashboardLayout('"restrictToDateRange" contains invalid date values, expected format "YYYY-MM-DD"');

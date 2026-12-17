@@ -44,7 +44,7 @@ final readonly class UpdateActivityCollectionCommandHandler implements CommandHa
         if ($addActivitiesInRange instanceof DateRange) {
             $activityIds = $activityIds->mergeWith(ActivityIds::fromArray($this->activityRepository->findByDateRange(
                 from: $addActivitiesInRange->getFrom(),
-                till: $addActivitiesInRange->getTill()->modify('+1 day'),
+                till: $addActivitiesInRange->getTill()->addDays(1),
             )->map(static fn (Activity $activity): ActivityId => $activity->getId())))->unique();
         }
 

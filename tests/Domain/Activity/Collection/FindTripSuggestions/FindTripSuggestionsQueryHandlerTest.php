@@ -33,7 +33,7 @@ class FindTripSuggestionsQueryHandlerTest extends ContainerTestCase
     {
         $activities = [];
         for ($day = 1; $day <= 60; ++$day) {
-            $activities[] = ['home-'.$day, SerializableDateTime::fromString('2024-01-01')->modify(sprintf('+%d days', $day - 1))->format('Y-m-d'), '51.20', '3.20', WorldType::REAL_WORLD, SportType::RIDE, null];
+            $activities[] = ['home-'.$day, SerializableDateTime::fromString('2024-01-01')->addDays($day - 1)->format('Y-m-d'), '51.20', '3.20', WorldType::REAL_WORLD, SportType::RIDE, null];
         }
         $activities = [
             ...$activities,

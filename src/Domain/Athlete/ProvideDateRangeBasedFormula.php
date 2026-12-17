@@ -26,7 +26,7 @@ trait ProvideDateRangeBasedFormula
 
     public function calculate(int $age, SerializableDateTime $on): int
     {
-        $on = SerializableDateTime::fromString($on->format('Y-m-d'));
+        $on = $on->startOfDay();
         $ranges = $this->getRanges();
 
         foreach ($ranges as $range) {

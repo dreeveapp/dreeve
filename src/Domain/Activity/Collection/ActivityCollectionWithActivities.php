@@ -100,7 +100,7 @@ final class ActivityCollectionWithActivities
 
     public function getNumberOfDays(): int
     {
-        return (int) $this->getStartDate()->setTime(0, 0)->diff($this->getEndDate()->setTime(0, 0))->days + 1;
+        return (int) $this->getStartDate()->startOfDay()->diff($this->getEndDate()->startOfDay())->days + 1;
     }
 
     public function getNumberOfRestDays(): int

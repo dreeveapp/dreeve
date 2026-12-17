@@ -24,7 +24,7 @@ class TripSuggestionsRequestHandlerTest extends AdminWebTestCase
         for ($day = 1; $day <= 40; ++$day) {
             $activityRepository->add(ActivityWithRawData::fromState(ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('home-'.$day))
-                ->withStartDateTime(SerializableDateTime::fromString('2024-01-01 10:00:00')->modify(sprintf('+%d days', $day - 1)))
+                ->withStartDateTime(SerializableDateTime::fromString('2024-01-01 10:00:00')->addDays($day - 1))
                 ->withStartingCoordinate(Coordinate::createFromLatAndLng(Latitude::fromString('51.20'), Longitude::fromString('3.20')))
                 ->build(), []));
         }
@@ -73,7 +73,7 @@ class TripSuggestionsRequestHandlerTest extends AdminWebTestCase
         for ($day = 1; $day <= 40; ++$day) {
             $activityRepository->add(ActivityWithRawData::fromState(ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('home-'.$day))
-                ->withStartDateTime(SerializableDateTime::fromString('2024-01-01 10:00:00')->modify(sprintf('+%d days', $day - 1)))
+                ->withStartDateTime(SerializableDateTime::fromString('2024-01-01 10:00:00')->addDays($day - 1))
                 ->withStartingCoordinate(Coordinate::createFromLatAndLng(Latitude::fromString('51.20'), Longitude::fromString('3.20')))
                 ->build(), []));
         }
@@ -111,7 +111,7 @@ class TripSuggestionsRequestHandlerTest extends AdminWebTestCase
         for ($day = 1; $day <= 40; ++$day) {
             $activityRepository->add(ActivityWithRawData::fromState(ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed('home-'.$day))
-                ->withStartDateTime(SerializableDateTime::fromString('2024-01-01 10:00:00')->modify(sprintf('+%d days', $day - 1)))
+                ->withStartDateTime(SerializableDateTime::fromString('2024-01-01 10:00:00')->addDays($day - 1))
                 ->withStartingCoordinate(Coordinate::createFromLatAndLng(Latitude::fromString('51.20'), Longitude::fromString('3.20')))
                 ->build(), []));
         }

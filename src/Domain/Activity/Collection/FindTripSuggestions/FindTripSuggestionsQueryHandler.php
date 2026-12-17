@@ -93,7 +93,7 @@ final readonly class FindTripSuggestionsQueryHandler implements QueryHandler
                     lon2: $endingCoordinate->getLongitude()->toFloat(),
                 ) > self::AWAY_FROM_HOME_IN_METERS;
             }
-            $day = SerializableDateTime::fromString($row['startDateTime'])->setTime(0, 0);
+            $day = SerializableDateTime::fromString($row['startDateTime'])->startOfDay();
 
             if (!$isAway) {
                 $groups[] = $currentGroup;
