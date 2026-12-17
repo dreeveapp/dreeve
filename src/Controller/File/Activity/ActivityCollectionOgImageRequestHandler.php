@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controller\File\Activity;
 
-use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\Collection\ActivityCollectionId;
 use App\Domain\Activity\Collection\ActivityCollectionOpenGraphImage;
@@ -14,6 +13,7 @@ use App\Domain\Activity\Collection\FindNumberOfActivitiesPerActivityCollection\F
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
 use App\Infrastructure\Http\Response\CachePolicy;
 use App\Infrastructure\Http\Response\PngResponse;
+use App\Infrastructure\Theme\ImageTheme;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -36,7 +36,7 @@ final readonly class ActivityCollectionOgImageRequestHandler
         string $activityCollectionId,
         Request $request,
     ): PngResponse {
-        $theme = OpenGraphImageTheme::tryFrom((string) $request->query->get('theme')) ?? OpenGraphImageTheme::LIGHT;
+        $theme = ImageTheme::fromRequest($request);
 
         $activityCollection = $this->activityCollectionRepository->find(ActivityCollectionId::fromString($activityCollectionId));
         if (0 === $this->queryBus->ask(new FindNumberOfActivitiesPerActivityCollection())->getNumberOfActivitiesFor($activityCollection->getId())) {

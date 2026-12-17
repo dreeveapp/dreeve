@@ -6,9 +6,9 @@ namespace App\Domain\Activity;
 
 use App\Application\PageMetadata\OpenGraphCard;
 use App\Application\PageMetadata\OpenGraphImageRenderer;
-use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
+use App\Infrastructure\Theme\ImageTheme;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -27,7 +27,7 @@ final readonly class ActivityOpenGraphImage
 
     public function render(
         Activity $activity,
-        OpenGraphImageTheme $theme,
+        ImageTheme $theme,
     ): string {
         $general = $this->settingsRepository->general();
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();

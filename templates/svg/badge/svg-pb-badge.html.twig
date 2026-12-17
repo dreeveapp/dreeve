@@ -1,7 +1,4 @@
-{% set palette = {
-    'light': {background: '#ffffff', band: '#F3F4F6', border: '#E5E7EB', text: '#111827', muted: '#6B7280', faint: '#9CA3AF', divider: '#F3F4F6'},
-    'dark': {background: '#202830', band: '#151b23', border: '#3E444D', text: '#F0F6FC', muted: '#9198A1', faint: '#9198A1', divider: '#262C36'},
-}[theme.value] %}
+{% set palette = theme.paletteForBadge %}
 {% set distances = sportType.getActivityType().getDistancesForBestEffortCalculation() %}
 {% set rows = (distances|length / 2)|round(0, 'ceil') %}
 {% set rowHeight = 32 %}

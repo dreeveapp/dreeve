@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller\File\Activity;
 
-use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityOpenGraphImage;
 use App\Domain\Activity\ActivityRepository;
 use App\Infrastructure\Http\Response\CachePolicy;
 use App\Infrastructure\Http\Response\PngResponse;
+use App\Infrastructure\Theme\ImageTheme;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
@@ -29,7 +29,7 @@ final readonly class ActivityOgImageRequestHandler
         string $activityId,
         Request $request,
     ): PngResponse {
-        $theme = OpenGraphImageTheme::tryFrom((string) $request->query->get('theme')) ?? OpenGraphImageTheme::LIGHT;
+        $theme = ImageTheme::fromRequest($request);
 
         $activity = $this->activityRepository->find(ActivityId::fromString($activityId));
 
