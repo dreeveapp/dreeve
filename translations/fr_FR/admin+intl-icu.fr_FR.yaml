@@ -422,7 +422,7 @@ Radius: Rayon
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Enregistrer une maintenance'
 'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for 7 days': 'Se souvenir de moi pendant 7 jours'
+'Remember me for {days} days': 'Se souvenir de moi pendant {days} jours'
 Remove: Supprimer
 'Remove Eddington': 'Retirer Eddington'
 'Remove action': "Retirer l'action"

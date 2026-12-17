@@ -422,7 +422,7 @@ Radius: Sugár
 'Redirect URI': 'Redirect URI'
 'Register maintenance': 'Karbantartás rögzítése'
 'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for 7 days': 'Emlékezz rám 7 napig'
+'Remember me for {days} days': 'Emlékezz rám {days} napig'
 Remove: Eltávolítás
 'Remove Eddington': 'Eddington eltávolítása'
 'Remove action': 'Művelet eltávolítása'

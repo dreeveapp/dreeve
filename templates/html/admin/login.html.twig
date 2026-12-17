@@ -64,7 +64,7 @@
                 </div>
                 <label class="flex items-center gap-2 text-sm text-gray-700">
                     <input type="checkbox" name="_remember_me">
-                    <span>{{ "Remember me for 7 days"|trans({}, 'admin') }}</span>
+                    <span>{{ "Remember me for {days} days"|trans({days: 30}, 'admin') }}</span>
                 </label>
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
                 <button type="submit" data-has-loading-state class="group w-full btn--primary btn--large">
