@@ -3,6 +3,10 @@
     'km': 'km', 'm': 'm', 'mi': 'mi', 'ft': 'ft',
     'hour': 'hours'|trans, 'minute': 'minutes'|trans({}, 'admin'),
 } %}
+<div>
+    <label for="config-monthsToDisplay">{{ "Number of months to display"|trans({}, 'admin') }}</label>
+    <input type="number" min="1" step="1" required id="config-monthsToDisplay" name="config[monthsToDisplay]" value="{{ configuration.get('monthsToDisplay') }}">
+</div>
 <div data-repeater data-repeater-min="0">
     <div class="flex flex-col gap-3"
          data-repeater-list
