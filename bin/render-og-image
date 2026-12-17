@@ -1,6 +1,8 @@
 #!/usr/bin/env php
 <?php
 
+// Runs outside the FrankenPHP threads to work around https://github.com/php/php-src/issues/26210. Remove once it is fixed.
+
 declare(strict_types=1);
 
 use App\Application\PageMetadata\OpenGraphCard;
