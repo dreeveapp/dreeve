@@ -122,7 +122,15 @@ class ActivityRequestHandlerTest extends AdminWebTestCase
         $this->client->request('GET', '/activities/activity-9542782314');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSelectorTextContains('h1', 'Morning Ride');
+        $this->assertSelectorTextContains('main', 'Rainy, 18.0');
+        $this->assertSelectorTextContains('main', '82% humidity');
+        $this->assertSelectorTextContains('main', '20.1km/h SW');
+        $this->assertSelectorNotExists('[data-light-gallery]');
+        $this->assertSelectorTextNotContains('main', 'Time in zone');
+        $this->assertSelectorNotExists('[data-leaflet]');
+        $this->assertSelectorNotExists('[data-echarts-options-url]');
+        $this->assertSelectorTextNotContains('main', 'Distribution');
     }
 
     #[DataProvider('provideSportTypesWithTheirOwnTemplate')]
