@@ -47,7 +47,7 @@ final readonly class BadgesRequestHandler
 
     private function renderFor(): string
     {
-        return $this->twig->load('html/badges.html.twig')->render([
+        return $this->twig->load('html/badge/badges.html.twig')->render([
             'appUrl' => rtrim((string) $this->appUrl, '/'),
             'sportTypesThatHaveBestEfforts' => $this->bestEffortsCalculator->calculate()->getAllSportTypesFor(BestEffortPeriod::ALL_TIME),
         ]);

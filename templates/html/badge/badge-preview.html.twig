@@ -1,0 +1,11 @@
+{% set darkParams = routeParams|merge({'theme': 'dark'}) %}
+<div class="flex flex-col gap-y-3 items-center">
+    <div class="group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="{{ relativeUrl(path(route, routeParams)) }}" alt="{{ alt }}"/>
+        <code class="text-xs text-center">&lt;img src="{{ absoluteUrl(path(route, routeParams)) }}" alt="{{ alt }}"/&gt;</code>
+    </div>
+    <div class="not-group-has-[input[value=dark]:checked]/badge:hidden flex flex-col gap-y-3 items-center">
+        <img class="w-[440px] max-w-full" src="{{ relativeUrl(path(route, darkParams)) }}" alt="{{ alt }}"/>
+        <code class="text-xs text-center">&lt;img src="{{ absoluteUrl(path(route, darkParams)) }}" alt="{{ alt }}"/&gt;</code>
+    </div>
+</div>

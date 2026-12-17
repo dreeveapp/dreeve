@@ -1,0 +1,63 @@
+{% include 'html/navigation/breadcrumbs.html.twig' with {'breadcrumbs': [
+    {
+        'url': 'badges',
+        'label': 'Your badge(s)'|trans
+    }]} %}
+{% autoescape false %}
+    <div class="group/badge p-4 bg-white border border-gray-200 rounded-lg shadow-xs space-y-4">
+        <div class="mb-4 flex items-start justify-between gap-x-4">
+            <div>
+                <h1 class="flex items-center text-lg font-semibold text-gray-900">
+                    {{ "Your badge(s)"|trans }}
+                </h1>
+                <div class="text-xs font-normal text-gray-500">
+                    {{ "These badges are dynamically created. You can use them in any &lt;img&gt; tag"|trans }}
+                </div>
+            </div>
+            <div role="group" aria-label="{{ "Theme"|trans }}" class="shrink-0 inline-flex items-center bg-gray-100 rounded-lg p-0.5 text-xxs font-medium">
+                <input type="radio" name="badgesTheme" id="badgesThemeLight" value="light" class="sr-only peer/light" checked>
+                <label for="badgesThemeLight" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/light:bg-white peer-checked/light:text-gray-900 peer-checked/light:shadow-xs peer-focus-visible/light:ring-2 peer-focus-visible/light:ring-primary/40">{{ "Light"|trans }}</label>
+                <input type="radio" name="badgesTheme" id="badgesThemeDark" value="dark" class="sr-only peer/dark">
+                <label for="badgesThemeDark" class="cursor-pointer rounded-md px-2 py-1 text-gray-500 transition peer-checked/dark:bg-white peer-checked/dark:text-gray-900 peer-checked/dark:shadow-xs peer-focus-visible/dark:ring-2 peer-focus-visible/dark:ring-primary/40">{{ "Dark"|trans }}</label>
+            </div>
+        </div>
+        {% if sportTypesThatHaveBestEfforts is not empty %}
+            <div class="tabs tabs--default">
+                <ul id="badgesTab" data-tabs="#badgesTabContent" role="tablist">
+                    <li role="presentation">
+                        <a href="#" data-tabs-target="#badgesTabUserBadge" role="tab" aria-controls="badgesTabUserBadge-tab">
+                            {{ "User badge"|trans }}
+                        </a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#" data-tabs-target="#badgesTabPbBadges" role="tab" aria-controls="badgesTabPbBadges-tab">
+                            {{ "PB badges"|trans }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        {% endif %}
+        <div id="badgesTabContent">
+            <div id="badgesTabUserBadge" class="flex flex-col items-center" role="tabpanel" aria-labelledby="badgesTabUserBadge-tab">
+                {% include 'html/badge/badge-preview.html.twig' with {
+                    'id': 'userBadge',
+                    'route': 'badge_dreeve',
+                    'routeParams': {},
+                    'alt': 'Your Dreeve badge'|trans
+                } %}
+            </div>
+            {% if sportTypesThatHaveBestEfforts is not empty %}
+                <div id="badgesTabPbBadges" class="grid grid-cols-1 lg:grid-cols-2 gap-4"  role="tabpanel" aria-labelledby="badgesTabPbBadges-tab">
+                    {% for sportType in sportTypesThatHaveBestEfforts %}
+                        {% include 'html/badge/badge-preview.html.twig' with {
+                            'id': 'pbBadge' ~ sportType.value,
+                            'route': 'badge_personal_best',
+                            'routeParams': {'sportType': sportType.value|lower},
+                            'alt': 'Your PB badge'|trans
+                        } %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endautoescape %}
