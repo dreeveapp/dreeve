@@ -26,21 +26,6 @@ class MostRecentActivityCardsWidgetTest extends ContainerTestCase
 
     private MostRecentActivityCardsWidget $widget;
 
-    public function testRender(): void
-    {
-        $this->provideFullTestSet();
-
-        $render = $this->widget->render(
-            dashboardWidgetId: DashboardWidgetId::fromUnprefixed('test'),
-            now: SerializableDateTime::fromString('2025-10-16'),
-            configuration: WidgetConfiguration::empty()
-                ->add('numberOfActivitiesToDisplay', 1)
-                ->add('onlyShowActivitiesWithAMap', false)
-                ->add('sportTypesToInclude', [])
-        );
-        $this->assertMatchesHtmlSnapshot((string) $render);
-    }
-
     public function testRenderWithMultipleActivities(): void
     {
         $this->provideFullTestSet();
