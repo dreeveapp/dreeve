@@ -77,10 +77,17 @@ class SegmentRequestHandlerTest extends ControllerWebTestCase
                 ->build()
         );
 
-        $this->client->request('GET', '/segments/segment-10');
+        $crawler = $this->client->request('GET', '/segments/segment-10');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSame(
+            [['1', '10s', '-', '145'], ['2', '11s', '+1s', '162']],
+            $crawler->filter('table.data-table tbody tr')->each(
+                fn (Crawler $row): array => [$row->filter('td')->eq(0)->text(), $row->filter('td')->eq(1)->text(), $row->filter('td')->eq(2)->text(), $row->filter('td')->eq(5)->text()],
+            ),
+        );
+        $this->assertCount(2, $crawler->filter('[data-echarts-options]'));
+        $this->assertCount(1, $crawler->filterXPath('//h3[normalize-space()="Effort vs heart rate"]'));
     }
 
     public function testRenderWithASingleHeartRateEffort(): void
