@@ -16,10 +16,10 @@ final readonly class RollingWindow
 
     public static function endingOn(SerializableDateTime $day, int $windowInDays): self
     {
-        $to = SerializableDateTime::fromString($day->format('Y-m-d'));
+        $to = $day->startOfDay();
 
         return new self(
-            from: SerializableDateTime::fromString($to->modify(sprintf('-%d days', $windowInDays - 1))->format('Y-m-d')),
+            from: $to->subDays($windowInDays - 1),
             to: $to,
         );
     }

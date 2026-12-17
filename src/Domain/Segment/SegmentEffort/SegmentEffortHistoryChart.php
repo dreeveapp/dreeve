@@ -109,7 +109,7 @@ final readonly class SegmentEffortHistoryChart
             'dataZoom' => [
                 [
                     'type' => 'slider',
-                    'startValue' => $this->segmentEfforts->getFirst()?->getStartDateTime()->modify('-1 year')->format('Y-m-d'),
+                    'startValue' => $this->segmentEfforts->getFirst()?->getStartDateTime()->subYears(1)->format('Y-m-d'),
                     'end' => 100,
                     'brushSelect' => true,
                     'zoomLock' => false,
