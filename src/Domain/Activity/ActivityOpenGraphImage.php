@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Activity;
 
+use App\Application\PageMetadata\OpenGraphCard;
 use App\Application\PageMetadata\OpenGraphImageCanvas;
 use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
@@ -40,48 +41,28 @@ final readonly class ActivityOpenGraphImage
             }
         }
 
-        $canvas = new OpenGraphImageCanvas(
-            kernelProjectDir: $this->kernelProjectDir,
-            theme: $theme,
-        );
-        $canvas->drawHeader(
-            athleteName: (string) $general->getAthlete()->getName(),
-            profilePicture: $profilePicture
-        );
-        $canvas->drawText(
-            text: sprintf(
-                '%s · %s',
-                $activity->getSportType()->transSingular($this->translator),
-                $activity->getStartDate()->translatedFormat('F j, Y'),
-            ),
-            size: 24,
-            y: 262,
-            weight: 'Regular',
-            color: $theme->mutedColor(),
-        );
-        $canvas->drawText(
-            text: $activity->getName(),
-            size: 48,
-            y: 336,
-            weight: 'Bold',
-            color: $theme->textColor(),
-            maxLines: 2,
-            lineHeight: 70,
-        );
-        $canvas->drawStats(
-            stats: [
-                $this->translator->trans('Distance') => $this->formatUnitWithSymbol(
-                    $activity->getDistance()->toUnitSystem($unitSystem),
-                    $activity->getSportType()->getActivityType()->getDistancePrecision(),
+        return (new OpenGraphImageCanvas(kernelProjectDir: $this->kernelProjectDir))->draw(
+            card: new OpenGraphCard(
+                theme: $theme,
+                athleteName: (string) $general->getAthlete()->getName(),
+                profilePicture: $profilePicture,
+                subtitle: sprintf(
+                    '%s · %s',
+                    $activity->getSportType()->transSingular($this->translator),
+                    $activity->getStartDate()->translatedFormat('F j, Y'),
                 ),
-                $this->translator->trans('Moving time') => $activity->getMovingTimeFormatted(),
-                $this->translator->trans('Elevation') => $this->formatUnitWithSymbol($activity->getElevation()->toUnitSystem($unitSystem), 0),
-            ],
-            labelY: 486,
-            valueY: 550,
-            valueSize: 40,
+                title: $activity->getName(),
+                stats: [
+                    $this->translator->trans('Distance') => $this->formatUnitWithSymbol(
+                        $activity->getDistance()->toUnitSystem($unitSystem),
+                        $activity->getSportType()->getActivityType()->getDistancePrecision(),
+                    ),
+                    $this->translator->trans('Moving time') => $activity->getMovingTimeFormatted(),
+                    $this->translator->trans('Elevation') => $this->formatUnitWithSymbol($activity->getElevation()->toUnitSystem($unitSystem), 0),
+                ],
+                statsValueY: 550,
+                statsValueSize: 40,
+            ),
         );
-
-        return $canvas->toPng();
     }
 }
