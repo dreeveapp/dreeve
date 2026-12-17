@@ -20,8 +20,8 @@ final readonly class DailyActivitiesChart
         private DateFormat $dateFormat,
         private TranslatorInterface $translator,
     ) {
-        $this->fromDate = SerializableDateTime::fromString(sprintf('%s-01-01 00:00:00', $this->year));
-        $this->toDate = SerializableDateTime::fromString(sprintf('%s-12-31 23:59:59', $this->year));
+        $this->fromDate = $this->year->getFrom();
+        $this->toDate = $this->year->getTo()->endOfDay();
     }
 
     /**

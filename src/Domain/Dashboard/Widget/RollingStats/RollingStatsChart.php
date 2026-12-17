@@ -8,7 +8,6 @@ use App\Domain\Activity\ActivityType;
 use App\Domain\Dashboard\StatsContext;
 use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\UnitSystem;
-use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class RollingStatsChart
@@ -210,7 +209,7 @@ final readonly class RollingStatsChart
             $timePerDay[$day->format('Y-m-d')] = 0.0;
             $elevationPerDay[$day->format('Y-m-d')] = 0.0;
 
-            $day = SerializableDateTime::fromString($day->modify('+1 day')->format('Y-m-d'));
+            $day = $day->addDays(1);
         }
 
         /** @var Activity $activity */

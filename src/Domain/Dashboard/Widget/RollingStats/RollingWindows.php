@@ -22,13 +22,13 @@ final class RollingWindows extends Collection
         SerializableDateTime $now,
         int $windowInDays,
     ): self {
-        $day = SerializableDateTime::fromString($startDate->format('Y-m-d'));
-        $lastDay = SerializableDateTime::fromString($now->format('Y-m-d'));
+        $day = $startDate->startOfDay();
+        $lastDay = $now->startOfDay();
 
         $rollingWindows = [];
         while ($day->isBeforeOrOn($lastDay)) {
             $rollingWindows[] = RollingWindow::endingOn($day, $windowInDays);
-            $day = SerializableDateTime::fromString($day->modify('+1 day')->format('Y-m-d'));
+            $day = $day->addDays(1);
         }
 
         return RollingWindows::fromArray($rollingWindows);

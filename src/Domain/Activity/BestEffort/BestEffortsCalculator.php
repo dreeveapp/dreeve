@@ -154,8 +154,8 @@ final readonly class BestEffortsCalculator
     private function boundariesFor(DateRange $dateRange): array
     {
         return [
-            SerializableDateTime::fromString($dateRange->getFrom()->format('Y-m-d 00:00:00')),
-            SerializableDateTime::fromString($dateRange->getTill()->format('Y-m-d 23:59:59')),
+            $dateRange->getFrom()->startOfDay(),
+            $dateRange->getTill()->endOfDay(),
         ];
     }
 }

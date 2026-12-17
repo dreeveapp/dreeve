@@ -80,8 +80,8 @@ final readonly class ActivityGridWidget implements Widget, DependsOnCurrentDay
 
     public function render(DashboardWidgetId $dashboardWidgetId, SerializableDateTime $now, WidgetConfiguration $configuration): string
     {
-        $fromDate = SerializableDateTime::fromString($now->modify('-11 months')->format('Y-m-01'));
-        $toDate = SerializableDateTime::fromString($now->format('Y-m-t 23:59:59'));
+        $fromDate = $now->subMonths(11)->startOfMonth();
+        $toDate = $now->lastDayOfMonth()->endOfDay();
 
         $interval = \DateInterval::createFromDateString('1 day');
         $period = new \DatePeriod(
