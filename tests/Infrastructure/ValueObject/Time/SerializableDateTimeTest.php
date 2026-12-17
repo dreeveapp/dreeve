@@ -48,6 +48,18 @@ class SerializableDateTimeTest extends TestCase
         );
     }
 
+    public function testNamedDateHelpers(): void
+    {
+        $sunday = SerializableDateTime::fromString('2026-12-13 15:45:10.123456');
+
+        $this->assertSame('2026-12-07 00:00:00', $sunday->startOfWeek()->iso());
+        $this->assertSame('2026-12-13 00:00:00', $sunday->lastDayOfWeek()->iso());
+        $this->assertSame('2026-12-31 00:00:00', $sunday->lastDayOfMonth()->iso());
+        $this->assertSame('2026-12-31 00:00:00', $sunday->lastDayOfYear()->iso());
+        $this->assertSame('2026-12-13 23:59:59.000000', $sunday->endOfDay()->format('Y-m-d H:i:s.u'));
+        $this->assertSame('2026-12-10 15:45:10', $sunday->addDays(-3)->iso());
+    }
+
     public function testFromTimeStamp(): void
     {
         $this->assertEquals(
