@@ -5,12 +5,11 @@ declare(strict_types=1);
 namespace App\Domain\Activity\Collection;
 
 use App\Application\PageMetadata\OpenGraphCard;
-use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Application\PageMetadata\OpenGraphImageRenderer;
 use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
-use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -24,7 +23,7 @@ final readonly class ActivityCollectionOpenGraphImage
         private SettingsRepository $settingsRepository,
         private TranslatorInterface $translator,
         private HttpClientInterface $httpClient,
-        private KernelProjectDir $kernelProjectDir,
+        private OpenGraphImageRenderer $openGraphImageRenderer,
     ) {
     }
 
@@ -49,7 +48,7 @@ final readonly class ActivityCollectionOpenGraphImage
             $date .= ' - '.$activityCollectionWithActivities->getEndDate()->translatedFormat('F j, Y');
         }
 
-        return new OpenGraphImageCanvas(kernelProjectDir: $this->kernelProjectDir)->draw(
+        return $this->openGraphImageRenderer->render(
             card: new OpenGraphCard(
                 theme: $theme,
                 athleteName: (string) $general->getAthlete()->getName(),
