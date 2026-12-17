@@ -92,11 +92,9 @@ final readonly class WeeklyStatsWidget implements Widget, DependsOnCurrentDay
         $weeklyDistanceTimeCharts = $weeksPerActivityType = [];
         /** @var int $weeksToDisplay */
         $weeksToDisplay = $configuration->get('weeksToDisplay');
-        /** @var SerializableDateTime $from */
-        $from = $now->modify('monday this week')->setTime(0, 0)->modify(sprintf('-%d weeks', $weeksToDisplay - 1));
         $activitiesPerActivityType = $this->activityRepository->findByDateRange(
-            from: $from,
-            till: $now->setTime(0, 0)->modify('+1 day'),
+            from: $now->startOfWeek()->subWeeks($weeksToDisplay - 1),
+            till: $now->startOfDay()->addDays(1),
         )->groupByActivityType($this->activityTypeRepository->findAll());
 
         /** @var string[] $metricsDisplayOrder */
