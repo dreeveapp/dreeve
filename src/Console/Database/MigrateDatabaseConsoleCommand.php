@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Database;
 
+use App\Infrastructure\Console\ProvideConsoleIntro;
 use App\Infrastructure\Doctrine\Migrations\CouldNotRunMigrations;
 use App\Infrastructure\Doctrine\Migrations\MigrationRunner;
 use App\Infrastructure\Doctrine\Migrations\MigrationsOutdated;
@@ -16,6 +17,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 #[AsCommand(name: 'app:db:migrate', description: 'Run database migrations')]
 final class MigrateDatabaseConsoleCommand extends Command
 {
+    use ProvideConsoleIntro;
+
     public function __construct(
         private readonly MigrationRunner $migrationRunner,
     ) {
@@ -25,6 +28,7 @@ final class MigrateDatabaseConsoleCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output = new SymfonyStyle($input, $output);
+        $this->outputConsoleIntro($output);
 
         try {
             $this->migrationRunner->run($output);
