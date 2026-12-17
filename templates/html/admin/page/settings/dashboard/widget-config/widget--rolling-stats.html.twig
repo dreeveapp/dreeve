@@ -3,6 +3,10 @@
     <p class="mt-0.5 mb-2 text-xxs text-gray-500">{{ "Each data point sums everything logged in the preceding number of days."|trans({}, 'admin') }}</p>
     <input type="number" min="2" max="365" step="1" required id="config-rollingWindowInDays" name="config[rollingWindowInDays]" value="{{ configuration.get('rollingWindowInDays') }}">
 </div>
+<div>
+    <label for="config-daysToDisplay">{{ "Number of days to display"|trans({}, 'admin') }}</label>
+    <input type="number" min="1" step="1" required id="config-daysToDisplay" name="config[daysToDisplay]" value="{{ configuration.get('daysToDisplay') }}">
+</div>
 {% set metrics = configuration.get('metricsDisplayOrder') %}
 <div>
     <label>{{ "Metric display order"|trans({}, 'admin') }}</label>

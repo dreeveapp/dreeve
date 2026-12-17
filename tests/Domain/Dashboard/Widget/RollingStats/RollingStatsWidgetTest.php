@@ -47,6 +47,7 @@ class RollingStatsWidgetTest extends ContainerTestCase
                 now: SerializableDateTime::fromString('2025-01-20'),
                 configuration: WidgetConfiguration::empty()
                     ->add('rollingWindowInDays', 7)
+                    ->add('daysToDisplay', 10)
                     ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()))
             )
         );
@@ -76,20 +77,38 @@ class RollingStatsWidgetTest extends ContainerTestCase
         yield 'too big "rollingWindowInDays" key' => [$config, 'Configuration item "rollingWindowInDays" must be set to a value of 365 or lower.'];
 
         $config = WidgetConfiguration::empty()->add('rollingWindowInDays', 7);
+        yield 'missing "daysToDisplay" key' => [$config, 'Configuration item "daysToDisplay" is required for RollingStatsWidget.'];
+
+        $config = WidgetConfiguration::empty()
+            ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', '365');
+        yield 'invalid "daysToDisplay" key' => [$config, 'Configuration item "daysToDisplay" must be an integer.'];
+
+        $config = WidgetConfiguration::empty()
+            ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', 0);
+        yield 'too small "daysToDisplay" key' => [$config, 'Configuration item "daysToDisplay" must be set to a value of 1 or greater.'];
+
+        $config = WidgetConfiguration::empty()
+            ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', 365);
         yield 'missing "metricsDisplayOrder" key' => [$config, 'Configuration item "metricsDisplayOrder" is required for RollingStatsWidget.'];
 
         $config = WidgetConfiguration::empty()
             ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', 365)
             ->add('metricsDisplayOrder', 'invalid');
         yield 'invalid "metricsDisplayOrder" key' => [$config, 'Configuration item "metricsDisplayOrder" must be an array.'];
 
         $config = WidgetConfiguration::empty()
             ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', 365)
             ->add('metricsDisplayOrder', [1, 2, 3, 4]);
         yield 'invalid number of items in "metricsDisplayOrder"' => [$config, 'Configuration item "metricsDisplayOrder" must contain all 3 metrics.'];
 
         $config = WidgetConfiguration::empty()
             ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', 365)
             ->add('metricsDisplayOrder', ['test', 2, 3]);
         yield 'invalid value in "metricsDisplayOrder"' => [$config, 'Configuration item "metricsDisplayOrder" contains invalid value "test".'];
     }

@@ -1,6 +1,5 @@
 <div>
     <label for="config-weeksToDisplay">{{ "Number of weeks to display"|trans({}, 'admin') }}</label>
-    <p class="mt-0.5 mb-2 text-xxs text-gray-500">{{ "Only this many of the most recent weeks are shown."|trans({}, 'admin') }}</p>
     <input type="number" min="1" step="1" required id="config-weeksToDisplay" name="config[weeksToDisplay]" value="{{ configuration.get('weeksToDisplay') }}">
 </div>
 {% set metrics = configuration.get('metricsDisplayOrder') %}

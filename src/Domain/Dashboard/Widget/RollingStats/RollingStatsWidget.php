@@ -59,6 +59,7 @@ final readonly class RollingStatsWidget implements Widget, DependsOnCurrentDay
     {
         return WidgetConfiguration::empty()
             ->add('rollingWindowInDays', 7)
+            ->add('daysToDisplay', 365)
             ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
     }
 
@@ -75,6 +76,15 @@ final readonly class RollingStatsWidget implements Widget, DependsOnCurrentDay
         }
         if ($configuration->get('rollingWindowInDays') > self::MAX_ROLLING_WINDOW_IN_DAYS) {
             throw new InvalidDashboardLayout(sprintf('Configuration item "rollingWindowInDays" must be set to a value of %d or lower.', self::MAX_ROLLING_WINDOW_IN_DAYS));
+        }
+        if (!$configuration->exists('daysToDisplay')) {
+            throw new InvalidDashboardLayout('Configuration item "daysToDisplay" is required for RollingStatsWidget.');
+        }
+        if (!is_int($configuration->get('daysToDisplay'))) {
+            throw new InvalidDashboardLayout('Configuration item "daysToDisplay" must be an integer.');
+        }
+        if ($configuration->get('daysToDisplay') < 1) {
+            throw new InvalidDashboardLayout('Configuration item "daysToDisplay" must be set to a value of 1 or greater.');
         }
         if (!$configuration->exists('metricsDisplayOrder')) {
             throw new InvalidDashboardLayout('Configuration item "metricsDisplayOrder" is required for RollingStatsWidget.');
@@ -95,12 +105,18 @@ final readonly class RollingStatsWidget implements Widget, DependsOnCurrentDay
     public function render(DashboardWidgetId $dashboardWidgetId, SerializableDateTime $now, WidgetConfiguration $configuration): string
     {
         $rollingStatsCharts = [];
-        $activitiesPerActivityType = $this->activityRepository->findAll()->groupByActivityType($this->activityTypeRepository->findAll());
+        /** @var int $rollingWindowInDays */
+        $rollingWindowInDays = $configuration->get('rollingWindowInDays');
+        /** @var int $daysToDisplay */
+        $daysToDisplay = $configuration->get('daysToDisplay');
+        $firstDayToDisplay = $now->startOfDay()->subDays($daysToDisplay - 1);
+        $activitiesPerActivityType = $this->activityRepository->findByDateRange(
+            from: $firstDayToDisplay->subDays($rollingWindowInDays),
+            till: $now->startOfDay()->addDays(1),
+        )->groupByActivityType($this->activityTypeRepository->findAll());
 
         /** @var string[] $metricsDisplayOrder */
         $metricsDisplayOrder = $configuration->get('metricsDisplayOrder');
-        /** @var int $rollingWindowInDays */
-        $rollingWindowInDays = $configuration->get('rollingWindowInDays');
 
         foreach ($activitiesPerActivityType as $activityType => $activities) {
             if ($activities->isEmpty()) {
@@ -112,8 +128,9 @@ final readonly class RollingStatsWidget implements Widget, DependsOnCurrentDay
                 continue;
             }
 
+            $firstActivityStartDate = $activities->getFirstActivityStartDate();
             $rollingWindows = RollingWindows::create(
-                startDate: $activities->getFirstActivityStartDate(),
+                startDate: $firstActivityStartDate->isAfter($firstDayToDisplay) ? $firstActivityStartDate : $firstDayToDisplay,
                 now: $now,
                 windowInDays: $rollingWindowInDays,
             );
