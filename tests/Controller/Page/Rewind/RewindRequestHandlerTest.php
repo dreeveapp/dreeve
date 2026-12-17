@@ -22,7 +22,7 @@ class RewindRequestHandlerTest extends ControllerWebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertResponseHeaderSame('Content-Type', 'text/html; charset=UTF-8');
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderForASingleYear(): void
@@ -36,7 +36,7 @@ class RewindRequestHandlerTest extends ControllerWebTestCase
             ['activities.2023', 'activity.images.2023', 'gear', 'settings.appearance'],
             explode(', ', (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Tags')),
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     /**
