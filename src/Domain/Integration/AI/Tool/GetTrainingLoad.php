@@ -46,7 +46,7 @@ final readonly class GetTrainingLoad implements AITool
         $now = $this->clock->now();
 
         $trainingMetrics = TrainingMetrics::create($this->dailyTrainingLoad->calculateForDateRange(DateRange::fromDates(
-            from: $now->modify('- '.(TrainingLoadChart::NUMBER_OF_DAYS_TO_DISPLAY + TrainingLoadChart::EMA_WARMUP_DAYS).' days'),
+            from: $now->subDays(TrainingLoadChart::NUMBER_OF_DAYS_TO_DISPLAY + TrainingLoadChart::EMA_WARMUP_DAYS),
             till: $now,
         )));
 
@@ -68,7 +68,7 @@ final readonly class GetTrainingLoad implements AITool
             'monotony' => $trainingMetrics->getCurrentMonotony(),
             'strain' => $trainingMetrics->getCurrentStrain(),
             'restDaysLast7Days' => $this->queryBus->ask(new FindNumberOfRestDays(DateRange::fromDates(
-                from: $now->modify('-6 days'),
+                from: $now->subDays(6),
                 till: $now,
             )))->getNumberOfRestDays(),
         ];

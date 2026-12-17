@@ -39,12 +39,11 @@ final readonly class TrainingLoadChart
      */
     public function build(): array
     {
-        $start = SerializableDateTime::fromString($this->now->format('Y-m-d 00:00:00'))
-                ->modify('-'.(self::NUMBER_OF_DAYS_TO_DISPLAY - 1).' days');
+        $start = $this->now->startOfDay()->subDays(self::NUMBER_OF_DAYS_TO_DISPLAY - 1);
         $period = new \DatePeriod(
             $start,
             new \DateInterval('P1D'),
-            SerializableDateTime::fromString($this->now->format('Y-m-d 23:59:59'))
+            $this->now->endOfDay()
         );
 
         $formattedDates = [];
