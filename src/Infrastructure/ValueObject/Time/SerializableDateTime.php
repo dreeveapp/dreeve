@@ -88,9 +88,94 @@ class SerializableDateTime extends \DateTimeImmutable implements \JsonSerializab
         return $this->setTimezone($timezone);
     }
 
+    public function addDays(int $amount): self
+    {
+        return $this->modify(sprintf('%+d days', $amount));
+    }
+
+    public function subDays(int $amount): self
+    {
+        return $this->modify(sprintf('%+d days', -$amount));
+    }
+
+    public function addWeeks(int $amount): self
+    {
+        return $this->modify(sprintf('%+d weeks', $amount));
+    }
+
+    public function subWeeks(int $amount): self
+    {
+        return $this->modify(sprintf('%+d weeks', -$amount));
+    }
+
+    public function addMonths(int $amount): self
+    {
+        return $this->modify(sprintf('%+d months', $amount));
+    }
+
+    public function subMonths(int $amount): self
+    {
+        return $this->modify(sprintf('%+d months', -$amount));
+    }
+
+    public function subYears(int $amount): self
+    {
+        return $this->modify(sprintf('%+d years', -$amount));
+    }
+
+    public function addSeconds(int $amount): self
+    {
+        return $this->modify(sprintf('%+d seconds', $amount));
+    }
+
+    public function subHours(int $amount): self
+    {
+        return $this->modify(sprintf('%+d hours', -$amount));
+    }
+
+    public function startOfDay(): self
+    {
+        return $this->setTime(0, 0, 0);
+    }
+
+    public function endOfDay(): self
+    {
+        return $this->setTime(23, 59, 59);
+    }
+
+    public function startOfWeek(): self
+    {
+        return $this->modify('monday this week')->startOfDay();
+    }
+
+    public function startOfMonth(): self
+    {
+        return $this->modify('first day of this month')->startOfDay();
+    }
+
+    public function startOfYear(): self
+    {
+        return $this->setDate($this->getYear(), 1, 1)->startOfDay();
+    }
+
+    public function lastDayOfWeek(): self
+    {
+        return $this->modify('sunday this week')->startOfDay();
+    }
+
+    public function lastDayOfMonth(): self
+    {
+        return $this->modify('last day of this month')->startOfDay();
+    }
+
+    public function lastDayOfYear(): self
+    {
+        return $this->setDate($this->getYear(), 12, 31)->startOfDay();
+    }
+
     public function getDurationUntilMidnight(): Duration
     {
-        return Duration::fromSeconds($this->modify('tomorrow midnight')->getTimestamp() - $this->getTimestamp());
+        return Duration::fromSeconds($this->startOfDay()->addDays(1)->getTimestamp() - $this->getTimestamp());
     }
 
     public function getHourWithoutLeadingZero(): int
