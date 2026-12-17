@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use App\Application\PageMetadata\OpenGraphCard;
+use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Infrastructure\ValueObject\String\KernelProjectDir;
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+fwrite(STDOUT, new OpenGraphImageCanvas(
+    kernelProjectDir: KernelProjectDir::fromString(dirname(__DIR__)),
+)->draw(
+    card: OpenGraphCard::fromArray(json_decode((string) stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR)),
+));

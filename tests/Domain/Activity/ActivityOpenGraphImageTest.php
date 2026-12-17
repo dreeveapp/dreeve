@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Activity;
 
 use App\Application\PageMetadata\OpenGraphImageCanvas;
+use App\Application\PageMetadata\OpenGraphImageRenderer;
 use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Activity\ActivityOpenGraphImage;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
-use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use App\Tests\ContainerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -33,7 +33,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
         $size = getimagesizefromstring($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
@@ -55,7 +55,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
 
         $this->assertInstanceOf(\GdImage::class, imagecreatefromstring(
@@ -88,7 +88,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
 
         $this->assertEquals(['red' => 32, 'green' => 40, 'blue' => 48, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
@@ -114,7 +114,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
 
         $this->assertEquals(['red' => 255, 'green' => 0, 'blue' => 0, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
@@ -137,7 +137,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
 
         $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
@@ -161,7 +161,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
 
         $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
@@ -181,7 +181,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
             settingsRepository: $this->settingsRepository,
             translator: $this->getContainer()->get(TranslatorInterface::class),
             httpClient: $httpClient,
-            kernelProjectDir: $this->getContainer()->get(KernelProjectDir::class),
+            openGraphImageRenderer: $this->getContainer()->get(OpenGraphImageRenderer::class),
         );
 
         $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
