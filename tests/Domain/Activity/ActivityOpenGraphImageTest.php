@@ -6,10 +6,10 @@ namespace App\Tests\Domain\Activity;
 
 use App\Application\PageMetadata\OpenGraphImageCanvas;
 use App\Application\PageMetadata\OpenGraphImageRenderer;
-use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Activity\ActivityOpenGraphImage;
 use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\Theme\ImageTheme;
 use App\Tests\ContainerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -37,7 +37,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
         );
         $size = getimagesizefromstring($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
-            theme: OpenGraphImageTheme::LIGHT,
+            theme: ImageTheme::LIGHT,
         ));
 
         $this->assertIsArray($size);
@@ -61,7 +61,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
         $this->assertInstanceOf(\GdImage::class, imagecreatefromstring(
             $openGraphImage->render(
                 activity: ActivityBuilder::fromDefaults()->withName($name)->build(),
-                theme: OpenGraphImageTheme::LIGHT,
+                theme: ImageTheme::LIGHT,
             )
         ));
     }
@@ -93,7 +93,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
 
         $this->assertEquals(['red' => 32, 'green' => 40, 'blue' => 48, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
-            theme: OpenGraphImageTheme::DARK,
+            theme: ImageTheme::DARK,
         )));
     }
 
@@ -119,7 +119,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
 
         $this->assertEquals(['red' => 255, 'green' => 0, 'blue' => 0, 'alpha' => 0], $this->pixelInsideTheAvatar($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
-            theme: OpenGraphImageTheme::LIGHT,
+            theme: ImageTheme::LIGHT,
         )));
     }
 
@@ -142,7 +142,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
 
         $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
-            theme: OpenGraphImageTheme::LIGHT,
+            theme: ImageTheme::LIGHT,
         )));
         $this->assertSame(1, $httpClient->getRequestsCount());
     }
@@ -166,7 +166,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
 
         $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
-            theme: OpenGraphImageTheme::LIGHT,
+            theme: ImageTheme::LIGHT,
         )));
         $this->assertSame(1, $httpClient->getRequestsCount());
     }
@@ -186,7 +186,7 @@ class ActivityOpenGraphImageTest extends ContainerTestCase
 
         $this->assertEquals(self::WHITE, $this->pixelInsideTheAvatar($openGraphImage->render(
             activity: ActivityBuilder::fromDefaults()->build(),
-            theme: OpenGraphImageTheme::LIGHT,
+            theme: ImageTheme::LIGHT,
         )));
     }
 

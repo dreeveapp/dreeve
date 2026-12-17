@@ -6,9 +6,9 @@ namespace App\Domain\Activity\Collection;
 
 use App\Application\PageMetadata\OpenGraphCard;
 use App\Application\PageMetadata\OpenGraphImageRenderer;
-use App\Application\PageMetadata\OpenGraphImageTheme;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
+use App\Infrastructure\Theme\ImageTheme;
 use App\Infrastructure\Time\Format\ProvideTimeFormats;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -29,7 +29,7 @@ final readonly class ActivityCollectionOpenGraphImage
 
     public function render(
         ActivityCollectionWithActivities $activityCollectionWithActivities,
-        OpenGraphImageTheme $theme,
+        ImageTheme $theme,
     ): string {
         $general = $this->settingsRepository->general();
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();

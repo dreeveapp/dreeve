@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\Application\PageMetadata;
 
+use App\Infrastructure\Theme\ImageTheme;
+
 final readonly class OpenGraphCard
 {
     /**
      * @param array<string, string> $stats
      */
     public function __construct(
-        private OpenGraphImageTheme $theme,
+        private ImageTheme $theme,
         private string $athleteName,
         private ?string $profilePicture,
         private string $subtitle,
@@ -27,7 +29,7 @@ final readonly class OpenGraphCard
     public static function fromArray(array $data): self
     {
         return new self(
-            theme: OpenGraphImageTheme::from($data['theme']),
+            theme: ImageTheme::from($data['theme']),
             athleteName: $data['athleteName'],
             profilePicture: null === $data['profilePicture'] ? null : (base64_decode((string) $data['profilePicture'], true) ?: null),
             subtitle: $data['subtitle'],
@@ -55,7 +57,7 @@ final readonly class OpenGraphCard
         ];
     }
 
-    public function getTheme(): OpenGraphImageTheme
+    public function getTheme(): ImageTheme
     {
         return $this->theme;
     }
