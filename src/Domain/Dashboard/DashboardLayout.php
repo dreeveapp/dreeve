@@ -38,7 +38,7 @@ final readonly class DashboardLayout implements \IteratorAggregate
             ['id' => 'dashboardWidget-peakPowerOutputs', 'widget' => 'peakPowerOutputs', 'width' => 50],
             ['id' => 'dashboardWidget-heartRateZones', 'widget' => 'heartRateZones', 'width' => 50],
             ['id' => 'dashboardWidget-monthlyStats', 'widget' => 'monthlyStats', 'width' => 66, 'config' => [
-                'enableLastXYearsByDefault' => 10, 'metricsDisplayOrder' => ['distance', 'movingTime', 'elevation'],
+                'yearsToDisplay' => 10, 'metricsDisplayOrder' => ['distance', 'movingTime', 'elevation'],
             ]],
             ['id' => 'dashboardWidget-mostRecentMilestones', 'widget' => 'mostRecentMilestones', 'width' => 33, 'config' => ['numberOfMilestonesToDisplay' => 5]],
             ['id' => 'dashboardWidget-trainingLoad', 'widget' => 'trainingLoad', 'width' => 100],

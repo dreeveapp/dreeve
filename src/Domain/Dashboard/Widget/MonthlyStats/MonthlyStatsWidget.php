@@ -9,6 +9,7 @@ use App\Domain\Calendar\FindMonthlyStats\FindMonthlyStats;
 use App\Domain\Dashboard\DashboardWidgetId;
 use App\Domain\Dashboard\InvalidDashboardLayout;
 use App\Domain\Dashboard\StatsContext;
+use App\Domain\Dashboard\Widget\DependsOnCurrentDay;
 use App\Domain\Dashboard\Widget\Widget;
 use App\Domain\Dashboard\Widget\WidgetConfiguration;
 use App\Domain\Dashboard\Widget\WidgetRenderer;
@@ -20,7 +21,7 @@ use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-final readonly class MonthlyStatsWidget implements Widget
+final readonly class MonthlyStatsWidget implements Widget, DependsOnCurrentDay
 {
     public function __construct(
         private ActivityTypeRepository $activityTypeRepository,
@@ -54,17 +55,20 @@ final readonly class MonthlyStatsWidget implements Widget
     public function getDefaultConfiguration(): WidgetConfiguration
     {
         return WidgetConfiguration::empty()
-            ->add('enableLastXYearsByDefault', 10)
+            ->add('yearsToDisplay', 10)
             ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
     {
-        if (!$configuration->exists('enableLastXYearsByDefault')) {
-            throw new InvalidDashboardLayout('Configuration item "enableLastXYearsByDefault" is required for MonthlyStatsWidget.');
+        if (!$configuration->exists('yearsToDisplay')) {
+            throw new InvalidDashboardLayout('Configuration item "yearsToDisplay" is required for MonthlyStatsWidget.');
         }
-        if (!is_int($configuration->get('enableLastXYearsByDefault'))) {
-            throw new InvalidDashboardLayout('Configuration item "enableLastXYearsByDefault" must be an integer.');
+        if (!is_int($configuration->get('yearsToDisplay'))) {
+            throw new InvalidDashboardLayout('Configuration item "yearsToDisplay" must be an integer.');
+        }
+        if ($configuration->get('yearsToDisplay') < 1) {
+            throw new InvalidDashboardLayout('Configuration item "yearsToDisplay" must be set to a value of 1 or greater.');
         }
         if (!$configuration->exists('metricsDisplayOrder')) {
             throw new InvalidDashboardLayout('Configuration item "metricsDisplayOrder" is required for MonthlyStatsWidget.');
@@ -89,8 +93,8 @@ final readonly class MonthlyStatsWidget implements Widget
         $monthlyStatChartsPerContext = [];
         $monthlyStats = $this->queryBus->ask(new FindMonthlyStats());
 
-        /** @var int $enableLastXYearsByDefault */
-        $enableLastXYearsByDefault = $configuration->get('enableLastXYearsByDefault');
+        $yearsToDisplay = $configuration->get('yearsToDisplay');
+        assert(is_int($yearsToDisplay));
         foreach (StatsContext::cases() as $monthlyStatsContext) {
             foreach ($activityTypes as $activityType) {
                 if (in_array($monthlyStatsContext, [StatsContext::DISTANCE, StatsContext::ELEVATION], true) && !$activityType->supportsDistanceAndElevation()) {
@@ -104,7 +108,8 @@ final readonly class MonthlyStatsWidget implements Widget
                         context: $monthlyStatsContext,
                         unitSystem: $this->settingsRepository->appearance()->getUnitSystem(),
                         translator: $this->translator,
-                        enableLastXYearsByDefault: $enableLastXYearsByDefault
+                        now: $now,
+                        yearsToDisplay: $yearsToDisplay,
                     )->build()
                 );
             }

@@ -501,7 +501,6 @@ Settings: Beállítások
 'Short date format': 'Rövid dátumformátum'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Gyorsparancsok, amelyeket a felhasználó kiválaszthat az edzésasszisztensben. Ne tedd perjel elé a parancsot.'
 'Show in dashboard widget': 'Megjelenítés a dashboard widgetben'
-'Show last X years by default': 'Alapértelmezés szerint az utolsó X év megjelenítése'
 'Show options': 'Beállítások megjelenítése'
 'Show password': 'Jelszó megjelenítése'
 'Showing {first} - {last} of {total}': '{first} – {last} megjelenítve, összesen {total}'

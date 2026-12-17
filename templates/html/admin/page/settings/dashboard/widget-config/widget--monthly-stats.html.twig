@@ -1,6 +1,6 @@
 <div>
-    <label for="config-enableLastXYearsByDefault">{{ "Show last X years by default"|trans({}, 'admin') }}</label>
-    <input type="number" min="1" step="1" required id="config-enableLastXYearsByDefault" name="config[enableLastXYearsByDefault]" value="{{ configuration.get('enableLastXYearsByDefault') }}">
+    <label for="config-yearsToDisplay">{{ "Number of years to display"|trans({}, 'admin') }}</label>
+    <input type="number" min="1" step="1" required id="config-yearsToDisplay" name="config[yearsToDisplay]" value="{{ configuration.get('yearsToDisplay') }}">
 </div>
 {% set metrics = configuration.get('metricsDisplayOrder') %}
 <div>

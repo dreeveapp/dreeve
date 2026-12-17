@@ -501,7 +501,6 @@ Settings: Configurações
 'Short date format': 'Formato de data curto'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Atalhos que um usuário pode escolher no assistente de treino. Não coloque uma barra (/) no início do comando.'
 'Show in dashboard widget': 'Mostrar no widget do painel'
-'Show last X years by default': 'Mostrar últimos X anos por padrão'
 'Show options': 'Mostrar opções'
 'Show password': 'Mostrar senha'
 'Showing {first} - {last} of {total}': 'Mostrando de {first} a {last} de {total}'
