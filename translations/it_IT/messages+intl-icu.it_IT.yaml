@@ -706,6 +706,7 @@ per: per
 'per hour': 'per ora'
 'reached Eddington number {number}': 'raggiunto numero di Eddington {number}'
 rpm: rpm
+'since {date}': 'since {date}'
 to: a
 total: totale
 watts: watts

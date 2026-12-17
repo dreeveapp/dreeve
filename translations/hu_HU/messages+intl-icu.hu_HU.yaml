@@ -706,6 +706,7 @@ per: /
 'per hour': óránként
 'reached Eddington number {number}': '{number}-es Eddington-szám elérve'
 rpm: rpm
+'since {date}': 'since {date}'
 to: '-ig'
 total: összesen
 watts: watt
