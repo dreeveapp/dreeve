@@ -11,9 +11,8 @@
 
 ## Improvements
 * Show moving time instead of distance in the dashboard intro widget
-* Redesign the badges, with a dark theme, a light/dark switcher and a copy button for the snippets
-* Throttle admin login attempts and escape user content in all templates
-* Show the real 30-day remember-me period on the login form
+* Redesigned the badges
+* Throttle admin login attempts
 
 ## Bug fixes
 * Fix the segment effort matcher crashing on activities with GPS gaps
