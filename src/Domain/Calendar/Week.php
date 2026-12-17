@@ -13,7 +13,7 @@ final readonly class Week implements \JsonSerializable
     private function __construct(
         SerializableDateTime $date,
     ) {
-        $this->date = SerializableDateTime::fromString($date->modify('monday this week')->format('Y-m-d'));
+        $this->date = $date->startOfWeek();
     }
 
     public static function fromDate(
@@ -39,7 +39,7 @@ final readonly class Week implements \JsonSerializable
 
     public function getTo(): SerializableDateTime
     {
-        return SerializableDateTime::fromString($this->date->modify('sunday this week')->format('Y-m-d'));
+        return $this->date->lastDayOfWeek();
     }
 
     /**

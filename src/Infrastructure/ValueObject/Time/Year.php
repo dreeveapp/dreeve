@@ -48,8 +48,8 @@ final readonly class Year implements \Stringable
     public function getMonths(): Months
     {
         return Months::create(
-            startDate: SerializableDateTime::fromString(sprintf('%d-01-01', $this->year)),
-            endDate: SerializableDateTime::fromString(sprintf('%d-12-31', $this->year)),
+            startDate: $this->getFrom(),
+            endDate: $this->getTo(),
         );
     }
 
@@ -60,6 +60,6 @@ final readonly class Year implements \Stringable
 
     public function getTo(): SerializableDateTime
     {
-        return SerializableDateTime::fromString(sprintf('%d-12-31', $this->year));
+        return $this->getFrom()->lastDayOfYear();
     }
 }
