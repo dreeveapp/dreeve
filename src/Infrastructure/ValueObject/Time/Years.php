@@ -22,9 +22,9 @@ class Years extends Collection
     ): self {
         $years = Years::empty();
         $period = new \DatePeriod(
-            $startDate->modify('first day of january this year'),
+            $startDate->startOfYear(),
             new \DateInterval('P1Y'),
-            $endDate->modify('last day of december this year')
+            $endDate->lastDayOfYear()
         );
 
         foreach ($period as $date) {

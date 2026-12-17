@@ -21,16 +21,15 @@ final class Weeks extends Collection
         SerializableDateTime $startDate,
         SerializableDateTime $now,
     ): self {
-        /** @var SerializableDateTime $start */
-        $start = $startDate->modify('monday this week');
-        $end = $now->modify('sunday this week');
+        $start = $startDate->startOfWeek();
+        $end = $now->lastDayOfWeek();
 
         $weeks = [];
         while ($start <= $end) {
             $week = Week::fromDate($start);
             $weeks[$week->getId()] = $week;
 
-            $start = $start->modify('+1 week');
+            $start = $start->addWeeks(1);
         }
 
         return Weeks::fromArray(array_values($weeks));

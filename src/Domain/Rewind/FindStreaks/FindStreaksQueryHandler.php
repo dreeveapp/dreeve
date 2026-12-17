@@ -15,8 +15,6 @@ use Doctrine\DBAL\Connection;
 
 final readonly class FindStreaksQueryHandler implements QueryHandler
 {
-    private const string FIRST_DAY_OF_THE_WEEK = 'monday this week';
-
     public function __construct(
         private Connection $connection,
         private Clock $clock,
@@ -136,8 +134,8 @@ final readonly class FindStreaksQueryHandler implements QueryHandler
                 $longestDayStreakPeriod = DateRange::fromDates($currentDay, $runningDayStreakEnd);
             }
 
-            $diffInWeeks = (int) floor($previousDay->modify(self::FIRST_DAY_OF_THE_WEEK)
-                    ->diff($currentDay->modify(self::FIRST_DAY_OF_THE_WEEK))->days / 7);
+            $diffInWeeks = (int) floor($previousDay->startOfWeek()
+                    ->diff($currentDay->startOfWeek())->days / 7);
             // Skip duplicate weeks (multiple activities in same week).
             if ($diffInWeeks > 0) {
                 if (1 === $diffInWeeks) {

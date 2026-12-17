@@ -20,7 +20,7 @@ final readonly class Month
             format: 'd-n-Y H:i:s',
             datetime: '01-'.$this->month.'-'.$this->year.' 00:00:00',
         );
-        $this->lastDay = SerializableDateTime::fromString($this->year.'-'.$this->month.'-'.$this->firstDay->format('t'));
+        $this->lastDay = $this->firstDay->lastDayOfMonth();
     }
 
     public function getYear(): int
@@ -84,14 +84,14 @@ final readonly class Month
 
     public function getPreviousMonth(): self
     {
-        $date = $this->firstDay->modify('first day of previous month');
+        $date = $this->firstDay->subMonths(1);
 
         return self::fromDate($date);
     }
 
     public function getNextMonth(): self
     {
-        $date = $this->firstDay->modify('first day of next month');
+        $date = $this->firstDay->addMonths(1);
 
         return self::fromDate($date);
     }

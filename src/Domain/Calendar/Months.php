@@ -23,9 +23,9 @@ final class Months extends Collection
     ): self {
         $months = Months::empty();
         $period = new \DatePeriod(
-            $startDate->modify('first day of this month'),
+            $startDate->startOfMonth(),
             new \DateInterval('P1M'),
-            $endDate->modify('last day of this month')
+            $endDate->lastDayOfMonth()
         );
 
         foreach ($period as $date) {
@@ -38,7 +38,7 @@ final class Months extends Collection
     public static function lastXMonths(int $numberOfMonths, SerializableDateTime $now): self
     {
         return self::create(
-            startDate: SerializableDateTime::fromDateTimeImmutable($now->modify(sprintf('first day of -%d months', $numberOfMonths - 1))),
+            startDate: $now->startOfMonth()->subMonths($numberOfMonths - 1),
             endDate: $now,
         );
     }

@@ -24,4 +24,22 @@ class MonthsTest extends TestCase
             Months::lastXMonths(1, $now)->map(fn (Month $month): string => $month->getId()),
         );
     }
+
+    public function testCreate(): void
+    {
+        $this->assertEquals(
+            ['2024-02'],
+            Months::create(
+                startDate: SerializableDateTime::fromString('2024-02-29 23:59:59'),
+                endDate: SerializableDateTime::fromString('2024-02-29 23:59:59'),
+            )->map(fn (Month $month): string => $month->getId()),
+        );
+        $this->assertEquals(
+            ['2023-11', '2023-12', '2024-01', '2024-02'],
+            Months::create(
+                startDate: SerializableDateTime::fromString('2023-11-30 12:00:00'),
+                endDate: SerializableDateTime::fromString('2024-02-01 00:00:00'),
+            )->map(fn (Month $month): string => $month->getId()),
+        );
+    }
 }
