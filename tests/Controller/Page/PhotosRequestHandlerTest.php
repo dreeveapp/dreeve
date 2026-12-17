@@ -26,7 +26,7 @@ class PhotosRequestHandlerTest extends ControllerWebTestCase
             (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
         $this->assertResponseHeaderSame('X-Dreeve-Cache-Tags', 'settings.appearance, activity.images');
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     #[\Override]

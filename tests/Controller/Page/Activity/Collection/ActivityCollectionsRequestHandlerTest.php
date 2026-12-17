@@ -93,7 +93,7 @@ class ActivityCollectionsRequestHandlerTest extends AdminWebTestCase
             'settings.appearance, activity.collections, activities, activity.images, activity.route',
         );
         $this->assertStringNotContainsString('Not started yet', (string) $this->client->getResponse()->getContent());
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testItReturnsNotFoundWithoutCollectionsToShow(): void

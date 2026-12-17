@@ -29,7 +29,7 @@ class SegmentsRequestHandlerTest extends ControllerWebTestCase
             'X-Dreeve-Cache-Tags',
             'settings.appearance, segments, activities',
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     #[\Override]

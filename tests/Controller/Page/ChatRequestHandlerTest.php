@@ -53,7 +53,7 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertResponseNotHasHeader('X-Dreeve-Cache');
         $this->assertResponseHeaderSame('Cache-Control', 'max-age=0, must-revalidate, no-store, private');
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testItIsNotFoundWhenTheAssistantIsDisabled(): void

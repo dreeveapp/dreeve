@@ -37,7 +37,7 @@ class PowerOutputRequestHandlerTest extends AdminWebTestCase
             'X-Dreeve-Cache-Tags',
             'settings.appearance, activities, settings.athleteWeight',
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
     public function testRenderWithMultipleActivityTypes(): void
