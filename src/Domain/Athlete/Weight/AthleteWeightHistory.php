@@ -49,7 +49,7 @@ final class AthleteWeightHistory
 
     public function find(SerializableDateTime $on): AthleteWeight
     {
-        $on = SerializableDateTime::fromString($on->format('Y-m-d'));
+        $on = $on->startOfDay();
         foreach ($this->weights as $athleteWeight) {
             if ($on->isAfterOrOn($athleteWeight->getOn())) {
                 return $athleteWeight;

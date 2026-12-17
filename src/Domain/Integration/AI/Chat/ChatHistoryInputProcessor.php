@@ -23,7 +23,7 @@ final readonly class ChatHistoryInputProcessor implements InputProcessorInterfac
     public function processInput(Input $input): void
     {
         $recentMessages = $this->chatRepository->findRecent(
-            since: $this->clock->now()->modify('-24 hours'),
+            since: $this->clock->now()->subHours(24),
             limit: 21, // 10 exchanges (user + assistant message) + the current question.
         );
 

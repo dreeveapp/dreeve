@@ -33,7 +33,7 @@ final class HeartRateZoneConfiguration
 
     public function getHeartRateZonesFor(SportType $sportType, SerializableDateTime $on): HeartRateZones
     {
-        $on = SerializableDateTime::fromString($on->format('Y-m-d'));
+        $on = $on->startOfDay();
         if (array_key_exists($sportType->value, $this->hearRateZones)) {
             // There's a heart rate zone set for this sport specifically.
             // Check if we can use a date specific one or if we have to use the default.
@@ -77,7 +77,7 @@ final class HeartRateZoneConfiguration
         ?SerializableDateTime $on,
     ): void {
         if ($on instanceof SerializableDateTime) {
-            $on = SerializableDateTime::fromString($on->format('Y-m-d'));
+            $on = $on->startOfDay();
         }
         if ($sportType instanceof SportType && $on instanceof SerializableDateTime) {
             $this->hearRateZones[$sportType->value][self::DATE_RANGES_KEY][$on->getTimestamp()] = $heartRateZones;

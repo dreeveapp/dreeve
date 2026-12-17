@@ -83,7 +83,7 @@ final readonly class MediaItemLocationSuggester
             $routeProfile[] = implode(' | ', [
                 sprintf('%.2f', $distances[$index] / 1000),
                 isset($times[$index]) ? gmdate('H:i:s', (int) $times[$index]) : '-',
-                isset($times[$index]) ? $activity->getStartDate()->modify(sprintf('+%d seconds', $times[$index]))->format('H:i:s') : '-',
+                isset($times[$index]) ? $activity->getStartDate()->addSeconds($times[$index])->format('H:i:s') : '-',
                 isset($altitudes[$index]) ? (string) round($altitudes[$index]) : '-',
                 isset($latLngs[$index][0], $latLngs[$index][1]) ? sprintf('%.5f,%.5f', $latLngs[$index][0], $latLngs[$index][1]) : '-',
             ]);

@@ -77,7 +77,7 @@ final class FtpHistory implements SupportsAITooling
 
     public function find(ActivityType $activityType, SerializableDateTime $on): Ftp
     {
-        $on = SerializableDateTime::fromString($on->format('Y-m-d'));
+        $on = $on->startOfDay();
         $ftps = match ($activityType) {
             ActivityType::RIDE => $this->ftps[self::CYCLING_KEY],
             ActivityType::RUN => $this->ftps[self::RUNNING_KEY],

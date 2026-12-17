@@ -58,7 +58,7 @@ final readonly class FindActiveAndRestDaysQueryHandler implements QueryHandler
         $today = $this->clock->now();
 
         $startDate = $oldestYearToQuery->toInt() === $firstActivityStartDate->getYear() ? $firstActivityStartDate : SerializableDateTime::fromString(sprintf('%s-01-01 00:00:00', $oldestYearToQuery->toInt()));
-        $endDate = $mostRecentYearToQuery->toInt() === $today->getYear() ? SerializableDateTime::fromString($today->format('Y-m-d 23:59:59')) : SerializableDateTime::fromString(sprintf('%s-12-31 23:59:59', $mostRecentYearToQuery->toInt()));
+        $endDate = $mostRecentYearToQuery->toInt() === $today->getYear() ? $today->endOfDay() : SerializableDateTime::fromString(sprintf('%s-12-31 23:59:59', $mostRecentYearToQuery->toInt()));
 
         return new FindActiveAndRestDaysResponse(
             totalNumberOfDays: $startDate->diff($endDate)->days + 1,
