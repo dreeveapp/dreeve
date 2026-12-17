@@ -1,3 +1,7 @@
+{% set palette = {
+    'light': {background: '#ffffff', band: '#F3F4F6', border: '#E5E7EB', text: '#111827', muted: '#6B7280', faint: '#9CA3AF', divider: '#F3F4F6'},
+    'dark': {background: '#202830', band: '#151b23', border: '#3E444D', text: '#F0F6FC', muted: '#9198A1', faint: '#9198A1', divider: '#262C36'},
+}[theme.value] %}
 {% set unitDistance = renderUnitSymbol('distance') %}
 {% set unitElevation = renderUnitSymbol('elevation') %}
 {% set totals = [
@@ -16,40 +20,40 @@
             <rect width="440" height="304" rx="12"/>
         </clipPath>
         <g clip-path="url(#badge-clip)">
-            <rect width="440" height="304" fill="#ffffff"/>
-            <rect width="440" height="118" fill="#F3F4F6"/>
-            <line x1="0" x2="440" y1="118" y2="118" stroke="#E5E7EB"/>
+            <rect width="440" height="304" fill="{{ palette.background }}"/>
+            <rect width="440" height="118" fill="{{ palette.band }}"/>
+            <line x1="0" x2="440" y1="118" y2="118" stroke="{{ palette.border }}"/>
             <svg x="20" y="18" width="30" height="30" viewBox="0 0 160.43555 160.7915">
                 
                     <circle fill="#ffffff" stroke="0" cx="80.377411" cy="80.550003" r="80"/>
                     <path fill="#fc5200" stroke="0"
                           d="M 80.277832,0 A 80.5,80.5 0 0 0 1.8251954,63.399902 c 2.1321507,-1.480969 4.7071544,-2.364257 7.4956054,-2.364257 7.2929702,0 13.2304682,5.933588 13.2304682,13.230468 0,1.83984 -0.382806,3.593262 -1.066406,5.187012 l 19.965821,16.949707 c 2.41406,-3.21094 6.245608,-5.301269 10.565918,-5.301269 3.94922,0 7.492677,1.750484 9.918457,4.504394 L 87.880371,57.859863 c -2.46093,-2.40235 -3.993164,-5.750971 -3.993164,-9.454101 0,-7.29297 5.934569,-13.230469 13.227539,-13.230469 7.296864,0 13.230464,5.937499 13.230464,13.230469 0,0.85938 -0.0869,1.696283 -0.24316,2.504883 l 30.68408,23.690918 c 2.42188,-3.125001 6.19873,-5.148926 10.44873,-5.148926 3.58169,0 6.81827,1.44643 9.20068,3.767578 A 80.5,80.5 0 0 0 80.277832,0 Z m 16.836914,40.589355 c -4.3086,0 -7.813477,3.507817 -7.813477,7.816407 0,4.3125 3.504877,7.816406 7.813477,7.816406 4.312494,0 7.819334,-3.503906 7.819334,-7.816406 0,-4.30859 -3.50684,-7.816407 -7.819334,-7.816407 z m 10.781244,15.457032 c -2.39844,3.375 -6.33203,5.589843 -10.781244,5.589843 -1.64453,0 -3.215337,-0.316407 -4.668457,-0.867187 L 64.801758,100.99219 c 0.27734,1.07031 0.440918,2.18359 0.440918,3.33984 0,7.29297 -5.933104,13.22608 -13.226074,13.22608 -7.292971,0 -13.230469,-5.93311 -13.230469,-13.22608 0,-0.96875 0.112791,-1.91406 0.312011,-2.82422 L 18.355957,83.898926 c -2.36719,2.22266 -5.539066,3.593262 -9.0351562,3.593262 -3.6442917,0 -6.9275833,-1.499078 -9.320800787014476,-3.89209 A 80.5,80.5 0 0 0 17.427246,130.52637 V 88.769531 c 0.28906,-0.15234 5.737793,4.929199 5.737793,4.929199 v 43.24219 a 80.5,80.5 0 0 0 24.222656,16.98926 v -33.01172 c 1.47656,0.72266 3.027347,1.14843 4.628907,1.14843 0.39453,0 0.785155,-0.0322 1.171875,-0.0791 v 34.10596 a 80.5,80.5 0 0 0 24.1875,4.69775 V 91.914551 l 5.805175,-8.833008 V 160.7915 A 80.5,80.5 0 0 0 107.0083,156.22852 V 61.835449 c 0.51953,-0.35156 6.52002,4.019531 6.52002,4.019531 v 87.94043 a 80.5,80.5 0 0 0 23.83154,-16.82373 V 93.703125 c 1.57031,1.96875 3.54297,3.593268 5.80078,4.753418 v 32.027347 a 80.5,80.5 0 0 0 16.63184,-37.759281 c -2.30856,1.97493 -5.28749,3.186036 -8.55762,3.186036 -7.29297,0 -13.22607,-5.93458 -13.22607,-13.22754 0,-1.07032 0.14013,-2.104974 0.38232,-3.101074 z M 9.3208008,66.445313 c -4.30859,0 -7.8164062,3.5083 -7.8164062,7.8208 0,4.30859 3.5078162,7.812012 7.8164062,7.812012 4.3085902,0 7.8164062,-3.503422 7.8164062,-7.812012 0,-4.3125 -3.507816,-7.8208 -7.8164062,-7.8208 z M 151.23486,74.86377 c -4.30859,0 -7.81641,3.506835 -7.81641,7.819335 0,4.30859 3.50782,7.816407 7.81641,7.816407 4.3125,0 7.81641,-3.507817 7.81641,-7.816407 0,-4.3125 -3.50391,-7.819335 -7.81641,-7.819335 z M 52.016602,96.515625 c -4.3125,0 -7.816407,3.503905 -7.816407,7.816405 0,4.3086 3.503907,7.81641 7.816407,7.81641 4.308599,0 7.816406,-3.50781 7.816406,-7.81641 0,-4.3125 -3.507807,-7.816405 -7.816406,-7.816405 z"/>
             </svg>
-            <text x="60" y="32" font-size="15" font-weight="700" fill="#111827">{{ athlete.getName()|ellipses(30)|escape('html') }}</text>
-            <text x="60" y="47" font-size="10.5" font-weight="400" fill="#6B7280">{{ activityTotals.getTotalActivities()|formatNumber(0) }} {{ 'activities'|trans }} · {{ 'since {date}'|trans({'{date}': activityTotals.getStartDate().translatedFormat('M Y')}) }}</text>
+            <text x="60" y="32" font-size="15" font-weight="700" fill="{{ palette.text }}">{{ athlete.getName()|ellipses(30)|escape('html') }}</text>
+            <text x="60" y="47" font-size="10.5" font-weight="400" fill="{{ palette.muted }}">{{ activityTotals.getTotalActivities()|formatNumber(0) }} {{ 'activities'|trans }} · {{ 'since {date}'|trans({'{date}': activityTotals.getStartDate().translatedFormat('M Y')}) }}</text>
             {% for total in totals %}
                 {% set centerX = 70 + (loop.index0 * 100) %}
-                <text x="{{ centerX }}" y="90" font-size="{{ totalsFontSize }}" font-weight="800" fill="#111827" text-anchor="middle">{{ total.value }}{% if total.unit %}<tspan dx="2" font-size="10" font-weight="600">{{ total.unit }}</tspan>{% endif %}</text>
-                <text x="{{ centerX }}" y="106" font-size="10" font-weight="400" fill="#6B7280" text-anchor="middle">{{ total.label }}</text>
+                <text x="{{ centerX }}" y="90" font-size="{{ totalsFontSize }}" font-weight="800" fill="{{ palette.text }}" text-anchor="middle">{{ total.value }}{% if total.unit %}<tspan dx="2" font-size="10" font-weight="600">{{ total.unit }}</tspan>{% endif %}</text>
+                <text x="{{ centerX }}" y="106" font-size="10" font-weight="400" fill="{{ palette.muted }}" text-anchor="middle">{{ total.label }}</text>
                 {% if not loop.first %}
-                    <line x1="{{ centerX - 50 }}" x2="{{ centerX - 50 }}" y1="72" y2="108" stroke="#E5E7EB"/>
+                    <line x1="{{ centerX - 50 }}" x2="{{ centerX - 50 }}" y1="72" y2="108" stroke="{{ palette.border }}"/>
                 {% endif %}
             {% endfor %}
         </g>
-        <rect x=".5" y=".5" width="439" height="303" rx="12" fill="none" stroke="#E5E7EB"/>
+        <rect x=".5" y=".5" width="439" height="303" rx="12" fill="none" stroke="{{ palette.border }}"/>
         {% for activity in activities|slice(0, 5) %}
             {% set baseline = 145 + (loop.index0 * 29) %}
             {% set maxTitleLength = 31 - (activity.getName()|slice(0, 31)|countUppercaseChars // 7 * 3) %}
             {% set distance = activity.getDistanceInDisplayUnit() %}
-            <text x="20" y="{{ baseline }}" font-size="10.5" font-weight="400" fill="#6B7280">{{ activity.getStartDate()|formatDate() }}</text>
+            <text x="20" y="{{ baseline }}" font-size="10.5" font-weight="400" fill="{{ palette.muted }}">{{ activity.getStartDate()|formatDate() }}</text>
             {{ svgSportType(activity.getSportType(), '')|replace({'<svg class="" ':'<svg x="78" y="' ~ (baseline - 11) ~ '" width="14" height="14" '})|raw }}
-            <text x="100" y="{{ baseline }}" font-size="12" font-weight="500" fill="#111827">{{ activity.getName()|ellipses(maxTitleLength)|escape('html') }}</text>
-            <text x="362" y="{{ baseline }}" font-size="12" font-weight="700" fill="#111827" text-anchor="end">{{ distance|formatMeasurement(0) }}<tspan font-size="9.5" font-weight="500" fill="#6B7280"> {{ distance|measurementSymbol }}</tspan></text>
-            <text x="420" y="{{ baseline }}" font-size="11" font-weight="400" fill="#6B7280" text-anchor="end">{{ activity.getMovingTimeFormatted() }}</text>
+            <text x="100" y="{{ baseline }}" font-size="12" font-weight="500" fill="{{ palette.text }}">{{ activity.getName()|ellipses(maxTitleLength)|escape('html') }}</text>
+            <text x="362" y="{{ baseline }}" font-size="12" font-weight="700" fill="{{ palette.text }}" text-anchor="end">{{ distance|formatMeasurement(0) }}<tspan font-size="9.5" font-weight="500" fill="{{ palette.muted }}"> {{ distance|measurementSymbol }}</tspan></text>
+            <text x="420" y="{{ baseline }}" font-size="11" font-weight="400" fill="{{ palette.muted }}" text-anchor="end">{{ activity.getMovingTimeFormatted() }}</text>
             {% if not loop.last %}
-                <line x1="20" x2="420" y1="{{ baseline + 12 }}" y2="{{ baseline + 12 }}" stroke="#F3F4F6"/>
+                <line x1="20" x2="420" y1="{{ baseline + 12 }}" y2="{{ baseline + 12 }}" stroke="{{ palette.divider }}"/>
             {% endif %}
         {% endfor %}
-        <text x="220" y="295" font-size="9" font-weight="400" fill="#9CA3AF" text-anchor="middle">generated by https://github.com/dreeveapp/dreeve</text>
+        <text x="220" y="295" font-size="9" font-weight="400" fill="{{ palette.faint }}" text-anchor="middle">generated by https://github.com/dreeveapp/dreeve</text>
     </g>
 </svg>
