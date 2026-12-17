@@ -22,8 +22,8 @@
       <text x="270" y="90" font-size="19" font-weight="800" fill="#111827" text-anchor="middle">11<tspan dx="2" font-size="10" font-weight="600">h</tspan></text>
       <text x="270" y="106" font-size="10" font-weight="400" fill="#6B7280" text-anchor="middle">Moving time</text>
       <line x1="220" x2="220" y1="72" y2="108" stroke="#E5E7EB"/>
-      <text x="370" y="90" font-size="19" font-weight="800" fill="#111827" text-anchor="middle">2</text>
-      <text x="370" y="106" font-size="10" font-weight="400" fill="#6B7280" text-anchor="middle">Challenges</text>
+      <text x="370" y="90" font-size="19" font-weight="800" fill="#111827" text-anchor="middle">7&#xA0;091</text>
+      <text x="370" y="106" font-size="10" font-weight="400" fill="#6B7280" text-anchor="middle">kcal</text>
       <line x1="320" x2="320" y1="72" y2="108" stroke="#E5E7EB"/>
     </g>
     <rect x=".5" y=".5" width="439" height="303" rx="12" fill="none" stroke="#E5E7EB"/>

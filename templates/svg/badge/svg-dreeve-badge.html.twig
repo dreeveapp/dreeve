@@ -1,16 +1,15 @@
 {% set unitDistance = renderUnitSymbol('distance') %}
 {% set unitElevation = renderUnitSymbol('elevation') %}
-{% set totalValues = [
-    activityTotals.getDistance()|formatMeasurement(0),
-    activityTotals.getElevation()|formatMeasurement(0),
-    activityTotals.getMovingTimeInHours()|formatNumber(0),
-    challengesCompleted|formatNumber(0),
+{% set totals = [
+    {value: activityTotals.getDistance()|formatMeasurement(0), unit: unitDistance, label: 'Distance'|trans},
+    {value: activityTotals.getElevation()|formatMeasurement(0), unit: unitElevation, label: 'Elevation'|trans},
+    {value: activityTotals.getMovingTimeInHours()|formatNumber(0), unit: 'h', label: 'Moving time'|trans},
+    {value: activityTotals.getCalories()|formatNumber(0), unit: '', label: 'kcal'},
 ] %}
-{% set longestValue = 1 %}
-{% for value in totalValues %}
-    {% set longestValue = max(longestValue, value|length + 1) %}
+{% set totalsFontSize = 19 %}
+{% for total in totals %}
+    {% set totalsFontSize = min(totalsFontSize, ((90 - total.unit|length * 6.2) / (max(1, total.value|length) * 0.62))|round(0, 'floor')) %}
 {% endfor %}
-{% set totalsFontSize = min(19, (92 / (longestValue * 0.62))|round(0, 'floor')) %}
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="304" viewBox="0 0 440 304" fill="none" role="img">
     <g font-family="Inter,'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
         <clipPath id="badge-clip">
@@ -28,12 +27,6 @@
             </svg>
             <text x="60" y="32" font-size="15" font-weight="700" fill="#111827">{{ athlete.getName()|ellipses(30)|escape('html') }}</text>
             <text x="60" y="47" font-size="10.5" font-weight="400" fill="#6B7280">{{ activityTotals.getTotalActivities()|formatNumber(0) }} {{ 'activities'|trans }} · {{ 'since {date}'|trans({'{date}': activityTotals.getStartDate().translatedFormat('M Y')}) }}</text>
-            {% set totals = [
-                {value: totalValues[0], unit: unitDistance, label: 'Distance'|trans},
-                {value: totalValues[1], unit: unitElevation, label: 'Elevation'|trans},
-                {value: totalValues[2], unit: 'h', label: 'Moving time'|trans},
-                {value: totalValues[3], unit: '', label: 'Challenges'|trans},
-            ] %}
             {% for total in totals %}
                 {% set centerX = 70 + (loop.index0 * 100) %}
                 <text x="{{ centerX }}" y="90" font-size="{{ totalsFontSize }}" font-weight="800" fill="#111827" text-anchor="middle">{{ total.value }}{% if total.unit %}<tspan dx="2" font-size="10" font-weight="600">{{ total.unit }}</tspan>{% endif %}</text>
