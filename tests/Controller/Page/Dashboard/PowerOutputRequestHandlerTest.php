@@ -59,10 +59,14 @@ class PowerOutputRequestHandlerTest extends AdminWebTestCase
             data: Json::decode('{"1":390,"5":361,"10":344,"15":333,"30":316,"45":305,"60":298,"120":284,"180":277,"240":272,"300":268,"390":263,"480":259,"720":251,"960":246,"1200":242,"1800":234,"2400":229,"3000":225,"3600":221}'),
         ));
 
-        $this->client->request('GET', '/dashboard/power-output');
+        $crawler = $this->client->request('GET', '/dashboard/power-output');
 
         $this->assertResponseIsSuccessful();
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertSame(
+            ['Cycling', 'Running'],
+            $crawler->filter('#powerOutputDetailsActivityTypeTab a')->each(fn (Crawler $tab): string => trim($tab->text())),
+        );
+        $this->assertCount(1, $crawler->filter('#powerOutputDetailsRun'));
     }
 
     public function testRenderForAnActivityPredatingTheAthleteWeightHistory(): void

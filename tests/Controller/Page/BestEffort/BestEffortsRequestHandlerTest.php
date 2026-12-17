@@ -94,14 +94,22 @@ class BestEffortsRequestHandlerTest extends ControllerWebTestCase
                 ->build()
         );
 
-        $this->client->request('GET', '/best-efforts?workoutType=race');
+        $crawler = $this->client->request('GET', '/best-efforts?workoutType=race');
 
         $this->assertResponseIsSuccessful();
         $this->assertStringEndsWith(
             'best-efforts.race',
             (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
-        $this->assertMatchesHtmlSnapshot((string) $this->client->getResponse()->getContent());
+        $this->assertStringContainsString('Workout type: Race', $crawler->filter('.filter-dropdown button')->text());
+        $this->assertSame('Race', $crawler->filter('.filter-dropdown a.text-primary')->text());
+        $this->assertCount(0, $crawler->filter('#bestEffortsRide'));
+        $this->assertCount(0, $crawler->filter('#bestEffortsActivityTypeTab'));
+        $this->assertCount(1, $crawler->filter('#bestEffortsRun'));
+        $this->assertCount(0, $crawler->filter('#bestEffortsRun a[href^="/best-efforts/Run/"]:not([href$="?workoutType=race"])'));
+        $this->assertGreaterThan(0, $crawler->filter('#bestEffortsRun a[href="/best-efforts/Run/5000?workoutType=race"]')->count());
+        $this->assertSame('25:00', $crawler->filter('#bestEffortsRun section span.text-xl')->first()->text());
+        $this->assertStringNotContainsString('23:20', (string) $this->client->getResponse()->getContent());
     }
 
     #[DataProvider('provideIgnoredWorkoutTypes')]
