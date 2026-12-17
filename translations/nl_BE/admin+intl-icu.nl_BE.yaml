@@ -501,7 +501,6 @@ Settings: Instellingen
 'Short date format': 'Kort datumformaat'
 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Snelkoppelingen die een gebruiker kan kiezen in de trainingsassistent. Zet geen slash voor het commando.'
 'Show in dashboard widget': 'Tonen in dashboardwidget'
-'Show last X years by default': 'Standaard de laatste X jaar tonen'
 'Show options': 'Opties tonen'
 'Show password': 'Wachtwoord tonen'
 'Showing {first} - {last} of {total}': '{first} - {last} van {total} getoond'

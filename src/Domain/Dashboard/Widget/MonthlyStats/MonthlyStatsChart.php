@@ -11,6 +11,7 @@ use App\Domain\Dashboard\StatsContext;
 use App\Domain\Theme\Theme;
 use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\UnitSystem;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\Year;
 use App\Infrastructure\ValueObject\Time\Years;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -22,7 +23,8 @@ final readonly class MonthlyStatsChart
         private FindMonthlyStatsResponse $monthlyStats,
         private StatsContext $context,
         private UnitSystem $unitSystem,
-        private int $enableLastXYearsByDefault,
+        private SerializableDateTime $now,
+        private int $yearsToDisplay,
         private TranslatorInterface $translator,
     ) {
     }
@@ -33,14 +35,16 @@ final readonly class MonthlyStatsChart
         StatsContext $context,
         UnitSystem $unitSystem,
         TranslatorInterface $translator,
-        ?int $enableLastXYearsByDefault = null,
+        SerializableDateTime $now,
+        int $yearsToDisplay,
     ): self {
         return new self(
             activityType: $activityType,
             monthlyStats: $monthlyStats,
             context: $context,
             unitSystem: $unitSystem,
-            enableLastXYearsByDefault: $enableLastXYearsByDefault ?? 20,
+            now: $now,
+            yearsToDisplay: $yearsToDisplay,
             translator: $translator,
         );
     }
@@ -54,18 +58,14 @@ final readonly class MonthlyStatsChart
 
         $firstMonth = $this->monthlyStats->getFirstMonthFor($this->activityType);
         $lastMonth = $this->monthlyStats->getLastMonthFor($this->activityType);
+        $firstYearToDisplay = $this->now->startOfYear()->subYears($this->yearsToDisplay - 1);
         $years = Years::create(
-            startDate: $firstMonth->getFirstDay(),
+            startDate: $firstMonth->getFirstDay()->isAfter($firstYearToDisplay) ? $firstMonth->getFirstDay() : $firstYearToDisplay,
             endDate: $lastMonth->getFirstDay(),
         )->reverse();
 
-        $selectedSeries = [];
-        $delta = 1;
         /** @var Year $year */
         foreach ($years as $year) {
-            $selectedSeries[$year->toInt()] = $delta <= $this->enableLastXYearsByDefault;
-            ++$delta;
-
             $data = [];
             /** @var Month $month */
             foreach ($year->getMonths() as $month) {
@@ -115,7 +115,6 @@ final readonly class MonthlyStatsChart
                 },
             ],
             'legend' => [
-                'selected' => $selectedSeries,
                 'data' => array_map(
                     fn (Year $year): string => (string) $year->toInt(),
                     $years->toArray()
