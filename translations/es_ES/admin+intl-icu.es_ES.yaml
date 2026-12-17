@@ -371,6 +371,7 @@ Notifications: Notifications
 'Notify when an import was successful': 'Notificar cuando una importación sea exitosa'
 'Number of activities to display': 'Número de actividades a mostrar'
 'Number of challenges to display': 'Número de retos a mostrar'
+'Number of days to display': 'Number of days to display'
 'Number of milestones to display': 'Número de hitos a mostrar'
 'Number of new activities to process per import': 'Número de nuevas actividades a procesar por importación'
 'Number of tasks to display': 'Número de tareas a mostrar'
@@ -379,7 +380,6 @@ Notifications: Notifications
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Mostrar solo actividades con mapa'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
-'Only this many of the most recent weeks are shown.': 'Only this many of the most recent weeks are shown.'
 "Oops, looks like you've wandered off the map! 🗺️": '¡Vaya, parece que te has salido del mapa! 🗺️'
 Operator: Operador
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'YAML opcional para zonas específicas de rango de fechas y tipo de deporte. Déjalo en blanco a menos que sepas que lo necesitas.'

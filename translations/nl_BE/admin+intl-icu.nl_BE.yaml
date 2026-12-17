@@ -371,6 +371,7 @@ Notifications: Notifications
 'Notify when an import was successful': 'Melden wanneer een import geslaagd is'
 'Number of activities to display': 'Aantal te tonen activiteiten'
 'Number of challenges to display': 'Aantal te tonen uitdagingen'
+'Number of days to display': 'Number of days to display'
 'Number of milestones to display': 'Aantal te tonen mijlpalen'
 'Number of new activities to process per import': 'Aantal nieuwe activiteiten om per import te verwerken'
 'Number of tasks to display': 'Aantal te tonen taken'
@@ -379,7 +380,6 @@ Notifications: Notifications
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Enkel activiteiten met een kaart tonen'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
-'Only this many of the most recent weeks are shown.': 'Only this many of the most recent weeks are shown.'
 "Oops, looks like you've wandered off the map! 🗺️": 'Oeps, het lijkt erop dat je van de kaart bent afgedwaald! 🗺️'
 Operator: Operator
 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Optionele YAML voor zones per datumbereik en sporttype. Laat leeg tenzij je zeker weet dat je het nodig hebt.'
