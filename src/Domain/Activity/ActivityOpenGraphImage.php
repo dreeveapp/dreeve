@@ -41,7 +41,7 @@ final readonly class ActivityOpenGraphImage
             }
         }
 
-        return (new OpenGraphImageCanvas(kernelProjectDir: $this->kernelProjectDir))->draw(
+        return new OpenGraphImageCanvas(kernelProjectDir: $this->kernelProjectDir)->draw(
             card: new OpenGraphCard(
                 theme: $theme,
                 athleteName: (string) $general->getAthlete()->getName(),

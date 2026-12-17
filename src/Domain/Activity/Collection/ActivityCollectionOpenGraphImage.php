@@ -49,7 +49,7 @@ final readonly class ActivityCollectionOpenGraphImage
             $date .= ' - '.$activityCollectionWithActivities->getEndDate()->translatedFormat('F j, Y');
         }
 
-        return (new OpenGraphImageCanvas(kernelProjectDir: $this->kernelProjectDir))->draw(
+        return new OpenGraphImageCanvas(kernelProjectDir: $this->kernelProjectDir)->draw(
             card: new OpenGraphCard(
                 theme: $theme,
                 athleteName: (string) $general->getAthlete()->getName(),
