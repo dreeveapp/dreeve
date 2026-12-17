@@ -57,7 +57,7 @@ final readonly class FindYearlyStatsPerDayQueryHandler implements QueryHandler
             $sql,
             ['from' => $query->getFrom()->format('Y-m-d H:i:s')],
         )->fetchAllAssociative();
-        if (!$results) {
+        if ([] === $results) {
             return $response;
         }
 
