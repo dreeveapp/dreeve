@@ -27,7 +27,6 @@ final readonly class YearlyStatisticsChart
         private UnitSystem $unitSystem,
         private TranslatorInterface $translator,
         private SerializableDateTime $now,
-        private int $enableLastXYearsByDefault,
     ) {
     }
 
@@ -39,7 +38,6 @@ final readonly class YearlyStatisticsChart
         UnitSystem $unitSystem,
         TranslatorInterface $translator,
         SerializableDateTime $now,
-        int $enableLastXYearsByDefault,
     ): self {
         return new self(
             yearStats: $yearStats,
@@ -49,7 +47,6 @@ final readonly class YearlyStatisticsChart
             unitSystem: $unitSystem,
             translator: $translator,
             now: $now,
-            enableLastXYearsByDefault: $enableLastXYearsByDefault,
         );
     }
 
@@ -79,13 +76,8 @@ final readonly class YearlyStatisticsChart
         }
 
         $series = [];
-        $selectedSeries = [];
-        $delta = 1;
         /** @var \App\Infrastructure\ValueObject\Time\Year $year */
         foreach ($this->uniqueYears as $year) {
-            $selectedSeries[$year->toInt()] = $delta <= $this->enableLastXYearsByDefault;
-            ++$delta;
-
             $data = [];
             $previousValue = match ($this->context) {
                 StatsContext::MOVING_TIME => Hour::zero(),
@@ -158,7 +150,6 @@ final readonly class YearlyStatisticsChart
                 ],
             ],
             'legend' => [
-                'selected' => $selectedSeries,
                 'show' => true,
             ],
             'tooltip' => [

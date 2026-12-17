@@ -376,6 +376,7 @@ Notifications: Notifications
 'Number of new activities to process per import': 'Aantal nieuwe activiteiten om per import te verwerken'
 'Number of tasks to display': 'Aantal te tonen taken'
 'Number of weeks to display': 'Number of weeks to display'
+'Number of years to display': 'Number of years to display'
 'Number of widgets of this type you already have configured.': 'Aantal widgets van dit type dat je al geconfigureerd hebt.'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Enkel activiteiten met een kaart tonen'
