@@ -20,30 +20,30 @@ final readonly class OpenGraphImageCanvas
 
     public function draw(OpenGraphCard $card): string
     {
-        $palette = $card->getTheme()->paletteForOg();
+        $palette = $card->getTheme()->palette();
         $image = imagecreatetruecolor(self::WIDTH, self::HEIGHT);
-        imagefill($image, 0, 0, $this->color($image, $palette['background']));
-        imagefilledrectangle($image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color($image, 0xFC5200));
+        imagefill($image, 0, 0, $this->color($image, $palette->getBackground()));
+        imagefilledrectangle($image, 0, self::HEIGHT - 16, self::WIDTH, self::HEIGHT, $this->color($image, '#FC5200'));
 
         $athleteX = self::PADDING;
         if (($avatar = $this->avatar($card->getProfilePicture())) instanceof \GdImage) {
             imagecopy($image, $avatar, self::PADDING, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE);
             $athleteX += self::AVATAR_SIZE + 28;
         }
-        imagettftext($image, 30, 0, $athleteX, self::PADDING + 70, $this->color($image, $palette['text']), $this->font('Bold'), $this->withoutEmoji($card->getAthleteName()));
+        imagettftext($image, 30, 0, $athleteX, self::PADDING + 70, $this->color($image, $palette->getText()), $this->font('Bold'), $this->withoutEmoji($card->getAthleteName()));
 
         $logo = imagecreatefrompng($this->kernelProjectDir.'/public/assets/images/manifest/icon-512.png') ?: throw new \RuntimeException('Could not load the Dreeve logo');
         imagecopyresampled($image, $logo, self::WIDTH - self::PADDING - self::AVATAR_SIZE, self::PADDING, 0, 0, self::AVATAR_SIZE, self::AVATAR_SIZE, imagesx($logo), imagesy($logo));
 
-        $this->drawText($image, $card->getSubtitle(), 24, 262, 'Regular', $palette['muted']);
-        $this->drawText($image, $card->getTitle(), 48, 336, 'Bold', $palette['text'], 2, 70);
+        $this->drawText($image, $card->getSubtitle(), 24, 262, 'Regular', $palette->getMuted());
+        $this->drawText($image, $card->getTitle(), 48, 336, 'Bold', $palette->getText(), 2, 70);
 
         $stats = $card->getStats();
         $columnWidth = intdiv(self::WIDTH - 2 * self::PADDING, count($stats));
         foreach (array_keys($stats) as $i => $label) {
             $x = self::PADDING + $i * $columnWidth;
-            imagettftext($image, 18, 0, $x, 486, $this->color($image, $palette['muted']), $this->font('Regular'), mb_strtoupper((string) $label));
-            imagettftext($image, $card->getStatsValueSize(), 0, $x, $card->getStatsValueY(), $this->color($image, $palette['text']), $this->font('Bold'), $stats[$label]);
+            imagettftext($image, 18, 0, $x, 486, $this->color($image, $palette->getMuted()), $this->font('Regular'), mb_strtoupper((string) $label));
+            imagettftext($image, $card->getStatsValueSize(), 0, $x, $card->getStatsValueY(), $this->color($image, $palette->getText()), $this->font('Bold'), $stats[$label]);
         }
 
         ob_start();
@@ -52,7 +52,7 @@ final readonly class OpenGraphImageCanvas
         return (string) ob_get_clean();
     }
 
-    private function drawText(\GdImage $image, string $text, int $size, int $y, string $weight, int $color, int $maxLines = 1, int $lineHeight = 0): void
+    private function drawText(\GdImage $image, string $text, int $size, int $y, string $weight, string $color, int $maxLines = 1, int $lineHeight = 0): void
     {
         foreach ($this->wrap($this->withoutEmoji($text), $size, $this->font($weight), $maxLines) as $i => $line) {
             imagettftext($image, $size, 0, self::PADDING, $y + $i * $lineHeight, $this->color($image, $color), $this->font($weight), $line);
@@ -152,8 +152,10 @@ final readonly class OpenGraphImageCanvas
         return $this->kernelProjectDir.'/resources/fonts/Inter-'.$weight.'.ttf';
     }
 
-    private function color(\GdImage $image, int $hex): int
+    private function color(\GdImage $image, string $hex): int
     {
-        return (int) imagecolorallocate($image, ($hex >> 16) & 0xFF, ($hex >> 8) & 0xFF, $hex & 0xFF);
+        $rgb = (int) hexdec(ltrim($hex, '#'));
+
+        return (int) imagecolorallocate($image, ($rgb >> 16) & 0xFF, ($rgb >> 8) & 0xFF, $rgb & 0xFF);
     }
 }
