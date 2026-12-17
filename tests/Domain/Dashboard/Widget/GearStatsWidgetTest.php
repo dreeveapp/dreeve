@@ -8,20 +8,20 @@ use App\Domain\Dashboard\DashboardWidgetId;
 use App\Domain\Dashboard\InvalidDashboardLayout;
 use App\Domain\Dashboard\Widget\GearStatsWidget;
 use App\Domain\Dashboard\Widget\WidgetConfiguration;
+use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\ProvideTestData;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Spatie\Snapshots\MatchesSnapshots;
+use Symfony\Component\DomCrawler\Crawler;
 
 class GearStatsWidgetTest extends ContainerTestCase
 {
     use ProvideTestData;
-    use MatchesSnapshots;
 
     private GearStatsWidget $widget;
 
-    public function testRender(): void
+    public function testRenderLeavesOutRetiredGear(): void
     {
         $this->provideFullTestSet();
 
@@ -33,7 +33,16 @@ class GearStatsWidgetTest extends ContainerTestCase
             now: SerializableDateTime::fromString('2025-10-16'),
             configuration: $config
         );
-        $this->assertMatchesHtmlSnapshot((string) $render);
+
+        $gearNames = array_unique(array_merge(...array_map(
+            static fn (string $options): array => array_column(Json::decode($options)['series'][0]['data'], 'name'),
+            new Crawler((string) $render)->filter('[data-echarts-options]')->each(
+                static fn (Crawler $chart): string => (string) $chart->attr('data-echarts-options'),
+            ),
+        )));
+        sort($gearNames);
+
+        $this->assertSame(['Retro Race Bike', 'Zwift hub'], $gearNames);
     }
 
     public function testRenderWhenThereAreNoGears(): void
