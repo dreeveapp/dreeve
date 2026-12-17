@@ -706,6 +706,7 @@ per: pro
 'per hour': 'pro Stunde'
 'reached Eddington number {number}': 'erreichte Eddington Zahl {number}'
 rpm: U/min
+'since {date}': 'since {date}'
 to: mit
 total: gesamt
 watts: Watt

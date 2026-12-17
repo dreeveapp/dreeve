@@ -706,6 +706,7 @@ per: per
 'per hour': 每小时
 'reached Eddington number {number}': 'reached Eddington number {number}'
 rpm: rpm
+'since {date}': 'since {date}'
 to: 至
 total: 总计
 watts: watts
