@@ -1,3 +1,44 @@
+# [v5.9.6](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.6) - 2026-12-17
+
+> [!WARNING]
+> The PHP team, the technology that Dreeve is built with, has announced a **critical security update**.
+> This release includes the security fix. Update to this version as soon as possible, as earlier versions of Dreeve are vulnerable.
+> * https://www.php.net/archive/2026.php#2026-12-17-1
+
+## New features
+* Import multi-sport FIT files as one activity per leg
+* Limit how much history the weekly, monthly, yearly, rolling stats and challenge consistency dashboard widgets show
+
+## Improvements
+* Show moving time instead of distance in the dashboard intro widget
+* Redesigned the badges
+* Throttle admin login attempts
+
+## Bug fixes
+* Fix the segment effort matcher crashing on activities with GPS gaps
+* Show swim pace per 100m and run pace in the right unit in segment effort charts
+* Stop serving activity photos to anonymous visitors in demo mode
+* Fix the automation rules backfill never running in file import mode
+* Fix crashes caused by rendering OG images
+
+## Technical details
+* ISSUE #2555: Import multi-sport FIT files as one activity per leg by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3225
+* ISSUE #3226: Dashboard intro widget should be less distance focused by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3227
+* ISSUE #3228: Simplify how sport types display speed and pace by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3229
+* ISSUE #3230: Measurements units cleanup by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3231
+* ISSUE #3233: Fix segment effort matcher crashing on GPS gaps by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3234
+* ISSUE #3235: Map exceptions to a status code in one place by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3236
+* ISSUE #3238: Stop serving activity photos to anonymous visitors in demo mode by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3239
+* ISSUE #3240: Fix findings from the security audit by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3241
+* ISSUE #3242: Run the automation rules backfill 2 minutes after the file import by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3243
+* ISSUE #3244: Render OG images in a separate process to stop zend_mm_heap corrupted crashes by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3245
+* ISSUE #3246: Badges redesign by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3247
+* ISSUE #3249: Add named date helpers to SerializableDateTime by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3250
+* ISSUE #3248: Limit history in dashboard widgets by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3251
+* ISSUE #3252: Show the real 30-day remember-me period on the login form by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3253
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.5...v5.9.6
+
 # [v5.9.5](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.5) - 2026-12-13
 
 ## New features
