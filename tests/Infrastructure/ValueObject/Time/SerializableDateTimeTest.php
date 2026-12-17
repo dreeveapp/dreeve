@@ -58,6 +58,7 @@ class SerializableDateTimeTest extends TestCase
         $this->assertSame('2026-12-31 00:00:00', $sunday->lastDayOfYear()->iso());
         $this->assertSame('2026-12-13 23:59:59.000000', $sunday->endOfDay()->format('Y-m-d H:i:s.u'));
         $this->assertSame('2026-12-10 15:45:10', $sunday->addDays(-3)->iso());
+        $this->assertSame('2026-11-29 15:45:10', $sunday->subWeeks(2)->iso());
 
         $leapDay = SerializableDateTime::fromString('2024-02-29 12:00:00');
         $this->assertSame('2024-02-29 00:00:00', $leapDay->lastDayOfMonth()->iso());
