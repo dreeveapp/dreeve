@@ -87,23 +87,27 @@ final readonly class UrlTwigExtension
         return $this->toRelativeUrl('/assets/images/flags/'.strtolower($countryCode).'.svg');
     }
 
-    #[AsTwigFilter('activityLink', isSafe: ['html'])]
-    public function renderActivityTitleLink(Activity $activity, ?int $ellipses = null, bool $truncate = false): string
+    #[AsTwigFilter('activityIcon', isSafe: ['html'])]
+    public function renderActivityIcon(Activity $activity): string
     {
-        $activityIcon = match (true) {
+        return match (true) {
             !$activity->getSportType()->isVirtualRide() => $this->svgsTwigExtension->svgSportType($activity->getSportType()),
             $activity->isZwiftRide() => $this->svgsTwigExtension->svg('zwift-logo'),
             $activity->isRouvyRide() => $this->svgsTwigExtension->svg('rouvy-logo'),
             $activity->isMyWhooshRide() => $this->svgsTwigExtension->svg('my-whoosh-logo'),
             default => $this->svgsTwigExtension->svgSportType(SportType::RIDE),
         };
+    }
 
+    #[AsTwigFilter('activityLink', isSafe: ['html'])]
+    public function renderActivityTitleLink(Activity $activity, ?int $ellipses = null, bool $truncate = false): string
+    {
         $activityTitle = $activity->getName();
 
         return sprintf(
             '<a href="%s" class="flex items-center gap-x-1 font-medium text-blue-600 hover:underline">%s<span class="%s">%s</span></a>',
             $this->toRelativeUrl($this->urlGenerator->generate('activity', ['activityId' => (string) $activity->getId()])),
-            $activityIcon,
+            $this->renderActivityIcon($activity),
             $truncate ? 'truncate' : '',
             htmlspecialchars($ellipses ? $this->stringTwigExtension->doEllipses($activityTitle, $ellipses) : $activityTitle)
         );
