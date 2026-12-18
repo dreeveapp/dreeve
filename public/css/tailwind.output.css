@@ -4942,6 +4942,80 @@ table.data-table {
     padding: 0px;
     color: inherit;
   }
+  :is(div.filter-dropdown, div[data-filter-panel]) li > div {
+    display: flex;
+    align-items: center;
+    column-gap: calc(var(--spacing) * 2);
+    border-radius: var(--radius-xs);
+    padding: calc(var(--spacing) * 2);
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-100);
+      }
+    }
+  }
+  :is(div.filter-dropdown, div[data-filter-panel]) input:where([type="radio"], [type="checkbox"]) {
+    height: calc(var(--spacing) * 4);
+    width: calc(var(--spacing) * 4);
+    border-color: var(--color-gray-300);
+    background-color: var(--color-gray-100);
+    color: var(--color-primary);
+    &:focus {
+      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    &:focus {
+      --tw-ring-color: color-mix(in srgb, #F26722 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-ring-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
+      }
+    }
+  }
+  :is(div.filter-dropdown, div[data-filter-panel]) input:where([type="checkbox"]) {
+    border-radius: 0.25rem;
+  }
+  :is(div.filter-dropdown, div[data-filter-panel]) input:where([type="text"], [type="date"], [type="number"]) {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    &:focus {
+      border-color: color-mix(in srgb, #F26722 50%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
+      }
+    }
+    &:focus {
+      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    &:focus {
+      --tw-ring-color: color-mix(in srgb, #F26722 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-ring-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
+      }
+    }
+    &:focus {
+      --tw-outline-style: none;
+      outline-style: none;
+    }
+  }
+  :is(div.filter-dropdown, div[data-filter-panel]) li label {
+    flex-grow: 1;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-gray-500);
+    :is(:where(.peer):checked ~ &) {
+      color: var(--color-primary);
+    }
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-100);
+      }
+    }
+  }
   div.filter-dropdown > button[data-dropdown] {
     display: inline-flex;
     width: fit-content;
@@ -5026,80 +5100,6 @@ table.data-table {
       color: var(--color-gray-700);
     }
   }
-  div.filter-dropdown li > div {
-    display: flex;
-    align-items: center;
-    column-gap: calc(var(--spacing) * 2);
-    border-radius: var(--radius-xs);
-    padding: calc(var(--spacing) * 2);
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-gray-100);
-      }
-    }
-  }
-  div.filter-dropdown input:where([type="radio"], [type="checkbox"]) {
-    height: calc(var(--spacing) * 4);
-    width: calc(var(--spacing) * 4);
-    border-color: var(--color-gray-300);
-    background-color: var(--color-gray-100);
-    color: var(--color-primary);
-    &:focus {
-      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
-    &:focus {
-      --tw-ring-color: color-mix(in srgb, #F26722 30%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        --tw-ring-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
-      }
-    }
-  }
-  div.filter-dropdown input:where([type="checkbox"]) {
-    border-radius: 0.25rem;
-  }
-  div.filter-dropdown input:where([type="text"], [type="date"], [type="number"]) {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-    &:focus {
-      border-color: color-mix(in srgb, #F26722 50%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in oklab, var(--color-primary) 50%, transparent);
-      }
-    }
-    &:focus {
-      --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
-    &:focus {
-      --tw-ring-color: color-mix(in srgb, #F26722 30%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        --tw-ring-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
-      }
-    }
-    &:focus {
-      --tw-outline-style: none;
-      outline-style: none;
-    }
-  }
-  div.filter-dropdown li label {
-    flex-grow: 1;
-    cursor: pointer;
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-gray-500);
-    :is(:where(.peer):checked ~ &) {
-      color: var(--color-primary);
-    }
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-gray-100);
-      }
-    }
-  }
   div.filter-dropdown li a[data-datatable-filter-clear] {
     visibility: hidden;
     margin-left: auto;
@@ -5117,6 +5117,69 @@ table.data-table {
       margin-inline-start: 0px;
       width: calc(var(--spacing) * 4);
       height: calc(var(--spacing) * 4);
+    }
+  }
+  dialog.filter-drawer {
+    position: fixed;
+    inset-block: 0px;
+    right: 0px;
+    left: auto;
+    margin: 0px;
+    height: 100dvh;
+    max-height: none;
+    width: 100%;
+    max-width: none;
+    --tw-translate-x: 100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+    padding: 0px;
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+    background-color: var(--color-white);
+    color: var(--color-gray-900);
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 95);
+    }
+    @media (width >= 40rem) {
+      border-left-style: var(--tw-border-style);
+      border-left-width: 1px;
+    }
+    @media (width >= 40rem) {
+      border-color: var(--color-gray-200);
+    }
+    transition: translate 250ms ease-out, display 250ms allow-discrete, overlay 250ms allow-discrete;
+    &::backdrop {
+      background: transparent;
+    }
+    &[open] {
+      --tw-translate-x: 0px;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+      @starting-style {
+        --tw-translate-x: 100%;
+        translate: var(--tw-translate-x) var(--tw-translate-y);
+      }
+    }
+    & > div {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+    }
+    & [data-filter-drawer-body] {
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+    & [data-filter-panel] {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+      color: var(--color-gray-700);
+      & ul {
+        padding-inline: var(--spacing);
+        padding-block: calc(var(--spacing) * 2);
+      }
+    }
+    & [data-filter]:not([data-open]) > [data-filter-panel], & [data-filter][data-open] > [data-filter-row], &:has([data-filter][data-open]) [data-filter]:not([data-open]), &:not(:has([data-filter][data-open])) [data-filter-drawer-back], &:not(:has([data-filter][data-open][data-active])) [data-filter-drawer-clear] {
+      display: none !important;
     }
   }
 }
