@@ -61,47 +61,46 @@
         </div>
         <div class="grid grid-cols-1 gap-4">
             <div class="flex flex-col">
-                <div class="grid grid-cols-7 gap-px leading-6 font-semibold text-xs text-center border border-b-0">
-                    <div class="py-2 bg-white">
+                <div class="grid grid-cols-7 gap-1 pb-1 font-semibold text-xs text-gray-500">
+                    <div class="px-2.5">
                         {{ "Mon"|trans }}
                     </div>
-                    <div class="py-2 bg-white">
+                    <div class="px-2.5">
                         {{ "Tue"|trans }}
                     </div>
-                    <div class="py-2 bg-white">
+                    <div class="px-2.5">
                         {{ "Wed"|trans }}
                     </div>
-                    <div class="py-2 bg-white">
+                    <div class="px-2.5">
                         {{ "Thu"|trans }}
                     </div>
-                    <div class="py-2 bg-white">
+                    <div class="px-2.5">
                         {{ "Fri"|trans }}
                     </div>
-                    <div class="py-2 bg-white">
+                    <div class="px-2.5">
                         {{ "Sat"|trans }}
                     </div>
-                    <div class="py-2 bg-white">
+                    <div class="px-2.5">
                         {{ "Sun"|trans }}
                     </div>
                 </div>
-                <div class="grid grid-cols-7 gap-px leading-6 text-xs w-full bg-gray-200 border">
+                <div class="grid grid-cols-7 gap-1 text-xs w-full">
                     {% for day in calendar.getDays() %}
-                        <div class="py-2 px-3 {{ day.isCurrentMonth ? 'bg-white' : 'bg-gray-100' }}">
-                            <div class="text-right text-gray-400">
+                        {% set hasActivities = not day.getActivities().isEmpty() %}
+                        <div class="min-h-23 px-2.5 py-2 rounded-lg {{ hasActivities ? 'bg-gray-50' }} {{ not day.isCurrentMonth ? 'opacity-45' }}">
+                            <div class="text-sm {{ hasActivities ? 'font-semibold text-gray-900' : 'text-gray-400' }}">
                                 {{ day.getDayNumber() }}
                             </div>
-                            <div class="h-16 overflow-y-auto">
-                                {% if not day.getActivities().isEmpty() %}
-                                    <ul>
-                                        {% for activity in day.getActivities() %}
-                                            {% set distance = activity.getDistanceInDisplayUnit() %}
-                                            <li class="mb-1 truncate" title="{{ activity.getName()|e }}&#10;{{ activity.getMovingTimeFormatted() }}{% if distance.toFloat() > 0 %} · {{ distance|formatMeasurement(activity.getSportType().getDistancePrecision()) }} {{ distance|measurementSymbol }}{% endif %}">
-                                                {{ activity|activityLink(truncate: true) }}
-                                            </li>
-                                        {% endfor %}
-                                    </ul>
-                                {% endif %}
-                            </div>
+                            {% if hasActivities %}
+                                <ul class="mt-1.5 space-y-1 font-medium">
+                                    {% for activity in day.getActivities() %}
+                                        {% set distance = activity.getDistanceInDisplayUnit() %}
+                                        <li class="truncate" title="{{ activity.getName()|e }}&#10;{{ activity.getMovingTimeFormatted() }}{% if distance.toFloat() > 0 %} · {{ distance|formatMeasurement(activity.getSportType().getDistancePrecision()) }} {{ distance|measurementSymbol }}{% endif %}">
+                                            {{ activity|activityLink(truncate: true) }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
                         </div>
                     {% endfor %}
                 </div>
