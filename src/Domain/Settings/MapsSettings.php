@@ -29,17 +29,33 @@ final readonly class MapsSettings
         $heatmap = $input->input('heatmap') ?? Input::from([]);
         $initialCenter = Input::from(array_values($heatmap->array('initialCenter') ?? []));
 
+        $polylineColor = $input->string('polylineColor') ?? self::DEFAULT_POLYLINE_COLOR;
+        $tileLayerUrls = array_values(array_filter($input->array('tileLayerUrl') ?? [])) ?: [self::DEFAULT_TILE_LAYER_URL];
+        $enableGreyScale = $input->bool('enableGreyScale') ?? true;
+        $requireCtrlToZoom = $input->bool('requireCtrlToZoom') ?? true;
+
         $leafletConfig = LeafletConfig::create(
-            polylineColor: $input->string('polylineColor') ?? self::DEFAULT_POLYLINE_COLOR,
-            tileLayerUrls: array_values(array_filter($input->array('tileLayerUrl') ?? [])) ?: [self::DEFAULT_TILE_LAYER_URL],
-            enableGreyScale: $input->bool('enableGreyScale') ?? true,
-            requireCtrlToZoom: $input->bool('requireCtrlToZoom') ?? true,
+            polylineColor: $polylineColor,
+            tileLayerUrls: $tileLayerUrls,
+            enableGreyScale: $enableGreyScale,
+            requireCtrlToZoom: $requireCtrlToZoom,
         );
+
+        $heatmapLeafletConfig = $leafletConfig;
+        $heatmapStyle = $heatmap->input('style');
+        if ($heatmapStyle?->bool('enabled')) {
+            $heatmapLeafletConfig = LeafletConfig::create(
+                polylineColor: $heatmapStyle->string('polylineColor') ?? $polylineColor,
+                tileLayerUrls: array_values(array_filter($heatmapStyle->array('tileLayerUrl') ?? [])) ?: $tileLayerUrls,
+                enableGreyScale: $heatmapStyle->bool('enableGreyScale') ?? $enableGreyScale,
+                requireCtrlToZoom: $requireCtrlToZoom,
+            );
+        }
 
         return new self(
             leafletConfig: $leafletConfig,
             heatmapConfig: HeatmapConfig::create(
-                leafletConfig: $leafletConfig,
+                leafletConfig: $heatmapLeafletConfig,
                 initialCenterLatitude: $initialCenter->string('0') ?? (string) $initialCenter->float('0'),
                 initialCenterLongitude: $initialCenter->string('1') ?? (string) $initialCenter->float('1'),
                 initialZoom: $heatmap->string('initialZoom') ?? (string) ($heatmap->float('initialZoom') ?? self::DEFAULT_HEATMAP_INITIAL_ZOOM),
