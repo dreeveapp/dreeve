@@ -38,7 +38,7 @@
     <button type="button" data-filter-drawer-open class="inline-flex cursor-pointer items-center gap-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 data-active:border-primary data-active:bg-primary-soft data-active:text-primary data-active:hover:bg-primary/20">
         <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6h16M7 12h10M10 18h4"></path></svg>
         <span>Filters</span>
-        <span class="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-xs font-semibold text-white" data-filter-drawer-count hidden></span>
+        <span class="no-dark grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-xs font-semibold text-white" data-filter-drawer-count hidden></span>
     </button>
     <div class="contents max-sm:flex max-sm:w-full max-sm:flex-wrap max-sm:gap-1.5 max-sm:empty:hidden" data-filter-chips></div>
     <template data-filter-chip-template>
@@ -121,14 +121,14 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 -rotate-90 size-3 shrink-0" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
     </button>
     <div data-filter-panel class="divide-y divide-gray-100">
-                        <div class="flex items-center gap-x-2 p-3" aria-labelledby="dropdownDateRangeButton">
-            <div class="flex items-center" data-datatable-filter="start-date[]" data-filter-label="Date">
-                <input name="start-date[from]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                        <div class="flex items-center gap-x-2 px-4 py-3" aria-labelledby="dropdownDateRangeButton">
+            <div class="flex grow items-center" data-datatable-filter="start-date[]" data-filter-label="Date">
+                <input name="start-date[from]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full min-w-0 flex-1 p-2.5">
                 <span class="mx-2 text-gray-500">to</span>
-                <input name="start-date[to]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                <input name="start-date[to]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full min-w-0 flex-1 p-2.5">
             </div>
         </div>
-                    <div class="flex flex-wrap gap-1.5 p-3" data-date-preset-filter="start-date">
+                    <div class="flex flex-wrap gap-1.5 px-4 py-3" data-date-preset-filter="start-date">
                                     <a href="#" data-date-preset="this-week" class="text-xs text-gray-500 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-2.5 py-1">This week</a>
                                     <a href="#" data-date-preset="last-week" class="text-xs text-gray-500 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-2.5 py-1">Last week</a>
                                     <a href="#" data-date-preset="this-month" class="text-xs text-gray-500 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-2.5 py-1">This month</a>
@@ -270,22 +270,22 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 -rotate-90 size-3 shrink-0" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
     </button>
     <div data-filter-panel>
-                                            <div class="p-3 flex flex-col gap-y-2">
+                                            <div class="px-4 py-3 flex flex-col gap-y-2">
                                         <div class="flex flex-col gap-y-2">
     <label for="distance[from]" class="flex gap-x-1 items-center text-sm font-medium text-gray-500">
         <svg class="size-4 text-gray-500" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 21C7.9 21 6.95833 20.6083 6.175 19.825C5.39167 19.0417 5 18.1 5 17V8.825C4.41667 8.60833 3.9375 8.24583 3.5625 7.7375C3.1875 7.22917 3 6.65 3 6C3 5.16667 3.29167 4.45833 3.875 3.875C4.45833 3.29167 5.16667 3 6 3C6.83333 3 7.54167 3.29167 8.125 3.875C8.70833 4.45833 9 5.16667 9 6C9 6.65 8.8125 7.22917 8.4375 7.7375C8.0625 8.24583 7.58333 8.60833 7 8.825V17C7 17.55 7.19583 18.0208 7.5875 18.4125C7.97917 18.8042 8.45 19 9 19C9.55 19 10.0208 18.8042 10.4125 18.4125C10.8042 18.0208 11 17.55 11 17V7C11 5.9 11.3917 4.95833 12.175 4.175C12.9583 3.39167 13.9 3 15 3C16.1 3 17.0417 3.39167 17.825 4.175C18.6083 4.95833 19 5.9 19 7V15.175C19.5833 15.3917 20.0625 15.7542 20.4375 16.2625C20.8125 16.7708 21 17.35 21 18C21 18.8333 20.7083 19.5417 20.125 20.125C19.5417 20.7083 18.8333 21 18 21C17.1667 21 16.4583 20.7083 15.875 20.125C15.2917 19.5417 15 18.8333 15 18C15 17.35 15.1875 16.7667 15.5625 16.25C15.9375 15.7333 16.4167 15.375 17 15.175V7C17 6.45 16.8042 5.97917 16.4125 5.5875C16.0208 5.19583 15.55 5 15 5C14.45 5 13.9792 5.19583 13.5875 5.5875C13.1958 5.97917 13 6.45 13 7V17C13 18.1 12.6083 19.0417 11.825 19.825C11.0417 20.6083 10.1 21 9 21ZM6 7C6.28333 7 6.52083 6.90417 6.7125 6.7125C6.90417 6.52083 7 6.28333 7 6C7 5.71667 6.90417 5.47917 6.7125 5.2875C6.52083 5.09583 6.28333 5 6 5C5.71667 5 5.47917 5.09583 5.2875 5.2875C5.09583 5.47917 5 5.71667 5 6C5 6.28333 5.09583 6.52083 5.2875 6.7125C5.47917 6.90417 5.71667 7 6 7ZM18 19C18.2833 19 18.5208 18.9042 18.7125 18.7125C18.9042 18.5208 19 18.2833 19 18C19 17.7167 18.9042 17.4792 18.7125 17.2875C18.5208 17.0958 18.2833 17 18 17C17.7167 17 17.4792 17.0958 17.2875 17.2875C17.0958 17.4792 17 17.7167 17 18C17 18.2833 17.0958 18.5208 17.2875 18.7125C17.4792 18.9042 17.7167 19 18 19Z" fill="currentColor"></path></svg>
         <span>Distance</span>
     </label>
     <div class="flex items-center justify-between w-full" data-datatable-filter="distance[]" data-filter-label="Distance" data-filter-unit="km">
-                                <div class="flex items-center">
-                <input name="distance[from]" type="number" min="0" step="0.1" placeholder="min" class="z-20 w-23 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
+                                <div class="flex min-w-0 flex-1 items-center">
+                <input name="distance[from]" type="number" min="0" step="0.1" placeholder="min" class="z-20 w-full min-w-0 flex-1 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
                 <span class="flex items-center py-3 px-3 bg-gray-100 text-gray-500 border border-l-0 border-gray-300 text-xs rounded-e-lg">
                   km
                 </span>
             </div>
                                     <span class="mx-2 text-gray-500">to</span>
-                        <div class="flex items-center">
-                <input name="distance[to]" type="number" min="0" step="0.1" placeholder="max" class="z-20 w-23 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
+                        <div class="flex min-w-0 flex-1 items-center">
+                <input name="distance[to]" type="number" min="0" step="0.1" placeholder="max" class="z-20 w-full min-w-0 flex-1 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
                 <span class="flex items-center py-3 px-3 bg-gray-100 text-gray-500 border border-l-0 border-gray-300 text-xs rounded-e-lg">
                   km
                 </span>
@@ -298,15 +298,15 @@
         <span>Elevation</span>
     </label>
     <div class="flex items-center justify-between w-full" data-datatable-filter="elevation[]" data-filter-label="Elevation" data-filter-unit="m">
-                                <div class="flex items-center">
-                <input name="elevation[from]" type="number" min="0" step="0.1" placeholder="min" class="z-20 w-23 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
+                                <div class="flex min-w-0 flex-1 items-center">
+                <input name="elevation[from]" type="number" min="0" step="0.1" placeholder="min" class="z-20 w-full min-w-0 flex-1 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
                 <span class="flex items-center py-3 px-3 bg-gray-100 text-gray-500 border border-l-0 border-gray-300 text-xs rounded-e-lg">
                   m
                 </span>
             </div>
                                     <span class="mx-2 text-gray-500">to</span>
-                        <div class="flex items-center">
-                <input name="elevation[to]" type="number" min="0" step="0.1" placeholder="max" class="z-20 w-23 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
+                        <div class="flex min-w-0 flex-1 items-center">
+                <input name="elevation[to]" type="number" min="0" step="0.1" placeholder="max" class="z-20 w-full min-w-0 flex-1 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
                 <span class="flex items-center py-3 px-3 bg-gray-100 text-gray-500 border border-l-0 border-gray-300 text-xs rounded-e-lg">
                   m
                 </span>
@@ -358,9 +358,9 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 -rotate-90 size-3 shrink-0" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
     </button>
     <div data-filter-panel>
-                <div class="px-1 py-2 flex flex-col gap-2 divide-y divide-gray-100">
+                <div class="py-2 flex flex-col gap-2 divide-y divide-gray-100">
             <div class="flex flex-col not-last:pb-2">
-                <div class="px-3 text-xs font-medium">Commutes</div>
+                <div class="px-4 text-xs font-medium">Commutes</div>
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
@@ -381,7 +381,7 @@
                 </ul>
             </div>
             <div class="flex flex-col not-last:pb-2">
-                <div class="px-3 text-xs font-medium">Group activities</div>
+                <div class="px-4 text-xs font-medium">Group activities</div>
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
@@ -407,7 +407,7 @@
                                 </div>
         <div class="flex items-center gap-x-2 border-t border-gray-200 p-4">
             <button type="button" class="hidden cursor-pointer rounded-lg bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900" data-datatable-reset>Reset</button>
-            <button type="button" class="ml-auto cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95" data-filter-drawer-close>Show <span class="font-bold" data-datatable-result-count>15</span> results</button>
+            <button type="button" class="no-dark ml-auto cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95 max-sm:grow" data-filter-drawer-close>Show <span class="font-bold" data-datatable-result-count>15</span> results</button>
         </div>
     </div>
 </dialog>
