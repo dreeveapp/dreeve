@@ -178,8 +178,8 @@ export class FilterManager {
         return rows;
     }
 
-    resetAll() {
-        const elements = this.wrapper.querySelectorAll('[data-dataTable-filter], [data-dataTable-filter*="[]"] input');
+    resetAll(root = this.wrapper) {
+        const elements = root.querySelectorAll('[data-dataTable-filter], [data-dataTable-filter*="[]"] input');
         elements.forEach(el => {
             if (el.type === 'radio' || el.type === 'checkbox') {
                 el.checked = false;

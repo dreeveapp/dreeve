@@ -52,7 +52,7 @@
                                             {% for device in devices %}
                                                 <li>
                                                     <div>
-                                                        <input type="radio" id="{{ device.getId() }}" data-dataTable-filter="device" name="device" value="{{ device.getId() }}" class="peer" />
+                                                        <input type="radio" id="{{ device.getId() }}" data-dataTable-filter="device" name="device" value="{{ device.getId() }}" data-filter-label="{{ device.getName()|e }}" class="peer" />
                                                         <label for="{{ device.getId() }}">
                                                             <span>{{ device.getName() }}</span>
                                                         </label>
@@ -62,7 +62,7 @@
                                             {% endfor %}
                                             <li>
                                                 <div>
-                                                    <input type="radio" id="recordingDevice-none" data-dataTable-filter="device" name="device" value="recordingDevice-none" class="peer" />
+                                                    <input type="radio" id="recordingDevice-none" data-dataTable-filter="device" name="device" value="recordingDevice-none" data-filter-label="{{ "Unspecified"|trans|e }}" class="peer" />
                                                     <label for="recordingDevice-none">
                                                         <span>{{ "Unspecified"|trans }}</span>
                                                     </label>

@@ -5,7 +5,7 @@
             {% for countryCode,countryName in countries %}
                 <li>
                     <div>
-                        <input type="radio" id="{{ countryCode }}" data-dataTable-filter="countryCode" name="countryCode" value="{{ countryCode }}" class="peer" />
+                        <input type="radio" id="{{ countryCode }}" data-dataTable-filter="countryCode" name="countryCode" value="{{ countryCode }}" data-filter-label="{{ countryName|e }}" class="peer" />
                         <label for="{{ countryCode }}" class="flex gap-x-1 items-center">
                             <img src="{{ countryCode|countryIcon }}" width="15" class="rounded-xs" title="{{ countryName }}" alt="{{ countryName }}">
                             <span>{{ countryName }}</span>

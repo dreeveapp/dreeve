@@ -4,7 +4,7 @@
             {% for gear in gears %}
                 <li>
                     <div>
-                        <input type="radio" id="{{ gear.getId() }}" data-dataTable-filter="gear" name="gear" value="{{ gear.getId() }}" class="peer" />
+                        <input type="radio" id="{{ gear.getId() }}" data-dataTable-filter="gear" name="gear" value="{{ gear.getId() }}" data-filter-label="{{ gear.getName()|e }}" class="peer" />
                         <label for="{{ gear.getId() }}">
                             <span>{{ gear.getName() }}</span>
                         </label>
@@ -14,7 +14,7 @@
             {% endfor %}
             <li>
                 <div>
-                    <input type="radio" id="gear-none" data-dataTable-filter="gear" name="gear" value="gear-none" class="peer" />
+                    <input type="radio" id="gear-none" data-dataTable-filter="gear" name="gear" value="gear-none" data-filter-label="{{ "Unspecified"|trans|e }}" class="peer" />
                     <label for="gear-none">
                         <span>{{ "Unspecified"|trans }}</span>
                     </label>

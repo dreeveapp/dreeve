@@ -4,7 +4,7 @@
             {% for workoutType in enum('App\\Domain\\Activity\\WorkoutType').cases() %}
                 <li>
                     <div>
-                        <input type="radio" id="{{ workoutType.value }}" data-dataTable-filter="workoutType" name="workoutType" value="{{ workoutType.value }}" class="peer" />
+                        <input type="radio" id="{{ workoutType.value }}" data-dataTable-filter="workoutType" name="workoutType" value="{{ workoutType.value }}" data-filter-label="{{ workoutType|trans|e }}" class="peer" />
                         <label for="{{ workoutType.value }}">
                             {{ workoutType|trans }}
                         </label>

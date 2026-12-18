@@ -5,7 +5,7 @@
             {% for zwiftWorld in zwiftWorlds %}
                 <li>
                     <div>
-                        <input type="radio" id="zwiftWorld-{{ zwiftWorld.getId() }}" data-dataTable-filter="zwiftWorld" name="zwiftWorld" value="{{ zwiftWorld.getId() }}" class="peer" />
+                        <input type="radio" id="zwiftWorld-{{ zwiftWorld.getId() }}" data-dataTable-filter="zwiftWorld" name="zwiftWorld" value="{{ zwiftWorld.getId() }}" data-filter-label="{{ zwiftWorld.getLabel()|e }}" class="peer" />
                         <label for="zwiftWorld-{{ zwiftWorld.getId() }}" class="flex gap-x-1 items-center">
                             <img src="{{ relativeUrl('assets/images/maps/thumbs/zwift-' ~ zwiftWorld.getId() ~ '.webp') }}" class="size-5 object-cover rounded-xs" alt="{{ zwiftWorld.getLabel() }}">
                             <span>{{ zwiftWorld.getLabel() }}</span>
