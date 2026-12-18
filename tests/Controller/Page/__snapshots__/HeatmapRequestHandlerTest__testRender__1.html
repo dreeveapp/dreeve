@@ -24,7 +24,7 @@
     <button type="button" data-filter-drawer-open class="inline-flex cursor-pointer items-center gap-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 data-active:border-primary data-active:bg-primary-soft data-active:text-primary data-active:hover:bg-primary/20">
         <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6h16M7 12h10M10 18h4"></path></svg>
         <span>Filters</span>
-        <span class="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-xs font-semibold text-white" data-filter-drawer-count hidden></span>
+        <span class="no-dark grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-xs font-semibold text-white" data-filter-drawer-count hidden></span>
     </button>
     <div class="contents max-sm:flex max-sm:w-full max-sm:flex-wrap max-sm:gap-1.5 max-sm:empty:hidden" data-filter-chips></div>
     <template data-filter-chip-template>
@@ -76,14 +76,14 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 -rotate-90 size-3 shrink-0" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
     </button>
     <div data-filter-panel class="divide-y divide-gray-100">
-                        <div class="flex items-center gap-x-2 p-3" aria-labelledby="dropdownDateRangeButton">
-            <div class="flex items-center" data-datatable-filter="start-date[]" data-filter-label="Date">
-                <input name="start-date[from]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                        <div class="flex items-center gap-x-2 px-4 py-3" aria-labelledby="dropdownDateRangeButton">
+            <div class="flex grow items-center" data-datatable-filter="start-date[]" data-filter-label="Date">
+                <input name="start-date[from]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full min-w-0 flex-1 p-2.5">
                 <span class="mx-2 text-gray-500">to</span>
-                <input name="start-date[to]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                <input name="start-date[to]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full min-w-0 flex-1 p-2.5">
             </div>
         </div>
-                    <div class="flex flex-wrap gap-1.5 p-3" data-date-preset-filter="start-date">
+                    <div class="flex flex-wrap gap-1.5 px-4 py-3" data-date-preset-filter="start-date">
                                     <a href="#" data-date-preset="this-week" class="text-xs text-gray-500 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-2.5 py-1">This week</a>
                                     <a href="#" data-date-preset="last-week" class="text-xs text-gray-500 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-2.5 py-1">Last week</a>
                                     <a href="#" data-date-preset="this-month" class="text-xs text-gray-500 hover:text-primary border border-gray-200 hover:border-primary rounded-full px-2.5 py-1">This month</a>
@@ -177,9 +177,9 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 -rotate-90 size-3 shrink-0" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
     </button>
     <div data-filter-panel>
-                <div class="px-1 py-2 flex flex-col gap-2 divide-y divide-gray-100">
+                <div class="py-2 flex flex-col gap-2 divide-y divide-gray-100">
             <div class="flex flex-col not-last:pb-2">
-                <div class="px-3 text-xs font-medium">Commutes</div>
+                <div class="px-4 text-xs font-medium">Commutes</div>
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
@@ -200,7 +200,7 @@
                 </ul>
             </div>
             <div class="flex flex-col not-last:pb-2">
-                <div class="px-3 text-xs font-medium">Group activities</div>
+                <div class="px-4 text-xs font-medium">Group activities</div>
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
@@ -226,7 +226,7 @@
                                 </div>
         <div class="flex items-center gap-x-2 border-t border-gray-200 p-4">
             <button type="button" class="hidden cursor-pointer rounded-lg bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900" data-datatable-reset>Reset</button>
-            <button type="button" class="ml-auto cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95" data-filter-drawer-close>Show <span class="font-bold" data-datatable-result-count>1</span> routes</button>
+            <button type="button" class="no-dark ml-auto cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95 max-sm:grow" data-filter-drawer-close>Show <span class="font-bold" data-datatable-result-count>1</span> routes</button>
         </div>
     </div>
 </dialog>
