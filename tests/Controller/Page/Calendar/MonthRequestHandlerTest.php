@@ -43,15 +43,20 @@ class MonthRequestHandlerTest extends ControllerWebTestCase
         $this->assertCount(11, $crawler->filter('div.min-h-23.opacity-45'));
     }
 
-    public function testItSummarisesEachActivityOnHover(): void
+    public function testItSummarisesEachActivityOnHoverAndSelectsTheLastActiveDay(): void
     {
         $this->provideFullTestSet();
 
-        $this->client->request('GET', '/monthly-stats/2023-07');
+        $crawler = $this->client->request('GET', '/monthly-stats/2023-07');
 
         $content = (string) $this->client->getResponse()->getContent();
         $this->assertStringContainsString('title="Morning Ride&#10;31:56 · 112 km"', $content);
         $this->assertStringContainsString('title="Virtual ride Zwift&#10;1:03:06"', $content);
+        $this->assertCount(4, $crawler->filter('button[role="tab"]'));
+        $this->assertSame(
+            '31',
+            $crawler->filter('button[role="tab"][aria-selected="true"] > span')->first()->text(),
+        );
     }
 
     public function testItIsTaggedWithTheMonthsItRenders(): void
