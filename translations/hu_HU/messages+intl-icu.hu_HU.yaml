@@ -43,6 +43,7 @@ Average: Átlag
 'Avg gradient': 'Átl. emelkedő'
 'Avg pace': 'Átl. tempó'
 'Avg speed': 'Átl. sebesség'
+Back: Back
 'Back Country Ski': Túrasí
 'Back to app': 'Vissza az alkalmazáshoz'
 Badges: Kitűzők
@@ -72,6 +73,7 @@ Canoeing: Kenuzás
 'Challenge consistency': 'Kihívás következetesség'
 Challenges: Kihívások
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': 'Krónikus edzésterhelés (Fitnesz) – a napi edzésterhelés 42 napos exponenciálisan súlyozott átlaga. A hosszú távú edzésadaptációt mutatja.'
+Clear: Clear
 'Clear all filters': 'Összes szűrő törlése'
 'Clear chat': 'Chat törlése'
 Close: Close
@@ -172,6 +174,7 @@ Feel: Feel
 'Filling up the bottles...': 'Kulacsok feltöltése...'
 'Filter on KOM segments': 'Szűrés KOM szegmensekre'
 'Filter on starred segments': 'Szűrés csillagozott szegmensekre'
+Filters: Filters
 'First activity in {countryName}': 'Első tevékenység {countryName} országban'
 'First-ever activity recorded': 'Első rögzített tevékenység'
 Firsts: Elsők
@@ -399,6 +402,8 @@ Recent: Legutóbbi
 'Recovery forecast': 'Regenerációs előrejelzés'
 'Reduced carbon emission by commuting': 'Csökkentett szén-dioxid kibocsátás ingázással'
 'Register maintenance': 'Karbantartás rögzítése'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': Pihenőnapok
 'Rest days': Pihenőnapok
 'Rest days in last 7 days': 'Pihenőnapok az utolsó 7 napban'
@@ -431,6 +436,9 @@ Shifting: Váltás
 'Show information': 'Információ megjelenítése'
 'Show my location': 'Show my location'
 'Show photos': 'Show photos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Megmutatja, hogyan fog a TSB (Forma) és az A:C arány idővel helyreállni, ha teljes pihenőnapokat tartasz.'
 'Similar activities': 'Hasonló tevékenységek'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": 'Mióta {numberOfDaysAgo} ezelőtt, {startDate} napon elkezdtem edzeni, {totalDaysOfWorkingOut} aktív edzés- és kalandnapot rögzítettem.'
@@ -681,7 +689,6 @@ activities: tevékenységek
 and: és
 avg: átl
 bpm: bpm
-clear: törlés
 compare: összehasonlítás
 countries: ország
 day(s): nap(ok)

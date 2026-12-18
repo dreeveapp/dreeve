@@ -43,6 +43,7 @@ Average: Moyen
 'Avg gradient': 'Pente moyenne'
 'Avg pace': 'Rhytme moyen'
 'Avg speed': 'Vitesse moyenne'
+Back: Back
 'Back Country Ski': 'Ski de randonnée'
 'Back to app': "Retour à l'application"
 Badges: Badges
@@ -72,6 +73,7 @@ Canoeing: Canoë
 'Challenge consistency': 'Défi de régularité'
 Challenges: Défis
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': "Charge d'Entraînement Chronique (Forme) - Moyenne pondérée exponentiellement sur 42 jours de votre charge d'entraînement quotidienne. Représente l'adaptation d'entraînement à long terme."
+Clear: Clear
 'Clear all filters': 'Effacer tous les filtres'
 'Clear chat': 'Effacer le chat'
 Close: Close
@@ -172,6 +174,7 @@ Feel: Feel
 'Filling up the bottles...': 'Remplissage des gourdes...'
 'Filter on KOM segments': 'Filtrer sur les segments KOM'
 'Filter on starred segments': 'Filtrer sur les segments favoris'
+Filters: Filters
 'First activity in {countryName}': 'Première activité en {countryName}'
 'First-ever activity recorded': 'Première activité enregistrée'
 Firsts: Premiers
@@ -399,6 +402,8 @@ Recent: Récent
 'Recovery forecast': 'Prévision de récupération'
 'Reduced carbon emission by commuting': 'Réduction des émissions de carbone grâce aux déplacements domicile-travail'
 'Register maintenance': 'Enregistrer une maintenance'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': 'Jours de repos'
 'Rest days': 'Jours de repos'
 'Rest days in last 7 days': 'Jours de repos des 7 derniers jours'
@@ -431,6 +436,9 @@ Shifting: 'Changements de vitesse'
 'Show information': 'Afficher les informations'
 'Show my location': 'Show my location'
 'Show photos': 'Show photos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Montre comment votre TSB (Forme) et votre ratio A:C évolueront dans le temps si vous prenez des jours de repos complet.'
 'Similar activities': 'Activités similaires'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": "Depuis le début des activités le {startDate} depuis {numberOfDaysAgo}, j'ai enregistré {totalDaysOfWorkingOut} jours actifs d'entraînement et d'aventures."
@@ -681,7 +689,6 @@ activities: activités
 and: et
 avg: moy
 bpm: bpm
-clear: effacer
 compare: comparer
 countries: pays
 day(s): jour(s)

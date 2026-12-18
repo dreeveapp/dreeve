@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownGearsButton', dropdownId: 'dropdownGears', label: "Gear"|trans, panelClass: 'divide-y divide-gray-100'} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownGearsButton', label: "Gear"|trans, panelClass: 'divide-y divide-gray-100'} %}
     {% block body %}
         <ul aria-labelledby="dropdownGearsButton">
             {% for gear in gears %}
@@ -8,7 +8,6 @@
                         <label for="{{ gear.getId() }}">
                             <span>{{ gear.getName() }}</span>
                         </label>
-                        <a href="#" data-datatable-filter-clear="gear">{{ "clear"|trans }}</a>
                     </div>
                 </li>
             {% endfor %}
@@ -18,7 +17,6 @@
                     <label for="gear-none">
                         <span>{{ "Unspecified"|trans }}</span>
                     </label>
-                    <a href="#" data-datatable-filter-clear="gear">{{ "clear"|trans }}</a>
                 </div>
             </li>
         </ul>

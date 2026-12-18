@@ -1020,6 +1020,9 @@
     --tw-translate-y: 100%;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
+  .-rotate-90 {
+    rotate: calc(90deg * -1);
+  }
   .rotate-90 {
     rotate: 90deg;
   }
@@ -1440,6 +1443,12 @@
   .border-primary {
     border-color: var(--color-primary);
   }
+  .border-primary\/35 {
+    border-color: color-mix(in srgb, #F26722 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+    }
+  }
   .border-red-200 {
     border-color: var(--color-red-200);
   }
@@ -1734,6 +1743,9 @@
   .pt-20 {
     padding-top: calc(var(--spacing) * 20);
   }
+  .pr-1 {
+    padding-right: var(--spacing);
+  }
   .pr-11 {
     padding-right: calc(var(--spacing) * 11);
   }
@@ -1757,6 +1769,9 @@
   }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pl-2\.5 {
+    padding-left: calc(var(--spacing) * 2.5);
   }
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
@@ -2229,9 +2244,6 @@
   :is(:where(.group\/member):has(:is(input:not(:checked))) .group-has-\[input\:not\(\:checked\)\]\/member\:line-through) {
     text-decoration-line: line-through;
   }
-  :is(:where(.group\/range-filter):has(:is(input:not(:placeholder-shown))) .group-has-\[input\:not\(\:placeholder-shown\)\]\/range-filter\:visible) {
-    visibility: visible;
-  }
   :is(:where(.group\/add-activity):has(:is(input:placeholder-shown)) .group-has-\[input\:placeholder-shown\]\/add-activity\:hidden) {
     display: none;
   }
@@ -2476,6 +2488,14 @@
     .hover\:bg-primary-soft:hover {
       background-color: var(--color-primary-soft);
     }
+    .hover\:bg-primary\/15:hover {
+      background-color: color-mix(in srgb, #F26722 15%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-primary\/15:hover {
+        background-color: color-mix(in oklab, var(--color-primary) 15%, transparent);
+      }
+    }
     .hover\:bg-primary\/20:hover {
       background-color: color-mix(in srgb, #F26722 20%, transparent);
     }
@@ -2603,6 +2623,9 @@
       background-color: var(--color-white);
     }
   }
+  :where([data-active]) .in-data-active\:text-primary {
+    color: var(--color-primary);
+  }
   :where(:is(.is-dragging)) .in-\[\.is-dragging\]\:bg-primary {
     background-color: var(--color-primary);
   }
@@ -2678,6 +2701,25 @@
   }
   .aria-selected\:ring-inset[aria-selected="true"] {
     --tw-ring-inset: inset;
+  }
+  .data-active\:border-primary[data-active] {
+    border-color: var(--color-primary);
+  }
+  .data-active\:bg-primary-soft[data-active] {
+    background-color: var(--color-primary-soft);
+  }
+  .data-active\:text-primary[data-active] {
+    color: var(--color-primary);
+  }
+  @media (hover: hover) {
+    .data-active\:hover\:bg-primary\/20[data-active]:hover {
+      background-color: color-mix(in srgb, #F26722 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .data-active\:hover\:bg-primary\/20[data-active]:hover {
+        background-color: color-mix(in oklab, var(--color-primary) 20%, transparent);
+      }
+    }
   }
   .data-missing\:text-gray-300[data-missing] {
     color: var(--color-gray-300);
@@ -2833,19 +2875,6 @@
     .md\:flex-row {
       flex-direction: row;
     }
-    :where(.md\:divide-x > :not(:last-child)) {
-      --tw-divide-x-reverse: 0;
-      border-inline-style: var(--tw-border-style);
-      border-inline-start-width: calc(1px * var(--tw-divide-x-reverse));
-      border-inline-end-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
-    }
-    :where(.md\:divide-y-0 > :not(:last-child)) {
-      --tw-divide-y-reverse: 0;
-      border-bottom-style: var(--tw-border-style);
-      border-top-style: var(--tw-border-style);
-      border-top-width: calc(0px * var(--tw-divide-y-reverse));
-      border-bottom-width: calc(0px * calc(1 - var(--tw-divide-y-reverse)));
-    }
     .md\:rounded-none {
       border-radius: 0;
     }
@@ -2864,9 +2893,6 @@
     .md\:text-xl {
       font-size: var(--text-xl);
       line-height: var(--tw-leading, var(--text-xl--line-height));
-    }
-    .md\:not-last\:pb-0:not(:last-child) {
-      padding-bottom: 0px;
     }
   }
   @media (width >= 64rem) {

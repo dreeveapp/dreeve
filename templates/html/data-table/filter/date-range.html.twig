@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDateRangeButton', dropdownId: 'dropdownDateRange', label: label, withOffset: false, panelClass: 'divide-y divide-gray-100'} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDateRangeButton', label: label, panelClass: 'divide-y divide-gray-100'} %}
     {% block body %}
         {% autoescape false %}
         <div class="flex items-center gap-x-2 p-3" aria-labelledby="dropdownDateRangeButton">
@@ -7,10 +7,9 @@
                 <span class="mx-2 text-gray-500">{{ "to"|trans }}</span>
                 <input name="{{ name }}[to]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
             </div>
-            <a href="#" class="text-primary text-sm text-right underline" data-datatable-filter-clear="{{ name }}">{{ "clear"|trans }}</a>
         </div>
         {% if withPresets ?? false %}
-            <div class="hidden lg:flex flex-wrap gap-1.5 p-3" data-date-preset-filter="{{ name }}">
+            <div class="flex flex-wrap gap-1.5 p-3" data-date-preset-filter="{{ name }}">
                 {% for preset, presetLabel in {
                     'this-week': "This week"|trans,
                     'last-week': "Last week"|trans,

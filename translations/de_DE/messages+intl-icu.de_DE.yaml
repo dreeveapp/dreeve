@@ -43,6 +43,7 @@ Average: Durchschnitt
 'Avg gradient': 'Ø Steigung'
 'Avg pace': 'Ø Tempo'
 'Avg speed': 'Ø Geschwindigkeit'
+Back: Back
 'Back Country Ski': Skitouren
 'Back to app': 'Zurück zur App'
 Badges: Abzeichen
@@ -72,6 +73,7 @@ Canoeing: Kanufahren
 'Challenge consistency': Herausforderungskonstanz
 Challenges: Herausforderungen
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': 'Langfristige Trainingsbelastung (Fitness) - 42 Tage exponentiell gewichteter Durchschnitt deiner täglichen Trainingsbelastung. Stellt die langfristige Trainingsentwicklung dar.'
+Clear: Clear
 'Clear all filters': 'Alle Filter entfernen'
 'Clear chat': 'Chat löschen'
 Close: Schließen
@@ -172,6 +174,7 @@ Feel: Feel
 'Filling up the bottles...': 'Trinkflaschen werden aufgefüllt...'
 'Filter on KOM segments': 'Filter für KOM-Segmente'
 'Filter on starred segments': 'Filter für markierte Segmente'
+Filters: Filters
 'First activity in {countryName}': 'Erste Aktivität in {countryName}'
 'First-ever activity recorded': 'Erste Aktivität aufgezeichnet'
 Firsts: Premieren
@@ -399,6 +402,8 @@ Recent: Neueste
 'Recovery forecast': Erholungsprognose
 'Reduced carbon emission by commuting': 'Reduzierter CO₂-Ausstoß durch Pendeln'
 'Register maintenance': 'Wartung erfassen'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': Ruhetage
 'Rest days': Ruhetage
 'Rest days in last 7 days': 'Ruhetage in den letzten 7 Tagen'
@@ -431,6 +436,9 @@ Shifting: Schaltvorgänge
 'Show information': 'Informationen anzeigen'
 'Show my location': 'Mein Standort'
 'Show photos': 'Bilder anzeigen'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Hier siehst du, wie sich deine Form (TSB) und dein A:C-Verhältnis entwickeln, wenn du komplette Ruhetage einlegst.'
 'Similar activities': 'Ähnliche Aktivitäten'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": 'Seit ich vor {numberOfDaysAgo} am {startDate} mit dem Training begonnen habe, habe ich {totalDaysOfWorkingOut} aktive Trainings- und Abenteuertage gesammelt.'
@@ -681,7 +689,6 @@ activities: Aktivitäten
 and: und
 avg: durchschn.
 bpm: bpm
-clear: löschen
 compare: vergleiche
 countries: Länder
 day(s): Tag(e)

@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownWorkoutTypeButton', dropdownId: 'dropdownWorkoutType', label: "Workout type"|trans} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownWorkoutTypeButton', label: "Workout type"|trans} %}
     {% block body %}
         <ul aria-labelledby="dropdownWorkoutTypeButton">
             {% for workoutType in enum('App\\Domain\\Activity\\WorkoutType').cases() %}
@@ -8,7 +8,6 @@
                         <label for="{{ workoutType.value }}">
                             {{ workoutType|trans }}
                         </label>
-                        <a href="#" data-datatable-filter-clear="workoutType">{{ "clear"|trans }}</a>
                     </div>
                 </li>
             {% endfor %}

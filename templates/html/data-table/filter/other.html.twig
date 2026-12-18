@@ -1,8 +1,8 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'otherButton', dropdownId: 'dropdownOther', label: "Other"|trans} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'otherButton', label: "Other"|trans} %}
     {% block body %}
-        <div class="px-1 py-2 flex flex-col gap-2 divide-y divide-gray-100 md:flex-row md:divide-y-0 md:divide-x">
-            <div class="flex flex-col items-center not-last:pb-2 md:not-last:pb-0">
-                <div class="text-xs font-medium items-center">{{ "Commutes"|trans }}</div>
+        <div class="px-1 py-2 flex flex-col gap-2 divide-y divide-gray-100">
+            <div class="flex flex-col not-last:pb-2">
+                <div class="px-3 text-xs font-medium">{{ "Commutes"|trans }}</div>
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
@@ -10,7 +10,6 @@
                             <label for="true">
                                 {{ "Commutes only"|trans }}
                             </label>
-                            <a href="#" data-datatable-filter-clear="isCommute">{{ "clear"|trans }}</a>
                         </div>
                     </li>
                     <li>
@@ -19,13 +18,12 @@
                             <label for="false">
                                 {{ "Excludes commutes"|trans }}
                             </label>
-                            <a href="#" data-datatable-filter-clear="isCommute">{{ "clear"|trans }}</a>
                         </div>
                     </li>
                 </ul>
             </div>
-            <div class="flex flex-col items-center not-last:pb-2 md:not-last:pb-0">
-                <div class="text-xs font-medium items-center">{{ "Group activities"|trans }}</div>
+            <div class="flex flex-col not-last:pb-2">
+                <div class="px-3 text-xs font-medium">{{ "Group activities"|trans }}</div>
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
@@ -33,7 +31,6 @@
                             <label for="isGroupActivity-true">
                                 {{ "Group activities only"|trans }}
                             </label>
-                            <a href="#" data-datatable-filter-clear="isGroupActivity">{{ "clear"|trans }}</a>
                         </div>
                     </li>
                     <li>
@@ -42,7 +39,6 @@
                             <label for="isGroupActivity-false">
                                 {{ "Excludes group activities"|trans }}
                             </label>
-                            <a href="#" data-datatable-filter-clear="isGroupActivity">{{ "clear"|trans }}</a>
                         </div>
                     </li>
                 </ul>
