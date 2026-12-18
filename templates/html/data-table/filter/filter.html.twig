@@ -1,6 +1,12 @@
-<div class="filter-dropdown">
-    {% include 'html/data-table/filter/dropdown-button.html.twig' with {buttonId: buttonId, dropdownId: dropdownId, label: label, withOffset: withOffset ?? true} only %}
-    <div id="{{ dropdownId }}" popover="auto" data-dropdown-panel{% if panelClass ?? false %} class="{{ panelClass }}"{% endif %}>
+{% autoescape false %}
+<div data-filter>
+    <button type="button" id="{{ buttonId }}" data-filter-row class="flex w-full cursor-pointer items-center gap-x-3 px-4 py-3 text-left text-sm hover:bg-gray-50">
+        <span class="font-medium text-gray-900" data-filter-row-label>{{ label }}</span>
+        <span class="ml-auto min-w-0 truncate text-gray-500 in-data-active:text-primary" data-filter-row-value>{{ "All"|trans }}</span>
+        {{ svg('chevron', '-rotate-90 size-3 shrink-0') }}
+    </button>
+{% endautoescape %}
+    <div data-filter-panel{% if panelClass ?? false %} class="{{ panelClass }}"{% endif %}>
         {% block body %}{% endblock %}
     </div>
 </div>

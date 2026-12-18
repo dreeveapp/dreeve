@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownSportTypesButton', dropdownId: 'dropdownSportTypes', label: "Sport type"|trans, panelClass: 'divide-y divide-gray-100'} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownSportTypesButton', label: "Sport type"|trans, panelClass: 'divide-y divide-gray-100'} %}
     {% block body %}
         {% autoescape false %}
         <ul{% if listClass ?? false %} class="{{ listClass }}"{% endif %} aria-labelledby="dropdownSportTypesButton">
@@ -10,7 +10,6 @@
                             {{ svgSportType(sportType) }}
                             <div>{{ sportType|trans }}</div>
                         </label>
-                        <a href="#" data-datatable-filter-clear="sportType[{{ sportType.value }}]">{{ "clear"|trans }}</a>
                     </div>
                 </li>
             {% endfor %}

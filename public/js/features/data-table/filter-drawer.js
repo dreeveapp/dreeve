@@ -15,7 +15,7 @@ export class FilterDrawer {
         this.chipTemplate = wrapper.querySelector('template[data-filter-chip-template]');
 
         this.defaultTitle = this.title.textContent;
-        this.defaultRowValue = this.dialog.querySelector('[data-filter-row-value]').textContent;
+        this.defaultRowValue = this.dialog.querySelector('[data-filter-row-value]')?.textContent;
 
         this._attachListeners();
     }
