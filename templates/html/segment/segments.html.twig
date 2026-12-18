@@ -62,7 +62,7 @@
                                 <ul aria-labelledby="dropdownOtherButton">
                                     <li>
                                         <div>
-                                            <input type="checkbox" id="isFavourite" data-dataTable-filter="isFavourite" name="isFavourite" value="isFavourite" class="peer" />
+                                            <input type="checkbox" id="isFavourite" data-dataTable-filter="isFavourite" name="isFavourite" value="isFavourite" data-filter-label="{{ "Favourite"|trans|e }}" class="peer" />
                                             <label for="isFavourite" class="w-full peer-checked:border-primary">
                                                     <span class="flex gap-x-1 items-center">
                                                         {{ svg('star') }}
@@ -74,7 +74,7 @@
                                     </li>
                                     <li>
                                         <div>
-                                            <input type="checkbox" id="isKom" data-dataTable-filter="isKom" name="isKom" value="isKom" class="peer" />
+                                            <input type="checkbox" id="isKom" data-dataTable-filter="isKom" name="isKom" value="isKom" data-filter-label="{{ "KOM"|trans|e }}" class="peer" />
                                             <label for="isKom" class="w-full peer-checked:border-primary">
                                                     <span class="flex gap-x-1 items-center">
                                                         {{ svg('elevation', 'h-4 shrink-0') }}

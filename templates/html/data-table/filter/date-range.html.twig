@@ -2,7 +2,7 @@
     {% block body %}
         {% autoescape false %}
         <div class="flex items-center gap-x-2 p-3" aria-labelledby="dropdownDateRangeButton">
-            <div class="flex items-center" data-dataTable-filter="{{ name }}[]">
+            <div class="flex items-center" data-dataTable-filter="{{ name }}[]" data-filter-label="{{ label|e }}">
                 <input name="{{ name }}[from]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
                 <span class="mx-2 text-gray-500">{{ "to"|trans }}</span>
                 <input name="{{ name }}[to]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
