@@ -13,10 +13,10 @@
 'ATL (Fatigue)': 'ATL (Fatigue à court terme)'
 'Accumulated fatigue': 'Fatigue accumulée'
 'Active days': 'Jours actifs'
-'Active gear': 'Active gear'
+'Active gear': 'Matériel actif'
 Activities: Activités
 Activity: Activité
-'Activity collections': 'Activity collections'
+'Activity collections': "Collections d'activités"
 'Activity count': "Nombre d'activités"
 'Activity heatmap': "Carte thermique de l'activité"
 'Activity locations': "Lieux d'activité"
@@ -28,18 +28,18 @@ Activity: Activité
 'Aero sensor': 'Capteur aero'
 Afternoon: Après-midi
 All: Tous
-'All distances': 'All distances'
+'All distances': 'Toutes les distances'
 'All time': 'Depuis toujours'
 'Alpine Ski': 'Ski alpin'
 'Analyze with WindAhead': 'Analyser avec WindAhead'
 Apr: Avr
 'Ask Mark something...': 'Demandez quelque chose à Mark...'
 'Athlete profile': "Profil de l'athlète"
-Attempts: Attempts
+Attempts: Tentatives
 Aug: Aoû
 Average: Moyen
 'Average gradient': 'Pente moyenne'
-'Avg distance': 'Avg distance'
+'Avg distance': 'Distance moyenne'
 'Avg gradient': 'Pente moyenne'
 'Avg pace': 'Rhytme moyen'
 'Avg speed': 'Vitesse moyenne'
@@ -49,17 +49,17 @@ Badges: Badges
 Badminton: Badminton
 Bananas: Bananes
 Basketball: Basketball
-'Become a sponsor': 'Become a sponsor'
-'Below zone 1': 'Below zone 1'
+'Become a sponsor': 'Devenir sponsor'
+'Below zone 1': 'Sous la zone 1'
 Best: Meilleur
 'Best effort': 'Meilleur effort'
 'Best efforts': 'Meilleurs efforts'
 'Best efforts for {sportType}': 'Meilleurs efforts pour {sportType}'
 'Bike light': 'Éclairage vélo'
 'Bike radar': 'Radar vélo'
-Boxing: Boxing
+Boxing: Boxe
 'Build zone (–10)': 'Zone de progression (–10)'
-'Buy me a coffee': 'Buy me a coffee'
+'Buy me a coffee': 'Offrez-moi un café'
 'CTL (Fitness)': 'CTL (Forme à long terme)'
 Cadence: Cadence
 'Cadence sensor': 'Capteur de cadence'
@@ -74,7 +74,7 @@ Challenges: Défis
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': "Charge d'Entraînement Chronique (Forme) - Moyenne pondérée exponentiellement sur 42 jours de votre charge d'entraînement quotidienne. Représente l'adaptation d'entraînement à long terme."
 'Clear all filters': 'Effacer tous les filtres'
 'Clear chat': 'Effacer le chat'
-Close: Close
+Close: Fermer
 'Cluster tiles': 'Tuiles de cluster'
 Collections: Collections
 Columns: Colonnes
@@ -89,11 +89,11 @@ Components: Composants
 'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Félicitations ! Vous avez établi {numberOfPRs} records personnels lors de cette activité.'
 'Consider reducing load': 'Envisagez de réduire la charge'
 Consistency: Uniformité
-Copied: Copied
-Copy: Copy
-'Copy link': 'Copy link'
-Cost: Cost
-'Could not determine your location': 'Could not determine your location'
+Copied: Copié
+Copy: Copier
+'Copy link': 'Copier le lien'
+Cost: Coût
+'Could not determine your location': 'Impossible de déterminer votre position'
 Country: Pays
 Cricket: Cricket
 Crossfit: Crossfit
@@ -103,19 +103,19 @@ Cycling: Cyclisme
 'Daily TRIMP': 'TRIMP quotidien'
 'Daily activities': 'Activités quotidiennes'
 Dance: Danse
-Dark: Dark
+Dark: Sombre
 Dashboard: 'Tableau de bord'
 Date: Date
 Day: Jour
-'Days away': 'Days away'
-'Days completed': 'Days completed'
+'Days away': "Jours d'absence"
+'Days completed': 'Jours réalisés'
 'Days needed': 'Jours nécessaires'
-'Days to go': 'Days to go'
+'Days to go': 'Jours restants'
 'Daytime stats': 'Statistiques diurnes'
 Dec: Déc
 'Decreased compared to yesterday': 'En baisse par rapport à hier'
 Density: Densité
-Descent: Descent
+Descent: Descente
 Details: Détails
 Device: Appareil
 'Disc Golf': 'Disc Golf'
@@ -129,8 +129,8 @@ Distance: Distance
 'Distance over time per gear': 'Distance dans le temps par matériel'
 'Distance per month per gear': 'Distance par mois par matériel'
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'Un mélange de vélo, de course, de natation et de renforcement musculaire augmente votre score de variété.'
-Download: Download
-'Download image': 'Download image'
+Download: Télécharger
+'Download image': "Télécharger l'image"
 Duration: Durée
 'Dusting off the record books...': 'Dépoussiérage des livres de records...'
 'E-Bike Ride': 'Sortie en vélo électrique'
@@ -142,8 +142,8 @@ Eddington: Eddington
 'Eddington over time': "Nombre d'Eddington en fonction du temps"
 'Edit dashboard': 'Editer le dashboard'
 'Edit this activity': "Editer l'activité"
-'Edit this activity collection': 'Edit this activity collection'
-'Edit this segment': 'Edit this segment'
+'Edit this activity collection': "Editer cette collection d'activités"
+'Edit this segment': 'Editer ce segment'
 'Effort vs heart rate': 'Effort vs fréquence cardiaque'
 'Elapsed time': 'Temps passé'
 'Electronic shifting': 'Passage de vitesses électronique'
@@ -151,24 +151,24 @@ Elev: Dénivelé
 Elev.: Déniv.
 Elevation: Dénivelé
 'Elevation (single activity)': 'Dénivelé (activité unique)'
-'Elevation gain': 'Elevation gain'
+'Elevation gain': 'Dénivelé positif'
 'Elevation in {unit}': 'Dénivelé en {unit}'
 Elliptical: Elliptique
 Energy: Energie
 'Energy burned across your activities': 'Energie brulée dans toutes vos activités'
-'Enjoying Dreeve? Support its development': 'Enjoying Dreeve? Support its development'
+'Enjoying Dreeve? Support its development': 'Vous aimez Dreeve ? Soutenez son développement'
 'Enter fullscreen mode': 'Mode plein-écran'
 Evening: Soirée
-Event: Event
+Event: Événement
 'Excludes commutes': 'Trajets domicile-travail exclus'
 'Excludes group activities': 'Exclut les activités de groupe'
 'Explorer tiles': 'Tuiles explorées'
-'Explorer tiles include all your activities': 'Explorer tiles include all your activities'
+'Explorer tiles include all your activities': 'Les tuiles explorées incluent toutes vos activités'
 'FTP history': 'Historique FTP'
 Fastest: 'Le plus rapide'
 Favourite: Favori
 Feb: Fév
-Feel: Feel
+Feel: Sensation
 'Filling up the bottles...': 'Remplissage des gourdes...'
 'Filter on KOM segments': 'Filtrer sur les segments KOM'
 'Filter on country': 'Filtrer par pays'
@@ -187,7 +187,7 @@ Fri.: Ven.
 'Front rings': Plateaux
 'Front shifts': 'Changements de plateau'
 GAP: GAP
-Gap: Gap
+Gap: Écart
 Gear: Matériel
 'Gear maintenance': 'Maintenance du matériel'
 'Gear that is retired is disabled by default.': 'Le matériel retiré est désactivé par défaut.'
@@ -235,7 +235,7 @@ Imperial: Impérial
 'Increased compared to yesterday': 'En hausse par rapport à hier'
 'Individual thresholds vary based on fitness level.': 'Les seuils individuels varient selon le niveau de forme physique.'
 'Inline Skate': 'Roller en ligne'
-'Installed on {component}': 'Installed on {component}'
+'Installed on {component}': 'Installé sur {component}'
 Intensity: Intensité
 Jan: Jan
 Jul: Juil
@@ -244,7 +244,7 @@ KOM: KOM
 Kayaking: Kayak
 'Kite Surf': 'Kite Surf'
 Lap: Tour
-'Last 12 months': 'Last 12 months'
+'Last 12 months': '12 derniers mois'
 'Last 30 days': '30 derniers jours'
 'Last 7 days training load': "Charge d'entraînement des 7 derniers jours"
 'Last activity': 'Dernière activité'
@@ -252,35 +252,35 @@ Lap: Tour
 'Last effort date': 'Date du dernier effort'
 'Last maintenance': 'Dernière maintenance'
 'Last month': 'Mois dernier'
-'Last used': 'Last used'
+'Last used': 'Dernière utilisation'
 'Last week': 'Semaine dernière'
 'Last {numberOfDays} days': 'Derniers {numberOfDays} jours'
-'Latest records': 'Latest records'
+'Latest records': 'Derniers records'
 Lifetime: 'Depuis toujours'
-Light: Light
+Light: Clair
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Fatigue légère avec une bonne préparation. Un super équilibre pour un entraînement de qualité ou des efforts plus longs'
 Load: Charge
 'Load (CTL/ATL)': 'Charge (CTL/ATL)'
 Loading...: Chargement...
-'Location access is blocked. Allow it in your browser settings to see your location.': 'Location access is blocked. Allow it in your browser settings to see your location.'
+'Location access is blocked. Allow it in your browser settings to see your location.': "L'accès à la position est bloqué. Autorisez-le dans les paramètres de votre navigateur pour voir votre position."
 'Locations over the globe': 'Emplacements à travers le globe'
 'Long run': 'Course longue'
 'Longest activity': 'Activité la plus longue'
 'Longest activity (h)': 'Activité la plus longue (h)'
 'Longest day': 'Distance journalière maximum'
 'Longest distance': 'Distance la plus longue'
-'Longest streak': 'Longest streak'
+'Longest streak': 'Plus longue série'
 'Longest streaks': 'Plus longues séries'
-'Love Dreeve? Get a free sticker': 'Love Dreeve? Get a free sticker'
+'Love Dreeve? Get a free sticker': 'Vous adorez Dreeve ? Recevez un autocollant gratuit'
 Low: Bas
 'Low risk': 'Risque faible'
 'Low training load': "Charge d'entraînement faible"
 Maintenance: Maintenance
 'Manage activities': 'Gérer les activités'
-'Manage activity collections': 'Manage activity collections'
+'Manage activity collections': "Gérer les collections d'activités"
 'Manage gear': 'Gérer le matériel'
 'Manage recording devices': "Gérer les appareils d'enregistrement"
-'Manage segments': 'Manage segments'
+'Manage segments': 'Gérer les segments'
 'Map settings': 'Paramètres de carte'
 'Map tiles at zoom level 14 that your activities passed through': 'Tuiles de carte au niveau de zoom 14 traversées par vos activités'
 Mar: Mars
@@ -300,7 +300,7 @@ Milestones: Jalons
 Mon: Lun
 Mon.: Lun.
 Monotony: Monotonie
-Month: Month
+Month: Mois
 Monthly: Mensuel
 'Monthly stats': 'Statistiques mensuelles'
 Morning: Matin
@@ -317,22 +317,22 @@ Morning: Matin
 Name: Nom
 Neutral: Neutre
 'New personal best for': 'Nouveau record personnel pour'
-'New version available': 'New version available'
-'Newer activity: {name}': 'Newer activity: {name}'
+'New version available': 'Nouvelle version disponible'
+'Newer activity: {name}': 'Activité plus récente : {name}'
 'Next milestone': 'Prochain jalon'
 Night: Nuit
-'No': 'No'
+'No': Non
 'No activities': 'Aucune activité'
 'No data available': 'Aucune donnée disponible'
-'No maintenance tasks': 'No maintenance tasks'
+'No maintenance tasks': 'Aucune tâche de maintenance'
 'No milestones achieved yet': 'Aucun jalon atteint'
 'No other options to compare with': 'Aucune autre option à comparer'
-'No purchase price set': 'No purchase price set'
+'No purchase price set': "Aucun prix d'achat défini"
 None: Aucun
 'Nordic Ski': 'Ski nordique'
 Normal: Normal
 'Normalized power': 'Puissance normalisée'
-'Not fitted': 'Not fitted'
+'Not fitted': 'Non monté'
 'Not supported': 'Non pris en charge'
 Nov: Nov
 Now: Maintenant
@@ -340,7 +340,7 @@ Now: Maintenant
 'Number of activities per month': "Nombre d'activités par mois"
 'Number of times completed': 'Nombre de fois complété'
 Oct: Oct
-'Older activity: {name}': 'Older activity: {name}'
+'Older activity: {name}': 'Activité plus ancienne : {name}'
 'Older effort': 'Effort plus ancien'
 'On average, that works out to {dailyAverage} per day, a weekly average of {weeklyAverage} and a monthly average of {monthlyAverage} 🐣.': 'En moyenne, cela représente {dailyAverage} par jour, une moyenne hebdomadaire de {weeklyAverage} et une moyenne mensuelle de {monthlyAverage} 🐣.'
 'On your own': 'Tout seul'
@@ -348,7 +348,7 @@ Oct: Oct
 "Oops, looks like you've wandered off the map! 🗺️": 'Oups, on dirait que vous êtes sorti de la carte ! 🗺️'
 'Open Water Swim': 'Nage en eau libre'
 'Optimal training range': "Zone d'entraînement optimale"
-'Original file': 'Original file'
+'Original file': 'Fichier original'
 Other: Autre
 'Outdoor Sports': "Sports d'extérieur"
 Over-fatigued: Surentraîné
@@ -362,7 +362,7 @@ Padel: Padel
 'Peak fresh': 'Fraîcheur maximale'
 'Peak power outputs': 'Puissances maximales'
 'Per {unit}': 'Par {unit}'
-'Perceived exertion': 'Perceived exertion'
+'Perceived exertion': 'Effort perçu'
 'Personal bests': 'Records personnels'
 Photo: Photo
 Photos: Photos
@@ -377,15 +377,15 @@ Power: Puissance
 'Powered by an estimated {caloriesBurned} calories, or roughly {numberOfPizzaSlices} slices of pizza 🍕.': 'Alimenté par une estimation de {caloriesBurned} calories, soit environ {numberOfPizzaSlices} parts de pizza 🍕.'
 'Prev year': 'Année précédente'
 Previous: Précédent
-Progress: Progress
+Progress: Progression
 'Purchase price': "Prix d'achat"
 Race: Course
 'Racquet & Paddle Sports': 'Sports de raquette et paddle'
 'Racquet Ball': Racquetball
 Rank: Rang
 Ranking: Classement
-'Reached a max cluster of {tileCount} tiles': 'Reached a max cluster of {tileCount} tiles'
-'Reached a {size}×{size} max square': 'Reached a {size}×{size} max square'
+'Reached a max cluster of {tileCount} tiles': 'A atteint un plus grand cluster de {tileCount} tuiles'
+'Reached a {size}×{size} max square': 'A atteint un plus grand carré de {size}×{size}'
 'Reached {threshold} hours total moving time': '{threshold} heures de temps en mouvement au total'
 'Reached {threshold} total distance': '{threshold} distance au total'
 'Reached {threshold} total elevation': '{threshold} élévation au total'
@@ -394,7 +394,7 @@ Ranking: Classement
 'Recalculating your suffer score...': 'Recalcul du score de souffrance...'
 Recent: Récent
 'Recent effort': 'Effort récent'
-'Recording device': 'Recording device'
+'Recording device': "Appareil d'enregistrement"
 'Recording devices': "Appareils d'enregistrement"
 'Recovery Timeline': 'Ligne de temps de récupération'
 'Recovery forecast': 'Prévision de récupération'
@@ -404,7 +404,7 @@ Recent: Récent
 'Rest days': 'Jours de repos'
 'Rest days in last 7 days': 'Jours de repos des 7 derniers jours'
 'Rest days vs. active days': 'Jours de repos vs. jours actifs'
-Retired: Retired
+Retired: Décommissionné
 Rewind: Bilan
 'Rewind comparisons are only available on larger screens.': 'Les comparaisons de récapitulatif ne sont disponibles que sur les grands écrans.'
 Ride: Sortie
@@ -421,17 +421,17 @@ Sail: Voile
 Sat: Sam
 Sat.: Sam.
 Search: Rechercher
-'Search by name or place...': 'Search by name or place...'
+'Search by name or place...': 'Rechercher par nom ou lieu...'
 'Search segment...': 'Rechercher un segment...'
-"See what's new": "See what's new"
+"See what's new": 'Découvrir les nouveautés'
 Segments: Segments
 Sep: Sept
-Share: Share
+Share: Partager
 Shifting: 'Changements de vitesse'
 'Show all columns': 'Voir toutes les colonnes'
 'Show information': 'Afficher les informations'
-'Show my location': 'Show my location'
-'Show photos': 'Show photos'
+'Show my location': 'Afficher ma position'
+'Show photos': 'Afficher les photos'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Montre comment votre TSB (Forme) et votre ratio A:C évolueront dans le temps si vous prenez des jours de repos complet.'
 'Similar activities': 'Activités similaires'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": "Depuis le début des activités le {startDate} depuis {numberOfDaysAgo}, j'ai enregistré {totalDaysOfWorkingOut} jours actifs d'entraînement et d'aventures."
@@ -451,8 +451,8 @@ Splits: Intermédiaires
 'Sport type': 'Type de sport'
 'Sport variety': 'Variété de sports'
 Squash: Squash
-Stage: Stage
-Stages: Stages
+Stage: Étape
+Stages: Étapes
 'Stair Stepper': Steppeur
 'Stand Up Paddling': 'Paddle debout'
 'Start times': 'Heures de départ'
@@ -460,16 +460,16 @@ Stages: Stages
 Status: Statut
 'Streak started on {date}': 'La série a commencé le {date}'
 Streaks: Séries
-Strong: Strong
+Strong: Fort
 Sun: Dim
 Sun.: Dim.
 Surfing: Surf
-System: System
+System: Système
 'TSB (Form)': 'TSB (État de forme)'
 'TSB positive in': 'TSB positif dans'
 'Table Tennis': 'Tennis de table'
 'Taper sweet-spot (+15)': "Zone optimale d'affûtage (+15)"
-Target: Target
+Target: Objectif
 'Team Sports': "Sports d'équipe"
 Temperature: Température
 'Temperature sensor': 'Capteur de température'
@@ -563,12 +563,12 @@ Tennis: Tennis
 "That's {number} days of at least {distance}": "C'est {number} jours d'au moins {distance}"
 "That's {percentage}% of all countries 🌍": "C'est {percentage} % de tous les pays 🌍"
 'The Eddington number in the context of cycling or running is defined as the maximum number E such that the athlete has covered at least E km on at least E days.': "Le nombre d'Eddington, dans le contexte du vélo ou de la course à pied, est défini comme le nombre maximal E tel que l'athlète a parcouru au moins E km sur au moins E jours."
-'The largest connected group of cluster tiles': 'The largest connected group of cluster tiles'
-'The largest square of visited tiles': 'The largest square of visited tiles'
+'The largest connected group of cluster tiles': 'Le plus grand groupe connecté de tuiles de cluster'
+'The largest square of visited tiles': 'Le plus grand carré de tuiles visitées'
 "The page you're looking for doesn't exist or may have been moved.": "La page n'existe pas ou a été déplacée."
-Theme: Theme
+Theme: Thème
 'These badges are dynamically created. You can use them in any &lt;img&gt; tag': "Ces badges sont créés dynamiquement. Vous pouvez les utiliser dans n'importe quelle balise &lt;img&gt;"
-'These components are not installed on any gear at the moment.': 'These components are not installed on any gear at the moment.'
+'These components are not installed on any gear at the moment.': 'Ces composants ne sont actuellement installés sur aucun matériel.'
 Thinking...: Réfléchit...
 'This chart summarizes how you train. Each axis reflects a different normalized training habit, so higher values mean stronger emphasis.': "Ce graphique résume votre façon de vous entraîner. Chaque axe reflète une habitude d'entraînement normalisée différente : plus la valeur est élevée, plus l'accent est marqué."
 'This feature is currently disabled': 'Cette fonctionnalité est actuellement désactivée'
@@ -576,7 +576,7 @@ Thinking...: Réfléchit...
 'This week': 'Cette semaine'
 Thu: Jeu
 Thu.: Jeu.
-'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
+'Tiles visited for the first time in this activity': 'Tuiles visitées pour la première fois lors de cette activité'
 Time: Temps
 'Time in gear': 'Temps par matériel'
 'Time in zone': 'Temps dans la zone'
@@ -590,7 +590,7 @@ Title: Titre
 'Total hours spent per gear': 'Heures totales passées par matériel'
 'Total hours spent per sport type': 'Heures totales passées par type de sport'
 'Total moving time per month': 'Temps en mouvement total par mois'
-'Total time': 'Total time'
+'Total time': 'Temps total'
 'Trail Run': Trail
 'Trail Runs': Trail
 'Training 4–5 days every week scores higher than doing everything in one or two days.': "S'entraîner 4 à 5 jours par semaine obtient un meilleur score que de faire tout en un ou deux jours."
@@ -600,20 +600,20 @@ Title: Titre
 'Training Stress Balance (Form) – The difference between fitness (CTL) and fatigue (ATL). Reflects how ready you are to perform.': "Balance du Stress d'Entraînement (Forme) – La différence entre la forme (CTL) et la fatigue (ATL). Reflète votre niveau de préparation à performer."
 'Training goals': "Objectifs d'entraînement"
 'Training load is accumulating, recovery days are important': "Charge d'entraînement en accumulation, les jours de récupération sont importants"
-Trip: Trip
+Trip: Voyage
 Tue: Mar
 Tue.: Mar.
 'Unchanged compared to yesterday': 'Inchangé par rapport à hier'
 Unspecified: 'Non spécifié'
 'Upcoming maintenance': 'Maintenance à venir'
-'Upcoming numbers': 'Upcoming numbers'
-Usage: Usage
+'Upcoming numbers': 'Prochains nombres'
+Usage: Utilisation
 'User badge': "Badge d'utilisateur"
 'Velo Mobile': Vélomobile
 'Velo Mobiles': Vélomobiles
 'Very high': 'Très élevé'
-'Very strong': 'Very strong'
-'Very weak': 'Very weak'
+'Very strong': 'Très fort'
+'Very weak': 'Très faible'
 'View all': 'Voir tout'
 'View details': 'Voir les détails'
 'View this month': 'Voir ce mois'
@@ -633,9 +633,9 @@ Walks: Marches
 'Water Sports': 'Sports nautiques'
 'Waxing the chain...': 'Lubrification de la chaine...'
 'We detected following issues': 'Nous avons détecté les problèmes suivants'
-"We've been busy! Check out what's new and read about any breaking changes before you update.": "We've been busy! Check out what's new and read about any breaking changes before you update."
-Weak: Weak
-Weather: Weather
+"We've been busy! Check out what's new and read about any breaking changes before you update.": "Nous n'avons pas chômé ! Découvrez les nouveautés et les changements incompatibles avant de mettre à jour."
+Weak: Faible
+Weather: Météo
 Wed: Mer
 Wed.: Mer.
 Weekly: Hebdomadaire
@@ -657,7 +657,7 @@ World: Monde
 Year: Année
 Yearly: Annuel
 'Yearly stats': 'Statistiques annuelles'
-'Yes': 'Yes'
+'Yes': Oui
 Yoga: Yoga
 "You weren't alone out there": "Vous n'étiez pas seul"
 'Your Dreeve badge': 'Votre badge Dreeve'
@@ -667,7 +667,7 @@ Z1: Z1
 'Z1-2 (Low)': 'Z1-2 (Bas)'
 Z2: Z2
 Z3: Z3
-'Z3 (Mod)': 'Z3 (Mod)'
+'Z3 (Mod)': 'Z3 (Modéré)'
 Z4: Z4
 'Z4-5 (High)': 'Z4-5 (Élevé)'
 Z5: Z5
@@ -677,7 +677,7 @@ Z5: Z5
 'Zone 4': 'Zone 4'
 'Zone 5': 'Zone 5'
 'Zwift stats': 'Statistiques Zwift'
-'Zwift world': 'Zwift world'
+'Zwift world': 'Monde Zwift'
 activities: activités
 and: et
 avg: moy
@@ -707,7 +707,7 @@ per: par
 'per hour': 'par heure'
 'reached Eddington number {number}': "a atteint le nombre d'Eddington {number}"
 rpm: rpm
-'since {date}': 'since {date}'
+'since {date}': 'depuis {date}'
 to: à
 total: total
 watts: watts
@@ -721,15 +721,15 @@ workouts: entraînements
 '{maintenanceTaskLabel} every {interval}': '{maintenanceTaskLabel} toutes les {interval}'
 '{numberOfActivities} activities': '{numberOfActivities} activités'
 '{numberOfActivities} activities in {year}': '{numberOfActivities} activités en {year}'
-'{numberOfDays} days': '{numberOfDays} days'
+'{numberOfDays} days': '{numberOfDays} jours'
 '{numberOfDays}-day rolling window': 'Fenêtre glissante de {numberOfDays} jours'
 '{numberOfMonths} months': '{numberOfMonths} mois'
-'{numberOfRestDays} rest days': '{numberOfRestDays} rest days'
+'{numberOfRestDays} rest days': '{numberOfRestDays} jours de repos'
 '{numberOfResults} photos': '{numberOfResults} photos'
 '{numberOfResults} results': '{numberOfResults} résultats'
 '{numberOfResults} routes': '{numberOfResults} parcours'
 '{numberOfRoutes} nearby route(s)': '{numberOfRoutes} parcours à proximité'
-'{numberOfTiles} new tile(s)': '{numberOfTiles} new tile(s)'
+'{numberOfTiles} new tile(s)': '{numberOfTiles} nouvelle(s) tuile(s)'
 '{numberOfWeeks} weeks': '{numberOfWeeks} semaines'
 '{threshold} hours using {gearName}': '{threshold} heures en utilisant {gearName}'
 '{threshold} total distance using {gearName}': '{threshold} distance totale en utilisant {gearName}'
