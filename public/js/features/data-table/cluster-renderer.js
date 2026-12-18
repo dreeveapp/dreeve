@@ -24,7 +24,6 @@ export class ClusterRenderer {
         const activeRows = dataRows.filter(r => r.active);
         this.cluster.update(activeRows.map(r => r.markup));
         SummableCalculator.render(this.wrapper, dataRows);
-        this.wrapper.querySelectorAll('[data-dataTable-result-count]').forEach(el => el.innerText = activeRows.length);
         if (resetScroll) {
             this.scrollElem.scrollTop = 0;
         }
