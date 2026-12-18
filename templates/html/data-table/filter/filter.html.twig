@@ -1,0 +1,6 @@
+<div class="filter-dropdown">
+    {% include 'html/data-table/filter/dropdown-button.html.twig' with {buttonId: buttonId, dropdownId: dropdownId, label: label, withOffset: withOffset ?? true} only %}
+    <div id="{{ dropdownId }}" popover="auto" data-dropdown-panel{% if panelClass ?? false %} class="{{ panelClass }}"{% endif %}>
+        {% block body %}{% endblock %}
+    </div>
+</div>
