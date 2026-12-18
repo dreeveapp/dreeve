@@ -9,6 +9,7 @@ body:
       value: |
         ## Before creating a feature request
         
+        * Dreeve does not add API integrations with other platforms. Every integration has to be implemented through a [connector](https://docs.dreeve.app/connectors/overview/). Issues requesting one will be closed automatically. [Read why](https://docs.dreeve.app/community/feature-requests/#platform-integrations).
         * A feature to customize the order of the sport type tabs on the dashboard already exists. Refer to `sportTypesSortingOrder` in the documentation for details.
         * If your feature introduces a new chart, please include a visual example.
   - type: textarea
