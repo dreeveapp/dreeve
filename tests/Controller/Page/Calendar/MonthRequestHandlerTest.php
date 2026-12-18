@@ -39,8 +39,8 @@ class MonthRequestHandlerTest extends ControllerWebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertCount(1, $crawler->filter('a[href="/monthly-stats/2022-12"]'));
         $this->assertCount(1, $crawler->filter('a[href="/monthly-stats/2023-02"]'));
-        $this->assertCount(31, $crawler->filter('div.py-2.px-3.bg-white'));
-        $this->assertCount(11, $crawler->filter('div.py-2.px-3.bg-gray-100'));
+        $this->assertCount(31, $crawler->filter('div.min-h-23:not(.opacity-45)'));
+        $this->assertCount(11, $crawler->filter('div.min-h-23.opacity-45'));
     }
 
     public function testItSummarisesEachActivityOnHover(): void
