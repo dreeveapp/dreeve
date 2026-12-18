@@ -823,9 +823,6 @@
   .min-h-23 {
     min-height: calc(var(--spacing) * 23);
   }
-  .min-h-30 {
-    min-height: calc(var(--spacing) * 30);
-  }
   .min-h-64 {
     min-height: calc(var(--spacing) * 64);
   }
