@@ -19,15 +19,10 @@ export class FilterManager {
                 return;
             }
 
-            this.wrapper.querySelectorAll(`input[data-dataTable-filter="${key}"]`).forEach(input => {
-                const inputValue = input.value.toLowerCase();
+            const values = [value].flat().map(v => v.toLowerCase());
 
-                if (Array.isArray(value)) {
-                    // Multiple checkbox values.
-                    if (value.map(v => v.toLowerCase()).includes(inputValue)) {
-                        input.checked = true;
-                    }
-                } else if (inputValue === value.toLowerCase()) {
+            this.wrapper.querySelectorAll(`input[data-dataTable-filter="${key}"]`).forEach(input => {
+                if (values.includes(input.value.toLowerCase())) {
                     input.checked = true;
                 }
             });
@@ -140,19 +135,10 @@ export class FilterManager {
                     continue;
                 }
 
-                // Multi-checkbox filter.
-                if (Array.isArray(activeFilter)) {
-                    row.active = row.active && activeFilter.includes(filterValue?.toLowerCase());
-                    continue;
-                }
+                const activeValues = [activeFilter].flat();
+                const rowValues = [filterValue ?? []].flat();
 
-                // Single radio or text filter.
-                row.active = row.active &&
-                    (
-                        Array.isArray(filterValue)
-                            ? filterValue.map(v => v.toLowerCase()).includes(activeFilter)
-                            : filterValue?.toLowerCase() === activeFilter
-                    );
+                row.active = row.active && rowValues.some(v => activeValues.includes(v.toLowerCase()));
             }
         });
         return rows;
