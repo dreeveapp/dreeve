@@ -1,11 +1,7 @@
 <dialog class="filter-drawer" data-filter-drawer aria-labelledby="filter-drawer-title">
     <div>
         <div class="flex items-center gap-x-2 border-b border-gray-200 px-4 py-3">
-            <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900" aria-label="{{ "Back"|trans }}" data-filter-drawer-back>
-                {{ svg('chevron', 'rotate-90 size-3') }}
-            </button>
-            <h3 id="filter-drawer-title" class="grow text-base font-semibold" data-filter-drawer-title>{{ "Filters"|trans }}</h3>
-            <button type="button" class="cursor-pointer text-sm text-primary underline" data-filter-drawer-clear>{{ "Clear"|trans }}</button>
+            <h3 id="filter-drawer-title" class="grow text-base font-semibold">{{ "Filters"|trans }}</h3>
             <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900" aria-label="{{ "Close"|trans }}" data-filter-drawer-close>
                 {{ svg('close') }}
             </button>

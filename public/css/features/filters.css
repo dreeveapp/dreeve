@@ -97,24 +97,12 @@
             }
         }
 
-        & :is(button, a):focus-visible {
+        & :is(button, a, summary):focus-visible {
             @apply outline-2 outline-offset-2 outline-primary/50;
         }
 
         & [data-filter-row]:focus-visible {
             @apply -outline-offset-2;
-        }
-
-        & [data-filter][data-open] {
-            @apply border-b-0!;
-        }
-
-        & [data-filter]:not([data-open]) > [data-filter-panel],
-        & [data-filter][data-open] > [data-filter-row],
-        &:has([data-filter][data-open]) [data-filter]:not([data-open]),
-        &:not(:has([data-filter][data-open])) [data-filter-drawer-back],
-        &:not(:has([data-filter][data-open][data-active])) [data-filter-drawer-clear] {
-            @apply hidden!;
         }
     }
 }

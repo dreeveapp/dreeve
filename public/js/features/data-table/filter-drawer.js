@@ -7,22 +7,20 @@ export class FilterDrawer {
 
         this.dialog = wrapper.querySelector('dialog[data-filter-drawer]');
         this.filters = [...this.dialog.querySelectorAll('[data-filter]')];
-        this.title = this.dialog.querySelector('[data-filter-drawer-title]');
-        this.backBtn = this.dialog.querySelector('[data-filter-drawer-back]');
         this.openBtns = wrapper.querySelectorAll('[data-filter-drawer-open]');
         this.badges = wrapper.querySelectorAll('[data-filter-drawer-count]');
         this.chips = wrapper.querySelector('[data-filter-chips]');
         this.chipTemplate = wrapper.querySelector('template[data-filter-chip-template]');
 
-        this.defaultTitle = this.title.textContent;
         this.defaultRowValue = this.dialog.querySelector('[data-filter-row-value]')?.textContent;
 
         this._attachListeners();
     }
 
     open(filter = null) {
-        this._show(filter);
+        this.filters.forEach(el => el.open = el === filter);
         if (!this.dialog.open) this.dialog.showModal();
+        filter?.scrollIntoView({block: 'nearest'});
     }
 
     update() {
@@ -53,21 +51,11 @@ export class FilterDrawer {
         this.openBtns.forEach(btn => btn.addEventListener('click', () => this.open()));
 
         this.filters.forEach(filter => {
-            filter.querySelector('[data-filter-row]').addEventListener('click', () => {
-                this._show(filter);
-                this.backBtn.focus();
+            filter.querySelector('[data-filter-clear]').addEventListener('click', () => {
+                this.filterManager.resetAll(filter);
+                this.onChange(HistoryMode.PUSH);
+                filter.querySelector('[data-filter-row]').focus();
             });
-        });
-
-        this.backBtn.addEventListener('click', () => {
-            const filter = this._getOpenFilter();
-            this._show(null);
-            filter.querySelector('[data-filter-row]').focus();
-        });
-
-        this.dialog.querySelector('[data-filter-drawer-clear]').addEventListener('click', () => {
-            this.filterManager.resetAll(this._getOpenFilter());
-            this.onChange(HistoryMode.PUSH);
         });
 
         this.dialog.querySelectorAll('[data-filter-drawer-close]').forEach(btn => {
@@ -77,15 +65,6 @@ export class FilterDrawer {
         this.dialog.addEventListener('click', e => {
             if (e.target === this.dialog) this.dialog.close();
         });
-    }
-
-    _show(filter) {
-        this.filters.forEach(el => el.toggleAttribute('data-open', el === filter));
-        this.title.textContent = filter ? filter.querySelector('[data-filter-row-label]').textContent : this.defaultTitle;
-    }
-
-    _getOpenFilter() {
-        return this.filters.find(filter => filter.hasAttribute('data-open'));
     }
 
     _getSelections(filter) {
