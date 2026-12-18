@@ -4,6 +4,7 @@ import {FilterManager} from "./filter-manager";
 import {Sorter} from "./sorter";
 import {serialize} from "./filter-url";
 import {bindFilterControls} from "./filter-controls";
+import {FilterDrawer} from "./filter-drawer";
 import {debounce} from "../../utils";
 import {HistoryMode, updateQueryString} from "../../core/history";
 
@@ -35,7 +36,7 @@ export default function initDataTables(rootNode) {
             const search = searchInput.value.trim();
             const activeFilters = filterManager.getActiveFilters();
 
-            filterManager.updateDropdownState(activeFilters);
+            filterDrawer.update();
             if (historyMode) {
                 const queryString = serialize({
                     filters: filterManager.toUrlFilters(),
@@ -49,6 +50,12 @@ export default function initDataTables(rootNode) {
             clusterRenderer.update(rows, resetScroll);
             resetBtns.forEach(btn => btn.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0 || search.length > 0)));
         };
+
+        const filterDrawer = new FilterDrawer({
+            wrapper: wrapper,
+            filterManager: filterManager,
+            onChange: updateState,
+        });
 
         bindFilterControls({
             wrapper: wrapper,

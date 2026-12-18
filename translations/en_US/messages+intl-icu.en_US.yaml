@@ -43,6 +43,7 @@ Average: Average
 'Avg gradient': 'Avg gradient'
 'Avg pace': 'Avg pace'
 'Avg speed': 'Avg speed'
+Back: Back
 'Back Country Ski': 'Back Country Ski'
 'Back to app': 'Back to app'
 Badges: Badges
@@ -72,6 +73,7 @@ Canoeing: Canoeing
 'Challenge consistency': 'Challenge consistency'
 Challenges: Challenges
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.'
+Clear: Clear
 'Clear all filters': 'Clear all filters'
 'Clear chat': 'Clear chat'
 Close: Close
@@ -172,6 +174,7 @@ Feel: Feel
 'Filling up the bottles...': 'Filling up the bottles...'
 'Filter on KOM segments': 'Filter on KOM segments'
 'Filter on starred segments': 'Filter on starred segments'
+Filters: Filters
 'First activity in {countryName}': 'First activity in {countryName}'
 'First-ever activity recorded': 'First-ever activity recorded'
 Firsts: Firsts
@@ -399,6 +402,8 @@ Recent: Recent
 'Recovery forecast': 'Recovery forecast'
 'Reduced carbon emission by commuting': 'Reduced carbon emission by commuting'
 'Register maintenance': 'Register maintenance'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': 'Rest Days'
 'Rest days': 'Rest days'
 'Rest days in last 7 days': 'Rest days in last 7 days'
@@ -431,6 +436,9 @@ Shifting: Shifting
 'Show information': 'Show information'
 'Show my location': 'Show my location'
 'Show photos': 'Show photos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.'
 'Similar activities': 'Similar activities'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure."
@@ -681,7 +689,6 @@ activities: activities
 and: and
 avg: avg
 bpm: bpm
-clear: clear
 compare: compare
 countries: countries
 day(s): day(s)

@@ -31,7 +31,23 @@
                         </div>
                     </div>
                     <div class="flex items-start gap-2">
-                        <div class="flex flex-wrap gap-2 grow">
+                        {% include 'html/data-table/filter/toolbar.html.twig' only %}
+                        <div class="filter-dropdown filter-dropdown--icon shrink-0">
+                            <button id="dropdownColumnsButton" data-dropdown="dropdownColumns" data-dropdown-placement="bottom-end" data-dropdown-offset-distance="10" data-dropdown-offset-skidding="0" type="button" title="{{ "Columns"|trans }}">
+                                {{ svg('columns') }}
+                                <span class="sr-only">{{ "Columns"|trans }}</span>
+                            </button>
+                            <div id="dropdownColumns" popover="auto" data-dropdown-panel class="divide-y divide-gray-100">
+                                <ul aria-labelledby="dropdownColumnsButton" data-dataTable-columns></ul>
+                                <div class="p-3">
+                                    <a href="#" class="text-primary text-sm underline" data-dataTable-columns-reset>{{ "Show all columns"|trans }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ activityTotals.getTotalActivities() ~ '</span>' %}
+                    {% embed 'html/data-table/filter/drawer.html.twig' with {showResultsLabel: "Show {numberOfResults} results"|trans({'{numberOfResults}': numberOfResults})} %}
+                        {% block filters %}
                             {% if sportTypes|length > 0 %}
                                 {% include 'html/data-table/filter/sport-type.html.twig' with {sportTypes: sportTypes} only %}
                             {% endif %}
@@ -46,7 +62,7 @@
                                 {% include 'html/data-table/filter/gear.html.twig' with {gears: gears} only %}
                             {% endif %}
                             {% if devices|length > 0 %}
-                                {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDevicesButton', dropdownId: 'dropdownDevices', label: "Device"|trans, panelClass: 'divide-y divide-gray-100'} %}
+                                {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDevicesButton', label: "Device"|trans, panelClass: 'divide-y divide-gray-100'} %}
                                     {% block body %}
                                         <ul aria-labelledby="dropdownDevicesButton">
                                             {% for device in devices %}
@@ -56,7 +72,6 @@
                                                         <label for="{{ device.getId() }}">
                                                             <span>{{ device.getName() }}</span>
                                                         </label>
-                                                        <a href="#" data-datatable-filter-clear="device">{{ "clear"|trans }}</a>
                                                     </div>
                                                 </li>
                                             {% endfor %}
@@ -66,14 +81,13 @@
                                                     <label for="recordingDevice-none">
                                                         <span>{{ "Unspecified"|trans }}</span>
                                                     </label>
-                                                    <a href="#" data-datatable-filter-clear="device">{{ "clear"|trans }}</a>
                                                 </div>
                                             </li>
                                         </ul>
                                     {% endblock %}
                                 {% endembed %}
                             {% endif %}
-                            {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'distanceElevationButton', dropdownId: 'dropdownDistanceElevation', label: "Distance & Elevation"|trans} %}
+                            {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'distanceElevationButton', label: "Distance & Elevation"|trans} %}
                                 {% block body %}
                                     <div class="p-3 flex flex-col gap-y-2">
                                         {% include 'html/data-table/filter/range.html.twig' with {name: 'distance', label: "Distance"|trans, icon: 'distance', unit: renderUnitSymbol('distance')} only %}
@@ -83,23 +97,10 @@
                             {% endembed %}
                             {% include 'html/data-table/filter/workout-type.html.twig' only %}
                             {% include 'html/data-table/filter/other.html.twig' only %}
-                        </div>
-                        <div class="filter-dropdown filter-dropdown--icon shrink-0">
-                            <button id="dropdownColumnsButton" data-dropdown="dropdownColumns" data-dropdown-placement="bottom-end" data-dropdown-offset-distance="10" data-dropdown-offset-skidding="0" type="button" title="{{ "Columns"|trans }}">
-                                {{ svg('columns') }}
-                                <span class="sr-only">{{ "Columns"|trans }}</span>
-                            </button>
-                            <div id="dropdownColumns" popover="auto" data-dropdown-panel class="divide-y divide-gray-100">
-                                <ul aria-labelledby="dropdownColumnsButton" data-dataTable-columns></ul>
-                                <div class="p-3">
-                                    <a href="#" class="text-primary text-sm underline" data-dataTable-columns-reset>{{ "Show all columns"|trans }}</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                        {% endblock %}
+                    {% endembed %}
                     <div class="flex items-center justify-between gap-x-2 text-xs text-gray-700">
                         <div>
-                            {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ activityTotals.getTotalActivities() ~ '</span>' %}
                             {{ "{numberOfResults} results"|trans({'{numberOfResults}': numberOfResults})|raw }}
                         </div>
                         <a href="#" class="hidden font-medium text-primary hover:underline" data-dataTable-reset>{{ "Clear all filters"|trans }}</a>

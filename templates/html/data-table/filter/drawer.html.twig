@@ -1,0 +1,21 @@
+<dialog class="filter-drawer" data-filter-drawer aria-labelledby="filter-drawer-title">
+    <div>
+        <div class="flex items-center gap-x-2 border-b border-gray-200 px-4 py-3">
+            <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900" aria-label="{{ "Back"|trans }}" data-filter-drawer-back>
+                {{ svg('chevron', 'rotate-90 size-3') }}
+            </button>
+            <h3 id="filter-drawer-title" class="grow text-base font-semibold" data-filter-drawer-title>{{ "Filters"|trans }}</h3>
+            <button type="button" class="cursor-pointer text-sm text-primary underline" data-filter-drawer-clear>{{ "Clear"|trans }}</button>
+            <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900" aria-label="{{ "Close"|trans }}" data-filter-drawer-close>
+                {{ svg('close') }}
+            </button>
+        </div>
+        <div class="divide-y divide-gray-100" data-filter-drawer-body>
+            {% block filters %}{% endblock %}
+        </div>
+        <div class="flex items-center gap-x-2 border-t border-gray-200 p-4">
+            <button type="button" class="hidden cursor-pointer rounded-lg bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900" data-dataTable-reset>{{ "Reset"|trans }}</button>
+            <button type="button" class="ml-auto cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:brightness-95" data-filter-drawer-close>{{ showResultsLabel|raw }}</button>
+        </div>
+    </div>
+</dialog>

@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownZwiftWorldsButton', dropdownId: 'dropdownZwiftWorlds', label: "Zwift world"|trans, panelClass: 'divide-y divide-gray-100'} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownZwiftWorldsButton', label: "Zwift world"|trans, panelClass: 'divide-y divide-gray-100'} %}
     {% block body %}
         {% autoescape false %}
         <ul aria-labelledby="dropdownZwiftWorldsButton">
@@ -10,7 +10,6 @@
                             <img src="{{ relativeUrl('assets/images/maps/thumbs/zwift-' ~ zwiftWorld.getId() ~ '.webp') }}" class="size-5 object-cover rounded-xs" alt="{{ zwiftWorld.getLabel() }}">
                             <span>{{ zwiftWorld.getLabel() }}</span>
                         </label>
-                        <a href="#" data-datatable-filter-clear="zwiftWorld">{{ "clear"|trans }}</a>
                     </div>
                 </li>
             {% endfor %}

@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownCountriesButton', dropdownId: 'dropdownCountries', label: label, panelClass: 'divide-y divide-gray-100'} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownCountriesButton', label: label, panelClass: 'divide-y divide-gray-100'} %}
     {% block body %}
         {% autoescape false %}
         <ul aria-labelledby="dropdownCountriesButton">
@@ -10,7 +10,6 @@
                             <img src="{{ countryCode|countryIcon }}" width="15" class="rounded-xs" title="{{ countryName }}" alt="{{ countryName }}">
                             <span>{{ countryName }}</span>
                         </label>
-                        <a href="#" data-datatable-filter-clear="countryCode">{{ "clear"|trans }}</a>
                     </div>
                 </li>
             {% endfor %}
