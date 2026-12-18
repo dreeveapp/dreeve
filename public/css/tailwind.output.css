@@ -1125,9 +1125,6 @@
   .place-items-center {
     place-items: center;
   }
-  .content-center {
-    align-content: center;
-  }
   .items-baseline {
     align-items: baseline;
   }
@@ -2459,9 +2456,6 @@
   .last\:animate-fade-in-chat-message:last-child {
     animation: var(--animate-fade-in-chat-message);
   }
-  .empty\:hidden:empty {
-    display: none;
-  }
   .focus-within\:border-primary:focus-within {
     border-color: var(--color-primary);
   }
@@ -2731,8 +2725,20 @@
     color: var(--color-gray-300);
   }
   @media (width < 40rem) {
+    .max-sm\:flex {
+      display: flex;
+    }
     .max-sm\:w-full {
       width: 100%;
+    }
+    .max-sm\:flex-wrap {
+      flex-wrap: wrap;
+    }
+    .max-sm\:gap-1\.5 {
+      gap: calc(var(--spacing) * 1.5);
+    }
+    .max-sm\:empty\:hidden:empty {
+      display: none;
     }
   }
   @media (width >= 40rem) {
@@ -2764,9 +2770,6 @@
     .sm\:inline-flex {
       display: inline-flex;
     }
-    .sm\:min-h-9\.5 {
-      min-height: calc(var(--spacing) * 9.5);
-    }
     .sm\:w-24 {
       width: calc(var(--spacing) * 24);
     }
@@ -2775,9 +2778,6 @@
     }
     .sm\:max-w-sm {
       max-width: var(--container-sm);
-    }
-    .sm\:min-w-0 {
-      min-width: 0px;
     }
     .sm\:flex-1 {
       flex: 1;
