@@ -6,7 +6,7 @@ import {updateQueryString} from "../../core/history";
 export default class PhotoWall {
     constructor(wrapper) {
         this.wrapper = wrapper;
-        this.resetBtn = wrapper.querySelector('[data-dataTable-reset]');
+        this.resetBtns = wrapper.querySelectorAll('[data-dataTable-reset]');
         this.filterManager = new FilterManager(wrapper);
         this.allImages = Array.from(this.wrapper.querySelectorAll('[data-image]')).map(el => ({
             element: el,
@@ -28,10 +28,10 @@ export default class PhotoWall {
                 element.classList.toggle('hidden', !active);
             }
 
-            this.resetBtn?.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0));
+            this.resetBtns.forEach((btn) => btn.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0)));
 
-            const resultCount = this.wrapper.querySelector('[data-dataTable-result-count]');
-            if (resultCount) resultCount.innerText = images.filter((image) => image.active).length;
+            const numberOfResults = images.filter((image) => image.active).length;
+            this.wrapper.querySelectorAll('[data-dataTable-result-count]').forEach((el) => el.innerText = numberOfResults);
         };
 
         bindFilterControls({

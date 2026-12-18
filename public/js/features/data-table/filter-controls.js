@@ -21,11 +21,13 @@ export const bindFilterControls = ({wrapper, filterManager, onChange, onUrlState
         el.addEventListener('change', () => onChange(HistoryMode.PUSH));
     });
 
-    wrapper.querySelector('[data-dataTable-reset]')?.addEventListener('click', e => {
-        e.preventDefault();
-        onReset();
-        filterManager.resetAll();
-        onChange(HistoryMode.PUSH);
+    wrapper.querySelectorAll('[data-dataTable-reset]').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            onReset();
+            filterManager.resetAll();
+            onChange(HistoryMode.PUSH);
+        });
     });
 
     wrapper.querySelectorAll('[data-datatable-filter-clear]').forEach(btn => {
