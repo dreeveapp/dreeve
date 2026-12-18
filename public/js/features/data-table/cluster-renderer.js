@@ -20,8 +20,8 @@ export class ClusterRenderer {
                 clusterChanged: () => {
                     SummableCalculator.render(this.wrapper, dataRows);
 
-                    const resultCount = this.wrapper.querySelector('[data-dataTable-result-count]');
-                    if (resultCount) resultCount.innerText = dataRows.filter(r => r.active).length;
+                    const numberOfResults = dataRows.filter(r => r.active).length;
+                    this.wrapper.querySelectorAll('[data-dataTable-result-count]').forEach(el => el.innerText = numberOfResults);
                 }
             }
         });

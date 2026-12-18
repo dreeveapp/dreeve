@@ -13,7 +13,7 @@ export default function initDataTables(rootNode) {
         const tbody = table?.querySelector('tbody');
         const scrollElem = wrapper.querySelector('.scroll-area');
         const searchInput = wrapper.querySelector('input[type="search"]');
-        const resetBtn = wrapper.querySelector('[data-dataTable-reset]');
+        const resetBtns = wrapper.querySelectorAll('[data-dataTable-reset]');
         const settings = JSON.parse(wrapper.getAttribute('data-dataTable-settings'));
 
         if (!table || !tbody || !searchInput) return;
@@ -47,7 +47,7 @@ export default function initDataTables(rootNode) {
             }
             const rows = filterManager.applyFiltersToRows(dataRows, search);
             clusterRenderer.update(rows, resetScroll);
-            resetBtn?.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0 || search.length > 0));
+            resetBtns.forEach(btn => btn.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0 || search.length > 0)));
         };
 
         bindFilterControls({
