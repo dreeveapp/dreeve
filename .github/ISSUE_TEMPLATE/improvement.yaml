@@ -4,6 +4,12 @@ labels: ["improvement"]
 assignees:
   - robiningelbrecht
 body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before suggesting an improvement
+
+        * Dreeve does not add API integrations with other platforms. Every integration has to be implemented through a [connector](https://docs.dreeve.app/connectors/overview/). Issues requesting one will be closed automatically. [Read why](https://docs.dreeve.app/community/feature-requests/#platform-integrations).
   - type: textarea
     id: the-improvement
     attributes:
