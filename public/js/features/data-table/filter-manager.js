@@ -63,15 +63,24 @@ export class FilterManager {
         return filters;
     }
 
+    _getRangeInputs() {
+        return [...this.wrapper.querySelectorAll('[data-dataTable-filter*="[]"]')]
+            .map(group => {
+                const name = group.getAttribute('data-dataTable-filter').replace('[]', '');
+
+                return {
+                    name,
+                    from: group.querySelector(`input[name="${name}[from]"]`),
+                    to: group.querySelector(`input[name="${name}[to]"]`),
+                };
+            })
+            .filter(({from, to}) => from && to);
+    }
+
     toUrlFilters() {
         const filters = this._collectCheckedFilters();
 
-        this.wrapper.querySelectorAll('[data-dataTable-filter*="[]"]').forEach(group => {
-            const name = group.getAttribute('data-dataTable-filter').replace('[]', '');
-            const from = group.querySelector(`input[name="${name}[from]"]`);
-            const to = group.querySelector(`input[name="${name}[to]"]`);
-            if (!from || !to) return;
-
+        this._getRangeInputs().forEach(({name, from, to}) => {
             if ('' !== from.value || '' !== to.value) {
                 filters[name] = {from: from.value || null, to: to.value || null};
             }
@@ -83,12 +92,7 @@ export class FilterManager {
     getActiveFilters() {
         const filters = this._collectCheckedFilters();
 
-        this.wrapper.querySelectorAll('[data-dataTable-filter*="[]"]').forEach(group => {
-            const name = group.getAttribute('data-dataTable-filter').replace('[]', '');
-            const from = group.querySelector(`input[name="${name}[from]"]`);
-            const to = group.querySelector(`input[name="${name}[to]"]`);
-            if (!from || !to) return;
-
+        this._getRangeInputs().forEach(({name, from, to}) => {
             if (from.type === 'date') {
                 const fromMs = from.valueAsDate ? new Date(from.valueAsNumber).setUTCHours(0, 0, 0) : null;
                 const toMs = to.valueAsDate ? new Date(to.valueAsNumber).setUTCHours(23, 59, 59) : null;
@@ -107,7 +111,6 @@ export class FilterManager {
                     filters[name] = {
                         from: fromVal !== null ? Math.round(fromVal * multiplier) : null,
                         to: toVal !== null ? Math.round(toVal * multiplier) : null,
-                        multiplier: multiplier,
                     };
                 }
             }
