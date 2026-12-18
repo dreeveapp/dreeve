@@ -665,6 +665,10 @@
     width: calc(var(--spacing) * 10);
     height: calc(var(--spacing) * 10);
   }
+  .size-11 {
+    width: calc(var(--spacing) * 11);
+    height: calc(var(--spacing) * 11);
+  }
   .size-12 {
     width: calc(var(--spacing) * 12);
     height: calc(var(--spacing) * 12);
@@ -1715,9 +1719,6 @@
   .pt-20 {
     padding-top: calc(var(--spacing) * 20);
   }
-  .pr-2 {
-    padding-right: calc(var(--spacing) * 2);
-  }
   .pr-11 {
     padding-right: calc(var(--spacing) * 11);
   }
@@ -1741,9 +1742,6 @@
   }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
-  }
-  .pl-2 {
-    padding-left: calc(var(--spacing) * 2);
   }
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
@@ -2937,8 +2935,23 @@
     .xl\:col-span-6 {
       grid-column: span 6 / span 6;
     }
+    .xl\:mt-0 {
+      margin-top: 0px;
+    }
+    .xl\:-ml-2 {
+      margin-left: calc(var(--spacing) * -2);
+    }
+    .xl\:flex {
+      display: flex;
+    }
     .xl\:w-162 {
       width: calc(var(--spacing) * 162);
+    }
+    .xl\:min-w-40 {
+      min-width: calc(var(--spacing) * 40);
+    }
+    .xl\:flex-none {
+      flex: none;
     }
     .xl\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2948,6 +2961,15 @@
     }
     .xl\:grid-cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .xl\:items-center {
+      align-items: center;
+    }
+    .xl\:justify-between {
+      justify-content: space-between;
+    }
+    .xl\:px-3 {
+      padding-inline: calc(var(--spacing) * 3);
     }
   }
   @media (width >= 96rem) {
