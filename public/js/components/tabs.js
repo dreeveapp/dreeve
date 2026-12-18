@@ -1,6 +1,10 @@
 const initializedTabLists = new WeakSet();
 
 const showTab = ($tabs, $activeTab) => {
+    if (!$activeTab) {
+        return;
+    }
+
     $tabs.forEach(($tab) => {
         const isActive = $tab === $activeTab;
         $tab.classList.toggle('active', isActive);
