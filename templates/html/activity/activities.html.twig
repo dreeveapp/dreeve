@@ -46,9 +46,8 @@
                                 {% include 'html/data-table/filter/gear.html.twig' with {gears: gears} only %}
                             {% endif %}
                             {% if devices|length > 0 %}
-                                <div class="filter-dropdown">
-                                    {% include 'html/data-table/filter/dropdown-button.html.twig' with {buttonId: 'dropdownDevicesButton', dropdownId: 'dropdownDevices', label: "Device"|trans} only %}
-                                    <div id="dropdownDevices" popover="auto" data-dropdown-panel class="divide-y divide-gray-100">
+                                {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDevicesButton', dropdownId: 'dropdownDevices', label: "Device"|trans, panelClass: 'divide-y divide-gray-100'} %}
+                                    {% block body %}
                                         <ul aria-labelledby="dropdownDevicesButton">
                                             {% for device in devices %}
                                                 <li>
@@ -71,18 +70,17 @@
                                                 </div>
                                             </li>
                                         </ul>
-                                    </div>
-                                </div>
+                                    {% endblock %}
+                                {% endembed %}
                             {% endif %}
-                            <div class="filter-dropdown">
-                                {% include 'html/data-table/filter/dropdown-button.html.twig' with {buttonId: 'distanceElevationButton', dropdownId: 'dropdownDistanceElevation', label: "Distance & Elevation"|trans} only %}
-                                <div id="dropdownDistanceElevation" popover="auto" data-dropdown-panel>
+                            {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'distanceElevationButton', dropdownId: 'dropdownDistanceElevation', label: "Distance & Elevation"|trans} %}
+                                {% block body %}
                                     <div class="p-3 flex flex-col gap-y-2">
                                         {% include 'html/data-table/filter/range.html.twig' with {name: 'distance', label: "Distance"|trans, icon: 'distance', unit: renderUnitSymbol('distance')} only %}
                                         {% include 'html/data-table/filter/range.html.twig' with {name: 'elevation', label: "Elevation"|trans, icon: 'elevation', unit: renderUnitSymbol('elevation')} only %}
                                     </div>
-                                </div>
-                            </div>
+                                {% endblock %}
+                            {% endembed %}
                             {% include 'html/data-table/filter/workout-type.html.twig' only %}
                             {% include 'html/data-table/filter/other.html.twig' only %}
                         </div>

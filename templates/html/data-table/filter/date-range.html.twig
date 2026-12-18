@@ -1,7 +1,6 @@
-{% autoescape false %}
-<div class="filter-dropdown">
-    {% include 'html/data-table/filter/dropdown-button.html.twig' with {buttonId: 'dropdownDateRangeButton', dropdownId: 'dropdownDateRange', label: label, withOffset: false} only %}
-    <div id="dropdownDateRange" popover="auto" data-dropdown-panel class="divide-y divide-gray-100">
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDateRangeButton', dropdownId: 'dropdownDateRange', label: label, withOffset: false, panelClass: 'divide-y divide-gray-100'} %}
+    {% block body %}
+        {% autoescape false %}
         <div class="flex items-center gap-x-2 p-3" aria-labelledby="dropdownDateRangeButton">
             <div class="flex items-center" data-dataTable-filter="{{ name }}[]">
                 <input name="{{ name }}[from]" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
@@ -23,6 +22,6 @@
                 {% endfor %}
             </div>
         {% endif %}
-    </div>
-</div>
-{% endautoescape %}
+        {% endautoescape %}
+    {% endblock %}
+{% endembed %}
