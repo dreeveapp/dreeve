@@ -30,14 +30,6 @@ export const bindFilterControls = ({wrapper, filterManager, onChange, onUrlState
         });
     });
 
-    wrapper.querySelectorAll('[data-datatable-filter-clear]').forEach(btn => {
-        btn.addEventListener('click', e => {
-            e.preventDefault();
-            filterManager.resetOne(btn.getAttribute('data-datatable-filter-clear'));
-            onChange(HistoryMode.PUSH);
-        });
-    });
-
     wrapper.addEventListener('click', (e) => {
         const preset = e.target.closest('[data-date-preset]');
         if (!preset) return;
