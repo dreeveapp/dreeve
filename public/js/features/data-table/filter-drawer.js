@@ -12,8 +12,6 @@ export class FilterDrawer {
         this.chips = wrapper.querySelector('[data-filter-chips]');
         this.chipTemplate = wrapper.querySelector('template[data-filter-chip-template]');
 
-        this.defaultRowValue = this.dialog.querySelector('[data-filter-row-value]')?.textContent;
-
         this._attachListeners();
     }
 
@@ -32,9 +30,7 @@ export class FilterDrawer {
             if (selections.length > 0) numberOfActiveFilters++;
 
             filter.toggleAttribute('data-active', selections.length > 0);
-            filter.querySelector('[data-filter-row-value]').textContent = selections.length > 0
-                ? selections.map(selection => selection.rowText).join(', ')
-                : this.defaultRowValue;
+            filter.querySelector('[data-filter-row-value]').textContent = selections.map(selection => selection.rowText).join(', ');
 
             chips.push(...selections.map(selection => this._createChip(filter, selection)));
         });
