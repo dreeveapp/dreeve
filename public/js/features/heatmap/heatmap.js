@@ -9,7 +9,7 @@ export default class Heatmap {
     constructor(wrapper) {
         this.wrapper = wrapper;
         this.heatmap = wrapper.querySelector('[data-leaflet-routes]');
-        this.resetBtn = wrapper.querySelector('[data-dataTable-reset]');
+        this.resetBtns = wrapper.querySelectorAll('[data-dataTable-reset]');
         this.config = JSON.parse(this.heatmap.getAttribute('data-heatmap-config'));
 
         this.filterManager = new FilterManager(wrapper);
@@ -30,9 +30,9 @@ export default class Heatmap {
             const routes = this.filterManager.applyFiltersToRows(allRoutes);
             this.drawer.redraw(routes);
 
-            this.resetBtn?.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0));
-            const resultCount = this.wrapper.querySelector('[data-dataTable-result-count]');
-            if (resultCount) resultCount.innerText = routes.filter((route) => route.active).length;
+            this.resetBtns.forEach((btn) => btn.classList.toggle('hidden', !(Object.keys(activeFilters).length > 0)));
+            const numberOfResults = routes.filter((route) => route.active).length;
+            this.wrapper.querySelectorAll('[data-dataTable-result-count]').forEach((el) => el.innerText = numberOfResults);
         };
 
         bindFilterControls({
