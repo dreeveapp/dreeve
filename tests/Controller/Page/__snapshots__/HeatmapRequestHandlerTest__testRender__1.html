@@ -20,13 +20,13 @@
         <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
             <fieldset class="min-w-0 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed disabled:*:pointer-events-none" data-heatmap-filters>
                 <form class="flex flex-col gap-y-2 mb-2" autocomplete="off">
-                                        <div class="flex min-w-0 grow flex-col items-start gap-2 sm:flex-row">
+                                        <div class="flex min-w-0 grow flex-wrap items-center gap-2">
     <button type="button" data-filter-drawer-open class="inline-flex cursor-pointer items-center gap-x-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 data-active:border-primary data-active:bg-primary-soft data-active:text-primary data-active:hover:bg-primary/20">
         <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6h16M7 12h10M10 18h4"></path></svg>
         <span>Filters</span>
         <span class="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-xs font-semibold text-white" data-filter-drawer-count hidden></span>
     </button>
-    <div class="flex flex-wrap content-center items-center gap-1.5 empty:hidden max-sm:w-full sm:min-h-9.5 sm:min-w-0 sm:flex-1" data-filter-chips></div>
+    <div class="contents max-sm:flex max-sm:w-full max-sm:flex-wrap max-sm:gap-1.5 max-sm:empty:hidden" data-filter-chips></div>
     <template data-filter-chip-template>
         <span class="inline-flex items-center gap-x-1 rounded-full border border-primary/35 bg-primary-soft py-0.5 pr-1 pl-2.5 text-xs font-medium text-primary">
             <button type="button" class="cursor-pointer hover:underline" data-filter-chip-edit></button>
