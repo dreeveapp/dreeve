@@ -116,28 +116,6 @@ export class FilterManager {
         return filters;
     }
 
-    updateDropdownState(activeFilters) {
-        this.wrapper.querySelectorAll('.filter-dropdown [data-dropdown]').forEach(el => {
-            el.classList.remove('active');
-        });
-
-        Object.entries(activeFilters).forEach(([key, activeFilter]) => {
-            if (this._isRangeFilter(activeFilter)) {
-                const dropdown = this.wrapper
-                    .querySelector(`[data-datatable-filter="${key}[]"]`)
-                    ?.closest('.filter-dropdown');
-
-                const toggle = dropdown?.querySelector('[data-dropdown]');
-                if (toggle) toggle.classList.add('active');
-                return;
-            }
-
-            const dropdown = this.wrapper.querySelector(`[data-dataTable-filter="${key}"]:checked`)?.closest('.filter-dropdown');
-            const toggle = dropdown?.querySelector('[data-dropdown]');
-            if (toggle) toggle.classList.add('active');
-        });
-    }
-
     applyFiltersToRows(rows, search = '') {
         const filters = this.getActiveFilters();
         const searchTerms = this._normalizeForSearch(search).split(/\s+/).filter(Boolean);
@@ -198,15 +176,5 @@ export class FilterManager {
 
         if (fromInput) fromInput.valueAsDate = range.from;
         if (toInput) toInput.valueAsDate = range.to;
-    }
-
-    resetOne(name) {
-        this.wrapper.querySelectorAll(`[data-dataTable-filter][name^="${name}"], [data-dataTable-filter*="[]"] [name^="${name}"]`).forEach(el => {
-            if (el.type === 'radio' || el.type === 'checkbox') {
-                el.checked = false;
-            } else {
-                el.value = '';
-            }
-        });
     }
 }
