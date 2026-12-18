@@ -23,6 +23,7 @@ class MapsSettingsTest extends TestCase
         $this->assertTrue($settings->getLeafletConfig()->requireCtrlToZoom());
         $this->assertNull($settings->getHeatmapConfig()->getInitialCenter());
         $this->assertSame(12, $settings->getHeatmapConfig()->getInitialZoom()?->getValue());
+        $this->assertSame($settings->getLeafletConfig(), $settings->getHeatmapConfig()->getLeafletConfig());
     }
 
     public function testItBuildsFromStoredValues(): void
@@ -50,6 +51,59 @@ class MapsSettingsTest extends TestCase
         $this->assertSame(51.0, $initialCenter->getLatitude()->toFloat());
         $this->assertSame(3.7, $initialCenter->getLongitude()->toFloat());
         $this->assertSame(8, $settings->getHeatmapConfig()->getInitialZoom()?->getValue());
+    }
+
+    public function testItAppliesAnEnabledHeatmapStyle(): void
+    {
+        $settings = MapsSettings::fromArray([
+            'polylineColor' => '#000000',
+            'tileLayerUrl' => ['https://general.example.com/{z}/{x}/{y}.png'],
+            'enableGreyScale' => '0',
+            'requireCtrlToZoom' => '0',
+            'heatmap' => [
+                'style' => [
+                    'enabled' => '1',
+                    'polylineColor' => '#ffffff',
+                    'tileLayerUrl' => ['https://heatmap.example.com/{z}/{x}/{y}.png', ''],
+                    'enableGreyScale' => '1',
+                ],
+            ],
+        ]);
+
+        $heatmapLeafletConfig = $settings->getHeatmapConfig()->getLeafletConfig();
+        $this->assertSame('#ffffff', (string) $heatmapLeafletConfig->getPolylineColor());
+        $this->assertSame(
+            ['https://heatmap.example.com/{z}/{x}/{y}.png'],
+            array_map(strval(...), $heatmapLeafletConfig->getTileLayerUrls()),
+        );
+        $this->assertTrue($heatmapLeafletConfig->enableGreyScale());
+        $this->assertFalse($heatmapLeafletConfig->requireCtrlToZoom());
+
+        $this->assertSame('#000000', (string) $settings->getLeafletConfig()->getPolylineColor());
+        $this->assertSame(
+            ['https://general.example.com/{z}/{x}/{y}.png'],
+            array_map(strval(...), $settings->getLeafletConfig()->getTileLayerUrls()),
+        );
+        $this->assertFalse($settings->getLeafletConfig()->enableGreyScale());
+    }
+
+    public function testItFallsBackToTheGeneralValuesForAnIncompleteHeatmapStyle(): void
+    {
+        $settings = MapsSettings::fromArray([
+            'polylineColor' => '#000000',
+            'tileLayerUrl' => ['https://general.example.com/{z}/{x}/{y}.png'],
+            'enableGreyScale' => '0',
+            'heatmap' => ['style' => ['enabled' => '1', 'polylineColor' => '', 'tileLayerUrl' => ['', '']]],
+        ]);
+
+        $this->assertEquals($settings->getLeafletConfig(), $settings->getHeatmapConfig()->getLeafletConfig());
+    }
+
+    public function testItIgnoresAHeatmapStyleThatIsNotEnabled(): void
+    {
+        $settings = MapsSettings::fromArray(['heatmap' => ['style' => ['polylineColor' => '#ffffff', 'enableGreyScale' => '0']]]);
+
+        $this->assertSame($settings->getLeafletConfig(), $settings->getHeatmapConfig()->getLeafletConfig());
     }
 
     public function testItDropsBlankTileLayerRowsSubmittedByTheAdminForm(): void
