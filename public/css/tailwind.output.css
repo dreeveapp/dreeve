@@ -1017,9 +1017,6 @@
     --tw-translate-y: 100%;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .-rotate-90 {
-    rotate: calc(90deg * -1);
-  }
   .rotate-90 {
     rotate: 90deg;
   }
@@ -2003,10 +2000,6 @@
   .italic {
     font-style: italic;
   }
-  .ordinal {
-    --tw-ordinal: ordinal;
-    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
-  }
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
@@ -2180,6 +2173,9 @@
     -webkit-box-orient: horizontal;
     -webkit-line-clamp: unset;
   }
+  :is(:where(.group\/filter):is([open], :popover-open, :open) .group-open\/filter\:rotate-180) {
+    rotate: 180deg;
+  }
   :is(:where(.group\/row):is([open], :popover-open, :open) .group-open\/row\:rotate-180) {
     rotate: 180deg;
   }
@@ -2261,6 +2257,9 @@
     display: block;
   }
   :is(:where(.group\/resting-hr):has(:is(option[value=fixed]:checked)) .group-has-\[option\[value\=fixed\]\:checked\]\/resting-hr\:block) {
+    display: block;
+  }
+  :is(:where(.group\/filter)[data-active] .group-data-active\/filter\:block) {
     display: block;
   }
   :is(:where(.group\/copy)[data-copied] .group-data-\[copied\]\/copy\:invisible) {
@@ -5224,7 +5223,7 @@ table.data-table {
         }
       }
     }
-    & :is(button, a):focus-visible {
+    & :is(button, a, summary):focus-visible {
       outline-style: var(--tw-outline-style);
       outline-width: 2px;
       outline-offset: 2px;
@@ -5235,13 +5234,6 @@ table.data-table {
     }
     & [data-filter-row]:focus-visible {
       outline-offset: calc(2px * -1);
-    }
-    & [data-filter][data-open] {
-      border-bottom-style: var(--tw-border-style) !important;
-      border-bottom-width: 0px !important;
-    }
-    & [data-filter]:not([data-open]) > [data-filter-panel], & [data-filter][data-open] > [data-filter-row], &:has([data-filter][data-open]) [data-filter]:not([data-open]), &:not(:has([data-filter][data-open])) [data-filter-drawer-back], &:not(:has([data-filter][data-open][data-active])) [data-filter-drawer-clear] {
-      display: none !important;
     }
   }
 }
