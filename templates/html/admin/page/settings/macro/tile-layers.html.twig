@@ -1,0 +1,26 @@
+{% macro tileLayers(fieldName, urls) %}
+    {% set tileLayerRows = [] %}
+    {% for url in urls %}
+        {% set tileLayerRows = tileLayerRows|merge([{'value': url}]) %}
+    {% endfor %}
+    <div class="p-3 bg-gray-50 rounded-lg border border-gray-200" data-repeater data-repeater-min="1">
+        <div class="flex flex-col gap-2" data-repeater-list data-repeater-initial="{{ tileLayerRows|json_encode|e('html_attr') }}"></div>
+        <button type="button" data-repeater-add class="mt-2 btn--secondary inline-flex items-center gap-1.5">
+            {{ svg('plus', 'size-4') }}
+            <span>{{ "Add tile layer"|trans({}, 'admin') }}</span>
+        </button>
+        <template data-repeater-template>
+            <div class="flex items-end gap-2" data-repeater-item>
+                <div class="flex-1">
+                    <input type="text" name="{{ fieldName }}" data-repeater-field="value"
+                           placeholder="https://tile.openstreetmap.org/{z}/{x}/{y}.png">
+                </div>
+                <button type="button" data-repeater-remove
+                        class="unstyled cursor-pointer grid place-items-center size-9 shrink-0 text-gray-400 transition-colors hover:text-red-600"
+                        aria-label="{{ "Remove tile layer"|trans({}, 'admin') }}">
+                    {{ svg('close', 'size-4') }}
+                </button>
+            </div>
+        </template>
+    </div>
+{% endmacro %}

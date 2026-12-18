@@ -251,6 +251,8 @@ General: General
 'Group activity': 'Actividad en grupo'
 'Has images': 'Has images'
 Heatmap: 'Mapa de calor'
+'Heatmap style': 'Heatmap style'
+'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Ocultar fotos para tipos de deporte'
 'History of cycling FTP. Needed to calculate activity stress level.': 'Historial de FTP de ciclismo. Necesario para calcular el nivel de estrés de la actividad.'
 'History of running FTP. Needed to calculate activity stress level.': 'Historial de FTP de carrera. Necesario para calcular el nivel de estrés de la actividad.'
@@ -635,6 +637,7 @@ Until: Until
 'Upload files': 'Subir archivos'
 Uploaded: Subido
 Uploading...: Subiendo...
+'Use a different map style for the heatmap': 'Use a different map style for the heatmap'
 'Use the route map as cover': 'Use the route map as cover'
 'Used to calculate the training load of this activity': 'Used to calculate the training load of this activity'
 Username: 'Nombre de usuario'
@@ -653,6 +656,7 @@ Weigh-ins: Weigh-ins
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Si está marcado, no se procesarán más reglas una vez que esta coincida. Desmárcalo para permitir que también se ejecuten las reglas posteriores. Éstas pueden sobrescribir los cambios de esta regla.'
 'When disabled, gear marked as retired is left out of the chart.': 'Si está desactivado, el equipamiento marcado como retirado no se incluye en el gráfico.'
 'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'Si está desactivado, hacer scroll sobre un mapa hace zoom en lugar de desplazar la página.'
+'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'When disabled, the heatmap uses the same map style and tile layers as the other maps.'
 'When enabled, activities without a route, like indoor rides, are left out.': 'Si está activado, se omiten las actividades sin ruta, como el ciclismo indoor.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Si está activado, se omite el equipamiento marcado como retirado. Sus componentes no aumentarán el uso y no se hará seguimiento de su mantenimiento.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Si está configurado, las peticiones al panel de administración desde cualquier otra dirección IP serán rechazadas.'

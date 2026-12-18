@@ -8,12 +8,9 @@
 {% block sections %}
     {% set heatmap = settings.heatmap ?? {} %}
     {% set initialCenter = heatmap.initialCenter ?? [] %}
-    {% set tileLayerUrl = settings.tileLayerUrl ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' %}
-    {% set tileLayerUrls = tileLayerUrl is iterable ? tileLayerUrl : [tileLayerUrl] %}
-    {% set tileLayerRows = [] %}
-    {% for tileLayerUrl in tileLayerUrls %}
-        {% set tileLayerRows = tileLayerRows|merge([{'value': tileLayerUrl}]) %}
-    {% endfor %}
+    {% set tileLayerUrls = settings.tileLayerUrl ?? ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'] %}
+    {% set heatmapStyle = heatmap.style ?? {} %}
+    {% set heatmapTileLayerUrls = heatmapStyle.tileLayerUrl ?? tileLayerUrls %}
     {% embed 'html/admin/page/settings/component/section.html.twig' with {title: "Map style"|trans({}, 'admin')} %}
         {% block body %}
             <div>
@@ -23,6 +20,14 @@
                 <p class="description">
                     {{ "The color of the routes drawn on every map. Accepts any valid CSS color, e.g. red, #FF0000 or rgb(255,0,0)."|trans({}, 'admin') }}
                 </p>
+            </div>
+            <div>
+                <label class="mt-0!">{{ "Tile layers"|trans({}, 'admin') }}</label>
+                <p class="description mb-2">
+                    {{ "The tile layer URLs used to render the maps. Add more than one to stack them, for example to overlay place names on top of a satellite layer."|trans({}, 'admin') }}
+                </p>
+                {% import 'html/admin/page/settings/macro/tile-layers.html.twig' as tileLayers %}
+                {{ tileLayers.tileLayers('data[tileLayerUrl][]', tileLayerUrls) }}
             </div>
             <div>
                 <label class="flex items-center gap-2 mt-0! font-medium cursor-pointer">
@@ -45,35 +50,42 @@
             </div>
         {% endblock %}
     {% endembed %}
-    {% embed 'html/admin/page/settings/component/section.html.twig' with {
-        title: "Tile layers"|trans({}, 'admin'),
-        description: "The tile layer URLs used to render the maps. Add more than one to stack them, for example to overlay place names on top of a satellite layer."|trans({}, 'admin'),
-    } %}
+    {% embed 'html/admin/page/settings/component/section.html.twig' with {title: "Heatmap style"|trans({}, 'admin')} %}
         {% block body %}
-            <div class="p-3 bg-gray-50 rounded-lg border border-gray-200" data-repeater data-repeater-min="1">
-                <div class="flex flex-col gap-2" data-repeater-list data-repeater-initial="{{ tileLayerRows|json_encode|e('html_attr') }}"></div>
-                <button type="button" data-repeater-add class="mt-2 btn--secondary inline-flex items-center gap-1.5">
-                    {{ svg('plus', 'size-4') }}
-                    <span>{{ "Add tile layer"|trans({}, 'admin') }}</span>
-                </button>
-                <template data-repeater-template>
-                    <div class="flex items-end gap-2" data-repeater-item>
-                        <div class="flex-1">
-                            <input type="text" name="data[tileLayerUrl][]" data-repeater-field="value"
-                                   placeholder="https://tile.openstreetmap.org/{z}/{x}/{y}.png">
-                        </div>
-                        <button type="button" data-repeater-remove
-                                class="unstyled cursor-pointer grid place-items-center size-9 shrink-0 text-gray-400 transition-colors hover:text-red-600"
-                                aria-label="{{ "Remove tile layer"|trans({}, 'admin') }}">
-                            {{ svg('close', 'size-4') }}
-                        </button>
-                    </div>
-                </template>
+            <div>
+                <label class="flex items-center gap-2 mt-0! font-medium cursor-pointer">
+                    <input type="checkbox" id="heatmapStyleEnabled" name="data[heatmap][style][enabled]" value="1"
+                           {{ (heatmapStyle.enabled ?? false) ? 'checked' : '' }}>
+                    <span>{{ "Use a different map style for the heatmap"|trans({}, 'admin') }}</span>
+                </label>
+                <p class="description">
+                    {{ "When disabled, the heatmap uses the same map style and tile layers as the other maps."|trans({}, 'admin') }}
+                </p>
+            </div>
+            <div class="flex flex-col gap-4" data-dependent-on="heatmapStyleEnabled" data-visible-when="checked">
+                <div>
+                    <label for="heatmapPolylineColor">{{ "Polyline color"|trans({}, 'admin') }}</label>
+                    <input type="text" id="heatmapPolylineColor" name="data[heatmap][style][polylineColor]"
+                           value="{{ heatmapStyle.polylineColor ?? settings.polylineColor ?? '#fc6719' }}" required placeholder="#fc6719">
+                </div>
+                <div>
+                    <label class="mt-0!">{{ "Tile layers"|trans({}, 'admin') }}</label>
+                    {% import 'html/admin/page/settings/macro/tile-layers.html.twig' as tileLayers %}
+                    {{ tileLayers.tileLayers('data[heatmap][style][tileLayerUrl][]', heatmapTileLayerUrls) }}
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 mt-0! font-medium cursor-pointer">
+                        <input type="hidden" name="data[heatmap][style][enableGreyScale]" value="0">
+                        <input type="checkbox" name="data[heatmap][style][enableGreyScale]" value="1"
+                               {{ (heatmapStyle.enableGreyScale ?? settings.enableGreyScale ?? true) ? 'checked' : '' }}>
+                        <span>{{ "Render the map tiles in greyscale"|trans({}, 'admin') }}</span>
+                    </label>
+                </div>
             </div>
         {% endblock %}
     {% endembed %}
     {% embed 'html/admin/page/settings/component/section.html.twig' with {
-        title: "Heatmap"|trans({}, 'admin'),
+        title: "Heatmap viewport"|trans({}, 'admin'),
         description: "The viewport the heatmap opens on. Both the center and the zoom level are needed, leave them empty to auto-fit to your most active area."|trans({}, 'admin'),
     } %}
         {% block body %}
