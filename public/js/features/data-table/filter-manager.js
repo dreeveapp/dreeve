@@ -119,8 +119,7 @@ export class FilterManager {
         return filters;
     }
 
-    applyFiltersToRows(rows, search = '') {
-        const filters = this.getActiveFilters();
+    applyFiltersToRows(rows, filters, search = '') {
         const searchTerms = this._normalizeForSearch(search).split(/\s+/).filter(Boolean);
 
         rows.forEach(row => {
