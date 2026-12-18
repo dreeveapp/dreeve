@@ -10,7 +10,7 @@
                     {% include 'html/data-table/filter/sport-type.html.twig' with {sportTypes: sportTypes} only %}
                 {% endif %}
                 {% if countries|length > 0 %}
-                    {% include 'html/data-table/filter/country.html.twig' with {countries: countries, label: "Filter on country"|trans} only %}
+                    {% include 'html/data-table/filter/country.html.twig' with {countries: countries, label: "Country"|trans} only %}
                 {% endif %}
             </div>
         </form>

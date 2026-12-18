@@ -5,7 +5,7 @@
             {% for sportType in sportTypes %}
                 <li>
                     <div>
-                        <input type="checkbox" id="{{ sportType.value }}" data-dataTable-filter="sportType" name="sportType[{{ sportType.value }}]" value="{{ sportType.value }}" class="peer" />
+                        <input type="checkbox" id="{{ sportType.value }}" data-dataTable-filter="sportType" name="sportType[{{ sportType.value }}]" value="{{ sportType.value }}" data-filter-label="{{ sportType|trans|e }}" class="peer" />
                         <label for="{{ sportType.value }}" class="flex gap-x-1 items-center">
                             {{ svgSportType(sportType) }}
                             <div>{{ sportType|trans }}</div>

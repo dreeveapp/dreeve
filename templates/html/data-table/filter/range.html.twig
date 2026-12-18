@@ -5,7 +5,7 @@
         <span>{{ label }}</span>
     </label>
     <div class="group/range-filter flex items-center justify-between gap-x-2">
-        <div class="flex items-center justify-between w-full" data-dataTable-filter="{{ name }}[]">
+        <div class="flex items-center justify-between w-full" data-dataTable-filter="{{ name }}[]" data-filter-label="{{ label|e }}" data-filter-unit="{{ unit|e }}">
             {% for bound, placeholder in {from: "min"|trans, to: "max"|trans} %}
                 {% if not loop.first %}
                     <span class="mx-2 text-gray-500">{{ "to"|trans }}</span>

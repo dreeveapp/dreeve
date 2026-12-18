@@ -6,7 +6,7 @@
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
-                            <input type="radio" id="true" data-dataTable-filter="isCommute" name="isCommute" value="true" class="peer" />
+                            <input type="radio" id="true" data-dataTable-filter="isCommute" name="isCommute" value="true" data-filter-label="{{ "Commutes only"|trans|e }}" class="peer" />
                             <label for="true">
                                 {{ "Commutes only"|trans }}
                             </label>
@@ -15,7 +15,7 @@
                     </li>
                     <li>
                         <div>
-                            <input type="radio" id="false" data-dataTable-filter="isCommute" name="isCommute" value="false" class="peer" />
+                            <input type="radio" id="false" data-dataTable-filter="isCommute" name="isCommute" value="false" data-filter-label="{{ "Excludes commutes"|trans|e }}" class="peer" />
                             <label for="false">
                                 {{ "Excludes commutes"|trans }}
                             </label>
@@ -29,7 +29,7 @@
                 <ul class="text-sm text-gray-700">
                     <li>
                         <div>
-                            <input type="radio" id="isGroupActivity-true" data-dataTable-filter="isGroupActivity" name="isGroupActivity" value="true" class="peer" />
+                            <input type="radio" id="isGroupActivity-true" data-dataTable-filter="isGroupActivity" name="isGroupActivity" value="true" data-filter-label="{{ "Group activities only"|trans|e }}" class="peer" />
                             <label for="isGroupActivity-true">
                                 {{ "Group activities only"|trans }}
                             </label>
@@ -38,7 +38,7 @@
                     </li>
                     <li>
                         <div>
-                            <input type="radio" id="isGroupActivity-false" data-dataTable-filter="isGroupActivity" name="isGroupActivity" value="false" class="peer" />
+                            <input type="radio" id="isGroupActivity-false" data-dataTable-filter="isGroupActivity" name="isGroupActivity" value="false" data-filter-label="{{ "Excludes group activities"|trans|e }}" class="peer" />
                             <label for="isGroupActivity-false">
                                 {{ "Excludes group activities"|trans }}
                             </label>
