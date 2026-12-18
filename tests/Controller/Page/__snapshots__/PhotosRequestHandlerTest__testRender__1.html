@@ -36,22 +36,18 @@
             <dialog class="filter-drawer" data-filter-drawer aria-labelledby="filter-drawer-title">
     <div>
         <div class="flex items-center gap-x-2 border-b border-gray-200 px-4 py-3">
-            <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900" aria-label="Back" data-filter-drawer-back>
-                <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 rotate-90 size-3" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
-            </button>
-            <h3 id="filter-drawer-title" class="grow text-base font-semibold" data-filter-drawer-title>Filters</h3>
-            <button type="button" class="cursor-pointer text-sm text-primary underline" data-filter-drawer-clear>Clear</button>
+            <h3 id="filter-drawer-title" class="grow text-base font-semibold">Filters</h3>
             <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-900" aria-label="Close" data-filter-drawer-close>
                 <svg class="size-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg>
             </button>
         </div>
         <div class="divide-y divide-gray-100" data-filter-drawer-body>
-                                                        <div data-filter>
-    <button type="button" id="dropdownSportTypesButton" data-filter-row class="flex w-full cursor-pointer items-center gap-x-3 px-4 py-3 text-left text-sm hover:bg-gray-50">
-        <span class="font-medium text-gray-900" data-filter-row-label>Sport type</span>
+                                                        <details class="group/filter" data-filter>
+    <summary id="dropdownSportTypesButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
+        <span class="font-medium text-gray-900">Sport type</span>
         <span class="ml-auto min-w-0 truncate text-gray-500 in-data-active:text-primary" data-filter-row-value>All</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 -rotate-90 size-3 shrink-0" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
-    </button>
+        <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 size-3 shrink-0 transition-transform group-open/filter:rotate-180" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
+    </summary>
     <div data-filter-panel class="divide-y divide-gray-100">
                         <ul aria-labelledby="dropdownSportTypesButton">
                             <li>
@@ -74,7 +70,10 @@
                 </li>
                     </ul>
                 </div>
-</div>
+    <div class="hidden px-4 pb-3 group-data-active/filter:block">
+        <button type="button" class="cursor-pointer text-sm text-primary underline" data-filter-clear>Clear</button>
+    </div>
+</details>
                                                                 </div>
         <div class="flex items-center gap-x-2 border-t border-gray-200 p-4">
             <button type="button" class="hidden cursor-pointer rounded-lg bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900" data-datatable-reset>Reset</button>
