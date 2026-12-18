@@ -251,6 +251,8 @@ General: Algemeen
 'Group activity': Groepsactiviteit
 'Has images': 'Has images'
 Heatmap: Heatmap
+'Heatmap style': 'Heatmap style'
+'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': "Foto's verbergen voor sporttypes"
 'History of cycling FTP. Needed to calculate activity stress level.': 'Historiek van je FTP bij het fietsen. Nodig om het stressniveau van activiteiten te berekenen.'
 'History of running FTP. Needed to calculate activity stress level.': 'Historiek van je FTP bij het lopen. Nodig om het stressniveau van activiteiten te berekenen.'
@@ -635,6 +637,7 @@ Until: Until
 'Upload files': 'Bestanden uploaden'
 Uploaded: Geüpload
 Uploading...: 'Aan het uploaden...'
+'Use a different map style for the heatmap': 'Use a different map style for the heatmap'
 'Use the route map as cover': 'Use the route map as cover'
 'Used to calculate the training load of this activity': 'Gebruikt om de trainingsbelasting van deze activiteit te berekenen'
 Username: Gebruikersnaam
@@ -653,6 +656,7 @@ Weigh-ins: Weigh-ins
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Indien aangevinkt, worden er geen verdere regels verwerkt zodra deze regel overeenkomt. Vink uit om latere regels ook te laten uitvoeren. Die kunnen de wijzigingen van deze regel overschrijven.'
 'When disabled, gear marked as retired is left out of the chart.': 'Indien uitgeschakeld, wordt uitrusting die buiten gebruik is weggelaten uit de grafiek.'
 'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'Indien uitgeschakeld, zoomt scrollen over een kaart in plaats van de pagina te scrollen.'
+'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'When disabled, the heatmap uses the same map style and tile layers as the other maps.'
 'When enabled, activities without a route, like indoor rides, are left out.': 'Indien ingeschakeld, worden activiteiten zonder route, zoals indoorritten, weggelaten.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Indien ingeschakeld, wordt uitrusting die buiten gebruik is overgeslagen. Het gebruik van de onderdelen stijgt niet en er wordt geen onderhoud voor bijgehouden.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Indien ingesteld, worden verzoeken naar het beheerpaneel van elk ander IP-adres geweigerd.'

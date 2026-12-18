@@ -251,6 +251,8 @@ General: Géneral
 'Group activity': 'Activité de groupe'
 'Has images': 'Has images'
 Heatmap: 'Carte thermique'
+'Heatmap style': 'Heatmap style'
+'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Masquer les photos pour les types de sport'
 'History of cycling FTP. Needed to calculate activity stress level.': 'Historique de la FTP vélo. Nécessaire pour calculer le niveau de stress des activités.'
 'History of running FTP. Needed to calculate activity stress level.': 'Historique de la FTP course à pied. Nécessaire pour calculer le niveau de stress des activités.'
@@ -635,6 +637,7 @@ Until: Until
 'Upload files': 'Téléverser des fichiers'
 Uploaded: Téléversé
 Uploading...: 'Téléversement en cours'
+'Use a different map style for the heatmap': 'Use a different map style for the heatmap'
 'Use the route map as cover': 'Use the route map as cover'
 'Used to calculate the training load of this activity': "Utilisé pour calculer la charge d'entraînement de cette activité"
 Username: "Nom d'utilisateur"
@@ -653,6 +656,7 @@ Weigh-ins: Weigh-ins
 "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": "Si coché, aucune règle suivante n'est traitée une fois que cette règle correspond. Décochez pour laisser les règles suivantes s'exécuter aussi. Elles peuvent écraser les modifications de cette règle."
 'When disabled, gear marked as retired is left out of the chart.': 'Si désactivé, le matériel décommissionné est exclu du graphique.'
 'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'Si désactivé, faire défiler sur une carte zoome dessus au lieu de faire défiler la page.'
+'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'When disabled, the heatmap uses the same map style and tile layers as the other maps.'
 'When enabled, activities without a route, like indoor rides, are left out.': 'Si activé, les activités sans parcours, comme les sorties en intérieur, sont exclues.'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": "Si activé, le matériel décommissionné est ignoré. L'utilisation de ses composants n'augmente plus et aucune maintenance n'est suivie pour eux."
 'When set, requests to the admin panel from any other IP address are rejected.': 'Si défini, les requêtes vers le panneau admin provenant de toute autre adresse IP sont rejetées.'
