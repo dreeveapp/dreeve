@@ -8,6 +8,7 @@ use App\Infrastructure\Security\Admin\AdminPasswordHash;
 use App\Infrastructure\Security\Admin\AdminUserName;
 use App\Infrastructure\Security\Admin\AdminUserProvider;
 use App\Infrastructure\Security\Oidc\OidcConfig;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
@@ -16,26 +17,29 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 class AdminUserProviderTest extends TestCase
 {
+    private const string PASSWORD_HASH = '$2y$04$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG';
+
     public function testLoadUserByIdentifier(): void
     {
         $provider = new AdminUserProvider(
             AdminUserName::fromString('admin'),
-            AdminPasswordHash::fromString('hashed-password'),
+            AdminPasswordHash::fromString(self::PASSWORD_HASH),
             OidcConfig::fromStrings('', '', '', ''),
         );
 
         $user = $provider->loadUserByIdentifier('admin');
 
         $this->assertEquals('admin', $user->getUserIdentifier());
-        $this->assertEquals('hashed-password', $user->getPassword());
+        $this->assertEquals(self::PASSWORD_HASH, $user->getPassword());
         $this->assertEquals(['ROLE_ADMIN'], $user->getRoles());
     }
 
-    public function testLoadUserByIdentifierItShouldThrowWhenPasswordHashIsEmpty(): void
+    #[DataProvider('provideUnusablePasswordHashes')]
+    public function testLoadUserByIdentifierItShouldThrowWhenPasswordHashIsUnusable(string $passwordHash): void
     {
         $provider = new AdminUserProvider(
             AdminUserName::fromString('admin'),
-            AdminPasswordHash::fromString(''),
+            AdminPasswordHash::fromString($passwordHash),
             OidcConfig::fromStrings('', '', '', ''),
         );
 
@@ -44,17 +48,19 @@ class AdminUserProviderTest extends TestCase
         $provider->loadUserByIdentifier('admin');
     }
 
-    public function testLoadUserByIdentifierWithoutPasswordHashWhenOidcIsEnabled(): void
+    #[DataProvider('provideUnusablePasswordHashes')]
+    public function testLoadUserByIdentifierWithoutPasswordHashWhenOidcIsEnabled(string $passwordHash): void
     {
         $provider = new AdminUserProvider(
             AdminUserName::fromString('admin'),
-            AdminPasswordHash::fromString(''),
+            AdminPasswordHash::fromString($passwordHash),
             OidcConfig::fromStrings('https://idp.example.com', 'dreeve', 'secret', 'athlete@example.com'),
         );
 
         $user = $provider->loadUserByIdentifier('admin');
 
         $this->assertEquals('admin', $user->getUserIdentifier());
+        $this->assertSame('', $user->getPassword());
         $this->assertEquals(['ROLE_ADMIN'], $user->getRoles());
     }
 
@@ -62,7 +68,7 @@ class AdminUserProviderTest extends TestCase
     {
         $provider = new AdminUserProvider(
             AdminUserName::fromString('admin'),
-            AdminPasswordHash::fromString('hashed-password'),
+            AdminPasswordHash::fromString(self::PASSWORD_HASH),
             OidcConfig::fromStrings('', '', '', ''),
         );
 
@@ -75,14 +81,14 @@ class AdminUserProviderTest extends TestCase
     {
         $provider = new AdminUserProvider(
             AdminUserName::fromString('admin'),
-            AdminPasswordHash::fromString('hashed-password'),
+            AdminPasswordHash::fromString(self::PASSWORD_HASH),
             OidcConfig::fromStrings('', '', '', ''),
         );
 
-        $user = $provider->refreshUser(new InMemoryUser('admin', 'hashed-password', ['ROLE_ADMIN']));
+        $user = $provider->refreshUser(new InMemoryUser('admin', self::PASSWORD_HASH, ['ROLE_ADMIN']));
 
         $this->assertEquals('admin', $user->getUserIdentifier());
-        $this->assertEquals('hashed-password', $user->getPassword());
+        $this->assertEquals(self::PASSWORD_HASH, $user->getPassword());
         $this->assertEquals(['ROLE_ADMIN'], $user->getRoles());
 
         $this->assertTrue($provider->supportsClass(InMemoryUser::class));
@@ -93,12 +99,22 @@ class AdminUserProviderTest extends TestCase
     {
         $provider = new AdminUserProvider(
             AdminUserName::fromString('admin'),
-            AdminPasswordHash::fromString('hashed-password'),
+            AdminPasswordHash::fromString(self::PASSWORD_HASH),
             OidcConfig::fromStrings('', '', '', ''),
         );
 
         $this->expectExceptionObject(new UnsupportedUserException(''));
 
         $provider->refreshUser($this->createStub(UserInterface::class));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnusablePasswordHashes(): iterable
+    {
+        yield 'empty' => [''];
+        yield 'documented placeholder' => ['replace-me'];
+        yield 'k8s placeholder' => ['CHANGE-ME'];
     }
 }

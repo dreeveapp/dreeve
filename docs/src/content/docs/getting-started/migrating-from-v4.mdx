@@ -87,7 +87,8 @@ IMPORT_MODE=stravaApi
 # The URL you reach the app on. Include the port if you use one.
 APP_URL=http://localhost:8080
 
-# Used to sign the admin session cookie. Set it to any long random string.
+# Used to sign the admin session cookie. Generate one with: openssl rand -hex 32
+# Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
 APP_SECRET=change-me-to-a-long-random-string
 
 # Admin panel credentials. Leave the hash empty for now, you generate it in step 5.

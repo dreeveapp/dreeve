@@ -54,7 +54,8 @@ stringData:
   IMPORT_MODE: "stravaApi"
   # Must match the hostname on your Ingress
   APP_URL: "https://dreeve.example.com/"
-  # Generate a long random string
+  # Generate one with: openssl rand -hex 32
+  # Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
   APP_SECRET: "CHANGE-ME"
   ADMIN_USERNAME: "admin"
   # bcrypt hash - generate per the Dreeve docs
