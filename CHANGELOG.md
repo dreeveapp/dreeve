@@ -1,3 +1,52 @@
+# [v5.9.7](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.7) - 2026-12-19
+
+> [!WARNING]
+> This release fixes a **security vulnerability** that could allow unauthenticated admin access on
+> misconfigured instances. Update as soon as possible. If you cannot update immediately, set a unique
+> random `APP_SECRET` (`openssl rand -hex 32`) and recreate your containers (a restart is not enough).
+
+## Security fix: forged "remember me" cookie could grant admin access
+
+- **The vulnerability:** the admin "remember me" cookie is signed with `APP_SECRET`. When `APP_SECRET`
+  was still the placeholder from the installation guide, an unauthenticated attacker could forge a valid
+  cookie offline and gain full admin access.
+- **Who was affected:** only instances that kept a placeholder/empty `APP_SECRET` *and* either used
+  single sign-on with an empty `ADMIN_PASSWORD_HASH`, or left `ADMIN_PASSWORD_HASH` at a placeholder.
+  Instances with a real random `APP_SECRET`, or a real bcrypt `ADMIN_PASSWORD_HASH`, were **not** affected.
+- **What we changed:** Dreeve now refuses to start when `APP_SECRET` is empty, too short, or a known
+  placeholder, and it ignores an `ADMIN_PASSWORD_HASH` that is not a real hash.
+- **What you should do:** update to this version. On boot the app will now tell you if your `APP_SECRET`
+  needs to be replaced. set a unique random value and recreate your containers.
+- Reported by Rui Yang, Yifan Xu, Zhuohao Zhang (Johns Hopkins University). Full details: [GHSA-m8hw-q247-2x2j](https://github.com/dreeveapp/dreeve/security/advisories/GHSA-m8hw-q247-2x2j).
+
+## New features
+* Choose a separate map style for the heatmap
+
+## Improvements
+* Redesign the monthly calendar
+* Print the Dreeve version and runtime info when the app container starts
+
+## Bug fixes
+* Keep the training goals period tabs inside the widget
+
+## Technical details
+* ISSUE #3255: Print the runtime intro when the app container starts by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3256
+* ISSUE #3257: Cut HTML snapshot churn in tests by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3258
+* ISSUE #3259: Improve the calendar design by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3260
+* fixed: typo in french translation by @nerux1 in https://github.com/dreeveapp/dreeve/pull/3267
+* ISSUE #3262: Support a separate map style for the heatmap by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3270
+* Add a security policy by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3273
+* ISSUE #3269: Keep training goals period tabs inside the widget by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3274
+* ISSUE 3275: Refuse to boot on a weak application secret by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3276
+* Translate the remaining Spanish strings by @mountaa in https://github.com/dreeveapp/dreeve/pull/3272
+* Translate the remaining French strings by @mountaa in https://github.com/dreeveapp/dreeve/pull/3271
+
+## New Contributors
+* @nerux1 made their first contribution in https://github.com/dreeveapp/dreeve/pull/3267
+* @mountaa made their first contribution in https://github.com/dreeveapp/dreeve/pull/3272
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.6...v5.9.7
+
 # [v5.9.6](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.6) - 2026-12-17
 
 > [!WARNING]
