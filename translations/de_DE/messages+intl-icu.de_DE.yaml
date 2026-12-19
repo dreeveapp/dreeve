@@ -16,7 +16,7 @@
 'Active gear': 'Aktive Ausrüstung'
 Activities: Aktivitäten
 Activity: Aktivität
-'Activity collections': 'Aktivitätssammlungen'
+'Activity collections': Aktivitätssammlungen
 'Activity count': 'Anzahl der Aktivitäten'
 'Activity heatmap': Aktivitäts-Heatmap
 'Activity locations': Orte
@@ -118,7 +118,7 @@ Density: Dichte
 Descent: Abfahrt
 Details: Details
 Device: Gerät
-Disc Golf: Disc Golf
+'Disc Golf': 'Disc Golf'
 Dist.: Distanz
 Distance: Distanz
 'Distance & Elevation': 'Distanz & Höhenmeter'
@@ -151,7 +151,7 @@ Elev: Anstieg
 Elev.: Höhenm.
 Elevation: Höhenmeter
 'Elevation (single activity)': 'Höhenmeter (einzelne Aktivität)'
-'Elevation gain': 'Höhengewinn'
+'Elevation gain': Höhengewinn
 'Elevation in {unit}': 'Höhenmeter in {unit}'
 Elliptical: Crosstrainer
 Energy: Energie
@@ -345,7 +345,7 @@ Oct: Okt
 'On average, that works out to {dailyAverage} per day, a weekly average of {weeklyAverage} and a monthly average of {monthlyAverage} 🐣.': 'Im Schnitt ergibt das {dailyAverage} täglich, mit einem Wochenmittel von {weeklyAverage} und einem Monatsmittel von {monthlyAverage} 🐣.'
 'On your own': Solo
 'One of your gear maintenance tasks is due': 'Eine deiner Ausrüstungswartungsaufgaben steht an'
-"Oops, looks like you've wandered off the map! 🗺️": "Hoppla, da scheinst du dich verirrt zu haben! 🗺️"
+"Oops, looks like you've wandered off the map! 🗺️": 'Hoppla, da scheinst du dich verirrt zu haben! 🗺️'
 'Open Water Swim': Freiwasserschwimmen
 'Optimal training range': 'Optimale Trainingszone'
 'Original file': Originaldatei
@@ -423,7 +423,7 @@ Sat.: Sa.
 Search: Suche
 'Search by name or place...': 'Nach Name oder Ort suchen...'
 'Search segment...': 'Segment suchen...'
-"See what's new": "Neuigkeiten anzeigen"
+"See what's new": 'Neuigkeiten anzeigen'
 Segments: Segmente
 Sep: Sep
 Share: Teilen
@@ -590,7 +590,7 @@ Title: Titel
 'Total hours spent per gear': 'Gesamtstunden pro Ausrüstung'
 'Total hours spent per sport type': 'Gesamtstunden pro Sportart'
 'Total moving time per month': 'Gesamte Bewegungszeit pro Monat'
-'Total time': 'Gesamtzeit'
+'Total time': Gesamtzeit
 'Trail Run': Trail-Lauf
 'Trail Runs': Trail-Läufe
 'Training 4–5 days every week scores higher than doing everything in one or two days.': '4-5 Tage Training pro Woche erzielen einen höheren Wert als alles an einem oder zwei Tagen zu erledigen.'
@@ -633,7 +633,7 @@ Walks: Spaziergänge
 'Water Sports': Wassersport
 'Waxing the chain...': 'Kette wird gewachst...'
 'We detected following issues': 'Wir haben die folgenden Probleme festgestellt'
-"We've been busy! Check out what's new and read about any breaking changes before you update.": "Wir waren fleißig! Schau dir die Neuerungen an und informiere dich vor dem Update über mögliche inkompatible Änderungen."
+"We've been busy! Check out what's new and read about any breaking changes before you update.": 'Wir waren fleißig! Schau dir die Neuerungen an und informiere dich vor dem Update über mögliche inkompatible Änderungen.'
 Weak: Schwach
 Weather: Weather
 Wed: Mi
@@ -657,7 +657,7 @@ World: Welt
 Year: Jahr
 Yearly: Jährlich
 'Yearly stats': 'Jährliche Statistiken'
-'Yes': 'Ja'
+'Yes': Ja
 Yoga: Yoga
 "You weren't alone out there": 'Du warst nicht alleine unterwegs'
 'Your Dreeve badge': 'Dein Dreeve-Abzeichen'

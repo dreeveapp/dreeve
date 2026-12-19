@@ -117,9 +117,6 @@ Clear: Wissen
 'Clear filters': 'Filters wissen'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Klik op de kaart om het middelpunt in te stellen, of sleep de markering om het te verfijnen.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Klik op de kaart om de locatie in te stellen, of sleep de markering om ze te verfijnen.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Sluiten
@@ -141,10 +138,10 @@ Configured: Geconfigureerd
 'Continues to next rule': 'Gaat verder naar de volgende regel'
 'Copy this API key': 'Kopieer deze API-sleutel'
 'Copy this MCP key': 'Copy this MCP key'
-'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cover image': 'Cover image'
 'Create collection': 'Create collection'
 'Created on': 'Created on'
+'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cron expression': Cron-expressie
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron-expressie die bepaalt wanneer de actie uitgevoerd wordt, bv. '0 14 * * *' wordt elke dag om 14:00 uitgevoerd. Zie crontab.guru voor hulp."
 Custom: Custom
@@ -205,6 +202,8 @@ Enable: Enable
 'Enable Strava webhooks': 'Strava-webhooks inschakelen'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.'
 Enabled: Ingeschakeld
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
 Endpoint: Endpoint
 'Ends near': 'Eindigt nabij'
 'Ends near start': 'Eindigt nabij de start'
@@ -250,7 +249,6 @@ General: Algemeen
 'Group activities into trips and events, and they will appear here.': 'Group activities into trips and events, and they will appear here.'
 'Group activity': Groepsactiviteit
 'Has images': 'Has images'
-Heatmap: Heatmap
 'Heatmap style': 'Heatmap style'
 'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': "Foto's verbergen voor sporttypes"
@@ -302,7 +300,7 @@ Latitude: Breedtegraad
 'Local backup': 'Local backup'
 Locale: Taalinstelling
 'Locate by time': 'Locate by time'
-'Locating...': 'Locating...'
+Locating...: Locating...
 'Location set': 'Location set'
 Log: Log
 'Log maintenance': 'Onderhoud loggen'
@@ -379,8 +377,8 @@ Notifications: Notifications
 'Number of new activities to process per import': 'Aantal nieuwe activiteiten om per import te verwerken'
 'Number of tasks to display': 'Aantal te tonen taken'
 'Number of weeks to display': 'Number of weeks to display'
-'Number of years to display': 'Number of years to display'
 'Number of widgets of this type you already have configured.': 'Aantal widgets van dit type dat je al geconfigureerd hebt.'
+'Number of years to display': 'Number of years to display'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Enkel activiteiten met een kaart tonen'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
@@ -545,7 +543,7 @@ Success: Geslaagd
 'Suggest with AI': 'Suggest with AI'
 Suggested: Suggested
 'Suggested trips': 'Suggested trips'
-'Suggesting...': 'Suggesting...'
+Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Zondag
 'Supported types': 'Ondersteunde types'
@@ -605,6 +603,7 @@ Tasks: Taken
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Dit onderdeel zit op meerdere uitrustingen, kies degene die je onderhouden hebt.'
+'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'Dit verwijdert enkel het importrecord, de geïmporteerde activiteit blijft behouden.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Deze pagina toont bij elke opening een andere sleutel, en enkel die in je omgevingsbestand wordt toegepast.'
 'This photo could not be read.': 'This photo could not be read.'
@@ -695,7 +694,7 @@ exactly: exact
 'exactly at': 'exact om'
 ftp: ftp
 'greater than': 'groter dan'
-'high': 'high'
+high: high
 'hours used': 'gebruikte uren'
 is: is
 'is none of': 'is geen van'
@@ -703,9 +702,9 @@ is: is
 'is one of': 'is een van'
 'kilometers used': 'gebruikte kilometers'
 'less than': 'kleiner dan'
-'low': 'low'
+low: low
 'max {max} MB each': 'max. {max} MB per bestand'
-'medium': 'medium'
+medium: medium
 'miles used': 'gebruikte mijlen'
 minutes: minuten
 'on': op
