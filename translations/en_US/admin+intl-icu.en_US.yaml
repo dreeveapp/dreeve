@@ -117,9 +117,6 @@ Clear: Clear
 'Clear filters': 'Clear filters'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Click the map to set the center, or drag the marker to fine-tune it.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Click the map to set the location, or drag the marker to fine-tune it.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Close
@@ -141,10 +138,10 @@ Configured: Configured
 'Continues to next rule': 'Continues to next rule'
 'Copy this API key': 'Copy this API key'
 'Copy this MCP key': 'Copy this MCP key'
-'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cover image': 'Cover image'
 'Create collection': 'Create collection'
 'Created on': 'Created on'
+'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cron expression': 'Cron expression'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help."
 Custom: Custom
@@ -205,6 +202,8 @@ Enable: Enable
 'Enable Strava webhooks': 'Enable Strava webhooks'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.'
 Enabled: Enabled
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
 Endpoint: Endpoint
 'Ends near': 'Ends near'
 'Ends near start': 'Ends near start'
@@ -250,7 +249,6 @@ General: General
 'Group activities into trips and events, and they will appear here.': 'Group activities into trips and events, and they will appear here.'
 'Group activity': 'Group activity'
 'Has images': 'Has images'
-Heatmap: Heatmap
 'Heatmap style': 'Heatmap style'
 'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Hide photos for sport types'
@@ -302,7 +300,7 @@ Latitude: Latitude
 'Local backup': 'Local backup'
 Locale: Locale
 'Locate by time': 'Locate by time'
-'Locating...': 'Locating...'
+Locating...: Locating...
 'Location set': 'Location set'
 Log: Log
 'Log maintenance': 'Log maintenance'
@@ -379,8 +377,8 @@ Notifications: Notifications
 'Number of new activities to process per import': 'Number of new activities to process per import'
 'Number of tasks to display': 'Number of tasks to display'
 'Number of weeks to display': 'Number of weeks to display'
-'Number of years to display': 'Number of years to display'
 'Number of widgets of this type you already have configured.': 'Number of widgets of this type you already have configured.'
+'Number of years to display': 'Number of years to display'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Only show activities with a map'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
@@ -545,7 +543,7 @@ Success: Success
 'Suggest with AI': 'Suggest with AI'
 Suggested: Suggested
 'Suggested trips': 'Suggested trips'
-'Suggesting...': 'Suggesting...'
+Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Sunday
 'Supported types': 'Supported types'
@@ -605,6 +603,7 @@ Tasks: Tasks
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'This component is fitted to multiple gears, pick the one you serviced.'
+'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'This only removes the import record, the imported activity is kept.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'This page shows a different key every time it is opened, and only the one in your environment file is applied.'
 'This photo could not be read.': 'This photo could not be read.'
@@ -695,7 +694,7 @@ exactly: exactly
 'exactly at': 'exactly at'
 ftp: ftp
 'greater than': 'greater than'
-'high': 'high'
+high: high
 'hours used': 'hours used'
 is: is
 'is none of': 'is none of'
@@ -703,9 +702,9 @@ is: is
 'is one of': 'is one of'
 'kilometers used': 'kilometers used'
 'less than': 'less than'
-'low': 'low'
+low: low
 'max {max} MB each': 'max {max} MB each'
-'medium': 'medium'
+medium: medium
 'miles used': 'miles used'
 minutes: minutes
 'on': 'on'

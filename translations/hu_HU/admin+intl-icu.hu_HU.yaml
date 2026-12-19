@@ -117,9 +117,6 @@ Clear: Törlés
 'Clear filters': 'Szűrők törlése'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Kattints a térképre a középpont beállításához, vagy húzd a jelölőt a finomhangoláshoz.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Kattints a térképre a hely beállításához, vagy húzd a jelölőt a finomhangoláshoz.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Bezárás
@@ -141,10 +138,10 @@ Configured: Beállítva
 'Continues to next rule': 'Folytatja a következő szabállyal'
 'Copy this API key': 'Másold ki ezt az API-kulcsot'
 'Copy this MCP key': 'Copy this MCP key'
-'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cover image': 'Cover image'
 'Create collection': 'Create collection'
 'Created on': 'Created on'
+'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
 'Cron expression': 'Cron kifejezés'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": 'Cron kifejezés, amely megadja, mikor fusson a művelet, pl. a „0 14 * * *" minden nap 14:00-kor fut. Segítségért lásd: crontab.guru.'
 Custom: Custom
@@ -205,6 +202,8 @@ Enable: Enable
 'Enable Strava webhooks': 'Strava webhookok engedélyezése'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.'
 Enabled: Engedélyezve
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
 Endpoint: Végpont
 'Ends near': 'A közelében ér véget'
 'Ends near start': 'A kezdőpont közelében ér véget'
@@ -250,7 +249,6 @@ General: Általános
 'Group activities into trips and events, and they will appear here.': 'Group activities into trips and events, and they will appear here.'
 'Group activity': 'Csoportos tevékenység'
 'Has images': 'Has images'
-Heatmap: Hőtérkép
 'Heatmap style': 'Heatmap style'
 'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Fotók elrejtése sporttípusonként'
@@ -302,7 +300,7 @@ Latitude: Szélesség
 'Local backup': 'Local backup'
 Locale: Nyelv
 'Locate by time': 'Locate by time'
-'Locating...': 'Locating...'
+Locating...: Locating...
 'Location set': 'Location set'
 Log: Napló
 'Log maintenance': 'Karbantartás naplózása'
@@ -379,8 +377,8 @@ Notifications: Notifications
 'Number of new activities to process per import': 'Importálásonként feldolgozandó új tevékenységek száma'
 'Number of tasks to display': 'Megjelenítendő feladatok száma'
 'Number of weeks to display': 'Number of weeks to display'
-'Number of years to display': 'Number of years to display'
 'Number of widgets of this type you already have configured.': 'Az ilyen típusú, már beállított widgetek száma.'
+'Number of years to display': 'Number of years to display'
 'Only available with: {providers}.': 'Only available with: {providers}.'
 'Only show activities with a map': 'Csak térképpel rendelkező tevékenységek megjelenítése'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
@@ -545,7 +543,7 @@ Success: Sikeres
 'Suggest with AI': 'Suggest with AI'
 Suggested: Suggested
 'Suggested trips': 'Suggested trips'
-'Suggesting...': 'Suggesting...'
+Suggesting...: Suggesting...
 "Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
 Sunday: Vasárnap
 'Supported types': 'Támogatott típusok'
@@ -605,6 +603,7 @@ Tasks: Feladatok
 'This activity has no GPS data.': 'This activity has no GPS data.'
 'This collection has no activities yet.': 'This collection has no activities yet.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Ez a komponens több felszerelésre is fel van szerelve, válaszd ki azt, amelyiket szervizelted.'
+'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
 'This only removes the import record, the imported activity is kept.': 'Ez csak az importálási rekordot távolítja el, az importált tevékenység megmarad.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Ez az oldal minden megnyitáskor más kulcsot mutat, és csak a környezeti fájlodban lévő érvényesül.'
 'This photo could not be read.': 'This photo could not be read.'
@@ -695,7 +694,7 @@ exactly: pontosan
 'exactly at': 'pontosan ekkor'
 ftp: ftp
 'greater than': 'nagyobb mint'
-'high': 'high'
+high: high
 'hours used': 'felhasznált órák'
 is: egyenlő
 'is none of': 'egyike sem'
@@ -703,9 +702,9 @@ is: egyenlő
 'is one of': 'egyike a következőknek'
 'kilometers used': 'felhasznált kilométerek'
 'less than': 'kevesebb mint'
-'low': 'low'
+low: low
 'max {max} MB each': 'egyenként max. {max} MB'
-'medium': 'medium'
+medium: medium
 'miles used': 'felhasznált mérföldek'
 minutes: perc
 'on': 'on'

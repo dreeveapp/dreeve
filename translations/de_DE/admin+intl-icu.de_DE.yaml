@@ -4,7 +4,7 @@
 'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.': 'Es wird jede Nacht automatisch eine Sicherungskopie erstellt. Weitere Informationen finden Sie in der {linkOpen}Dokumentation{linkClose}.'
 'A rule applies': 'Eine Regel trifft zu'
 AI: KI
-'AI provider': 'KI-Anbieter'
+'AI provider': KI-Anbieter
 AM/PM: morgens/abends
 'API access': API-Zugriff
 'API key': API-Schlüssel
@@ -53,7 +53,7 @@ Add: Hinzufügen
 'Add weight': 'Gewicht hinzufügen'
 'Add widget': 'Widget hinzufügen'
 'Add {fit}, {tcx} or {gpx} files. They are processed every few minutes.': 'Füge {fit}, {tcx} oder {gpx} Dateien hinzu. Sie werden alle paar Minuten verarbeitet'
-Adding...: Wird hinzugefügt...
+Adding...: 'Wird hinzugefügt...'
 Admin: Admin
 'Admin panel': Adminbereich
 'Admin username': Admin-Benutzername
@@ -117,9 +117,6 @@ Clear: Leeren
 'Clear filters': 'Filter zurücksetzen'
 'Click the map to set the center, or drag the marker to fine-tune it.': 'Klicke auf die Karte, um den Mittelpunkt festzulegen, oder ziehe den Marker für die Feineinstellung.'
 'Click the map to set the location, or drag the marker to fine-tune it.': 'Klicke auf die Karte, um den Ort festzulegen, oder ziehe den Marker für die Feineinstellung.'
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Aktiviert Mark, deinen persönlichen Trainingsassistenten. Sei vorsichtig, wenn du diese Funktion aktivierst, falls die App öffentlich zugänglich ist.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Ermöglicht KI-gestützte Standortvorschläge für Fotos. Fotos, für die du einen Standortvorschlag anforderst, werden an deinen KI-Anbieter gesendet.'
-'This location is far from the route, so the photo will not show on the activity map.': 'Dieser Ort liegt weit abseits der Route, daher wird das Foto nicht auf der Aktivitätskarte angezeigt.'
 'Client ID': 'Client ID'
 'Client secret': 'Client secret'
 Close: Schließen
@@ -141,17 +138,17 @@ Configured: Konfiguriert
 'Continues to next rule': 'Fortsetzung mit der nächsten Regel'
 'Copy this API key': 'Diesen API-Schlüssel kopieren'
 'Copy this MCP key': 'Diesen MCP-Schlüssel kopieren'
-'Creates a backup of the database and storage files in the backups folder.': 'Erstellt ein Backup der Datenbank und der Speicherdateien im Backup-Ordner.'
-'Cover image': 'Titelbild'
+'Cover image': Titelbild
 'Create collection': 'Sammlung erstellen'
 'Created on': 'Erstellt am'
+'Creates a backup of the database and storage files in the backups folder.': 'Erstellt ein Backup der Datenbank und der Speicherdateien im Backup-Ordner.'
 'Cron expression': Cron-Ausdruck
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron-Ausdruck, der angibt, wann die Aktion ausgeführt werden soll, z. B. führt '0 14 * * *' sie jeden Tag um 14:00 Uhr aus. Siehe crontab.guru für Hilfe."
 Custom: Benutzerdefiniert
 Daemon: Daemon
 'Dashboard layout': Dashboard-Layout
 'Date & time': 'Datum & Zeit'
-'Date range': 'Datumsbereich'
+'Date range': Datumsbereich
 'Date range based': 'Nach Datumsbereich'
 'Define what needs doing and how often.': 'Lege fest, was wie oft erledigt werden muss.'
 Delete: Löschen
@@ -172,7 +169,7 @@ Description: Beschreibung
 Disabled: Deaktiviert
 Dismiss: Verwerfen
 'Dismiss suggestion': 'Vorschlag verwerfen'
-Dismissing...: Wird verworfen...
+Dismissing...: 'Wird verworfen...'
 Display: Anzeige
 Distance: Distanz
 'Do not download activity photos': 'Keine Bilder von Aktivitäten herunterladen.'
@@ -205,6 +202,8 @@ Enable: Aktivieren
 'Enable Strava webhooks': 'Strava webhooks aktivieren'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Aktiviere die lokale Datensicherung in den Einstellungen für geplante Aktionen oder erstelle eine manuelle Datensicherung, wie in {linkOpen}der Dokumentation{linkClose} beschrieben.'
 Enabled: Aktiviert
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Aktiviert Mark, deinen persönlichen Trainingsassistenten. Sei vorsichtig, wenn du diese Funktion aktivierst, falls die App öffentlich zugänglich ist.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Ermöglicht KI-gestützte Standortvorschläge für Fotos. Fotos, für die du einen Standortvorschlag anforderst, werden an deinen KI-Anbieter gesendet.'
 Endpoint: Endpunkt
 'Ends near': 'Endet in der Nähe'
 'Ends near start': 'Endet nahe dem Start'
@@ -250,7 +249,6 @@ General: Allgemein
 'Group activities into trips and events, and they will appear here.': 'Gruppiere Aktivitäten zu Touren und Veranstaltungen, dann werden sie hier angezeigt.'
 'Group activity': Gruppenaktivität
 'Has images': 'Bilder vorhanden'
-Heatmap: Heatmap
 'Heatmap style': 'Heatmap style'
 'Heatmap viewport': 'Heatmap viewport'
 'Hide photos for sport types': 'Fotos für Sportarten ausblenden'
@@ -302,15 +300,15 @@ Latitude: Breitengrad
 'Local backup': 'Lokales Backup'
 Locale: Sprache
 'Locate by time': 'Ortung nach Zeit'
-'Locating...': 'Ortung läuft...'
+Locating...: 'Ortung läuft...'
 'Location set': 'Standort gesetzt'
 Log: Protokoll
 'Log maintenance': 'Wartung protokollieren'
 Logs: Logs
 'Long date format': 'langes Datumsformat'
 Longitude: Längengrad
-'MCP access': 'MCP-Zugriff'
-'MCP key': 'MCP-Schlüssel'
+'MCP access': MCP-Zugriff
+'MCP key': MCP-Schlüssel
 'Maintenance log': Wartungsprotokoll
 'Maintenance logs will appear here once maintenance has been registered.': 'Wartungsprotokolle werden hier angezeigt, sobald eine Wartung erfasst wurde.'
 'Maintenance tasks': Wartungsaufgaben
@@ -379,8 +377,8 @@ Notifications: Benachrichtigungen
 'Number of new activities to process per import': 'Anzahl der pro Import zu verarbeitenden neuen Aktivitäten'
 'Number of tasks to display': 'Anzahl der anzuzeigenden Aufgaben'
 'Number of weeks to display': 'Number of weeks to display'
-'Number of years to display': 'Number of years to display'
 'Number of widgets of this type you already have configured.': 'Anzahl der bereits konfigurierten Widgets dieses Typs.'
+'Number of years to display': 'Number of years to display'
 'Only available with: {providers}.': 'Nur verügbar mit: {providers}.'
 'Only show activities with a map': 'Nur Aktivitäten mit Strecke anzeigen'
 'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
@@ -445,7 +443,7 @@ Removing...: Entfernen...
 'Reset dashboard to default': 'Dashboard auf Standard zurücksetzen'
 'Reset to default': 'Auf Standard zurücksetzen'
 Resetting...: 'Wird zurückgesetzt...'
-'Resting heart rate': 'Ruhepuls'
+'Resting heart rate': Ruhepuls
 'Resting heart rate (bpm)': 'Ruhepuls (bpm)'
 'Resting heart rate formula': Ruhepuls-Formel
 'Restrict to date range': 'Auf Datumsbereich beschränken'
@@ -507,7 +505,7 @@ Settings: Einstellungen
 'Show options': 'Optionen anzeigen'
 'Show password': 'Passwort anzeigen'
 'Showing {first} - {last} of {total}': 'Zeige {first} - {last} von {total}'
-"Shows a map of the collection's routes on the overview instead of the cover image.": "Zeigt in der Übersicht eine Karte mit den Routen der Sammlung anstelle des Titelbilds."
+"Shows a map of the collection's routes on the overview instead of the cover image.": 'Zeigt in der Übersicht eine Karte mit den Routen der Sammlung anstelle des Titelbilds.'
 'Sign in': Anmelden
 'Sign in to the admin panel': 'Im Adminbereich anmelden'
 'Sign in with single sign-on': 'Mit Single Sign-on anmelden'
@@ -545,12 +543,12 @@ Success: Erfolgreich
 'Suggest with AI': 'Vorschläge mit KI'
 Suggested: Vorgeschlagen
 'Suggested trips': 'Vorgeschlagene Touren'
-'Suggesting...': 'Vorschlagen...'
-"Suggestions based on your activities that aren't in a collection yet.": "Vorschläge basierend auf Aktivitäten, die noch keiner Sammlung zugeordnet sind."
+Suggesting...: Vorschlagen...
+"Suggestions based on your activities that aren't in a collection yet.": 'Vorschläge basierend auf Aktivitäten, die noch keiner Sammlung zugeordnet sind.'
 Sunday: Sonntag
 'Supported types': 'Unterstützte Typen'
 System: System
-'Taken on': 'Aufnahmedatum'
+'Taken on': Aufnahmedatum
 Task: Aufgabe
 'Task name': Aufgabenname
 Tasks: Aufgaben
@@ -605,6 +603,7 @@ Tasks: Aufgaben
 'This activity has no GPS data.': 'Diese Aktivität enthält keine GPS-Daten.'
 'This collection has no activities yet.': 'Diese Sammlung enthält noch keine Aktivitäten.'
 'This component is fitted to multiple gears, pick the one you serviced.': 'Diese Komponente ist an mehreren Ausrüstungen montiert. Wähle die aus, die du gewartet hast.'
+'This location is far from the route, so the photo will not show on the activity map.': 'Dieser Ort liegt weit abseits der Route, daher wird das Foto nicht auf der Aktivitätskarte angezeigt.'
 'This only removes the import record, the imported activity is kept.': 'Dadurch wird lediglich der Importdatensatz entfernt, die importierte Aktivität bleibt erhalten.'
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Diese Seite zeigt jedes Mal einen anderen Schlüssel an, nur der in deiner Umgebungsdatei wird angewendet.'
 'This photo could not be read.': 'Das Bild kann nicht verarbeitet werden.'
@@ -660,7 +659,7 @@ Weigh-ins: Gewichtseinträge
 'When enabled, activities without a route, like indoor rides, are left out.': 'Wenn aktiviert, werden Aktivitäten ohne Route, wie Rollentraining, ausgeschlossen'
 "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": 'Wenn aktiviert, wird als ausgemustert markierte Ausrüstung übersprungen. Ihre Komponenten erhöhen die Nutzung nicht und es wird keine Wartung dafür verfolgt.'
 'When set, requests to the admin panel from any other IP address are rejected.': 'Wenn diese Einstellung aktiviert ist, werden Anfragen an den Adminbereich von allen anderen IP-Adressen abgewiesen.'
-"Without a cover image, the first photo of the collection's activities is used.": "Ohne Titelbild wird das erste Foto der Aktivitäten in der Sammlung verwendet."
+"Without a cover image, the first photo of the collection's activities is used.": 'Ohne Titelbild wird das erste Foto der Aktivitäten in der Sammlung verwendet.'
 'Workout type': Trainingstyp
 'You can add it back to your dashboard again later.': 'Du kannst es später wieder zu deinem Dashboard hinzufügen.'
 'You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>.': 'Du kannst Dateien auch direkt in den Ordner <code>{watchFolder}</code> kopieren oder <link>manuell eine Aktivität hinzufügen</link>.'
@@ -695,7 +694,7 @@ exactly: genau
 'exactly at': 'genau um'
 ftp: ftp
 'greater than': 'größer als'
-'high': 'hoch'
+high: hoch
 'hours used': 'genutzte Stunden'
 is: ist
 'is none of': 'ist keines von'
@@ -703,9 +702,9 @@ is: ist
 'is one of': 'ist einer davon'
 'kilometers used': 'genutzte Kilometer'
 'less than': 'kleiner als'
-'low': 'niedrig'
+low: niedrig
 'max {max} MB each': 'max {max} MB je Datei'
-'medium': 'mittel'
+medium: mittel
 'miles used': 'genutzte Meilen'
 minutes: Minuten
 'on': am
