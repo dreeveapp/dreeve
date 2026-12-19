@@ -117,9 +117,6 @@ Clear: Effacer
 'Clear filters': 'Effacer les filtres'
 'Click the map to set the center, or drag the marker to fine-tune it.': "Cliquez sur la carte pour définir le centre, ou déplacez le marqueur pour l'ajuster."
 'Click the map to set the location, or drag the marker to fine-tune it.': "Cliquez sur la carte pour définir l'emplacement, ou déplacez le marqueur pour l'ajuster."
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': "Active « Mark », votre assistant d'entraînement personnel. Soyez prudent en l'activant si votre application est accessible publiquement."
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': "Active les suggestions de lieu des photos par IA. Les photos pour lesquelles vous demandez une suggestion sont envoyées à votre fournisseur d'IA."
-'This location is far from the route, so the photo will not show on the activity map.': "Ce lieu est éloigné de l'itinéraire, la photo ne s'affichera donc pas sur la carte de l'activité."
 'Client ID': 'ID client'
 'Client secret': 'Secret client'
 Close: Fermer
@@ -205,8 +202,8 @@ Enable: Activer
 'Enable Strava webhooks': 'Activer les webhooks Strava'
 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Activez la sauvegarde locale dans les paramètres des actions planifiées, ou créez-en une manuellement comme expliqué dans {linkOpen}la documentation{linkClose}.'
 Enabled: Activé
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': "Active « Mark », votre assistant d'entraînement personnel. Soyez prudent en l'activant si votre application est accessible publiquement."
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': "Active les suggestions de lieu des photos par IA. Les photos pour lesquelles vous demandez une suggestion sont envoyées à votre fournisseur d'IA."
 Endpoint: 'Point de passage'
 'Ends near': 'Se termine près de'
 'Ends near start': 'Se termine près du départ'
@@ -606,7 +603,7 @@ Tasks: Tâches
 'This activity has no GPS data.': "Cette activité n'a pas de données GPS."
 'This collection has no activities yet.': "Cette collection n'a pas encore d'activités."
 'This component is fitted to multiple gears, pick the one you serviced.': 'Ce composant est monté sur plusieurs matériels, choisissez celui que vous avez entretenu.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
+'This location is far from the route, so the photo will not show on the activity map.': "Ce lieu est éloigné de l'itinéraire, la photo ne s'affichera donc pas sur la carte de l'activité."
 'This only removes the import record, the imported activity is kept.': "Seul l'enregistrement de l'import est supprimé, l'activité importée est conservée."
 'This page shows a different key every time it is opened, and only the one in your environment file is applied.': "Cette page affiche une clé différente à chaque ouverture, et seule celle de votre fichier d'environnement est appliquée."
 'This photo could not be read.': "Cette photo n'a pas pu être lue."
