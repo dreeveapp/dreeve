@@ -13,7 +13,9 @@ final readonly class AdminPasswordHash implements \Stringable
 
     public static function fromString(string $string): self
     {
-        return new self(trim($string));
+        $hash = trim($string);
+
+        return new self(str_starts_with($hash, '$') ? $hash : '');
     }
 
     public function isEmpty(): bool
