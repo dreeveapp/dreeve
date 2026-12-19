@@ -100,13 +100,14 @@ APP_URL=http://localhost:8080
 # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
 TZ=Etc/GMT
 
-# Used to sign the admin session cookie. Set it to any long random string.
+# Used to sign the admin session cookie. Generate one with: openssl rand -hex 32
+# Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
 APP_SECRET=change-me-to-a-long-random-string
 
 # Admin panel credentials.
 ADMIN_USERNAME=admin
 # See the "Admin password" section below.
-ADMIN_PASSWORD_HASH='replace-me'
+ADMIN_PASSWORD_HASH=''
 
 # Takes a comma-separated allowlist. When it is set, requests to /admin* from any other IP are rejected.
 # CIDR ranges are supported, so 192.168.1.0/24 allows your whole home network.
