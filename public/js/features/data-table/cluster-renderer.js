@@ -15,21 +15,15 @@ export class ClusterRenderer {
             scrollElem: this.scrollElem,
             contentElem: this.tbody,
             no_data_class: 'clusterize-data-empty',
-            no_data_text: 'No data found',
-            callbacks: {
-                clusterChanged: () => {
-                    SummableCalculator.render(this.wrapper, dataRows);
-
-                    const resultCount = this.wrapper.querySelector('[data-dataTable-result-count]');
-                    if (resultCount) resultCount.innerText = dataRows.filter(r => r.active).length;
-                }
-            }
+            no_data_text: 'No data found'
         });
     }
 
     update(dataRows, resetScroll = true) {
         if (!this.cluster) return;
-        this.cluster.update(dataRows.filter(r => r.active).map(r => r.markup));
+        const activeRows = dataRows.filter(r => r.active);
+        this.cluster.update(activeRows.map(r => r.markup));
+        SummableCalculator.render(this.wrapper, dataRows);
         if (resetScroll) {
             this.scrollElem.scrollTop = 0;
         }

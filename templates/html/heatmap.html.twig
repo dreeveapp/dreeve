@@ -16,21 +16,24 @@
         <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
             <fieldset class="min-w-0 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed disabled:*:pointer-events-none" data-heatmap-filters>
                 <form class="flex flex-col gap-y-2 mb-2" autocomplete="off">
-                    <div class="flex flex-wrap gap-2">
-                        {% if summary.getSportTypes()|length > 0 %}
-                            {% include 'html/data-table/filter/sport-type.html.twig' with {sportTypes: summary.getSportTypes(), listClass: 'space-y-1'} only %}
-                        {% endif %}
-                        {% include 'html/data-table/filter/date-range.html.twig' with {name: 'start-date', label: "Date"|trans, withPresets: true} only %}
-                        {% if gears|length > 0 %}
-                            {% include 'html/data-table/filter/gear.html.twig' with {gears: gears} only %}
-                        {% endif %}
-                        {% include 'html/data-table/filter/workout-type.html.twig' only %}
-                        {% include 'html/data-table/filter/other.html.twig' only %}
-                    </div>
+                    {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ summary.getNumberOfRoutes() ~ '</span>' %}
+                    {% include 'html/data-table/filter/toolbar.html.twig' only %}
+                    {% embed 'html/data-table/filter/drawer.html.twig' with {showResultsLabel: "Show {numberOfResults} routes"|trans({'{numberOfResults}': numberOfResults})} %}
+                        {% block filters %}
+                            {% if summary.getSportTypes()|length > 0 %}
+                                {% include 'html/data-table/filter/sport-type.html.twig' with {sportTypes: summary.getSportTypes(), listClass: 'space-y-1'} only %}
+                            {% endif %}
+                            {% include 'html/data-table/filter/date-range.html.twig' with {name: 'start-date', label: "Date"|trans, withPresets: true} only %}
+                            {% if gears|length > 0 %}
+                                {% include 'html/data-table/filter/gear.html.twig' with {gears: gears} only %}
+                            {% endif %}
+                            {% include 'html/data-table/filter/workout-type.html.twig' only %}
+                            {% include 'html/data-table/filter/other.html.twig' only %}
+                        {% endblock %}
+                    {% endembed %}
                 </form>
                 <div class="flex items-center justify-between gap-x-2 text-xs text-gray-700">
                     <div>
-                        {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ summary.getNumberOfRoutes() ~ '</span>' %}
                         {{ "{numberOfResults} routes"|trans({'{numberOfResults}': numberOfResults}) }}
                     </div>
                     <a href="#" class="hidden font-medium text-primary hover:underline" data-dataTable-reset>{{ "Clear all filters"|trans }}</a>

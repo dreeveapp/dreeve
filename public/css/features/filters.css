@@ -1,0 +1,108 @@
+@layer components {
+    div.filter-dropdown,
+    div[data-filter-panel] {
+        & li > div {
+            @apply flex items-center gap-x-2 p-2 rounded-xs hover:bg-gray-100;
+        }
+
+        & input:where([type="radio"], [type="checkbox"]) {
+            @apply w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-primary/30 focus:ring-2;
+        }
+
+        & input:where([type="checkbox"]) {
+            @apply rounded;
+        }
+
+        & input:where([type="text"], [type="date"], [type="number"]) {
+            @apply focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition;
+        }
+
+        & li label {
+            @apply grow text-sm font-medium text-gray-500 cursor-pointer peer-checked:text-primary hover:bg-gray-100;
+        }
+    }
+
+    div.filter-dropdown {
+        & > button[data-dropdown]{
+            @apply cursor-pointer w-fit font-medium rounded-lg text-sm px-3 py-2 inline-flex items-center justify-between transition-colors;
+            @apply text-gray-600 bg-white hover:text-gray-900 hover:bg-gray-50 border border-gray-200;
+            @apply [&.active]:text-primary [&.active]:border-primary [&.active]:bg-primary-soft [&.active]:hover:bg-primary/20;
+
+            & svg {
+                @apply w-2.5 h-2.5 ms-3 transition-transform duration-200;
+            }
+        }
+
+        & > button:has(+ div:popover-open) {
+            & svg {
+                @apply rotate-180;
+            }
+        }
+
+        & > div {
+            @apply w-fit max-w-[calc(100vw-2rem)] border border-gray-200 bg-white rounded-lg shadow-xs;
+
+            & > ul {
+                @apply max-h-48 overflow-y-auto px-1 py-2 text-sm text-gray-700;
+            }
+        }
+    }
+
+    div.filter-dropdown.filter-dropdown--icon > button[data-dropdown] {
+        @apply p-2.5;
+
+        & svg {
+            @apply size-4 ms-0;
+        }
+    }
+
+    dialog.filter-drawer {
+        @apply fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none translate-x-full p-0;
+        @apply border-0 bg-white text-gray-900 shadow-xl sm:w-95 sm:border-l sm:border-gray-200;
+        transition: translate 250ms ease-out, display 250ms allow-discrete, overlay 250ms allow-discrete;
+
+        &::backdrop {
+            background: transparent;
+        }
+
+        &[open] {
+            @apply translate-x-0;
+
+            @starting-style {
+                @apply translate-x-full;
+            }
+        }
+
+        & > div {
+            @apply flex h-full flex-col;
+        }
+
+        & [data-filter-drawer-body] {
+            @apply grow overflow-y-auto;
+        }
+
+        & [data-filter-panel] {
+            @apply text-sm text-gray-700;
+
+            & ul {
+                @apply px-2 py-2;
+            }
+
+            & li > div {
+                @apply max-sm:py-0;
+            }
+
+            & li label {
+                @apply max-sm:py-3;
+            }
+        }
+
+        & :is(button, a, summary):focus-visible {
+            @apply outline-2 outline-offset-2 outline-primary/50;
+        }
+
+        & [data-filter-row]:focus-visible {
+            @apply -outline-offset-2;
+        }
+    }
+}

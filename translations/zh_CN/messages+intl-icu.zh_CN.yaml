@@ -72,6 +72,7 @@ Canoeing: 划独木舟
 'Challenge consistency': 挑战一致性
 Challenges: 挑战
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': '长期训练负荷（体能）— 42天训练的负荷指数加权平均值。代表长期训练适应情况。'
+Clear: Clear
 'Clear all filters': 'Clear all filters'
 'Clear chat': 'Clear chat'
 Close: Close
@@ -171,8 +172,8 @@ Feb: 二月
 Feel: Feel
 'Filling up the bottles...': 'Filling up the bottles...'
 'Filter on KOM segments': 筛选KOM路段
-'Filter on country': 按国家筛选
 'Filter on starred segments': 筛选星标路段
+Filters: Filters
 'First activity in {countryName}': 'First activity in {countryName}'
 'First-ever activity recorded': 'First-ever activity recorded'
 Firsts: Firsts
@@ -400,6 +401,8 @@ Recent: Recent
 'Recovery forecast': 'Recovery forecast'
 'Reduced carbon emission by commuting': 通勤减少的碳排放
 'Register maintenance': 'Register maintenance'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': 休息日
 'Rest days': 休息日
 'Rest days in last 7 days': 最近7天的休息日
@@ -432,6 +435,9 @@ Shifting: Shifting
 'Show information': 显示信息
 'Show my location': 'Show my location'
 'Show photos': 'Show photos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.'
 'Similar activities': 'Similar activities'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure."
@@ -682,7 +688,6 @@ activities: 活动
 and: 和
 avg: 平均
 bpm: 拍子数
-clear: 清除
 compare: 对比
 countries: countries
 day(s): day(s)

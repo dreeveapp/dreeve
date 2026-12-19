@@ -72,6 +72,7 @@ Canoeing: Kanoën
 'Challenge consistency': 'Challenge consistentie'
 Challenges: Uitdagingen
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': 'Chronic Training Load (Fitheid) - exponentieel gewogen gemiddelde over 42 dagen van je dagelijkse trainingsbelasting. Geeft de trainingsaanpassing op lange termijn weer.'
+Clear: Clear
 'Clear all filters': 'Alle filters wissen'
 'Clear chat': 'Chat wissen'
 Close: Close
@@ -171,8 +172,8 @@ Feb: Feb
 Feel: Feel
 'Filling up the bottles...': 'De bidons aan het vullen...'
 'Filter on KOM segments': 'Filteren op KOM-segmenten'
-'Filter on country': 'Filteren op land'
 'Filter on starred segments': 'Filteren op segmenten met ster'
+Filters: Filters
 'First activity in {countryName}': 'Eerste activiteit in {countryName}'
 'First-ever activity recorded': 'Allereerste geregistreerde activiteit'
 Firsts: 'Eerste keren'
@@ -400,6 +401,8 @@ Recent: Recent
 'Recovery forecast': Herstelprognose
 'Reduced carbon emission by commuting': 'Verminderde CO₂-uitstoot door woon-werkverkeer'
 'Register maintenance': 'Onderhoud registreren'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': Rustdagen
 'Rest days': Rustdagen
 'Rest days in last 7 days': 'Rustdagen in de laatste 7 dagen'
@@ -432,6 +435,9 @@ Shifting: Schakelen
 'Show information': 'Informatie tonen'
 'Show my location': 'Show my location'
 'Show photos': 'Show photos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Toont hoe je TSB (Vorm) en A:C-ratio in de tijd herstellen als je volledige rustdagen neemt.'
 'Similar activities': 'Gelijkaardige activiteiten'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": 'Sinds ik {numberOfDaysAgo} geleden op {startDate} begon te sporten, heb ik {totalDaysOfWorkingOut} actieve dagen van training en avontuur gelogd.'
@@ -682,7 +688,6 @@ activities: activiteiten
 and: en
 avg: gem.
 bpm: bpm
-clear: wissen
 compare: vergelijken
 countries: landen
 day(s): dag(en)

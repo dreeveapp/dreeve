@@ -1,7 +1,40 @@
-import {parse} from "./filter-url";
-import {HistoryMode} from "../../core/history";
+import {parse, serialize} from "./filter-url";
+import {FilterManager} from "./filter-manager";
+import {FilterDrawer} from "./filter-drawer";
+import {HistoryMode, updateQueryString} from "../../core/history";
 
-export const bindFilterControls = ({wrapper, filterManager, onChange, onUrlState = () => {}, onReset = () => {}}) => {
+export const initFilters = ({wrapper, getRows, draw, getState = () => ({}), onUrlState = () => {}, onReset = () => {}}) => {
+    const filterManager = new FilterManager(wrapper);
+    const resetBtns = wrapper.querySelectorAll('[data-dataTable-reset]');
+    const resultCounts = wrapper.querySelectorAll('[data-dataTable-result-count]');
+
+    const redraw = (historyMode, resetScroll = true) => {
+        const rows = getRows();
+        if (null === rows) return;
+
+        const state = getState();
+        const activeFilters = filterManager.getActiveFilters();
+
+        filterDrawer.update();
+        if (historyMode) {
+            updateQueryString(serialize({filters: filterManager.toUrlFilters(), ...state}), historyMode);
+        }
+
+        filterManager.applyFiltersToRows(rows, activeFilters, state.search);
+        draw(rows, resetScroll);
+
+        const isFiltered = Object.keys(activeFilters).length > 0 || Boolean(state.search);
+        resetBtns.forEach(btn => btn.classList.toggle('hidden', !isFiltered));
+        const numberOfResults = rows.filter(row => row.active).length;
+        resultCounts.forEach(el => el.innerText = numberOfResults);
+    };
+
+    const filterDrawer = new FilterDrawer({
+        wrapper: wrapper,
+        filterManager: filterManager,
+        onChange: redraw,
+    });
+
     const applyUrlState = () => {
         const state = parse(new URLSearchParams(location.search));
         filterManager.resetAll();
@@ -13,26 +46,20 @@ export const bindFilterControls = ({wrapper, filterManager, onChange, onUrlState
 
     wrapper.querySelectorAll('[data-dataTable-filter]').forEach(el => {
         if (!el.matches('[data-dataTable-filter*="[]"]')) {
-            el.addEventListener('input', () => onChange(HistoryMode.PUSH));
+            el.addEventListener('input', () => redraw(HistoryMode.PUSH));
             return;
         }
 
-        el.addEventListener('input', () => onChange(null));
-        el.addEventListener('change', () => onChange(HistoryMode.PUSH));
+        el.addEventListener('input', () => redraw(null));
+        el.addEventListener('change', () => redraw(HistoryMode.PUSH));
     });
 
-    wrapper.querySelector('[data-dataTable-reset]')?.addEventListener('click', e => {
-        e.preventDefault();
-        onReset();
-        filterManager.resetAll();
-        onChange(HistoryMode.PUSH);
-    });
-
-    wrapper.querySelectorAll('[data-datatable-filter-clear]').forEach(btn => {
+    resetBtns.forEach(btn => {
         btn.addEventListener('click', e => {
             e.preventDefault();
-            filterManager.resetOne(btn.getAttribute('data-datatable-filter-clear'));
-            onChange(HistoryMode.PUSH);
+            onReset();
+            filterManager.resetAll();
+            redraw(HistoryMode.PUSH);
         });
     });
 
@@ -42,11 +69,13 @@ export const bindFilterControls = ({wrapper, filterManager, onChange, onUrlState
         e.preventDefault();
         const filterName = preset.closest('[data-date-preset-filter]').getAttribute('data-date-preset-filter');
         filterManager.applyDatePreset(preset.getAttribute('data-date-preset'), filterName);
-        onChange(HistoryMode.PUSH);
+        redraw(HistoryMode.PUSH);
     });
 
     window.addEventListener('popstate', () => {
         applyUrlState();
-        onChange(null);
+        redraw(null);
     });
+
+    return redraw;
 };

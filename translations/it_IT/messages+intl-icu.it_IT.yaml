@@ -72,6 +72,7 @@ Canoeing: Canoa
 'Challenge consistency': 'Costanza nella sfida'
 Challenges: Sfide
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': "Carico di Allenamento Cronico (Forma) - media esponenziale a 42 giorni del tuo carico giornaliero. Rappresenta l'adattamento a lungo termine."
+Clear: Clear
 'Clear all filters': 'Clear all filters'
 'Clear chat': 'Cancella chat'
 Close: Close
@@ -171,8 +172,8 @@ Feb: Feb
 Feel: Feel
 'Filling up the bottles...': 'Filling up the bottles...'
 'Filter on KOM segments': 'Filtra sui segmenti KOM'
-'Filter on country': 'Filtra per paese'
 'Filter on starred segments': 'Filtra sui segmenti preferiti'
+Filters: Filters
 'First activity in {countryName}': 'Prima attività in {countryName}'
 'First-ever activity recorded': 'Prima attività mai registrata'
 Firsts: Firsts
@@ -400,6 +401,8 @@ Recent: Recent
 'Recovery forecast': 'Previsione di recupero'
 'Reduced carbon emission by commuting': 'Emissioni di carbonio ridotte grazie agli spostamenti casa-lavoro'
 'Register maintenance': 'Register maintenance'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': 'Giorni di riposo'
 'Rest days': 'Giorni di riposo'
 'Rest days in last 7 days': 'Giorni di riposo negli ultimi 7 giorni'
@@ -432,6 +435,9 @@ Shifting: Shifting
 'Show information': 'Mostra Informazione'
 'Show my location': 'Show my location'
 'Show photos': 'Show photos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Mostra come il tuo TSB (Forma) e il rapporto A:C recupereranno nel tempo se fai giorni di riposo completo.'
 'Similar activities': 'Similar activities'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure."
@@ -682,7 +688,6 @@ activities: attività
 and: e
 avg: media
 bpm: bpm
-clear: pulisci
 compare: confronta
 countries: countries
 day(s): day(s)

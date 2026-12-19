@@ -72,6 +72,7 @@ Canoeing: Canoagem
 'Challenge consistency': 'Consistência nos desafios'
 Challenges: Desafios
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': 'Carga Crônica de Treinamento (Condicionamento) - Média móvel exponencial de 42 dias da sua carga de treino diária. Representa a adaptação ao treinamento de longo prazo.'
+Clear: Clear
 'Clear all filters': 'Limpar todos os filtros'
 'Clear chat': 'Limpar conversa'
 Close: Fechar
@@ -171,8 +172,8 @@ Feb: Fev
 Feel: Sensação
 'Filling up the bottles...': 'Enchendo as garrafinhas...'
 'Filter on KOM segments': 'Filtrar por segmentos KOM'
-'Filter on country': 'Filtrar por país'
 'Filter on starred segments': 'Filtrar por segmentos favoritos'
+Filters: Filters
 'First activity in {countryName}': 'Primeira atividade em {countryName}'
 'First-ever activity recorded': 'Primeira atividade registrada'
 Firsts: 'Primeiras conquistas'
@@ -400,6 +401,8 @@ Recent: Recente
 'Recovery forecast': 'Previsão de recuperação'
 'Reduced carbon emission by commuting': 'Emissões de carbono reduzidas através de deslocamentos'
 'Register maintenance': 'Registrar manutenção'
+'Remove filter': 'Remove filter'
+Reset: Reset
 'Rest Days': 'Dias de Descanso'
 'Rest days': 'Dias de descanso'
 'Rest days in last 7 days': 'Dias de descanso nos últimos 7 dias'
@@ -432,6 +435,9 @@ Shifting: 'Troca de marchas'
 'Show information': 'Mostrar informação'
 'Show my location': 'Mostrar minha localização'
 'Show photos': 'Mostrar fotos'
+'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
+'Show {numberOfResults} results': 'Show {numberOfResults} results'
+'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Mostra como seu TSB (Forma) e Razão A:C se recuperarão ao longo do tempo se você tirar dias completos de descanso.'
 'Similar activities': 'Atividades semelhantes'
 "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": 'Desde que comecei a treinar há {numberOfDaysAgo} em {startDate}, registrei {totalDaysOfWorkingOut} dias ativos de treino e aventura.'
@@ -682,7 +688,6 @@ activities: atividades
 and: e
 avg: méd
 bpm: bpm
-clear: limpar
 compare: comparar
 countries: países
 day(s): dia(s)

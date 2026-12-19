@@ -19,15 +19,10 @@ export class FilterManager {
                 return;
             }
 
-            this.wrapper.querySelectorAll(`input[data-dataTable-filter="${key}"]`).forEach(input => {
-                const inputValue = input.value.toLowerCase();
+            const values = [value].flat().map(v => v.toLowerCase());
 
-                if (Array.isArray(value)) {
-                    // Multiple checkbox values.
-                    if (value.map(v => v.toLowerCase()).includes(inputValue)) {
-                        input.checked = true;
-                    }
-                } else if (inputValue === value.toLowerCase()) {
+            this.wrapper.querySelectorAll(`input[data-dataTable-filter="${key}"]`).forEach(input => {
+                if (values.includes(input.value.toLowerCase())) {
                     input.checked = true;
                 }
             });
@@ -63,15 +58,24 @@ export class FilterManager {
         return filters;
     }
 
+    _getRangeInputs() {
+        return [...this.wrapper.querySelectorAll('[data-dataTable-filter*="[]"]')]
+            .map(group => {
+                const name = group.getAttribute('data-dataTable-filter').replace('[]', '');
+
+                return {
+                    name,
+                    from: group.querySelector(`input[name="${name}[from]"]`),
+                    to: group.querySelector(`input[name="${name}[to]"]`),
+                };
+            })
+            .filter(({from, to}) => from && to);
+    }
+
     toUrlFilters() {
         const filters = this._collectCheckedFilters();
 
-        this.wrapper.querySelectorAll('[data-dataTable-filter*="[]"]').forEach(group => {
-            const name = group.getAttribute('data-dataTable-filter').replace('[]', '');
-            const from = group.querySelector(`input[name="${name}[from]"]`);
-            const to = group.querySelector(`input[name="${name}[to]"]`);
-            if (!from || !to) return;
-
+        this._getRangeInputs().forEach(({name, from, to}) => {
             if ('' !== from.value || '' !== to.value) {
                 filters[name] = {from: from.value || null, to: to.value || null};
             }
@@ -83,12 +87,7 @@ export class FilterManager {
     getActiveFilters() {
         const filters = this._collectCheckedFilters();
 
-        this.wrapper.querySelectorAll('[data-dataTable-filter*="[]"]').forEach(group => {
-            const name = group.getAttribute('data-dataTable-filter').replace('[]', '');
-            const from = group.querySelector(`input[name="${name}[from]"]`);
-            const to = group.querySelector(`input[name="${name}[to]"]`);
-            if (!from || !to) return;
-
+        this._getRangeInputs().forEach(({name, from, to}) => {
             if (from.type === 'date') {
                 const fromMs = from.valueAsDate ? new Date(from.valueAsNumber).setUTCHours(0, 0, 0) : null;
                 const toMs = to.valueAsDate ? new Date(to.valueAsNumber).setUTCHours(23, 59, 59) : null;
@@ -107,7 +106,6 @@ export class FilterManager {
                     filters[name] = {
                         from: fromVal !== null ? Math.round(fromVal * multiplier) : null,
                         to: toVal !== null ? Math.round(toVal * multiplier) : null,
-                        multiplier: multiplier,
                     };
                 }
             }
@@ -116,30 +114,7 @@ export class FilterManager {
         return filters;
     }
 
-    updateDropdownState(activeFilters) {
-        this.wrapper.querySelectorAll('.filter-dropdown [data-dropdown]').forEach(el => {
-            el.classList.remove('active');
-        });
-
-        Object.entries(activeFilters).forEach(([key, activeFilter]) => {
-            if (this._isRangeFilter(activeFilter)) {
-                const dropdown = this.wrapper
-                    .querySelector(`[data-datatable-filter="${key}[]"]`)
-                    ?.closest('.filter-dropdown');
-
-                const toggle = dropdown?.querySelector('[data-dropdown]');
-                if (toggle) toggle.classList.add('active');
-                return;
-            }
-
-            const dropdown = this.wrapper.querySelector(`[data-dataTable-filter="${key}"]:checked`)?.closest('.filter-dropdown');
-            const toggle = dropdown?.querySelector('[data-dropdown]');
-            if (toggle) toggle.classList.add('active');
-        });
-    }
-
-    applyFiltersToRows(rows, search = '') {
-        const filters = this.getActiveFilters();
+    applyFiltersToRows(rows, filters, search = '') {
         const searchTerms = this._normalizeForSearch(search).split(/\s+/).filter(Boolean);
 
         rows.forEach(row => {
@@ -160,26 +135,17 @@ export class FilterManager {
                     continue;
                 }
 
-                // Multi-checkbox filter.
-                if (Array.isArray(activeFilter)) {
-                    row.active = row.active && activeFilter.includes(filterValue?.toLowerCase());
-                    continue;
-                }
+                const activeValues = [activeFilter].flat();
+                const rowValues = [filterValue ?? []].flat();
 
-                // Single radio or text filter.
-                row.active = row.active &&
-                    (
-                        Array.isArray(filterValue)
-                            ? filterValue.map(v => v.toLowerCase()).includes(activeFilter)
-                            : filterValue?.toLowerCase() === activeFilter
-                    );
+                row.active = row.active && rowValues.some(v => activeValues.includes(v.toLowerCase()));
             }
         });
         return rows;
     }
 
-    resetAll() {
-        const elements = this.wrapper.querySelectorAll('[data-dataTable-filter], [data-dataTable-filter*="[]"] input');
+    resetAll(root = this.wrapper) {
+        const elements = root.querySelectorAll('[data-dataTable-filter], [data-dataTable-filter*="[]"] input');
         elements.forEach(el => {
             if (el.type === 'radio' || el.type === 'checkbox') {
                 el.checked = false;
@@ -198,15 +164,5 @@ export class FilterManager {
 
         if (fromInput) fromInput.valueAsDate = range.from;
         if (toInput) toInput.valueAsDate = range.to;
-    }
-
-    resetOne(name) {
-        this.wrapper.querySelectorAll(`[data-dataTable-filter][name^="${name}"], [data-dataTable-filter*="[]"] [name^="${name}"]`).forEach(el => {
-            if (el.type === 'radio' || el.type === 'checkbox') {
-                el.checked = false;
-            } else {
-                el.value = '';
-            }
-        });
     }
 }

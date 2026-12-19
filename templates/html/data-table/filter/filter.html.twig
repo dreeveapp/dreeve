@@ -1,0 +1,15 @@
+{% autoescape false %}
+<details class="group/filter" data-filter>
+    <summary id="{{ buttonId }}" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
+        <span class="shrink-0 font-medium text-gray-900">{{ label }}</span>
+        <span class="ml-auto min-w-0 truncate text-xs text-gray-500 in-data-active:text-primary" data-filter-row-value></span>
+        {{ svg('chevron', 'size-3 shrink-0 transition-transform group-open/filter:rotate-180') }}
+    </summary>
+{% endautoescape %}
+    <div data-filter-panel{% if panelClass ?? false %} class="{{ panelClass }}"{% endif %}>
+        {% block body %}{% endblock %}
+    </div>
+    <div class="hidden px-4 pb-3 text-right group-data-active/filter:block">
+        <button type="button" class="cursor-pointer text-xs font-medium text-primary hover:underline" data-filter-clear>{{ "Clear"|trans }}</button>
+    </div>
+</details>
