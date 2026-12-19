@@ -1,7 +1,7 @@
-<div class="flex items-center justify-between">
-    <h3 class="text-lg font-semibold">{{ widgetTitle|e }}</h3>
+<div class="flex items-center justify-between gap-2">
+    <h3 class="text-lg font-semibold truncate">{{ widgetTitle|e }}</h3>
     {% if calculatedTrainingGoalsPerPeriod|length > 1 %}
-        <ul class="tabs tabs--pills" id="trainingGoalsTab{{ uniqueId }}" data-tabs="#trainingGoalsTabContent{{ uniqueId }}" role="tablist">
+        <ul class="tabs tabs--pills overflow-x-auto" id="trainingGoalsTab{{ uniqueId }}" data-tabs="#trainingGoalsTabContent{{ uniqueId }}" role="tablist">
             {% for period,goals in calculatedTrainingGoalsPerPeriod %}
                 <li role="presentation">
                     <a href="#" data-tabs-target="#trainingGoals{{ period }}{{ uniqueId }}" role="tab"
