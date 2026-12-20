@@ -60,9 +60,14 @@ class TokenizerTest extends TestCase
     public function testGetTokenDefinitions(): void
     {
         $this->assertSame(
-            ['[activity:name]', '[activity:start-date:d-m-Y]', '[activity:start-coordinate:city]', '[gear:name]'],
+            [
+                ['[activity:name]'],
+                ['[activity:start-date:d-m-Y]'],
+                ['[activity:start-coordinate:city]', '[activity:start-coordinate:country]'],
+                ['[gear:name]'],
+            ],
             array_map(
-                static fn (TokenDefinition $definition): string => $definition->getExampleTokenString(),
+                static fn (TokenDefinition $definition): array => $definition->getExampleTokenStrings(),
                 $this->tokenizer->getTokenDefinitions()
             )
         );
@@ -93,9 +98,9 @@ class TokenizerTest extends TestCase
         yield 'leaves unknown key verbatim' => ['test [activity:pizza]', 'test [activity:pizza]'];
         yield 'leaves unresolvable token verbatim' => ['Ridden with [gear:name]', 'Ridden with [gear:name]'];
         yield 'leaves modifier on non-modifier token verbatim' => ['[activity:name:foo]', '[activity:name:foo]'];
-        yield 'replaces token with required modifier' => ['Run in [activity:start-coordinate:city]', 'Run in Sheffield'];
-        yield 'leaves unknown required modifier verbatim' => ['[activity:start-coordinate:pizza]', '[activity:start-coordinate:pizza]'];
-        yield 'leaves missing required modifier verbatim' => ['[activity:start-coordinate]', '[activity:start-coordinate]'];
+        yield 'replaces every fixed modifier' => ['Run in [activity:start-coordinate:city], [activity:start-coordinate:country]', 'Run in Sheffield, United Kingdom'];
+        yield 'leaves unknown fixed modifier verbatim' => ['[activity:start-coordinate:pizza]', '[activity:start-coordinate:pizza]'];
+        yield 'leaves missing fixed modifier verbatim' => ['[activity:start-coordinate]', '[activity:start-coordinate]'];
         yield 'ignores unknown prefixes and non-token-shaped text' => ['[foo:bar] [5x400m] [note: hello] []', '[foo:bar] [5x400m] [note: hello] []'];
     }
 
@@ -105,8 +110,8 @@ class TokenizerTest extends TestCase
     public static function provideFindInvalidTokensExpectations(): iterable
     {
         yield 'invalid tokens' => ['[activity:pizza] [activity:name:foo] [gear:name:d-m-Y]', ['[activity:pizza]', '[activity:name:foo]', '[gear:name:d-m-Y]']];
-        yield 'unknown or missing required modifier' => ['[activity:start-coordinate:pizza] [activity:start-coordinate]', ['[activity:start-coordinate:pizza]', '[activity:start-coordinate]']];
-        yield 'returns empty for valid text' => ['[activity:name] [activity:start-date:whatever H:i] [gear:name] [activity:start-coordinate:city] [foo:bar] [5x400m] [note: hello] []', []];
+        yield 'unknown or missing fixed modifier' => ['[activity:start-coordinate:pizza] [activity:start-coordinate]', ['[activity:start-coordinate:pizza]', '[activity:start-coordinate]']];
+        yield 'returns empty for valid text' => ['[activity:name] [activity:start-date:whatever H:i] [gear:name] [activity:start-coordinate:city] [activity:start-coordinate:country] [foo:bar] [5x400m] [note: hello] []', []];
     }
 
     #[\Override]
