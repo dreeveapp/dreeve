@@ -1,7 +1,11 @@
-async function createLeafletMap(mapNode, data) {
+export async function createLeafletMap(mapNode, data, isStillWanted = () => true) {
     const {default: LeafletMap} = await import(
         /* webpackChunkName: "leaflet" */ './leaflet-map'
         );
+
+    if (!isStillWanted()) {
+        return null;
+    }
 
     const config = window.dreeve.leafletConfig;
     if (config.enableGreyScale) {

@@ -2,11 +2,12 @@ import Clusterize from '../../../libraries/clusterize/clusterize.min';
 import {SummableCalculator} from "./summable-calculator";
 
 export class ClusterRenderer {
-    constructor(wrapper, tbody, scrollElem) {
+    constructor(wrapper, tbody, scrollElem, callbacks) {
         this.wrapper = wrapper;
         this.tbody = tbody;
         this.scrollElem = scrollElem;
         this.cluster = null;
+        this.callbacks = callbacks;
     }
 
     init(dataRows) {
@@ -15,7 +16,8 @@ export class ClusterRenderer {
             scrollElem: this.scrollElem,
             contentElem: this.tbody,
             no_data_class: 'clusterize-data-empty',
-            no_data_text: 'No data found'
+            no_data_text: 'No data found',
+            callbacks: this.callbacks
         });
     }
 
