@@ -57,19 +57,13 @@ final readonly class TokenDefinition implements TranslatableInterface
         return sprintf('[%s:%s]', $this->prefix, $this->key);
     }
 
-    /**
-     * @return string[]
-     */
-    public function getExampleTokenStrings(): array
+    public function getExampleTokenString(): string
     {
-        $modifiers = $this->fixedModifiers ?: [$this->exampleModifier];
+        $modifier = [] === $this->fixedModifiers ? $this->exampleModifier : implode('|', $this->fixedModifiers);
 
-        return array_map(
-            fn (?string $modifier): string => null === $modifier
-                ? $this->getTokenString()
-                : sprintf('[%s:%s:%s]', $this->prefix, $this->key, $modifier),
-            $modifiers,
-        );
+        return null === $modifier
+            ? $this->getTokenString()
+            : sprintf('[%s:%s:%s]', $this->prefix, $this->key, $modifier);
     }
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string

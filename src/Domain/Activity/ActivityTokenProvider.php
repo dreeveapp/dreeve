@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domain\Activity;
 
+use App\Application\Countries;
 use App\Domain\Settings\SettingsRepository;
+use App\Domain\Zwift\CouldNotDetermineZwiftMap;
+use App\Domain\Zwift\ZwiftMap;
 use App\Infrastructure\Measurement\ProvideMeasurementFormats;
 use App\Infrastructure\Tokenizer\Token;
 use App\Infrastructure\Tokenizer\TokenDefinition;
@@ -21,6 +24,7 @@ final readonly class ActivityTokenProvider implements TokenProvider
     public function __construct(
         private SettingsRepository $settingsRepository,
         private TranslatorInterface $translator,
+        private Countries $countries,
     ) {
     }
 
@@ -52,6 +56,12 @@ final readonly class ActivityTokenProvider implements TokenProvider
                 key: 'start-date',
                 description: static fn (TranslatorInterface $translator, ?string $locale): string => $translator->trans('The start date, optionally with a custom PHP date format', domain: 'admin', locale: $locale),
                 exampleModifier: 'd-m-Y',
+            ),
+            TokenDefinition::create(
+                prefix: self::PREFIX,
+                key: 'start-coordinate',
+                description: static fn (TranslatorInterface $translator, ?string $locale): string => $translator->trans('Where the activity started, use one of city, state or country', domain: 'admin', locale: $locale),
+                fixedModifiers: ['city', 'state', 'country'],
             ),
             TokenDefinition::create(
                 prefix: self::PREFIX,
@@ -128,6 +138,15 @@ final readonly class ActivityTokenProvider implements TokenProvider
         }
 
         $unitSystem = $this->settingsRepository->appearance()->getUnitSystem();
+        $routeGeography = $activity->getRouteGeography();
+        $countryCode = $routeGeography->getStartingPointCountryCode();
+        $state = $routeGeography->getStartingPointState();
+        if ($activity->isZwiftRide() && null !== $state) {
+            try {
+                $state = ZwiftMap::fromId($state)->getLabel();
+            } catch (CouldNotDetermineZwiftMap) {
+            }
+        }
 
         return match ($token->getKey()) {
             'name' => $activity->getName(),
@@ -136,6 +155,12 @@ final readonly class ActivityTokenProvider implements TokenProvider
             'start-date' => $activity->getStartDate()->translatedFormat(
                 $token->getModifier() ?? (string) $this->settingsRepository->appearance()->getDateAndTimeFormat()->getDateFormatShort()
             ),
+            'start-coordinate' => match ($token->getModifier()) {
+                'city' => $routeGeography->getStartingPointCity(),
+                'state' => $state,
+                'country' => null !== $countryCode ? $this->countries->getName($countryCode) : null,
+                default => null,
+            },
             'distance' => $this->formatUnitWithSymbol($activity->getDistanceInDisplayUnit()->toUnitSystem($unitSystem), precision: 1),
             'elevation' => $this->formatUnitWithSymbol($activity->getElevation()->toUnitSystem($unitSystem), precision: 0),
             'moving-time' => $activity->getMovingTimeFormatted(),
