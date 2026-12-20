@@ -82,6 +82,7 @@ Columns: Oszlopok
 Commute: Ingázás
 Commutes: Ingázások
 'Commutes only': 'Csak ingázások'
+'Compact list': 'Compact list'
 Compare: Összehasonlítás
 'Compare to': 'Összehasonlítás:'
 'Completed {threshold} activities': '{threshold} tevékenység teljesítve'
@@ -117,6 +118,7 @@ Dec: Dec
 'Decreased compared to yesterday': 'Csökkent a tegnapihoz képest'
 Density: Sűrűség
 Descent: Descent
+'Detailed list': 'Detailed list'
 Details: Részletek
 Device: Eszköz
 'Disc Golf': 'Disc Golf'

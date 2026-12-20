@@ -82,6 +82,7 @@ Columns: Colunas
 Commute: Deslocamento
 Commutes: Deslocamentos
 'Commutes only': 'Apenas deslocamentos'
+'Compact list': 'Compact list'
 Compare: Comparar
 'Compare to': 'Comparar com'
 'Completed {threshold} activities': 'Concluiu {threshold} atividades'
@@ -117,6 +118,7 @@ Dec: Dez
 'Decreased compared to yesterday': 'Diminuiu em comparação a ontem'
 Density: Densidade
 Descent: Descida
+'Detailed list': 'Detailed list'
 Details: Detalhes
 Device: Dispositivo
 'Disc Golf': 'Golfe com disco'

@@ -82,6 +82,7 @@ Columns: Kolommen
 Commute: Woon-werk
 Commutes: Woon-werkritten
 'Commutes only': 'Enkel woon-werk'
+'Compact list': 'Compact list'
 Compare: Vergelijken
 'Compare to': 'Vergelijken met'
 'Completed {threshold} activities': '{threshold} activiteiten voltooid'
@@ -117,6 +118,7 @@ Dec: Dec
 'Decreased compared to yesterday': 'Gedaald ten opzichte van gisteren'
 Density: Dichtheid
 Descent: Descent
+'Detailed list': 'Detailed list'
 Details: Details
 Device: Apparaat
 'Disc Golf': 'Disc Golf'

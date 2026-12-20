@@ -82,6 +82,7 @@ Columns: Columns
 Commute: Commute
 Commutes: 通勤
 'Commutes only': 仅通勤
+'Compact list': 'Compact list'
 Compare: 对比
 'Compare to': 对比
 'Completed {threshold} activities': 'Completed {threshold} activities'
@@ -117,6 +118,7 @@ Dec: 十二月
 'Decreased compared to yesterday': 'Decreased compared to yesterday'
 Density: Density
 Descent: Descent
+'Detailed list': 'Detailed list'
 Details: 详情
 Device: 设备
 'Disc Golf': 'Disc Golf'

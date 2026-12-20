@@ -77,11 +77,11 @@ table.data-table .detailed-cell {
 }
 
 [data-dataTable-view="detailed"] table.data-table {
-    &, thead, tbody, tfoot, tr {
+    &, thead, tbody, tr {
         @apply block w-full;
     }
 
-    thead, tfoot {
+    thead {
         tr {
             @apply flex flex-nowrap overflow-x-auto scrollbar-thin;
 
@@ -91,8 +91,8 @@ table.data-table .detailed-cell {
         }
     }
 
-    thead th:not([data-dataTable-sort]),
-    tfoot th:not(:has([data-dataTable-summable])) {
+    thead th:not([data-dataTable-detailed]),
+    tfoot {
         @apply hidden;
     }
 
@@ -113,6 +113,10 @@ table.data-table .detailed-cell {
             }
         }
     }
+}
+
+[data-dataTable-view="detailed"] .filter-dropdown:has([data-dataTable-columns]) {
+    @apply hidden;
 }
 
 .scroll-area:has(> table.data-table) {

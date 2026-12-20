@@ -82,6 +82,7 @@ Columns: Columns
 Commute: Commute
 Commutes: Pendling
 'Commutes only': 'Endast pendling'
+'Compact list': 'Compact list'
 Compare: Jämför
 'Compare to': 'Jämför med'
 'Completed {threshold} activities': 'Completed {threshold} activities'
@@ -117,6 +118,7 @@ Dec: Dec
 'Decreased compared to yesterday': 'Decreased compared to yesterday'
 Density: Density
 Descent: Descent
+'Detailed list': 'Detailed list'
 Details: Detaljer
 Device: Enhet
 'Disc Golf': 'Disc Golf'
