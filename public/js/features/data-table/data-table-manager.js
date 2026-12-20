@@ -5,6 +5,7 @@ import {ViewStorage} from "./storage";
 import {initFilters} from "./filter-controls";
 import {debounce} from "../../utils";
 import {HistoryMode} from "../../core/history";
+import {LazyMaps} from "../maps/lazy-maps";
 
 export default function initDataTables(rootNode) {
     rootNode.querySelectorAll('div[data-dataTable-settings]').forEach((wrapper) => {
@@ -16,7 +17,11 @@ export default function initDataTables(rootNode) {
 
         if (!table || !tbody || !searchInput) return;
 
-        const clusterRenderer = new ClusterRenderer(wrapper, tbody, scrollElem);
+        const lazyMaps = new LazyMaps();
+        const clusterRenderer = new ClusterRenderer(wrapper, tbody, scrollElem, {
+            clusterWillChange: () => lazyMaps.clear(),
+            clusterChanged: () => lazyMaps.observe(tbody),
+        });
         const sorter = new Sorter(wrapper.querySelectorAll('thead th[data-dataTable-sort]'));
 
         if (settings.toggleableColumns) {
