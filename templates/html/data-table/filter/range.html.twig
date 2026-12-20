@@ -1,16 +1,13 @@
 {% autoescape false %}
 <div class="flex flex-col gap-y-2">
-    <label for="{{ name }}[from]" class="flex gap-x-1 items-center text-sm font-medium text-gray-500">
-        {{ svg(icon, 'size-4', 'text-gray-500') }}
-        <span>{{ label }}</span>
-    </label>
+    <label for="{{ name }}[from]" class="text-xs font-medium">{{ label }}</label>
     <div class="flex items-center justify-between w-full" data-dataTable-filter="{{ name }}[]" data-filter-label="{{ label|e }}" data-filter-unit="{{ unit|e }}">
         {% for bound, placeholder in {from: "min"|trans, to: "max"|trans} %}
             {% if not loop.first %}
                 <span class="mx-2 text-gray-500">{{ "to"|trans }}</span>
             {% endif %}
             <div class="flex min-w-0 flex-1 items-center">
-                <input name="{{ name }}[{{ bound }}]" type="number"{% if not (allowNegative ?? false) %} min="0"{% endif %} step="0.1" placeholder="{{ placeholder }}" class="z-20 w-full min-w-0 flex-1 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
+                <input id="{{ name }}[{{ bound }}]" name="{{ name }}[{{ bound }}]" type="number"{% if not (allowNegative ?? false) %} min="0"{% endif %} step="0.1" placeholder="{{ placeholder }}" class="z-20 w-full min-w-0 flex-1 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-s-lg block p-2.5">
                 <span class="flex items-center py-3 px-3 bg-gray-100 text-gray-500 border border-l-0 border-gray-300 text-xs rounded-e-lg">
                   {{ unit }}
                 </span>
