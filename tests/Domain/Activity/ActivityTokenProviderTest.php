@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Activity;
 
+use App\Application\Countries;
 use App\Domain\Activity\ActivityTokenProvider;
+use App\Domain\Activity\Route\RouteGeography;
 use App\Domain\Activity\WorkoutType;
+use App\Domain\Activity\WorldType;
 use App\Domain\Settings\AppearanceSettings;
 use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\Length\Kilometer;
@@ -15,8 +18,10 @@ use App\Infrastructure\Measurement\Velocity\KmPerHour;
 use App\Infrastructure\Tokenizer\Token;
 use App\Infrastructure\Tokenizer\TokenizerContext;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ActivityTokenProviderTest extends TestCase
@@ -88,6 +93,65 @@ class ActivityTokenProviderTest extends TestCase
                 modifier: 'H:i',
                 raw: sprintf('[activity:%s:%s]', 'start-date', 'H:i'),
             ), $this->buildContext())
+        );
+    }
+
+    #[DataProvider('provideStartCoordinateTokens')]
+    public function testResolveStartCoordinate(string $modifier, string $expectedValue): void
+    {
+        $context = TokenizerContext::empty()->with(
+            ActivityBuilder::fromDefaults()
+                ->withRouteGeography(RouteGeography::create([
+                    'city' => 'Sheffield',
+                    'state' => 'England',
+                    'country_code' => 'gb',
+                ]))
+                ->build()
+        );
+
+        $this->assertSame(
+            $expectedValue,
+            $this->buildProvider(UnitSystem::METRIC)->resolve($this->buildStartCoordinateToken($modifier), $context)
+        );
+    }
+
+    public function testResolveStartCoordinateWithoutRouteGeography(): void
+    {
+        $provider = $this->buildProvider(UnitSystem::METRIC);
+        $context = TokenizerContext::empty()->with(ActivityBuilder::fromDefaults()->build());
+
+        foreach (['city', 'state', 'country'] as $modifier) {
+            $this->assertNull($provider->resolve($this->buildStartCoordinateToken($modifier), $context));
+        }
+    }
+
+    public function testResolveStartCoordinateStateOfZwiftRide(): void
+    {
+        $context = TokenizerContext::empty()->with(
+            ActivityBuilder::fromDefaults()
+                ->withWorldType(WorldType::ZWIFT)
+                ->withRouteGeography(RouteGeography::create(['state' => 'new-york']))
+                ->build()
+        );
+
+        $this->assertSame(
+            'New York',
+            $this->buildProvider(UnitSystem::METRIC)->resolve($this->buildStartCoordinateToken('state'), $context)
+        );
+    }
+
+    public function testResolveStartCoordinateStateOfZwiftRideWithRealState(): void
+    {
+        $context = TokenizerContext::empty()->with(
+            ActivityBuilder::fromDefaults()
+                ->withWorldType(WorldType::ZWIFT)
+                ->withRouteGeography(RouteGeography::create(['state' => 'England']))
+                ->build()
+        );
+
+        $this->assertSame(
+            'England',
+            $this->buildProvider(UnitSystem::METRIC)->resolve($this->buildStartCoordinateToken('state'), $context)
         );
     }
 
@@ -176,6 +240,18 @@ class ActivityTokenProviderTest extends TestCase
     }
 
     /**
+     * @return list<array{string, string}>
+     */
+    public static function provideStartCoordinateTokens(): array
+    {
+        return [
+            ['city', 'Sheffield'],
+            ['state', 'England'],
+            ['country', 'United Kingdom'],
+        ];
+    }
+
+    /**
      * @return list<array{string}>
      */
     public static function provideNullableTokens(): array
@@ -213,6 +289,20 @@ class ActivityTokenProviderTest extends TestCase
         return new ActivityTokenProvider(
             settingsRepository: $settingsRepository,
             translator: $translator,
+            countries: new Countries(
+                connection: $this->createStub(Connection::class),
+                localeSwitcher: new LocaleSwitcher('en', []),
+            ),
+        );
+    }
+
+    private function buildStartCoordinateToken(string $modifier): Token
+    {
+        return Token::create(
+            prefix: 'activity',
+            key: 'start-coordinate',
+            modifier: $modifier,
+            raw: sprintf('[activity:start-coordinate:%s]', $modifier),
         );
     }
 

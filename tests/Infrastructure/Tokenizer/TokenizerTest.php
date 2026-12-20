@@ -61,13 +61,13 @@ class TokenizerTest extends TestCase
     {
         $this->assertSame(
             [
-                ['[activity:name]'],
-                ['[activity:start-date:d-m-Y]'],
-                ['[activity:start-coordinate:city]', '[activity:start-coordinate:country]'],
-                ['[gear:name]'],
+                '[activity:name]',
+                '[activity:start-date:d-m-Y]',
+                '[activity:start-coordinate:city|country]',
+                '[gear:name]',
             ],
             array_map(
-                static fn (TokenDefinition $definition): array => $definition->getExampleTokenStrings(),
+                static fn (TokenDefinition $definition): string => $definition->getExampleTokenString(),
                 $this->tokenizer->getTokenDefinitions()
             )
         );
