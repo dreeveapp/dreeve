@@ -6,6 +6,7 @@ namespace App\Tests\Controller\Api\Internal\Activity;
 
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
+use App\Domain\Activity\Route\RouteGeography;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Controller\ControllerWebTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -31,7 +32,7 @@ class ActivityDataTableRequestHandlerTest extends ControllerWebTestCase
         );
         $this->assertResponseHeaderSame(
             'X-Dreeve-Cache-Tags',
-            'settings.appearance, activities, settings.athleteWeight',
+            'settings.appearance, activities, gear, settings.athleteWeight',
         );
         $this->assertResponseHeaderSame('Cache-Control', 'no-cache, private');
         $etag = (string) $this->client->getResponse()->headers->get('ETag');
@@ -49,6 +50,7 @@ class ActivityDataTableRequestHandlerTest extends ControllerWebTestCase
         $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
             activity: ActivityBuilder::fromDefaults()
                 ->withName('<img src=x onerror=alert(1)>')
+                ->withRouteGeography(RouteGeography::create(['city' => '<img src=y>']))
                 ->build(),
             rawData: [],
         ));
@@ -58,6 +60,7 @@ class ActivityDataTableRequestHandlerTest extends ControllerWebTestCase
         $this->assertResponseIsSuccessful();
         $markup = Json::decode((string) $this->client->getResponse()->getContent())[0]['markup'];
         $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $markup);
+        $this->assertStringContainsString('&lt;img src=y&gt;', $markup);
         $this->assertStringNotContainsString('<img', $markup);
     }
 
