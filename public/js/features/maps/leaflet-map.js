@@ -15,11 +15,12 @@ export default class LeafletMap {
         this.isInteractive = false !== data.interactive;
         this.map = L.map(mapNode, {
             ctrlScrollZoom: this.isInteractive && config.requireCtrlToZoom,
-            minZoom: data.minZoom,
+            minZoom: this.isInteractive ? data.minZoom : undefined,
             maxZoom: data.maxZoom,
-            zoomSnap: .5,
+            zoomSnap: this.isInteractive ? .5 : 0,
             zoomDelta: .5,
             preferCanvas: true,
+            attributionControl: this.isInteractive,
             zoomControl: this.isInteractive,
             dragging: this.isInteractive,
             scrollWheelZoom: this.isInteractive,
@@ -70,7 +71,10 @@ export default class LeafletMap {
         featureGroup.addTo(this.map);
         const imageMarkers = this.data.imageMarkers || [];
         const imageMarkersLayer = L.layerGroup(imageMarkers.map(imageMarker => this.addImageMarker(imageMarker))).addTo(this.map);
-        this.map.fitBounds(featureGroup.getBounds(), {maxZoom: this.data.maxZoom});
+        this.map.fitBounds(featureGroup.getBounds(), {
+            maxZoom: this.data.maxZoom,
+            padding: this.isInteractive ? [0, 0] : [4, 4],
+        });
         if (this.isInteractive) {
             this.map.addControl(createMapToolsControl({
                 bounds: featureGroup.getBounds(),
