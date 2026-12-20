@@ -163,29 +163,6 @@
     </div>
 </details>
                                                                                         <details class="group/filter" data-filter>
-    <summary id="dropdownZwiftWorldsButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
-        <span class="shrink-0 font-medium text-gray-900">Zwift world</span>
-        <span class="ml-auto min-w-0 truncate text-xs text-gray-500 in-data-active:text-primary" data-filter-row-value></span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 size-3 shrink-0 transition-transform group-open/filter:rotate-180" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
-    </summary>
-    <div data-filter-panel class="divide-y divide-gray-100">
-                        <ul aria-labelledby="dropdownZwiftWorldsButton">
-                            <li>
-                    <div>
-                        <input type="radio" id="zwiftWorld-watopia" data-datatable-filter="zwiftWorld" name="zwiftWorld" value="watopia" data-filter-label="Watopia" class="peer">
-                        <label for="zwiftWorld-watopia" class="flex gap-x-1 items-center">
-                            <img src="/assets/images/maps/thumbs/zwift-watopia.webp" class="size-5 object-cover rounded-xs" alt="Watopia">
-                            <span>Watopia</span>
-                        </label>
-                    </div>
-                </li>
-                    </ul>
-                </div>
-    <div class="hidden px-4 pb-3 text-right group-data-active/filter:block">
-        <button type="button" class="cursor-pointer text-xs font-medium text-primary hover:underline" data-filter-clear>Clear</button>
-    </div>
-</details>
-                                                                                        <details class="group/filter" data-filter>
     <summary id="dropdownGearsButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
         <span class="shrink-0 font-medium text-gray-900">Gear</span>
         <span class="ml-auto min-w-0 truncate text-xs text-gray-500 in-data-active:text-primary" data-filter-row-value></span>
@@ -273,6 +250,29 @@
                                             </li>
                                         </ul>
                                         </div>
+    <div class="hidden px-4 pb-3 text-right group-data-active/filter:block">
+        <button type="button" class="cursor-pointer text-xs font-medium text-primary hover:underline" data-filter-clear>Clear</button>
+    </div>
+</details>
+                                                                                        <details class="group/filter" data-filter>
+    <summary id="dropdownZwiftWorldsButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
+        <span class="shrink-0 font-medium text-gray-900">Zwift world</span>
+        <span class="ml-auto min-w-0 truncate text-xs text-gray-500 in-data-active:text-primary" data-filter-row-value></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 size-3 shrink-0 transition-transform group-open/filter:rotate-180" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
+    </summary>
+    <div data-filter-panel class="divide-y divide-gray-100">
+                        <ul aria-labelledby="dropdownZwiftWorldsButton">
+                            <li>
+                    <div>
+                        <input type="radio" id="zwiftWorld-watopia" data-datatable-filter="zwiftWorld" name="zwiftWorld" value="watopia" data-filter-label="Watopia" class="peer">
+                        <label for="zwiftWorld-watopia" class="flex gap-x-1 items-center">
+                            <img src="/assets/images/maps/thumbs/zwift-watopia.webp" class="size-5 object-cover rounded-xs" alt="Watopia">
+                            <span>Watopia</span>
+                        </label>
+                    </div>
+                </li>
+                    </ul>
+                </div>
     <div class="hidden px-4 pb-3 text-right group-data-active/filter:block">
         <button type="button" class="cursor-pointer text-xs font-medium text-primary hover:underline" data-filter-clear>Clear</button>
     </div>
@@ -366,56 +366,60 @@
     </div>
 </details>
                             <details class="group/filter" data-filter>
-    <summary id="otherButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
-        <span class="shrink-0 font-medium text-gray-900">Other</span>
+    <summary id="dropdownCommuteButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
+        <span class="shrink-0 font-medium text-gray-900">Commutes</span>
         <span class="ml-auto min-w-0 truncate text-xs text-gray-500 in-data-active:text-primary" data-filter-row-value></span>
         <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 size-3 shrink-0 transition-transform group-open/filter:rotate-180" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
     </summary>
     <div data-filter-panel>
-                <div class="py-2 flex flex-col gap-2 divide-y divide-gray-100">
-            <div class="flex flex-col not-last:pb-2">
-                <div class="px-4 text-xs font-medium">Commutes</div>
-                <ul class="text-sm text-gray-700">
-                    <li>
-                        <div>
-                            <input type="radio" id="true" data-datatable-filter="isCommute" name="isCommute" value="true" data-filter-label="Commutes only" class="peer">
-                            <label for="true">
-                                Commutes only
-                            </label>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <input type="radio" id="false" data-datatable-filter="isCommute" name="isCommute" value="false" data-filter-label="Excludes commutes" class="peer">
-                            <label for="false">
-                                Excludes commutes
-                            </label>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="flex flex-col not-last:pb-2">
-                <div class="px-4 text-xs font-medium">Group activities</div>
-                <ul class="text-sm text-gray-700">
-                    <li>
-                        <div>
-                            <input type="radio" id="isGroupActivity-true" data-datatable-filter="isGroupActivity" name="isGroupActivity" value="true" data-filter-label="Group activities only" class="peer">
-                            <label for="isGroupActivity-true">
-                                Group activities only
-                            </label>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <input type="radio" id="isGroupActivity-false" data-datatable-filter="isGroupActivity" name="isGroupActivity" value="false" data-filter-label="Excludes group activities" class="peer">
-                            <label for="isGroupActivity-false">
-                                Excludes group activities
-                            </label>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+                <ul aria-labelledby="dropdownCommuteButton">
+            <li>
+                <div>
+                    <input type="radio" id="true" data-datatable-filter="isCommute" name="isCommute" value="true" data-filter-label="Commutes only" class="peer">
+                    <label for="true">
+                        Commutes only
+                    </label>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <input type="radio" id="false" data-datatable-filter="isCommute" name="isCommute" value="false" data-filter-label="Excludes commutes" class="peer">
+                    <label for="false">
+                        Excludes commutes
+                    </label>
+                </div>
+            </li>
+        </ul>
         </div>
+    <div class="hidden px-4 pb-3 text-right group-data-active/filter:block">
+        <button type="button" class="cursor-pointer text-xs font-medium text-primary hover:underline" data-filter-clear>Clear</button>
+    </div>
+</details>
+                            <details class="group/filter" data-filter>
+    <summary id="dropdownGroupActivityButton" data-filter-row class="flex cursor-pointer list-none items-center gap-x-3 px-4 py-3 text-sm select-none hover:bg-gray-50">
+        <span class="shrink-0 font-medium text-gray-900">Group activities</span>
+        <span class="ml-auto min-w-0 truncate text-xs text-gray-500 in-data-active:text-primary" data-filter-row-value></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="text-gray-400 size-3 shrink-0 transition-transform group-open/filter:rotate-180" viewbox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"></path></svg>
+    </summary>
+    <div data-filter-panel>
+                <ul aria-labelledby="dropdownGroupActivityButton">
+            <li>
+                <div>
+                    <input type="radio" id="isGroupActivity-true" data-datatable-filter="isGroupActivity" name="isGroupActivity" value="true" data-filter-label="Group activities only" class="peer">
+                    <label for="isGroupActivity-true">
+                        Group activities only
+                    </label>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <input type="radio" id="isGroupActivity-false" data-datatable-filter="isGroupActivity" name="isGroupActivity" value="false" data-filter-label="Excludes group activities" class="peer">
+                    <label for="isGroupActivity-false">
+                        Excludes group activities
+                    </label>
+                </div>
+            </li>
+        </ul>
         </div>
     <div class="hidden px-4 pb-3 text-right group-data-active/filter:block">
         <button type="button" class="cursor-pointer text-xs font-medium text-primary hover:underline" data-filter-clear>Clear</button>

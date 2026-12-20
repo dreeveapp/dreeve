@@ -55,9 +55,6 @@
                             {% if countries|length > 0 %}
                                 {% include 'html/data-table/filter/country.html.twig' with {countries: countries, label: "Country"|trans} only %}
                             {% endif %}
-                            {% if zwiftWorlds|length > 0 %}
-                                {% include 'html/data-table/filter/zwift-world.html.twig' with {zwiftWorlds: zwiftWorlds} only %}
-                            {% endif %}
                             {% if gears|length > 0 %}
                                 {% include 'html/data-table/filter/gear.html.twig' with {gears: gears} only %}
                             {% endif %}
@@ -87,6 +84,9 @@
                                     {% endblock %}
                                 {% endembed %}
                             {% endif %}
+                            {% if zwiftWorlds|length > 0 %}
+                                {% include 'html/data-table/filter/zwift-world.html.twig' with {zwiftWorlds: zwiftWorlds} only %}
+                            {% endif %}
                             {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'distanceElevationButton', label: "Distance & Elevation"|trans} %}
                                 {% block body %}
                                     <div class="px-4 py-3 flex flex-col gap-y-4">
@@ -96,7 +96,8 @@
                                 {% endblock %}
                             {% endembed %}
                             {% include 'html/data-table/filter/workout-type.html.twig' only %}
-                            {% include 'html/data-table/filter/other.html.twig' only %}
+                            {% include 'html/data-table/filter/commute.html.twig' only %}
+                            {% include 'html/data-table/filter/group-activity.html.twig' only %}
                         {% endblock %}
                     {% endembed %}
                     <div class="flex items-center justify-between gap-x-2 text-xs text-gray-700">

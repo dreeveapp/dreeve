@@ -1,0 +1,22 @@
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownCommuteButton', label: "Commutes"|trans} %}
+    {% block body %}
+        <ul aria-labelledby="dropdownCommuteButton">
+            <li>
+                <div>
+                    <input type="radio" id="true" data-dataTable-filter="isCommute" name="isCommute" value="true" data-filter-label="{{ "Commutes only"|trans|e }}" class="peer" />
+                    <label for="true">
+                        {{ "Commutes only"|trans }}
+                    </label>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <input type="radio" id="false" data-dataTable-filter="isCommute" name="isCommute" value="false" data-filter-label="{{ "Excludes commutes"|trans|e }}" class="peer" />
+                    <label for="false">
+                        {{ "Excludes commutes"|trans }}
+                    </label>
+                </div>
+            </li>
+        </ul>
+    {% endblock %}
+{% endembed %}

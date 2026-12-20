@@ -1,0 +1,22 @@
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownGroupActivityButton', label: "Group activities"|trans} %}
+    {% block body %}
+        <ul aria-labelledby="dropdownGroupActivityButton">
+            <li>
+                <div>
+                    <input type="radio" id="isGroupActivity-true" data-dataTable-filter="isGroupActivity" name="isGroupActivity" value="true" data-filter-label="{{ "Group activities only"|trans|e }}" class="peer" />
+                    <label for="isGroupActivity-true">
+                        {{ "Group activities only"|trans }}
+                    </label>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <input type="radio" id="isGroupActivity-false" data-dataTable-filter="isGroupActivity" name="isGroupActivity" value="false" data-filter-label="{{ "Excludes group activities"|trans|e }}" class="peer" />
+                    <label for="isGroupActivity-false">
+                        {{ "Excludes group activities"|trans }}
+                    </label>
+                </div>
+            </li>
+        </ul>
+    {% endblock %}
+{% endembed %}
