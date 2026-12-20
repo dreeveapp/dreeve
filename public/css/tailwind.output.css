@@ -2164,9 +2164,6 @@
   .not-group-has-\[input\[value\=dark\]\:checked\]\/share\:hidden:not(:is(:where(.group\/share):has(:is(input[value=dark]:checked)) *)) {
     display: none;
   }
-  .not-last\:pb-2:not(:last-child) {
-    padding-bottom: calc(var(--spacing) * 2);
-  }
   :is(:where(.group\/desc):is([open], :popover-open, :open) .group-open\/desc\:line-clamp-none) {
     overflow: visible;
     display: block;
@@ -2175,6 +2172,9 @@
   }
   :is(:where(.group\/filter):is([open], :popover-open, :open) .group-open\/filter\:rotate-180) {
     rotate: 180deg;
+  }
+  :is(:where(.group\/filter):is([open], :popover-open, :open) .group-open\/filter\:bg-gray-50) {
+    background-color: var(--color-gray-50);
   }
   :is(:where(.group\/row):is([open], :popover-open, :open) .group-open\/row\:rotate-180) {
     rotate: 180deg;
