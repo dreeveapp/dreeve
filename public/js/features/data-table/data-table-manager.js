@@ -63,6 +63,8 @@ export default function initDataTables(rootNode) {
             },
             onReset: () => {
                 searchInput.value = '';
+                sorter.sortOn = null;
+                if (null !== dataRows) sorter.apply(Object.assign(dataRows, unsortedRows));
             },
         });
 
