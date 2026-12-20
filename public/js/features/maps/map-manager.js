@@ -1,15 +1,20 @@
+async function createLeafletMap(mapNode, data) {
+    const {default: LeafletMap} = await import(
+        /* webpackChunkName: "leaflet" */ './leaflet-map'
+        );
+
+    const config = window.dreeve.leafletConfig;
+    if (config.enableGreyScale) {
+        mapNode.classList.add('enable-grey-scale');
+    }
+
+    return new LeafletMap(mapNode, data, config);
+}
+
 export default function initLeafletMaps(rootNode) {
     rootNode.querySelectorAll('[data-leaflet]').forEach(async mapNode => {
-        const {default: LeafletMap} = await import(
-            /* webpackChunkName: "leaflet" */ './leaflet-map'
-            );
-
         const data = JSON.parse(mapNode.getAttribute('data-leaflet'));
-        const config = window.dreeve.leafletConfig;
-        if (config.enableGreyScale) {
-            mapNode.classList.add('enable-grey-scale');
-        }
-        const leafletMap = new LeafletMap(mapNode, data, config);
+        const leafletMap = await createLeafletMap(mapNode, data);
 
         await leafletMap.addRoutes();
         leafletMap.connectToEChart();

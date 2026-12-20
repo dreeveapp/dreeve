@@ -10,6 +10,7 @@ export default class LeafletMap {
         this.mapNode = mapNode;
         this.data = data;
         this.config = config;
+        this.isDestroyed = false;
 
         this.isInteractive = false !== data.interactive;
         this.map = L.map(mapNode, {
@@ -38,6 +39,9 @@ export default class LeafletMap {
     async addRoutes() {
         const featureGroup = L.featureGroup();
         const polylines = await fetchJson(this.data.polylineUrl);
+        if (this.isDestroyed) {
+            return;
+        }
 
         for (const coordinates of polylines) {
             L.polyline(coordinates, {
@@ -78,6 +82,11 @@ export default class LeafletMap {
                 }] : [],
             }));
         }
+    }
+
+    destroy() {
+        this.isDestroyed = true;
+        this.map.remove();
     }
 
     async connectToEChart() {
