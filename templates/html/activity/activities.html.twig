@@ -44,6 +44,19 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="shrink-0 inline-flex" role="radiogroup">
+                            {% for view in [
+                                {'value': 'compact', 'label': 'Compact list'|trans, 'class': 'rounded-s-lg', 'icon': 'M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z'},
+                                {'value': 'detailed', 'label': 'Detailed list'|trans, 'class': '-ms-px rounded-e-lg', 'icon': 'M3 5h6v5H3V5Zm0 9h6v5H3v-5Zm10-8h8m-8 3h5m-5 6h8m-8 3h5'},
+                            ] %}
+                                <div class="flex">
+                                    <input type="radio" id="dataTableView-{{ view.value }}" name="dataTableView" data-dataTable-view-option="{{ view.value }}" class="sr-only peer"{% if view.value == 'compact' %} checked{% endif %}>
+                                    <label for="dataTableView-{{ view.value }}" title="{{ view.label }}" aria-label="{{ view.label }}" class="{{ view.class }} inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
+                                        <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ view.icon }}"/></svg>
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
                     </div>
                     {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ activityTotals.getTotalActivities() ~ '</span>' %}
                     {% embed 'html/data-table/filter/drawer.html.twig' with {showResultsLabel: "Show {numberOfResults} results"|trans({'{numberOfResults}': numberOfResults})} %}
@@ -111,7 +124,7 @@
                     <table class="data-table">
                         <thead>
                         <tr>
-                            <th class="narrow" scope="col" data-dataTable-sort="start-date" data-dataTable-column="start-date">
+                            <th class="narrow" scope="col" data-dataTable-sort="start-date" data-dataTable-column="start-date" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Date"|trans }}">
                                     {{ "Date"|trans }}
                                     {{ svg('sorting-icon') }}
@@ -120,31 +133,31 @@
                             <th scope="col" class="narrow text-left bg-gray-50 lg:sticky lg:left-0">
                                 <div class="w-92">{{ "Title"|trans }}</div>
                             </th>
-                            <th scope="col" data-dataTable-sort="distance" data-dataTable-column="distance">
+                            <th scope="col" data-dataTable-sort="distance" data-dataTable-column="distance" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Distance"|trans }}">
                                     {{ "Dist."|trans }}
                                     {{ svg('sorting-icon') }}
                                 </div>
                             </th>
-                            <th scope="col" data-dataTable-sort="elevation" data-dataTable-column="elevation">
+                            <th scope="col" data-dataTable-sort="elevation" data-dataTable-column="elevation" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Elevation"|trans }}">
                                     {{ "Elev."|trans }}
                                     {{ svg('sorting-icon') }}
                                 </div>
                             </th>
-                            <th scope="col" data-dataTable-sort="moving-time" data-dataTable-column="moving-time">
+                            <th scope="col" data-dataTable-sort="moving-time" data-dataTable-column="moving-time" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Moving time"|trans }}">
                                     {{ "Moving time"|trans }}
                                     {{ svg('sorting-icon') }}
                                 </div>
                             </th>
-                            <th scope="col" data-dataTable-sort="speed" data-dataTable-column="speed">
+                            <th scope="col" data-dataTable-sort="speed" data-dataTable-column="speed" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Speed"|trans }}">
                                     {{ "Speed"|trans }}
                                     {{ svg('sorting-icon') }}
                                 </div>
                             </th>
-                            <th scope="col" data-dataTable-sort="heart-rate" data-dataTable-column="heart-rate">
+                            <th scope="col" data-dataTable-sort="heart-rate" data-dataTable-column="heart-rate" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Heart rate"|trans }}">
                                     {{ "HR"|trans }}
                                     {{ svg('sorting-icon') }}
@@ -156,7 +169,7 @@
                                     {{ svg('sorting-icon') }}
                                 </div>
                             </th>
-                            <th scope="col" data-dataTable-sort="power" data-dataTable-column="power">
+                            <th scope="col" data-dataTable-sort="power" data-dataTable-column="power" data-dataTable-detailed>
                                 <div class="flex items-center justify-center" title="{{ "Power"|trans }}">
                                     {{ "Power"|trans }}
                                     {{ svg('sorting-icon') }}

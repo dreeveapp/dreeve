@@ -82,6 +82,7 @@ Columns: Spalten
 Commute: Pendelfahrt
 Commutes: Pendelfahrten
 'Commutes only': 'Nur Pendelfahrten'
+'Compact list': 'Compact list'
 Compare: Vergleich
 'Compare to': 'Vergleich zu'
 'Completed {threshold} activities': '{threshold} Aktivitäten abgeschlossen'
@@ -117,6 +118,7 @@ Dec: Dez
 'Decreased compared to yesterday': 'Gegenüber gestern gesunken'
 Density: Dichte
 Descent: Abfahrt
+'Detailed list': 'Detailed list'
 Details: Details
 Device: Gerät
 'Disc Golf': 'Disc Golf'

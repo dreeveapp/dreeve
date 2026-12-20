@@ -82,6 +82,7 @@ Columns: Colonnes
 Commute: 'Trajet domicile-travail'
 Commutes: 'Trajets domicile-travail'
 'Commutes only': 'Trajets domicile-travail uniquement'
+'Compact list': 'Compact list'
 Compare: Comparer
 'Compare to': 'Comparer à'
 'Completed {threshold} activities': '{threshold} activités réalisées'
@@ -117,6 +118,7 @@ Dec: Déc
 'Decreased compared to yesterday': 'En baisse par rapport à hier'
 Density: Densité
 Descent: Descente
+'Detailed list': 'Detailed list'
 Details: Détails
 Device: Appareil
 'Disc Golf': 'Disc Golf'

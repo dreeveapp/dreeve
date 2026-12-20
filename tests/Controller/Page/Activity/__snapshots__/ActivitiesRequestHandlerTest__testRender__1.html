@@ -62,6 +62,20 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="shrink-0 inline-flex" role="radiogroup">
+                                                            <div class="flex">
+                                    <input type="radio" id="dataTableView-compact" name="dataTableView" data-datatable-view-option="compact" class="sr-only peer" checked>
+                                    <label for="dataTableView-compact" title="Compact list" aria-label="Compact list" class="rounded-s-lg inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
+                                        <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z"></path></svg>
+                                    </label>
+                                </div>
+                                                            <div class="flex">
+                                    <input type="radio" id="dataTableView-detailed" name="dataTableView" data-datatable-view-option="detailed" class="sr-only peer">
+                                    <label for="dataTableView-detailed" title="Detailed list" aria-label="Detailed list" class="-ms-px rounded-e-lg inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
+                                        <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h6v5H3V5Zm0 9h6v5H3v-5Zm10-8h8m-8 3h5m-5 6h8m-8 3h5"></path></svg>
+                                    </label>
+                                </div>
+                                                    </div>
                     </div>
                                         <dialog class="filter-drawer" data-filter-drawer aria-labelledby="filter-drawer-title">
     <div>
@@ -443,7 +457,7 @@
                     <table class="data-table">
                         <thead>
                         <tr>
-                            <th class="narrow" scope="col" data-datatable-sort="start-date" data-datatable-column="start-date">
+                            <th class="narrow" scope="col" data-datatable-sort="start-date" data-datatable-column="start-date" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Date">
                                     Date
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">
@@ -454,7 +468,7 @@
                             <th scope="col" class="narrow text-left bg-gray-50 lg:sticky lg:left-0">
                                 <div class="w-92">Title</div>
                             </th>
-                            <th scope="col" data-datatable-sort="distance" data-datatable-column="distance">
+                            <th scope="col" data-datatable-sort="distance" data-datatable-column="distance" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Distance">
                                     Dist.
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">
@@ -462,7 +476,7 @@
 </div>
                                 </div>
                             </th>
-                            <th scope="col" data-datatable-sort="elevation" data-datatable-column="elevation">
+                            <th scope="col" data-datatable-sort="elevation" data-datatable-column="elevation" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Elevation">
                                     Elev.
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">
@@ -470,7 +484,7 @@
 </div>
                                 </div>
                             </th>
-                            <th scope="col" data-datatable-sort="moving-time" data-datatable-column="moving-time">
+                            <th scope="col" data-datatable-sort="moving-time" data-datatable-column="moving-time" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Moving time">
                                     Moving time
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">
@@ -478,7 +492,7 @@
 </div>
                                 </div>
                             </th>
-                            <th scope="col" data-datatable-sort="speed" data-datatable-column="speed">
+                            <th scope="col" data-datatable-sort="speed" data-datatable-column="speed" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Speed">
                                     Speed
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">
@@ -486,7 +500,7 @@
 </div>
                                 </div>
                             </th>
-                            <th scope="col" data-datatable-sort="heart-rate" data-datatable-column="heart-rate">
+                            <th scope="col" data-datatable-sort="heart-rate" data-datatable-column="heart-rate" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Heart rate">
                                     HR
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">
@@ -502,7 +516,7 @@
 </div>
                                 </div>
                             </th>
-                            <th scope="col" data-datatable-sort="power" data-datatable-column="power">
+                            <th scope="col" data-datatable-sort="power" data-datatable-column="power" data-datatable-detailed>
                                 <div class="flex items-center justify-center" title="Power">
                                     Power
                                     <div class="ml-1.5 group sorting-icon" aria-sort="none">

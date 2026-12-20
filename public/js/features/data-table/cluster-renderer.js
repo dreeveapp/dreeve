@@ -28,4 +28,10 @@ export class ClusterRenderer {
             this.scrollElem.scrollTop = 0;
         }
     }
+
+    refresh() {
+        if (!this.cluster) return;
+        this.scrollElem.scrollTop = 0;
+        this.cluster.refresh(true);
+    }
 }

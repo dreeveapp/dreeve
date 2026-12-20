@@ -141,6 +141,6 @@ export class ColumnManager {
     }
 
     _scope() {
-        return `table.${this.scopeClass}`;
+        return `[data-dataTable-settings]:not([data-dataTable-view="detailed"]) table.${this.scopeClass}`;
     }
 }
