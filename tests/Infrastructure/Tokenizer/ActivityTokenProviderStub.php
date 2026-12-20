@@ -29,8 +29,14 @@ final readonly class ActivityTokenProviderStub implements TokenProvider
                 prefix: 'activity',
                 key: 'start-date',
                 description: static fn (TranslatorInterface $translator, ?string $locale): string => 'The start date',
-                supportsModifier: true,
-                exampleModifier: 'd-m-Y',
+                modifier: 'd-m-Y',
+            ),
+            TokenDefinition::create(
+                prefix: 'activity',
+                key: 'start-coordinate',
+                description: static fn (TranslatorInterface $translator, ?string $locale): string => 'The starting city',
+                modifier: 'city',
+                hasFixedModifier: true,
             ),
         ];
     }
@@ -40,6 +46,7 @@ final readonly class ActivityTokenProviderStub implements TokenProvider
         return match ($token->getKey()) {
             'name' => 'Morning Ride',
             'start-date' => $token->getModifier() ?? 'default-format',
+            'start-coordinate' => 'Sheffield',
             default => null,
         };
     }
