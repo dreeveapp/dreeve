@@ -89,9 +89,9 @@
                             {% endif %}
                             {% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'distanceElevationButton', label: "Distance & Elevation"|trans} %}
                                 {% block body %}
-                                    <div class="px-4 py-3 flex flex-col gap-y-2">
-                                        {% include 'html/data-table/filter/range.html.twig' with {name: 'distance', label: "Distance"|trans, icon: 'distance', unit: renderUnitSymbol('distance')} only %}
-                                        {% include 'html/data-table/filter/range.html.twig' with {name: 'elevation', label: "Elevation"|trans, icon: 'elevation', unit: renderUnitSymbol('elevation')} only %}
+                                    <div class="px-4 py-3 flex flex-col gap-y-4">
+                                        {% include 'html/data-table/filter/range.html.twig' with {name: 'distance', label: "Distance"|trans, unit: renderUnitSymbol('distance')} only %}
+                                        {% include 'html/data-table/filter/range.html.twig' with {name: 'elevation', label: "Elevation"|trans, unit: renderUnitSymbol('elevation')} only %}
                                     </div>
                                 {% endblock %}
                             {% endembed %}
