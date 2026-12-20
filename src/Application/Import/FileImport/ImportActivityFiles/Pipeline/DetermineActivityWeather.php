@@ -11,7 +11,7 @@ use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(after: AnalyzeRouteGeography::class)]
+#[AsTaggedItem(after: ApplyAutomationRules::class)]
 final readonly class DetermineActivityWeather implements ImportActivityFileStep
 {
     public function __construct(

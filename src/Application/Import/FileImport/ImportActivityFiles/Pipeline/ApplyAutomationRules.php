@@ -8,7 +8,7 @@ use App\Domain\Automation\AutomationRuleEngine;
 use App\Domain\Automation\AutomationRuleRepository;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(after: ParseActivityFile::class)]
+#[AsTaggedItem(after: AnalyzeRouteGeography::class)]
 final readonly class ApplyAutomationRules implements ImportActivityFileStep
 {
     public function __construct(

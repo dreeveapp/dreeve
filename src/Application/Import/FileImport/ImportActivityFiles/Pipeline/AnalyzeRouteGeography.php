@@ -11,7 +11,7 @@ use App\Domain\Integration\Geocoding\Nominatim\Nominatim;
 use App\Domain\Zwift\ZwiftMap;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
-#[AsTaggedItem(after: ApplyAutomationRules::class)]
+#[AsTaggedItem(after: ParseActivityFile::class)]
 final readonly class AnalyzeRouteGeography implements ImportActivityFileStep
 {
     public function __construct(

@@ -376,8 +376,8 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
 
         $this->assertSame([
             ParseActivityFile::class,
-            ApplyAutomationRules::class,
             AnalyzeRouteGeography::class,
+            ApplyAutomationRules::class,
             DetermineActivityWeather::class,
         ], $stepClasses);
     }
