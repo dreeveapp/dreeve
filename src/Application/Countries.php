@@ -20,7 +20,7 @@ final readonly class Countries
         private Connection $connection,
         private LocaleSwitcher $localeSwitcher,
     ) {
-        $this->countriesKeyedByAlpha2codes = SymfonyCountries::getNames();
+        $this->countriesKeyedByAlpha2codes = SymfonyCountries::getNames('en');
     }
 
     /**
