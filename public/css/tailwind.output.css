@@ -5210,11 +5210,14 @@ table.data-table {
       color: var(--color-gray-700);
       & ul {
         padding-inline: calc(var(--spacing) * 2);
-        padding-block: calc(var(--spacing) * 2);
+        padding-block: var(--spacing);
       }
       & li > div {
         @media (width < 40rem) {
           padding-block: 0px;
+        }
+        @media (width >= 40rem) {
+          padding-block: calc(var(--spacing) * 1.5);
         }
       }
       & li label {

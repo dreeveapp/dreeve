@@ -85,11 +85,11 @@
             @apply text-sm text-gray-700;
 
             & ul {
-                @apply px-2 py-2;
+                @apply px-2 py-1;
             }
 
             & li > div {
-                @apply max-sm:py-0;
+                @apply max-sm:py-0 sm:py-1.5;
             }
 
             & li label {
