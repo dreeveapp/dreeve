@@ -23,7 +23,7 @@ export const initFilters = ({wrapper, getRows, draw, getState = () => ({}), onUr
         filterManager.applyFiltersToRows(rows, activeFilters, state.search);
         draw(rows, resetScroll);
 
-        const isFiltered = Object.keys(activeFilters).length > 0 || Boolean(state.search);
+        const isFiltered = Object.keys(activeFilters).length > 0 || Boolean(state.search) || Boolean(state.sortOn);
         resetBtns.forEach(btn => btn.classList.toggle('hidden', !isFiltered));
         const numberOfResults = rows.filter(row => row.active).length;
         resultCounts.forEach(el => el.innerText = numberOfResults);
