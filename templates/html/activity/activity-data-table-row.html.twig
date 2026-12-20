@@ -48,7 +48,7 @@
         {% set place = [routeGeography.getStartingPointCity(), routeGeography.getStartingPointState()]|filter(part => part)|join(', ') %}
         {% set gearName = enrichedActivity.getGearName() %}
         {% set velocityUnit = sportType.getVelocityUnit() %}
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 sm:gap-4">
             {% if leafletMap %}
                 {% set leafletOptions = {
                     'polylineUrl': relativeUrl(path('activity_polylines', {'activityId': activity.getId()})),
@@ -59,60 +59,62 @@
                     'bounds': leafletMap.getBounds(),
                     'interactive': false
                 } %}
-                <div class="relative z-0 w-28 sm:w-60 h-34 shrink-0 overflow-hidden rounded-lg pointer-events-none" style="background-color:{{ leafletMap.getBackgroundColor() }}"
+                <div class="relative z-0 size-28 sm:w-42 md:w-32 lg:w-42 xl:h-24 shrink-0 overflow-hidden rounded-lg pointer-events-none" style="background-color:{{ leafletMap.getBackgroundColor() }}"
                      data-leaflet-lazy='{{ leafletOptions|json_encode }}'></div>
             {% else %}
-                <div class="w-28 sm:w-60 h-34 shrink-0 flex items-center justify-center rounded-lg bg-gray-50">
+                <div class="size-28 sm:w-42 md:w-32 lg:w-42 xl:h-24 shrink-0 flex items-center justify-center rounded-lg bg-gray-50">
                     {{ svgSportType(sportType, 'size-8 text-gray-400') }}
                 </div>
             {% endif %}
-            <div class="min-w-0 flex-1">
-                {{ activity|activityLink(truncate: true) }}
-                <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                    <span class="truncate">{{ activity.getStartDate()|formatDate('long') }}{% if place %} · {{ place|e }}{% endif %}</span>
+            <div class="min-w-0 flex-1 flex flex-col gap-2 xl:flex-row xl:items-center xl:gap-6">
+                <div class="min-w-0 xl:flex-1">
+                    {{ activity|activityLink(truncate: true) }}
+                    <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span class="truncate">{{ activity.getStartDate()|formatDate('long') }}{% if place %} · {{ place|e }}{% endif %}</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-x-3 h-4 mt-1 text-xs text-gray-600">
+                        {% if gearName %}
+                            <span class="truncate">{{ gearName|e }}</span>
+                        {% endif %}
+                        {% if activity.isCommute() %}
+                            <span class="inline-flex shrink-0 items-center gap-1">
+                                {{ svg('commute', 'size-3.5', 'text-gray-400') }}
+                                {{ "Commute"|trans }}
+                            </span>
+                        {% endif %}
+                        {% if activity.isGroupActivity() %}
+                            <span class="inline-flex shrink-0 items-center gap-1">
+                                {{ svg('group', 'size-3.5', 'text-gray-400') }}
+                                {{ "Group activity"|trans }}
+                            </span>
+                        {% endif %}
+                    </div>
                 </div>
-                <div class="flex items-center gap-x-3 h-4 mt-1 text-xs text-gray-600">
-                    {% if gearName %}
-                        <span class="truncate">{{ gearName|e }}</span>
-                    {% endif %}
-                    {% if activity.isCommute() %}
-                        <span class="hidden sm:inline-flex shrink-0 items-center gap-1">
-                            {{ svg('commute', 'size-3.5', 'text-gray-400') }}
-                            {{ "Commute"|trans }}
-                        </span>
-                    {% endif %}
-                    {% if activity.isGroupActivity() %}
-                        <span class="hidden sm:inline-flex shrink-0 items-center gap-1">
-                            {{ svg('group', 'size-3.5', 'text-gray-400') }}
-                            {{ "Group activity"|trans }}
-                        </span>
-                    {% endif %}
-                </div>
-                <div class="flex gap-4 mt-2">
+                <div class="grid grid-cols-[repeat(3,minmax(0,auto))] md:grid-cols-[repeat(4,minmax(0,auto))] lg:grid-cols-[repeat(6,minmax(0,auto))] justify-between gap-x-2 sm:gap-x-3 tabular-nums xl:shrink-0 xl:grid-cols-[repeat(6,92px)] xl:gap-x-0 xl:text-right">
                     <div class="min-w-0">
-                        <div class="truncate text-xxs uppercase text-gray-400 tracking-wider">{{ "Distance"|trans }}</div>
                         <div class="truncate text-sm font-bold text-gray-900">{{ activity.getDistanceInDisplayUnit()|renderMeasurement(sportType.getDistancePrecision()) }}</div>
+                        <div class="sm:truncate leading-tight text-xxs uppercase text-gray-400 tracking-wider">{{ "Distance"|trans }}</div>
                     </div>
                     <div class="min-w-0">
-                        <div class="truncate text-xxs uppercase text-gray-400 tracking-wider">{{ "Moving time"|trans }}</div>
                         <div class="truncate text-sm font-bold text-gray-900">{{ activity.getMovingTimeFormatted() }}</div>
+                        <div class="sm:truncate leading-tight text-xxs uppercase text-gray-400 tracking-wider">{{ "Moving time"|trans }}</div>
                     </div>
                     <div class="min-w-0">
-                        <div class="truncate text-xxs uppercase text-gray-400 tracking-wider">{% if velocityUnit.isPace() %}{{ "Avg pace"|trans }}{% else %}{{ "Avg speed"|trans }}{% endif %}</div>
                         <div class="truncate text-sm font-bold text-gray-900">{{ velocityUnit.convert(activity.getAverageSpeed())|renderVelocity }}</div>
+                        <div class="sm:truncate leading-tight text-xxs uppercase text-gray-400 tracking-wider">{% if velocityUnit.isPace() %}{{ "Avg pace"|trans }}{% else %}{{ "Avg speed"|trans }}{% endif %}</div>
                     </div>
                     <div class="hidden md:block min-w-0">
-                        <div class="truncate text-xxs uppercase text-gray-400 tracking-wider">{{ "Elevation"|trans }}</div>
                         <div class="truncate text-sm font-bold text-gray-900">{{ activity.getElevation()|renderMeasurement(0) }}</div>
+                        <div class="sm:truncate leading-tight text-xxs uppercase text-gray-400 tracking-wider">{{ "Elevation"|trans }}</div>
                     </div>
-                    <div class="hidden md:block min-w-0">
-                        <div class="truncate text-xxs uppercase text-gray-400 tracking-wider">{{ "Heart rate"|trans }}</div>
+                    <div class="hidden lg:block min-w-0">
                         <div class="truncate text-sm font-bold text-gray-900">{{ activity.getAverageHeartRate() ?? '<span class="text-gray-300">-</span>' }}</div>
+                        <div class="sm:truncate leading-tight text-xxs uppercase text-gray-400 tracking-wider">{{ "Heart rate"|trans }}</div>
                     </div>
-                    <div class="hidden md:block min-w-0">
-                        <div class="truncate text-xxs uppercase text-gray-400 tracking-wider">{{ "Power"|trans }}</div>
+                    <div class="hidden lg:block min-w-0">
                         <div class="truncate text-sm font-bold text-gray-900">{{ activity.getAveragePower() ? activity.getAveragePower() ~ '<span class="text-xxs ml-px">w</span>' : '<span class="text-gray-300">-</span>' }}</div>
+                        <div class="sm:truncate leading-tight text-xxs uppercase text-gray-400 tracking-wider">{{ "Power"|trans }}</div>
                     </div>
                 </div>
             </div>
