@@ -727,6 +727,9 @@
   .h-32 {
     height: calc(var(--spacing) * 32);
   }
+  .h-34 {
+    height: calc(var(--spacing) * 34);
+  }
   .h-40 {
     height: calc(var(--spacing) * 40);
   }
@@ -897,6 +900,9 @@
   }
   .w-24 {
     width: calc(var(--spacing) * 24);
+  }
+  .w-28 {
+    width: calc(var(--spacing) * 28);
   }
   .w-48 {
     width: calc(var(--spacing) * 48);
@@ -2778,6 +2784,9 @@
     }
     .sm\:w-44 {
       width: calc(var(--spacing) * 44);
+    }
+    .sm\:w-60 {
+      width: calc(var(--spacing) * 60);
     }
     .sm\:max-w-sm {
       max-width: var(--container-sm);
@@ -4944,6 +4953,56 @@ table.data-table {
         }
       }
     }
+  }
+}
+table.data-table .detailed-cell {
+  display: none;
+}
+:is([data-dataTable-view="detailed"] table.data-table), [data-dataTable-view="detailed"] table.data-table  thead, [data-dataTable-view="detailed"] table.data-table  tbody, [data-dataTable-view="detailed"] table.data-table  tfoot, [data-dataTable-view="detailed"] table.data-table  tr {
+  display: block;
+  width: 100%;
+}
+:is([data-dataTable-view="detailed"] table.data-table thead, [data-dataTable-view="detailed"] table.data-table  tfoot) tr {
+  &::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track);
+    border-radius: var(--scrollbar-track-radius);
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: var(--scrollbar-thumb-radius);
+  }
+  &::-webkit-scrollbar-corner {
+    background-color: var(--scrollbar-corner);
+    border-radius: var(--scrollbar-corner-radius);
+  }
+  scrollbar-color: var(--scrollbar-thumb, initial) var(--scrollbar-track, initial);
+  &::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+  }
+  display: flex;
+  scrollbar-width: thin;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  th {
+    flex-shrink: 0;
+  }
+}
+[data-dataTable-view="detailed"] table.data-table thead th:not([data-dataTable-sort]), [data-dataTable-view="detailed"] table.data-table  tfoot th:not(:has([data-dataTable-summable])) {
+  display: none;
+}
+[data-dataTable-view="detailed"] table.data-table tbody tr.clusterize-keep-parity {
+  display: none;
+}
+[data-dataTable-view="detailed"] table.data-table tbody tr:has(> .detailed-cell) {
+  height: calc(var(--spacing) * 40);
+  > td:not(.detailed-cell) {
+    display: none;
+  }
+  > .detailed-cell {
+    display: block;
+    padding: calc(var(--spacing) * 2);
   }
 }
 .scroll-area:has(> table.data-table) {

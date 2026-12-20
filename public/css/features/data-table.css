@@ -72,6 +72,49 @@ table.data-table {
     }
 }
 
+table.data-table .detailed-cell {
+    @apply hidden;
+}
+
+[data-dataTable-view="detailed"] table.data-table {
+    &, thead, tbody, tfoot, tr {
+        @apply block w-full;
+    }
+
+    thead, tfoot {
+        tr {
+            @apply flex flex-nowrap overflow-x-auto scrollbar-thin;
+
+            th {
+                @apply shrink-0;
+            }
+        }
+    }
+
+    thead th:not([data-dataTable-sort]),
+    tfoot th:not(:has([data-dataTable-summable])) {
+        @apply hidden;
+    }
+
+    tbody {
+        tr.clusterize-keep-parity {
+            @apply hidden;
+        }
+
+        tr:has(> .detailed-cell) {
+            @apply h-40;
+
+            > td:not(.detailed-cell) {
+                @apply hidden;
+            }
+
+            > .detailed-cell {
+                @apply block p-2;
+            }
+        }
+    }
+}
+
 .scroll-area:has(> table.data-table) {
     container-type: inline-size;
 }
