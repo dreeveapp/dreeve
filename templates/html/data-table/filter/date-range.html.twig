@@ -1,4 +1,4 @@
-{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDateRangeButton', label: label, panelClass: 'divide-y divide-gray-100'} %}
+{% embed 'html/data-table/filter/filter.html.twig' with {buttonId: 'dropdownDateRangeButton', label: label} %}
     {% block body %}
         {% autoescape false %}
         <div class="flex items-center gap-x-2 px-4 py-3" aria-labelledby="dropdownDateRangeButton">
@@ -9,7 +9,7 @@
             </div>
         </div>
         {% if withPresets ?? false %}
-            <div class="flex flex-wrap gap-1.5 px-4 py-3" data-date-preset-filter="{{ name }}">
+            <div class="flex flex-wrap gap-1.5 px-4 pb-3" data-date-preset-filter="{{ name }}">
                 {% for preset, presetLabel in {
                     'this-week': "This week"|trans,
                     'last-week': "Last week"|trans,
