@@ -12,6 +12,7 @@ use App\Domain\Activity\Route\RouteGeography;
 use App\Domain\Media\MediaItemId;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
+use Symfony\Component\Translation\LocaleSwitcher;
 
 class CountriesTest extends ContainerTestCase
 {
@@ -90,6 +91,20 @@ class CountriesTest extends ContainerTestCase
             $this->countries->findCountryCodeByCountryName('Belgium')
         );
         $this->assertNull($this->countries->findCountryCodeByCountryName('Robinstan'));
+
+        $originalDefaultLocale = \Locale::getDefault();
+        \Locale::setDefault('nl_BE');
+
+        try {
+            $countries = new Countries(
+                connection: $this->getConnection(),
+                localeSwitcher: $this->getContainer()->get(LocaleSwitcher::class),
+            );
+
+            $this->assertSame('BE', $countries->findCountryCodeByCountryName('Belgium'));
+        } finally {
+            \Locale::setDefault($originalDefaultLocale);
+        }
     }
 
     #[\Override]
