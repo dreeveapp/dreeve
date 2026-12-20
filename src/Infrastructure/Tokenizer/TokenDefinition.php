@@ -14,8 +14,8 @@ final readonly class TokenDefinition implements TranslatableInterface
         private string $key,
         /** @var \Closure(TranslatorInterface, ?string): string */
         private \Closure $description,
-        private bool $supportsModifier,
-        private ?string $exampleModifier,
+        private ?string $modifier,
+        private bool $hasFixedModifier,
     ) {
     }
 
@@ -26,15 +26,15 @@ final readonly class TokenDefinition implements TranslatableInterface
         string $prefix,
         string $key,
         \Closure $description,
-        bool $supportsModifier = false,
-        ?string $exampleModifier = null,
+        ?string $modifier = null,
+        bool $hasFixedModifier = false,
     ): self {
         return new self(
             prefix: $prefix,
             key: $key,
             description: $description,
-            supportsModifier: $supportsModifier,
-            exampleModifier: $exampleModifier,
+            modifier: $modifier,
+            hasFixedModifier: $hasFixedModifier,
         );
     }
 
@@ -43,25 +43,27 @@ final readonly class TokenDefinition implements TranslatableInterface
         if ($token->getPrefix() !== $this->prefix || $token->getKey() !== $this->key) {
             return false;
         }
-        if (null !== $token->getModifier() && !$this->supportsModifier) {
-            return false;
+        if ($this->hasFixedModifier) {
+            return $token->getModifier() === $this->modifier;
         }
 
-        return true;
+        return null === $token->getModifier() || null !== $this->modifier;
     }
 
     public function getTokenString(): string
     {
+        if ($this->hasFixedModifier) {
+            return $this->getExampleTokenString();
+        }
+
         return sprintf('[%s:%s]', $this->prefix, $this->key);
     }
 
     public function getExampleTokenString(): string
     {
-        if (null === $this->exampleModifier) {
-            return $this->getTokenString();
-        }
+        $suffix = null === $this->modifier ? '' : ':'.$this->modifier;
 
-        return sprintf('[%s:%s:%s]', $this->prefix, $this->key, $this->exampleModifier);
+        return sprintf('[%s:%s%s]', $this->prefix, $this->key, $suffix);
     }
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string

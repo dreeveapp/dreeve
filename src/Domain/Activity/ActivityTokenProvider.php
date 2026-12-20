@@ -51,8 +51,7 @@ final readonly class ActivityTokenProvider implements TokenProvider
                 prefix: self::PREFIX,
                 key: 'start-date',
                 description: static fn (TranslatorInterface $translator, ?string $locale): string => $translator->trans('The start date, optionally with a custom PHP date format', domain: 'admin', locale: $locale),
-                supportsModifier: true,
-                exampleModifier: 'd-m-Y',
+                modifier: 'd-m-Y',
             ),
             TokenDefinition::create(
                 prefix: self::PREFIX,
