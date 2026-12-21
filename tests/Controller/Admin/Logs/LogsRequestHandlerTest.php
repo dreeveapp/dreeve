@@ -59,7 +59,7 @@ class LogsRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $crawler->filter('ul.tabs a[aria-selected="true"][href="/admin/logs/errors/2026-11-07"]'));
         $this->assertSame('older error', $crawler->filter('pre')->text());
         $this->assertCount(1, $crawler->filter('#drawer-navigation a[title="Logs"][aria-selected="true"]'));
-        $this->assertCount(5, $crawler->filter('nav.contextual-panel a'));
+        $this->assertCount(6, $crawler->filter('nav.contextual-panel a'));
         $activeChannel = $crawler->filter('nav.contextual-panel a[aria-selected="true"]');
         $this->assertCount(1, $activeChannel);
         $this->assertSame('/admin/logs/errors', $activeChannel->attr('href'));
@@ -76,7 +76,7 @@ class LogsRequestHandlerTest extends AdminWebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSame(
-            ['Application errors', 'Daemon', 'CLI output'],
+            ['Application errors', 'Daemon', 'CLI output', 'Login attempts'],
             $crawler->filter('nav.contextual-panel a')->each(static fn (Crawler $channel): string => $channel->text()),
         );
     }
