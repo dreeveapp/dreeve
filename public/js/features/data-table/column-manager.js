@@ -1,4 +1,4 @@
-import {HiddenColumnStorage} from "./storage";
+import {hiddenColumnStorage} from "./storage";
 
 export class ColumnManager {
     constructor(wrapper, tableName) {
@@ -18,7 +18,7 @@ export class ColumnManager {
 
         const columnKeys = this.columns.map(column => column.key);
         this.hiddenColumnKeys = new Set(
-            HiddenColumnStorage.get(this.tableName).filter(key => columnKeys.includes(key))
+            (hiddenColumnStorage.get(this.tableName) ?? []).filter(key => columnKeys.includes(key))
         );
 
         this.table.classList.add(this.scopeClass);
@@ -137,7 +137,7 @@ export class ColumnManager {
             ?.querySelector('[data-dropdown]')
             ?.classList.toggle('active', this.hiddenColumnKeys.size > 0);
 
-        HiddenColumnStorage.set(this.tableName, [...this.hiddenColumnKeys]);
+        hiddenColumnStorage.set(this.tableName, [...this.hiddenColumnKeys]);
     }
 
     _scope() {
