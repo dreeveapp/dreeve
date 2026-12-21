@@ -57,10 +57,11 @@
                     'maxZoom': leafletMap.getMaxZoom(),
                     'imageOverlay': leafletMap.getLowResOverlayImageUrl(),
                     'bounds': leafletMap.getBounds(),
-                    'interactive': false
+                    'interactive': false,
+                    'destroyWhenHidden': true
                 } %}
                 <div class="relative z-0 size-28 sm:w-42 md:w-32 lg:w-42 xl:h-24 shrink-0 overflow-hidden rounded-lg pointer-events-none" style="background-color:{{ leafletMap.getBackgroundColor() }}"
-                     data-leaflet-lazy='{{ leafletOptions|json_encode }}'></div>
+                     data-leaflet='{{ leafletOptions|json_encode }}'></div>
             {% else %}
                 <div class="size-28 sm:w-42 md:w-32 lg:w-42 xl:h-24 shrink-0 flex items-center justify-center rounded-lg bg-gray-50">
                     {{ svgSportType(sportType, 'size-8 text-gray-400') }}
