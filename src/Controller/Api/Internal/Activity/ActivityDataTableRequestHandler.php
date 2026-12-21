@@ -62,11 +62,11 @@ final readonly class ActivityDataTableRequestHandler
             $activity = $enrichedActivity->getActivity();
 
             $dataTableRows[] = DataTableRow::create(
-                markup: $rowTemplate->render([
+                markup: trim((string) preg_replace('/\s+/', ' ', $rowTemplate->render([
                     'timeIntervals' => ActivityPowerRepository::TIME_INTERVALS_IN_SECONDS_REDACTED,
                     'activity' => $activity,
                     'enrichedActivity' => $enrichedActivity,
-                ]),
+                ]))),
                 searchables: $activity->getSearchables(),
                 filterables: $activity->getFilterables($unitSystem),
                 sortValues: $enrichedActivity->getSortables(),
