@@ -28,6 +28,12 @@ monolog:
           path: "%kernel.project_dir%/storage/files/logs/webhooks.log"
           level: debug
           channels: ["webhooks"]
+        login-attempts:
+          type: rotating_file
+          max_files: 5
+          path: "%kernel.project_dir%/storage/files/logs/login-attempts.log"
+          level: debug
+          channels: ["login-attempts"]
         errors:
           type: rotating_file
           max_files: 5

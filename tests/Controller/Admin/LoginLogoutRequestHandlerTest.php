@@ -6,7 +6,10 @@ namespace App\Tests\Controller\Admin;
 
 use App\Controller\Admin\LoginLogoutRequestHandler;
 use App\Infrastructure\Security\Oidc\OidcConfig;
+use Monolog\Level;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\BrowserKit\Cookie as BrowserCookie;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
@@ -45,6 +48,16 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
 
         $this->assertResponseRedirects('/admin/upload');
 
+        [$record] = static::getContainer()->get('monolog.handler.login_attempts')->getRecords();
+        $this->assertSame(Level::Info, $record->level);
+        $this->assertSame('Login succeeded', $record->message);
+        $this->assertSame([
+            'method' => 'password',
+            'username' => self::ADMIN_USERNAME,
+            'ip' => '127.0.0.1',
+            'user_agent' => 'Symfony BrowserKit',
+        ], $record->context);
+
         $this->client->followRedirect();
         $this->assertResponseIsSuccessful();
     }
@@ -59,6 +72,17 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
         ]));
 
         $this->assertResponseRedirects('/admin/login');
+
+        [$record] = static::getContainer()->get('monolog.handler.login_attempts')->getRecords();
+        $this->assertSame(Level::Warning, $record->level);
+        $this->assertSame('Login failed', $record->message);
+        $this->assertSame([
+            'method' => 'password',
+            'username' => self::ADMIN_USERNAME,
+            'ip' => '127.0.0.1',
+            'user_agent' => 'Symfony BrowserKit',
+            'reason' => 'Invalid credentials.',
+        ], $record->context);
 
         $crawler = $this->client->followRedirect();
         $this->assertResponseIsSuccessful();
@@ -83,8 +107,39 @@ class LoginLogoutRequestHandlerTest extends AdminWebTestCase
 
         $this->assertResponseRedirects('/admin/login');
 
+        [$record] = static::getContainer()->get('monolog.handler.login_attempts')->getRecords();
+        $this->assertSame(Level::Warning, $record->level);
+        $this->assertStringContainsString('Too many failed login attempts', $record->context['reason']);
+        $this->assertStringNotContainsString('%minutes%', $record->context['reason']);
+
         $crawler = $this->client->followRedirect();
         $this->assertStringContainsString('Too many failed login attempts', $crawler->filter('.text-red-700')->text());
+    }
+
+    public function testARememberedLoginIsLogged(): void
+    {
+        $crawler = $this->client->request('GET', '/admin/login');
+
+        $this->client->submit($crawler->filter('form')->form([
+            '_username' => self::ADMIN_USERNAME,
+            '_password' => self::ADMIN_PASSWORD,
+            '_remember_me' => true,
+        ]));
+        $rememberMeCookie = array_find(
+            $this->client->getResponse()->headers->getCookies(),
+            fn (Cookie $cookie): bool => 'REMEMBERME' === $cookie->getName(),
+        );
+        $this->client->getCookieJar()->clear();
+        $this->client->getCookieJar()->set(new BrowserCookie('REMEMBERME', (string) $rememberMeCookie?->getValue()));
+
+        $this->client->request('GET', '/admin/upload');
+        $this->assertResponseIsSuccessful();
+
+        [$record] = static::getContainer()->get('monolog.handler.login_attempts')->getRecords();
+        $this->assertSame(Level::Info, $record->level);
+        $this->assertSame('Login succeeded', $record->message);
+        $this->assertSame('remember-me', $record->context['method']);
+        $this->assertSame(self::ADMIN_USERNAME, $record->context['username']);
     }
 
     public function testLoggingOutRedirectsToTheLoginPage(): void
