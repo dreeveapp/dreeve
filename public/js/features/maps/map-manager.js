@@ -45,7 +45,7 @@ function enter(mapNode) {
         mapStates.set(mapNode, state);
 
         if (state.destroyWhenHidden) {
-            state.timeout = setTimeout(() => draw(mapNode, data, state), 150);
+            state.timeout = setTimeout(() => draw(mapNode, data, state), 50);
             return;
         }
 
