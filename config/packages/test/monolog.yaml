@@ -2,3 +2,5 @@ monolog:
     handlers:
         errors:
             type: test
+        login-attempts:
+            type: test
