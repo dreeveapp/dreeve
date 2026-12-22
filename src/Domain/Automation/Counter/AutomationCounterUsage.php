@@ -13,9 +13,9 @@ final readonly class AutomationCounterUsage
     ) {
     }
 
-    public function isUsed(AutomationCounterId $id): bool
+    public function isUsed(AutomationCounter $counter): bool
     {
-        $token = sprintf('[counter:%s]', $id->toUnprefixedString());
+        $token = sprintf('[counter:%s]', $counter->getName());
         foreach ($this->automationRuleRepository->findAll() as $rule) {
             foreach ($rule->getActions() as $action) {
                 if ($this->containsToken($action->getConfiguration()->toArray(), $token)) {

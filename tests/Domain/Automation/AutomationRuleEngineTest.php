@@ -389,6 +389,10 @@ class AutomationRuleEngineTest extends ContainerTestCase
         $counterRepository = $this->createMock(AutomationCounterRepository::class);
         $counterRepository->method('findAll')
             ->willReturn([AutomationCounter::fromState($counterId, 'Trips', 0)]);
+        $counterRepository->expects($this->exactly(2))
+            ->method('findByName')
+            ->with('Trips')
+            ->willReturn(AutomationCounter::fromState($counterId, 'Trips', 0));
         $counterRepository->expects($this->once())
             ->method('incrementAndGetNextValue')
             ->with($counterId)
@@ -402,8 +406,8 @@ class AutomationRuleEngineTest extends ContainerTestCase
                 new ConfiguredCondition(ConditionType::SPORT_TYPE, RuleConfiguration::fromConfig(['operator' => 'isOneOf', 'sportTypes' => ['Ride']])),
             ]),
             actions: ConfiguredActions::fromArray([
-                new ConfiguredAction(ActionType::SET_NAME, RuleConfiguration::fromConfig(['name' => 'Ride [counter:123]'])),
-                new ConfiguredAction(ActionType::SET_DESCRIPTION, RuleConfiguration::fromConfig(['description' => 'Counter [counter:123]'])),
+                new ConfiguredAction(ActionType::SET_NAME, RuleConfiguration::fromConfig(['name' => 'Ride [counter:Trips]'])),
+                new ConfiguredAction(ActionType::SET_DESCRIPTION, RuleConfiguration::fromConfig(['description' => 'Counter [counter:Trips]'])),
             ]),
         );
         $engine = new AutomationRuleEngine(

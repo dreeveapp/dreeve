@@ -38,9 +38,9 @@ final readonly class Tokenizer
         return preg_replace_callback(
             $this->buildPattern(),
             function (array $matches) use ($context): string {
-                $token = $this->buildToken($matches);
-                if (!$this->hasMatchingDefinition($token)) {
-                    return $token->getRaw();
+                $token = $this->findMatchingToken($matches);
+                if (null === $token) {
+                    return $matches[0];
                 }
 
                 return $this->providers[$token->getPrefix()]->resolve($token, $context) ?? $token->getRaw();
@@ -62,11 +62,10 @@ final readonly class Tokenizer
 
         $invalidTokens = [];
         foreach ($matches as $match) {
-            $token = $this->buildToken($match);
-            if ($this->hasMatchingDefinition($token)) {
+            if (null !== $this->findMatchingToken($match)) {
                 continue;
             }
-            $invalidTokens[] = $token->getRaw();
+            $invalidTokens[] = $match[0];
         }
 
         return $invalidTokens;
@@ -99,7 +98,7 @@ final readonly class Tokenizer
     private function buildPattern(): string
     {
         return sprintf(
-            '/\[(%s):([a-z0-9-]+)(?::([^\[\]]+))?\]/',
+            '/\[(%s):([^\[\]]+)\]/',
             implode('|', array_map(
                 static fn (string $prefix): string => preg_quote($prefix, '/'),
                 array_keys($this->providers)
@@ -110,13 +109,23 @@ final readonly class Tokenizer
     /**
      * @param array<int|string, string> $matches
      */
-    private function buildToken(array $matches): Token
+    private function findMatchingToken(array $matches): ?Token
     {
-        return Token::create(
-            prefix: $matches[1],
-            key: $matches[2],
-            modifier: $matches[3] ?? null,
-            raw: $matches[0],
-        );
+        $parts = explode(':', $matches[2]);
+        for ($keyLength = count($parts); $keyLength > 0; --$keyLength) {
+            $token = Token::create(
+                prefix: $matches[1],
+                key: implode(':', array_slice($parts, 0, $keyLength)),
+                modifier: $keyLength < count($parts)
+                    ? implode(':', array_slice($parts, $keyLength))
+                    : null,
+                raw: $matches[0],
+            );
+            if ($this->hasMatchingDefinition($token)) {
+                return $token;
+            }
+        }
+
+        return null;
     }
 }

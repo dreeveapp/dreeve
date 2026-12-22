@@ -22,12 +22,12 @@ final readonly class DeleteAutomationCounterCommandHandler implements CommandHan
         assert($command instanceof DeleteAutomationCounter);
 
         try {
-            $this->repository->find($command->getId());
+            $counter = $this->repository->find($command->getId());
         } catch (EntityNotFound) {
             throw CouldNotProcessCommand::withReason('This counter no longer exists.');
         }
 
-        if ($this->usage->isUsed($command->getId())) {
+        if ($this->usage->isUsed($counter)) {
             throw CouldNotProcessCommand::withReason('Remove this counter from automation rules before deleting it.');
         }
 

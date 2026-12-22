@@ -29,7 +29,7 @@ final readonly class AutomationCounterTokenProvider implements TokenProvider
         return array_map(
             fn (AutomationCounter $counter): TokenDefinition => TokenDefinition::create(
                 prefix: self::PREFIX,
-                key: $counter->getId()->toUnprefixedString(),
+                key: $counter->getName(),
                 description: fn (TranslatorInterface $translator, ?string $locale): string => $translator->trans(
                     'Custom counter: {name}',
                     ['{name}' => $counter->getName()],
@@ -48,12 +48,11 @@ final readonly class AutomationCounterTokenProvider implements TokenProvider
             return null;
         }
 
-        try {
-            $id = AutomationCounterId::fromUnprefixed($token->getKey());
-        } catch (\InvalidArgumentException) {
+        $counter = $this->repository->findByName($token->getKey());
+        if (null === $counter) {
             return null;
         }
 
-        return $session->resolve($id);
+        return $session->resolve($counter->getId());
     }
 }

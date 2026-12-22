@@ -6,6 +6,9 @@
             <p class="mt-1 text-sm text-gray-500">
                 {{ "Counters keep their value between imports. A token outputs the next value (current value + 1) and advances the counter once per processed activity that uses it, even when referenced in both the activity name and description."|trans({}, 'admin') }}
             </p>
+            <p class="mt-1 text-sm text-gray-500">
+                {{ "Counter names may contain letters, numbers, spaces, and only these special characters: - _ $ # @."|trans({}, 'admin') }}
+            </p>
         </div>
 
         <div class="flex flex-col gap-3">
@@ -33,7 +36,7 @@
                     </form>
                     <p class="mt-2 text-sm text-gray-500">
                         {{ "Token"|trans({}, 'admin') }}:
-                        <code class="rounded bg-gray-100 px-1.5 py-0.5">[counter:{{ counter.getId().toUnprefixedString() }}]</code>
+                        <code class="rounded bg-gray-100 px-1.5 py-0.5">[counter:{{ counter.getName() }}]</code>
                     </p>
                 </div>
             {% else %}
