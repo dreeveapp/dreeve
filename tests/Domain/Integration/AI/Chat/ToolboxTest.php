@@ -303,6 +303,12 @@ class ToolboxTest extends ContainerTestCase
                 data: $bestAveragesData,
             ));
         }
+        $metricRepository->add(ActivityStreamMetric::create(
+            activityId: ActivityId::fromUnprefixed('123456789'),
+            streamType: StreamType::WATTS,
+            metricType: ActivityStreamMetricType::NORMALIZED_POWER,
+            data: [232],
+        ));
         foreach ([
             StreamType::WATTS->value => [90 => 120, 150 => 600, 210 => 900, 250 => 300, 251 => 60, 480 => 15],
             StreamType::CADENCE->value => [0 => 30, 85 => 600, 88 => 900, 90 => 1200, 92 => 300],

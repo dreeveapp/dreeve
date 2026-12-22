@@ -90,6 +90,11 @@ final readonly class EnrichedActivity implements SupportsAITooling
      */
     public function exportForAITooling(): array
     {
+        $bestPowerPerDuration = [];
+        foreach ($this->bestPowerOutputs as $bestPowerOutput) {
+            $bestPowerPerDuration[$bestPowerOutput->getTimeIntervalInSeconds()] = $bestPowerOutput->getPower();
+        }
+
         return [
             'id' => $this->activity->getId()->toUnprefixedString(),
             'startDateTime' => $this->activity->getStartDate(),
@@ -102,6 +107,8 @@ final readonly class EnrichedActivity implements SupportsAITooling
             'caloriesBurnt' => $this->activity->getCalories(),
             'averagePowerInWatts' => $this->activity->getAveragePower(),
             'maxPowerInWatts' => $this->activity->getMaxPower(),
+            'normalizedPowerInWatts' => $this->normalizedPower ?: null,
+            'bestPowerInWattsPerDurationInSeconds' => $bestPowerPerDuration ?: null,
             'averageSpeed' => $this->activity->getAverageSpeed(),
             'maxSpeed' => $this->activity->getMaxSpeed(),
             'averageHeartRate' => $this->activity->getAverageHeartRate(),
