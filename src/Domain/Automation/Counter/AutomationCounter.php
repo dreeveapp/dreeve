@@ -25,6 +25,9 @@ final readonly class AutomationCounter
         if (mb_strlen($name) > 100) {
             throw new \InvalidArgumentException('Counter names cannot exceed 100 characters.');
         }
+        if (1 !== preg_match('/\A[\p{L}\p{N} _$#@-]+\z/u', $name)) {
+            throw new \InvalidArgumentException('Counter names may only contain letters, numbers, spaces, and the characters -, _, $, #, and @.');
+        }
         if ($currentValue < 0) {
             throw new \InvalidArgumentException('A counter value cannot be negative.');
         }
