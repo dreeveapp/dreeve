@@ -21,7 +21,7 @@ final readonly class DeleteAutomationCounterRequestHandler
     ) {
     }
 
-    #[Route(path: '/admin/automation-counters/{id}/delete', name: 'admin_delete_automation_counter', methods: ['GET'])]
+    #[Route(path: '/admin/automation-counters/{id}/delete', name: 'admin_delete_automation_counter', methods: ['GET'], priority: 10)]
     public function handle(string $id): HtmlResponse
     {
         return new HtmlResponse($this->twig->render('html/admin/page/automation-rules/delete-automation-counter.html.twig', [

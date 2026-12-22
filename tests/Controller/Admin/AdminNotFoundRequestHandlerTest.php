@@ -26,6 +26,14 @@ class AdminNotFoundRequestHandlerTest extends AdminWebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    public function testItDoesNotShadowAutomationCounterRoutes(): void
+    {
+        $router = $this->getContainer()->get('router');
+
+        $this->assertSame('admin_manage_automation_counters', $router->match('/admin/automation-counters')['_route']);
+        $this->assertSame('admin_delete_automation_counter', $router->match('/admin/automation-counters/counter-123/delete')['_route']);
+    }
+
     public function testItIsTheLastAdminRouteTheRouterTries(): void
     {
         $adminRouteNames = [];

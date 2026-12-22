@@ -1714,6 +1714,9 @@
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
   }
@@ -2796,6 +2799,9 @@
     }
     .sm\:w-24 {
       width: calc(var(--spacing) * 24);
+    }
+    .sm\:w-40 {
+      width: calc(var(--spacing) * 40);
     }
     .sm\:w-42 {
       width: calc(var(--spacing) * 42);

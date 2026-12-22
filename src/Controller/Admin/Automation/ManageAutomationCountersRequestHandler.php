@@ -20,7 +20,7 @@ final readonly class ManageAutomationCountersRequestHandler
     ) {
     }
 
-    #[Route(path: '/admin/automation-counters', name: 'admin_manage_automation_counters', methods: ['GET'])]
+    #[Route(path: '/admin/automation-counters', name: 'admin_manage_automation_counters', methods: ['GET'], priority: 10)]
     public function handle(): HtmlResponse
     {
         return new HtmlResponse($this->twig->render('html/admin/page/automation-rules/manage-automation-counters.html.twig', [
