@@ -57,7 +57,7 @@
             </ul>
             <ul class="space-y-1 py-2">
                 <li>
-                    <a title="{{ "Automation rules"|trans({}, 'admin') }}" href="{{ relativeUrl(path('admin_manage_automation_rules_overview')) }}" {{ isActiveNavItem({'/admin/automation-rules': false}) ? 'aria-selected="true"' : '' }}>
+                    <a title="{{ "Automation rules"|trans({}, 'admin') }}" href="{{ relativeUrl(path('admin_manage_automation_rules_overview')) }}" {{ isActiveNavItem({'/admin/automation-rules': false, '/admin/automation-counters': false}) ? 'aria-selected="true"' : '' }}>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.872 9.687 20 6.56 17.44 4 4 17.44 6.56 20 16.873 9.687Zm0 0-2.56-2.56M6 7v2m0 0v2m0-2H4m2 0h2m7 7v2m0 0v2m0-2h-2m2 0h2M8 4h.01v.01H8V4Zm2 2h.01v.01H10V6Zm2-2h.01v.01H12V4Zm8 8h.01v.01H20V12Zm-2 2h.01v.01H18V14Zm2 2h.01v.01H20V16Z"/>
                         </svg>

@@ -10,6 +10,7 @@ use App\Domain\Automation\Action\Actions;
 use App\Domain\Automation\Action\ActionType;
 use App\Domain\Automation\Action\ConfiguredAction\ConfiguredAction;
 use App\Domain\Automation\Action\ConfiguredAction\ConfiguredActions;
+use App\Domain\Automation\Action\SetDescriptionAction;
 use App\Domain\Automation\Action\SetNameAction;
 use App\Domain\Automation\AutomationRuleEngine;
 use App\Domain\Automation\AutomationRuleId;
@@ -17,6 +18,11 @@ use App\Domain\Automation\AutomationRuleMatcher;
 use App\Domain\Automation\Condition\ConditionType;
 use App\Domain\Automation\Condition\ConfiguredCondition\ConfiguredCondition;
 use App\Domain\Automation\Condition\ConfiguredCondition\ConfiguredConditions;
+use App\Domain\Automation\Counter\AutomationCounter;
+use App\Domain\Automation\Counter\AutomationCounterId;
+use App\Domain\Automation\Counter\AutomationCounterRepository;
+use App\Domain\Automation\Counter\AutomationCounterSessionFactory;
+use App\Domain\Automation\Counter\AutomationCounterTokenProvider;
 use App\Domain\Automation\DbalAutomationRuleRepository;
 use App\Domain\Automation\RuleConfiguration;
 use App\Domain\Gear\GearId;
@@ -375,6 +381,47 @@ class AutomationRuleEngineTest extends ContainerTestCase
 
         $this->assertSame('Applied', $result->getName());
         $this->assertFalse($result->isCommute());
+    }
+
+    public function testCounterTokenIsSharedAcrossNameAndDescriptionActions(): void
+    {
+        $counterId = AutomationCounterId::fromString('counter-123');
+        $counterRepository = $this->createMock(AutomationCounterRepository::class);
+        $counterRepository->method('findAll')
+            ->willReturn([AutomationCounter::fromState($counterId, 'Trips', 0)]);
+        $counterRepository->expects($this->once())
+            ->method('incrementAndGetNextValue')
+            ->with($counterId)
+            ->willReturn(1);
+        $tokenizer = new Tokenizer([
+            new AutomationCounterTokenProvider($counterRepository),
+        ]);
+        $this->saveRule(
+            id: 'counter-rule',
+            conditions: ConfiguredConditions::fromArray([
+                new ConfiguredCondition(ConditionType::SPORT_TYPE, RuleConfiguration::fromConfig(['operator' => 'isOneOf', 'sportTypes' => ['Ride']])),
+            ]),
+            actions: ConfiguredActions::fromArray([
+                new ConfiguredAction(ActionType::SET_NAME, RuleConfiguration::fromConfig(['name' => 'Ride [counter:123]'])),
+                new ConfiguredAction(ActionType::SET_DESCRIPTION, RuleConfiguration::fromConfig(['description' => 'Counter [counter:123]'])),
+            ]),
+        );
+        $engine = new AutomationRuleEngine(
+            $this->getContainer()->get(AutomationRuleMatcher::class),
+            new Actions([
+                new SetNameAction($tokenizer),
+                new SetDescriptionAction($tokenizer),
+            ]),
+            new AutomationCounterSessionFactory($counterRepository),
+        );
+
+        $result = $engine->apply(
+            ActivityBuilder::fromDefaults()->withSportType(SportType::RIDE)->build(),
+            $this->repository->findAll(),
+        );
+
+        $this->assertSame('Ride 1', $result->getName());
+        $this->assertSame('Counter 1', $result->getDescription());
     }
 
     private function saveRule(

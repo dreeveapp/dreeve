@@ -1,0 +1,14 @@
+{% extends "html/admin/page/template.html.twig" %}
+{% block main %}
+    {% set counterName = '<span class="font-semibold text-gray-900">' ~ counter.getName()|e ~ '</span>' %}
+    {% embed 'html/admin/component/delete-confirm-modal.html.twig' with {closeUrl: relativeUrl(path('admin_manage_automation_counters'))} %}
+        {% block title %}{{ "Delete counter"|trans({}, 'admin') }}{% endblock %}
+        {% block hidden_fields %}
+            <input type="hidden" name="id" value="{{ counter.getId() }}">
+        {% endblock %}
+        {% block message %}
+            <p>{{ "Are you sure you want to delete {name}?"|trans({'{name}': counterName}, 'admin')|raw }}</p>
+            <p>{{ "This action cannot be undone."|trans({}, 'admin') }}</p>
+        {% endblock %}
+    {% endembed %}
+{% endblock main %}

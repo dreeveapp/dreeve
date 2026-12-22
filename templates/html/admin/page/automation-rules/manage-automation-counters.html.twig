@@ -1,0 +1,62 @@
+{% extends "html/admin/page/template.html.twig" %}
+{% block main %}
+    <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+        <div class="mb-4">
+            <h3 class="text-lg font-semibold">{{ "Custom counters"|trans({}, 'admin') }}</h3>
+            <p class="mt-1 text-sm text-gray-500">
+                {{ "Counters keep their value between imports. A token outputs the next value (current value + 1) and advances the counter once per processed activity that uses it, even when referenced in both the activity name and description."|trans({}, 'admin') }}
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            {% for counter in counters %}
+                <div class="rounded-lg border border-gray-200 bg-white p-3">
+                    <form data-dispatch-command="{{ saveCommand }}" data-redirect="{{ relativeUrl(path('admin_manage_automation_counters')) }}" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+                        <input type="hidden" name="id" value="{{ counter.getId() }}">
+                        <div class="min-w-0 flex-1">
+                            <label for="counter-name-{{ loop.index }}">{{ "Name"|trans({}, 'admin') }}</label>
+                            <input type="text" id="counter-name-{{ loop.index }}" name="name" maxlength="100" required value="{{ counter.getName() }}">
+                        </div>
+                        <div class="w-full sm:w-40">
+                            <label for="counter-value-{{ loop.index }}">{{ "Current value"|trans({}, 'admin') }}</label>
+                            <input type="number" id="counter-value-{{ loop.index }}" name="currentValue" min="0" step="1" required value="{{ counter.getCurrentValue() }}">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="submit" data-has-loading-state class="group btn--primary">
+                                <span class="label">{{ "Save"|trans({}, 'admin') }}</span>
+                                <span class="label--loading">{{ "Saving..."|trans({}, 'admin') }}</span>
+                            </button>
+                            <a href="{{ relativeUrl(path('admin_delete_automation_counter', {id: counter.getId()})) }}" class="btn--secondary">
+                                {{ "Delete"|trans({}, 'admin') }}
+                            </a>
+                        </div>
+                    </form>
+                    <p class="mt-2 text-sm text-gray-500">
+                        {{ "Token"|trans({}, 'admin') }}:
+                        <code class="rounded bg-gray-100 px-1.5 py-0.5">[counter:{{ counter.getId().toUnprefixedString() }}]</code>
+                    </p>
+                </div>
+            {% else %}
+                <p class="py-6 text-center text-sm text-gray-500">{{ "No custom counters yet."|trans({}, 'admin') }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="mt-6 border-t border-gray-200 pt-4">
+            <h4 class="mb-3 font-semibold">{{ "Add counter"|trans({}, 'admin') }}</h4>
+            <form data-dispatch-command="{{ saveCommand }}" data-redirect="{{ relativeUrl(path('admin_manage_automation_counters')) }}" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+                <div class="min-w-0 flex-1">
+                    <label for="new-counter-name">{{ "Name"|trans({}, 'admin') }}</label>
+                    <input type="text" id="new-counter-name" name="name" maxlength="100" required>
+                </div>
+                <div class="w-full sm:w-40">
+                    <label for="new-counter-value">{{ "Starting value"|trans({}, 'admin') }}</label>
+                    <input type="number" id="new-counter-value" name="currentValue" min="0" step="1" required value="0">
+                </div>
+                <button type="submit" data-has-loading-state class="group btn--primary">
+                    <span class="label">{{ "Add counter"|trans({}, 'admin') }}</span>
+                    <span class="label--loading">{{ "Saving..."|trans({}, 'admin') }}</span>
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock main %}

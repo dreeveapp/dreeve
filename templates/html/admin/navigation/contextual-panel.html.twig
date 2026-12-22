@@ -61,10 +61,11 @@
             </ul>
         </nav>
     {% endif %}
-    {% if isActiveNavItem({'/admin/automation-rules': false}) and importMode.isFiles() %}
+    {% if isActiveNavItem({'/admin/automation-rules': false, '/admin/automation-counters': false}) and importMode.isFiles() %}
         {% set inTestRules = isActiveNavItem({'/admin/automation-rules/test': false}) %}
         {% set inBackfill = isActiveNavItem({'/admin/automation-rules/backfill': false}) %}
-        {% set inRules = not inTestRules and not inBackfill %}
+        {% set inCounters = isActiveNavItem({'/admin/automation-counters': false}) %}
+        {% set inRules = not inTestRules and not inBackfill and not inCounters %}
         <nav class="contextual-panel" aria-label="{{ "Automation rules"|trans({}, 'admin') }}">
             <p class="px-2 pb-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
                 {{ "Automation rules"|trans({}, 'admin') }}
@@ -73,6 +74,11 @@
                 <li>
                     <a href="{{ relativeUrl(path('admin_manage_automation_rules_overview')) }}" {{ inRules ? 'aria-selected="true"' : '' }}>
                         {{ "Rules"|trans({}, 'admin') }}
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ relativeUrl(path('admin_manage_automation_counters')) }}" {{ inCounters ? 'aria-selected="true"' : '' }}>
+                        {{ "Custom counters"|trans({}, 'admin') }}
                     </a>
                 </li>
                 {% if has_enabled_automation_rules() %}

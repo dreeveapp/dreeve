@@ -12,7 +12,7 @@ use App\Infrastructure\Tokenizer\Tokenizer;
 use App\Infrastructure\Tokenizer\TokenizerContext;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-final readonly class SetNameAction implements Action
+final readonly class SetNameAction implements ContextualAction
 {
     public function __construct(
         private Tokenizer $tokenizer,
@@ -59,9 +59,17 @@ final readonly class SetNameAction implements Action
 
     public function applyTo(Activity $activity, RuleConfiguration $configuration): Activity
     {
+        return $this->applyToWithContext($activity, $configuration, TokenizerContext::empty());
+    }
+
+    public function applyToWithContext(
+        Activity $activity,
+        RuleConfiguration $configuration,
+        TokenizerContext $context,
+    ): Activity {
         $name = $this->tokenizer->replace(
             text: $configuration->getString('name'),
-            context: TokenizerContext::empty()->with($activity)
+            context: $context->with($activity)
         );
 
         return $activity->withName(ActivityName::fromString($name));

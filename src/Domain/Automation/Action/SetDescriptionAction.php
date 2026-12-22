@@ -11,7 +11,7 @@ use App\Infrastructure\Tokenizer\Tokenizer;
 use App\Infrastructure\Tokenizer\TokenizerContext;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-final readonly class SetDescriptionAction implements Action
+final readonly class SetDescriptionAction implements ContextualAction
 {
     public function __construct(
         private Tokenizer $tokenizer,
@@ -58,9 +58,17 @@ final readonly class SetDescriptionAction implements Action
 
     public function applyTo(Activity $activity, RuleConfiguration $configuration): Activity
     {
+        return $this->applyToWithContext($activity, $configuration, TokenizerContext::empty());
+    }
+
+    public function applyToWithContext(
+        Activity $activity,
+        RuleConfiguration $configuration,
+        TokenizerContext $context,
+    ): Activity {
         $description = $this->tokenizer->replace(
             text: $configuration->getString('description'),
-            context: TokenizerContext::empty()->with($activity)
+            context: $context->with($activity)
         );
 
         return $activity->withDescription($description);

@@ -8,9 +8,12 @@ use App\Domain\Activity\Activity;
 use App\Domain\Automation\Action\Actions;
 use App\Domain\Automation\Action\ConfiguredAction\ConfiguredAction;
 use App\Domain\Automation\Action\ConfiguredAction\ConfiguredActions;
+use App\Domain\Automation\Action\ContextualAction;
 use App\Domain\Automation\AutomationRuleMatcher;
 use App\Domain\Automation\AutomationRuleRepository;
 use App\Domain\Automation\Condition\ConditionEvaluationResult;
+use App\Domain\Automation\Counter\AutomationCounterSession;
+use App\Domain\Automation\Counter\AutomationCounterSessionFactory;
 use App\Domain\Automation\RuleConfiguration;
 use App\Infrastructure\Tokenizer\Tokenizer;
 use App\Infrastructure\Tokenizer\TokenizerContext;
@@ -22,6 +25,7 @@ final readonly class AutomationRuleDryRunner
         private AutomationRuleMatcher $matcher,
         private Actions $actions,
         private Tokenizer $tokenizer,
+        private ?AutomationCounterSessionFactory $counterSessionFactory = null,
     ) {
     }
 
@@ -31,6 +35,11 @@ final readonly class AutomationRuleDryRunner
         $appliedRuleIds = [];
         $stopped = false;
         $modifiedActivity = $activity;
+        $counterSession = $this->counterSessionFactory?->create(persistIncrements: false);
+        $context = TokenizerContext::empty();
+        if (null !== $counterSession) {
+            $context = $context->with($counterSession);
+        }
 
         foreach ($this->automationRuleRepository->findAll() as $rule) {
             $conditionResults = $this->matcher->evaluateConditions(
@@ -62,7 +71,8 @@ final readonly class AutomationRuleDryRunner
                     type: $configuredAction->getType(),
                     configuration: $this->replaceTokens(
                         configuration: $configuredAction->getConfiguration(),
-                        activity: $modifiedActivity
+                        activity: $modifiedActivity,
+                        counterSession: $counterSession,
                     ),
                 );
                 if (!$wasApplied) {
@@ -71,8 +81,14 @@ final readonly class AutomationRuleDryRunner
                 if (!$this->actions->has($configuredAction->getType())) {
                     continue;
                 }
-                $modifiedActivity = $this->actions->get($configuredAction->getType())
-                    ->applyTo($modifiedActivity, $configuredAction->getConfiguration());
+                $action = $this->actions->get($configuredAction->getType());
+                $modifiedActivity = $action instanceof ContextualAction
+                    ? $action->applyToWithContext(
+                        $modifiedActivity,
+                        $configuredAction->getConfiguration(),
+                        $context,
+                    )
+                    : $action->applyTo($modifiedActivity, $configuredAction->getConfiguration());
             }
 
             $ruleResults[] = new RuleEvaluationResult(
@@ -94,9 +110,15 @@ final readonly class AutomationRuleDryRunner
         );
     }
 
-    private function replaceTokens(RuleConfiguration $configuration, Activity $activity): RuleConfiguration
-    {
+    private function replaceTokens(
+        RuleConfiguration $configuration,
+        Activity $activity,
+        ?AutomationCounterSession $counterSession,
+    ): RuleConfiguration {
         $context = TokenizerContext::empty()->with($activity);
+        if (null !== $counterSession) {
+            $context = $context->with($counterSession);
+        }
 
         $replaced = [];
         foreach ($configuration->toArray() as $key => $value) {

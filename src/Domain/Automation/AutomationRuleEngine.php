@@ -6,12 +6,16 @@ namespace App\Domain\Automation;
 
 use App\Domain\Activity\Activity;
 use App\Domain\Automation\Action\Actions;
+use App\Domain\Automation\Action\ContextualAction;
+use App\Domain\Automation\Counter\AutomationCounterSessionFactory;
+use App\Infrastructure\Tokenizer\TokenizerContext;
 
 final readonly class AutomationRuleEngine
 {
     public function __construct(
         private AutomationRuleMatcher $matcher,
         private Actions $actions,
+        private ?AutomationCounterSessionFactory $counterSessionFactory = null,
     ) {
     }
 
@@ -26,6 +30,10 @@ final readonly class AutomationRuleEngine
         // so earlier rules cannot influence which later rules match.
         $originalActivity = $activity;
         $appliedRuleIds = [];
+        $context = TokenizerContext::empty();
+        if (null !== $this->counterSessionFactory) {
+            $context = $context->with($this->counterSessionFactory->create(persistIncrements: true));
+        }
 
         foreach ($rules as $rule) {
             if (!$this->matcher->matches($rule, $originalActivity)) {
@@ -36,8 +44,10 @@ final readonly class AutomationRuleEngine
                 if (!$this->actions->has($configuredAction->getType())) {
                     continue;
                 }
-                $activity = $this->actions->get($configuredAction->getType())
-                    ->applyTo($activity, $configuredAction->getConfiguration());
+                $action = $this->actions->get($configuredAction->getType());
+                $activity = $action instanceof ContextualAction
+                    ? $action->applyToWithContext($activity, $configuredAction->getConfiguration(), $context)
+                    : $action->applyTo($activity, $configuredAction->getConfiguration());
             }
 
             if ($rule->stopProcessing()) {
