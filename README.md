@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/251d1dfa-35f7-4df8-b0c3-3152de741dfd
 * **Rewind** - A fun way to look back on your year in motion
 * **Challenges** - Browse the Strava challenges and trophies you have earned
 * **Activity photos** - Relive your moments with a photo archive
-* **Activity collections** - Bundle activities into trips and events
+* **Activity collections** - Bundle activities into trips, events and races
 
 **Integrations & more**
 

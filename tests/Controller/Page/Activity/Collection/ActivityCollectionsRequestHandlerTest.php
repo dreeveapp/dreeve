@@ -13,6 +13,7 @@ use App\Domain\Activity\Collection\ActivityCollectionRepository;
 use App\Domain\Activity\Collection\ActivityCollectionType;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Media\MediaItemId;
+use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Controller\Admin\AdminWebTestCase;
@@ -79,6 +80,22 @@ class ActivityCollectionsRequestHandlerTest extends AdminWebTestCase
         $activityCollectionRepository->add(ActivityCollectionBuilder::fromDefaults()
             ->withActivityCollectionId(ActivityCollectionId::fromUnprefixed('3'))
             ->withName('Not started yet')
+            ->build());
+        $activityCollectionRepository->add(ActivityCollectionBuilder::fromDefaults()
+            ->withActivityCollectionId(ActivityCollectionId::fromUnprefixed('5'))
+            ->withName('Local 7.3k')
+            ->withType(ActivityCollectionType::RACE)
+            ->withActivityIds(ActivityIds::fromArray([
+                ActivityId::fromUnprefixed('9830227167'),
+                ActivityId::fromUnprefixed('9830232182'),
+            ]))
+            ->build());
+        $activityCollectionRepository->add(ActivityCollectionBuilder::fromDefaults()
+            ->withActivityCollectionId(ActivityCollectionId::fromUnprefixed('6'))
+            ->withName('Marathon')
+            ->withType(ActivityCollectionType::RACE)
+            ->withRaceDistance(Kilometer::from(42.195))
+            ->withActivityIds(ActivityIds::fromArray([ActivityId::fromUnprefixed('9830227167')]))
             ->build());
 
         $this->client->request('GET', '/collections');

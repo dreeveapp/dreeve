@@ -48,6 +48,23 @@ final readonly class ActivityCollectionOpenGraphImage
             $date .= ' - '.$activityCollectionWithActivities->getEndDate()->translatedFormat('F j, Y');
         }
 
+        if (ActivityCollectionType::RACE === $activityCollection->getType()) {
+            $stats = [
+                $this->translator->trans('Races') => $this->formatNumber(count($activityCollectionWithActivities->getActivities()), 0),
+                $this->translator->trans('Best time') => $activityCollectionWithActivities->getFastestActivity()->getElapsedTimeFormatted(),
+            ];
+            if ($raceDistance = $activityCollection->getRaceDistance()) {
+                $stats[$this->translator->trans('Race distance')] = $raceDistance->toFloat().' '.$raceDistance->getSymbol();
+            }
+        } else {
+            $stats = [
+                $this->translator->trans('Activities') => $this->formatNumber(count($activityCollectionWithActivities->getActivities()), 0),
+                $this->translator->trans('Distance') => $this->formatUnitWithSymbol($activityCollectionWithActivities->getDistance()->toUnitSystem($unitSystem), 0),
+                $this->translator->trans('Moving time') => $this->formatDurationAsHumanString($activityCollectionWithActivities->getMovingTime()->toInt()),
+                $this->translator->trans('Elevation') => $this->formatUnitWithSymbol($activityCollectionWithActivities->getElevation()->toUnitSystem($unitSystem), 0),
+            ];
+        }
+
         return $this->openGraphImageRenderer->render(
             card: new OpenGraphCard(
                 theme: $theme,
@@ -59,12 +76,7 @@ final readonly class ActivityCollectionOpenGraphImage
                     $date,
                 ),
                 title: $activityCollection->getName(),
-                stats: [
-                    $this->translator->trans('Activities') => $this->formatNumber(count($activityCollectionWithActivities->getActivities()), 0),
-                    $this->translator->trans('Distance') => $this->formatUnitWithSymbol($activityCollectionWithActivities->getDistance()->toUnitSystem($unitSystem), 0),
-                    $this->translator->trans('Moving time') => $this->formatDurationAsHumanString($activityCollectionWithActivities->getMovingTime()->toInt()),
-                    $this->translator->trans('Elevation') => $this->formatUnitWithSymbol($activityCollectionWithActivities->getElevation()->toUnitSystem($unitSystem), 0),
-                ],
+                stats: $stats,
                 statsValueY: 550,
                 statsValueSize: 30,
             ),
