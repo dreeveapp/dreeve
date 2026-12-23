@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Application\Import\SendImportSuccessfulNotification;
 
-use App\Domain\Activity\Activity;
 use App\Application\AppUrl;
 use App\Application\Import\ImportedActivities;
 use App\Application\Import\SendImportSuccessfulNotification\SendImportSuccessfulNotification;
 use App\Application\Import\SendImportSuccessfulNotification\SendImportSuccessfulNotificationCommandHandler;
+use App\Domain\Activity\Activity;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Integration\Notification\SendNotification\SendNotification;
 use App\Domain\Settings\DbalSettingsRepository;

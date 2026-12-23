@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Localisation;
 
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use App\Console\ExtractTranslationsConsoleCommand;
 use App\Infrastructure\Localisation\Locale;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
 use App\Tests\ContainerTestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Symfony\Component\Translation\Extractor\ExtractorInterface;
 use Symfony\Component\Translation\MessageCatalogue;
 use Symfony\Component\Yaml\Yaml;

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Http;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use App\Infrastructure\Http\ServerErrorLogger;
 use App\Tests\Infrastructure\ValueObject\Identifier\FakeUuidFactory;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;

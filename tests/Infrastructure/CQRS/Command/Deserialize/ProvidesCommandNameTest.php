@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\CQRS\Command\Deserialize;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use App\Domain\Activity\DeleteActivities\DeleteActivities;
 use App\Domain\Gear\AddGear\AddGear;
 use App\Domain\Gear\Maintenance\UpdateGearMaintenanceConfig\UpdateGearMaintenanceConfig;
 use App\Domain\Import\UploadActivityFile\UploadActivityFile;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ProvidesCommandNameTest extends TestCase

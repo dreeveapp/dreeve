@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Dashboard\Widget;
 
-use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use App\Domain\Dashboard\InvalidDashboardLayout;
 use App\Domain\Dashboard\Widget\DaytimeStats\DayTimeStatsWidget;
 use App\Domain\Dashboard\Widget\WidgetConfiguration;
 use App\Tests\ContainerTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 class DayTimeStatsWidgetTest extends ContainerTestCase
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Activity\Collection;
 
-use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Domain\Activity\Activities;
+use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\UnitSystem;
 use App\Infrastructure\Time\Format\DateFormat;

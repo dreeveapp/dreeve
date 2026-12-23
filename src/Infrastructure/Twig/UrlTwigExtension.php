@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Twig;
 
-use Symfony\Component\HttpFoundation\Request;
 use App\Application\AppUrl;
 use App\Domain\Activity\Activity;
 use App\Domain\Activity\SportType\SportType;
@@ -13,6 +12,7 @@ use App\Domain\Segment\Segment;
 use App\Infrastructure\Http\Request\RedirectTo;
 use App\Infrastructure\ValueObject\String\FilteredUrl;
 use App\Infrastructure\ValueObject\String\RelativeUrl;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Attribute\AsTwigFilter;

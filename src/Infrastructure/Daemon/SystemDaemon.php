@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Daemon;
 
-use WyriHaximus\React\Cron;
 use App\Console\Cache\PruneRenderCacheConsoleCommand;
 use App\Console\Import\RefreshActivitiesFromFilesConsoleCommand;
 use App\Console\Import\RunAutomationRulesBackfillConsoleCommand;
@@ -20,6 +19,7 @@ use App\Infrastructure\Daemon\Process\DaemonProcessType;
 use App\Infrastructure\Time\Clock\Clock;
 use React\EventLoop\Loop;
 use React\Promise\PromiseInterface;
+use WyriHaximus\React\Cron;
 use WyriHaximus\React\Cron\Action;
 
 use function React\Promise\resolve;
