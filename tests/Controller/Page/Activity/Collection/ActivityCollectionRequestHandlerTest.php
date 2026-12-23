@@ -285,7 +285,7 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
         $crawler = $this->client->request('GET', '/collections/activityCollection-1');
 
         $this->assertResponseIsSuccessful();
-        $this->assertStringContainsString('Distance 6.2 mi', $crawler->text());
+        $this->assertStringContainsString('Race distance 6.2 mi', $crawler->text());
         $this->assertSame(
             ['Date', 'Activity', 'Time', 'Pace', 'HR', 'Elevation', 'Weather'],
             $crawler->filter('table.data-table thead th')->each(static fn (Crawler $cell): string => $cell->text()),
