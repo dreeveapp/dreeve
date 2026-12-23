@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Application\Import\StravaImport\ImportActivities\Pipeline;
 
-use App\Infrastructure\ValueObject\Geography\Coordinate;
-use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use App\Domain\Activity\Route\RouteGeography;
 use App\Domain\Geography\Country\RouteGeographyAnalyzer;
 use App\Domain\Integration\Geocoding\Nominatim\CouldNotReverseGeocodeAddress;
 use App\Domain\Integration\Geocoding\Nominatim\Nominatim;
 use App\Domain\Zwift\ZwiftMap;
+use App\Infrastructure\ValueObject\Geography\Coordinate;
+use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
 #[AsTaggedItem(after: FetchActivityStreams::class)]

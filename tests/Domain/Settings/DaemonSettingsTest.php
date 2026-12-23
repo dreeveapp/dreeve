@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Settings;
 
-use Cron\CronExpression;
 use App\Domain\Import\ImportMode;
 use App\Domain\Settings\DaemonSettings;
 use App\Infrastructure\Config\ManagedMode;
 use App\Infrastructure\Daemon\Cron\CronAction;
 use App\Infrastructure\Daemon\Cron\CronActionId;
 use App\Infrastructure\Daemon\Cron\InvalidCronConfig;
+use Cron\CronExpression;
 use PHPUnit\Framework\TestCase;
 
 class DaemonSettingsTest extends TestCase
