@@ -16,12 +16,15 @@ use App\Domain\Activity\Collection\ActivityCollection;
 use App\Domain\Activity\Collection\ActivityCollectionCacheTag;
 use App\Domain\Activity\Collection\ActivityCollectionId;
 use App\Domain\Activity\Collection\ActivityCollectionRepository;
+use App\Domain\Activity\Collection\ActivityCollectionType;
 use App\Domain\Activity\Collection\ActivityCollectionWithActivities;
 use App\Domain\Activity\Collection\FindNumberOfActivitiesPerActivityCollection\FindNumberOfActivitiesPerActivityCollection;
+use App\Domain\Activity\Collection\RaceHistoryChart;
 use App\Domain\Activity\Media\ActivityMediaItem;
 use App\Domain\Activity\Media\ActivityMediaRepository;
 use App\Domain\Activity\RealWorldMap;
 use App\Domain\Media\MediaItemCacheTag;
+use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Cache\Cacheability;
 use App\Infrastructure\Cache\Context\AuthenticatedCacheContext;
 use App\Infrastructure\Cache\Context\CacheContexts;
@@ -30,10 +33,12 @@ use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\CQRS\Query\Bus\QueryBus;
 use App\Infrastructure\Http\Response\HtmlResponse;
+use App\Infrastructure\Serialization\Json;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
 #[AsController]
@@ -47,6 +52,8 @@ final readonly class ActivityCollectionRequestHandler
         private PageRenderer $pageRenderer,
         private ActivityMediaRepository $activityMediaRepository,
         private UrlGeneratorInterface $urlGenerator,
+        private SettingsRepository $settingsRepository,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -92,11 +99,22 @@ final readonly class ActivityCollectionRequestHandler
         );
         $mediaItems = $this->activityMediaRepository->findByActivityIds($activityCollection->getActivityIds())->reverse();
 
+        $raceHistoryChart = null;
+        if (ActivityCollectionType::RACE === $activityCollection->getType() && count($activityCollectionWithActivities->getActivities()) >= 2) {
+            $raceHistoryChart = Json::encode(RaceHistoryChart::create(
+                activities: $activityCollectionWithActivities->getActivities(),
+                translator: $this->translator,
+                unitSystem: $this->settingsRepository->appearance()->getUnitSystem(),
+                dateFormat: $this->settingsRepository->appearance()->getDateAndTimeFormat()->getDateFormatNormal(),
+            )->build());
+        }
+
         return $this->twig->load(sprintf(
             'html/activity/collection/%s.html.twig',
             $activityCollection->getType()->getTemplateName(),
         ))->render([
             'activityCollectionWithActivities' => $activityCollectionWithActivities,
+            'raceHistoryChart' => $raceHistoryChart,
             'leafletMap' => $activityCollectionWithActivities->getActivitiesWithARealWorldRoute()->isEmpty() ? null : new RealWorldMap(),
             'mediaItems' => $mediaItems,
             'geotaggedMediaItems' => $mediaItems->filter(

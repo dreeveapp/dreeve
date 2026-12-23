@@ -43,6 +43,12 @@
     {% autoescape false %}
         {% set fastestActivityId = activityCollectionWithActivities.getFastestActivity().getId() %}
         {% set raceDistance = activityCollectionWithActivities.getActivityCollection().getRaceDistance() %}
+        {% if raceHistoryChart %}
+            <div class="min-w-0 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+                <h3 class="text-lg font-semibold mb-2">{{ "History"|trans }}</h3>
+                <div class="h-72" data-echarts-options='{{ raceHistoryChart|e('html_attr') }}'></div>
+            </div>
+        {% endif %}
         <details open class="group/section p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
             <summary class="list-none cursor-pointer flex items-center justify-between select-none">
                 <div class="flex items-center gap-2">

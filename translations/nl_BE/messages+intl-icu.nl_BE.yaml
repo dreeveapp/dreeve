@@ -39,6 +39,7 @@ Attempts: Attempts
 Aug: Aug
 Average: Gemiddeld
 'Average gradient': 'Gemiddelde helling'
+'Average heart rate': 'Average heart rate'
 'Avg distance': 'Avg distance'
 'Avg gradient': 'Gem. helling'
 'Avg pace': 'Gem. tempo'
@@ -385,6 +386,7 @@ Previous: Vorige
 Progress: Progress
 'Purchase price': Aankoopprijs
 Race: Wedstrijd
+'Race time': 'Race time'
 Races: Races
 'Racquet & Paddle Sports': 'Racket- & peddelsporten'
 'Racquet Ball': Racquetball

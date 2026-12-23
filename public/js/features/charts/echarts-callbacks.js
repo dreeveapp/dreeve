@@ -76,7 +76,7 @@ export const registerEchartsCallbacks = () => {
             const rows = params.filter(p => p.data?.tooltip);
             if (rows.length === 0) return '';
 
-            return '<strong>' + rows[0].axisValueLabel + '</strong>' + rows
+            return '<strong>' + (rows[0].data.date ?? rows[0].axisValueLabel) + '</strong>' + rows
                 .map(p => '<br/>' + p.marker + ' ' + p.data.tooltip)
                 .join('');
         },
