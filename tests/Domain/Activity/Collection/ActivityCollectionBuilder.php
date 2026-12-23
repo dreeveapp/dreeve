@@ -9,6 +9,8 @@ use App\Domain\Activity\Collection\ActivityCollection;
 use App\Domain\Activity\Collection\ActivityCollectionId;
 use App\Domain\Activity\Collection\ActivityCollectionType;
 use App\Domain\Media\MediaItemId;
+use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 
 final class ActivityCollectionBuilder
@@ -17,6 +19,7 @@ final class ActivityCollectionBuilder
     private string $name = 'Mallorca';
     private ?string $description = null;
     private ActivityCollectionType $type = ActivityCollectionType::TRIP;
+    private Kilometer|Mile|null $raceDistance = null;
     private ActivityIds $activityIds;
     private ?MediaItemId $coverMediaItemId = null;
     private bool $useRouteMapAsCover = false;
@@ -41,6 +44,7 @@ final class ActivityCollectionBuilder
             name: $this->name,
             description: $this->description,
             type: $this->type,
+            raceDistance: $this->raceDistance,
             activityIds: $this->activityIds,
             coverMediaItemId: $this->coverMediaItemId,
             useRouteMapAsCover: $this->useRouteMapAsCover,
@@ -72,6 +76,13 @@ final class ActivityCollectionBuilder
     public function withType(ActivityCollectionType $type): self
     {
         $this->type = $type;
+
+        return $this;
+    }
+
+    public function withRaceDistance(Kilometer|Mile|null $raceDistance): self
+    {
+        $this->raceDistance = $raceDistance;
 
         return $this;
     }

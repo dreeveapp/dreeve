@@ -9,6 +9,8 @@ use App\Domain\Activity\ActivityIds;
 use App\Domain\Media\MediaItem;
 use App\Domain\Media\MediaItemId;
 use App\Infrastructure\Eventing\RecordsEvents;
+use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -30,6 +32,10 @@ final class ActivityCollection
         private readonly ?string $description,
         #[ORM\Column(type: Types::STRING, enumType: ActivityCollectionType::class)]
         private readonly ActivityCollectionType $type,
+        #[ORM\Column(type: Types::FLOAT, nullable: true)]
+        private readonly ?float $raceDistance,
+        #[ORM\Column(type: Types::STRING, nullable: true)]
+        private readonly ?string $raceDistanceUnit,
         #[ORM\Column(type: Types::JSON)]
         private readonly ActivityIds $activityIds,
         #[ORM\Column(type: Types::STRING, nullable: true)]
@@ -46,6 +52,7 @@ final class ActivityCollection
         string $name,
         ?string $description,
         ActivityCollectionType $type,
+        Kilometer|Mile|null $raceDistance,
         ActivityIds $activityIds,
         ?MediaItemId $coverMediaItemId,
         bool $useRouteMapAsCover,
@@ -56,6 +63,8 @@ final class ActivityCollection
             name: $name,
             description: $description,
             type: $type,
+            raceDistance: $raceDistance?->toFloat(),
+            raceDistanceUnit: $raceDistance?->getSymbol(),
             activityIds: $activityIds,
             coverMediaItemId: $coverMediaItemId,
             useRouteMapAsCover: $useRouteMapAsCover,
@@ -71,6 +80,7 @@ final class ActivityCollection
         string $name,
         ?string $description,
         ActivityCollectionType $type,
+        Kilometer|Mile|null $raceDistance,
         ActivityIds $activityIds,
         ?MediaItemId $coverMediaItemId,
         bool $useRouteMapAsCover,
@@ -81,6 +91,8 @@ final class ActivityCollection
             name: $name,
             description: $description,
             type: $type,
+            raceDistance: $raceDistance?->toFloat(),
+            raceDistanceUnit: $raceDistance?->getSymbol(),
             activityIds: $activityIds,
             coverMediaItemId: $coverMediaItemId,
             useRouteMapAsCover: $useRouteMapAsCover,
@@ -144,6 +156,30 @@ final class ActivityCollection
 
         $activityCollection = clone ($this, [
             'type' => $type,
+        ]);
+        $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
+
+        return $activityCollection;
+    }
+
+    public function getRaceDistance(): Kilometer|Mile|null
+    {
+        if (null === $this->raceDistance) {
+            return null;
+        }
+
+        return 'mi' === $this->raceDistanceUnit ? Mile::from($this->raceDistance) : Kilometer::from($this->raceDistance);
+    }
+
+    public function withRaceDistance(Kilometer|Mile|null $raceDistance): self
+    {
+        if ($raceDistance?->toFloat() === $this->raceDistance && $raceDistance?->getSymbol() === $this->raceDistanceUnit) {
+            return $this;
+        }
+
+        $activityCollection = clone ($this, [
+            'raceDistance' => $raceDistance?->toFloat(),
+            'raceDistanceUnit' => $raceDistance?->getSymbol(),
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
 

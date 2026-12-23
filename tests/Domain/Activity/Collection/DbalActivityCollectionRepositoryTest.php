@@ -13,6 +13,8 @@ use App\Domain\Activity\Collection\ActivityCollectionId;
 use App\Domain\Activity\Collection\ActivityCollectionType;
 use App\Domain\Activity\Collection\DbalActivityCollectionRepository;
 use App\Domain\Media\MediaItemId;
+use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -29,6 +31,7 @@ class DbalActivityCollectionRepositoryTest extends ContainerTestCase
             ->withName('Transalp 2025')
             ->withDescription('Four stages from Austria to Italy.')
             ->withType(ActivityCollectionType::EVENT)
+            ->withRaceDistance(Kilometer::from(42.195))
             ->withActivityIds(ActivityIds::fromArray([
                 ActivityId::fromUnprefixed('2'),
                 ActivityId::fromUnprefixed('1'),
@@ -46,6 +49,8 @@ class DbalActivityCollectionRepositoryTest extends ContainerTestCase
                     'name' => 'Transalp 2025',
                     'description' => 'Four stages from Austria to Italy.',
                     'type' => 'event',
+                    'raceDistance' => 42.195,
+                    'raceDistanceUnit' => 'km',
                     'activityIds' => '["activity-2","activity-1"]',
                     'coverMediaItemId' => 'mediaItem-cover',
                     'useRouteMapAsCover' => 1,
@@ -54,6 +59,19 @@ class DbalActivityCollectionRepositoryTest extends ContainerTestCase
             ],
             $this->getConnection()->executeQuery('SELECT * FROM ActivityCollection')->fetchAllAssociative(),
         );
+    }
+
+    public function testUpdateRaceDistance(): void
+    {
+        $activityCollection = ActivityCollectionBuilder::fromDefaults()->build();
+        $this->repository->add($activityCollection);
+        $this->assertNull($this->repository->find($activityCollection->getId())->getRaceDistance());
+
+        $this->repository->update($activityCollection->withRaceDistance(Mile::from(26.2)));
+        $this->assertEquals(Mile::from(26.2), $this->repository->find($activityCollection->getId())->getRaceDistance());
+
+        $this->repository->update($this->repository->find($activityCollection->getId())->withRaceDistance(null));
+        $this->assertNull($this->repository->find($activityCollection->getId())->getRaceDistance());
     }
 
     public function testFindAllOrdersByCreatedOnDescending(): void
