@@ -39,6 +39,7 @@ Attempts: Attempts
 Aug: Aug
 Average: Durchschnitt
 'Average gradient': 'Ø Steigung'
+'Average heart rate': 'Average heart rate'
 'Avg distance': 'Ø Distanz'
 'Avg gradient': 'Ø Steigung'
 'Avg pace': 'Ø Tempo'
@@ -385,6 +386,7 @@ Previous: Vorherige
 Progress: Fortschritt
 'Purchase price': Kaufpreis
 Race: Wettkampf
+'Race time': 'Race time'
 Races: Races
 'Racquet & Paddle Sports': 'Schläger- & Paddelsportarten'
 'Racquet Ball': Racquetball

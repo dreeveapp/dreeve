@@ -230,7 +230,7 @@ final class ActivityBuilder
         return $this;
     }
 
-    public function withAverageHeartRate(int $averageHeartRate): self
+    public function withAverageHeartRate(?int $averageHeartRate): self
     {
         $this->averageHeartRate = $averageHeartRate;
 

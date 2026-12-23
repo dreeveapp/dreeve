@@ -39,6 +39,7 @@ Attempts: Tentatives
 Aug: Aoû
 Average: Moyen
 'Average gradient': 'Pente moyenne'
+'Average heart rate': 'Average heart rate'
 'Avg distance': 'Distance moyenne'
 'Avg gradient': 'Pente moyenne'
 'Avg pace': 'Rhytme moyen'
@@ -385,6 +386,7 @@ Previous: Précédent
 Progress: Progression
 'Purchase price': "Prix d'achat"
 Race: Course
+'Race time': 'Race time'
 Races: Races
 'Racquet & Paddle Sports': 'Sports de raquette et paddle'
 'Racquet Ball': Racquetball

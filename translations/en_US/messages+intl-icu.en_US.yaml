@@ -39,6 +39,7 @@ Attempts: Attempts
 Aug: Aug
 Average: Average
 'Average gradient': 'Average gradient'
+'Average heart rate': 'Average heart rate'
 'Avg distance': 'Avg distance'
 'Avg gradient': 'Avg gradient'
 'Avg pace': 'Avg pace'
@@ -385,6 +386,7 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: Race
+'Race time': 'Race time'
 Races: Races
 'Racquet & Paddle Sports': 'Racquet & Paddle Sports'
 'Racquet Ball': 'Racquet Ball'

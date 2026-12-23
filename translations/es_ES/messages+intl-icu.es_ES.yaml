@@ -39,6 +39,7 @@ Attempts: Intentos
 Aug: Ago
 Average: Media
 'Average gradient': 'Pendiente media'
+'Average heart rate': 'Average heart rate'
 'Avg distance': 'Distancia media'
 'Avg gradient': 'Pendiente media'
 'Avg pace': 'Ritmo medio'
@@ -385,6 +386,7 @@ Previous: Anterior
 Progress: Progreso
 'Purchase price': 'Precio de compra'
 Race: Carrera
+'Race time': 'Race time'
 Races: Races
 'Racquet & Paddle Sports': 'Deportes de raqueta y pala'
 'Racquet Ball': Racquetball

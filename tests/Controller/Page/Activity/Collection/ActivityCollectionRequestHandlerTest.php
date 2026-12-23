@@ -11,6 +11,7 @@ use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Activity\Collection\ActivityCollectionRepository;
 use App\Domain\Activity\Collection\ActivityCollectionType;
 use App\Domain\Activity\SportType\SportType;
+use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemIds;
 use App\Domain\Media\MediaItemPath;
@@ -19,6 +20,7 @@ use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
+use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -134,10 +136,10 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
     {
         $activityRepository = $this->getContainer()->get(ActivityRepository::class);
         foreach ([
-            '1' => ['2023-04-01 10:00:00', 2712],
-            '2' => ['2024-04-01 10:00:00', 2525],
-            '3' => ['2025-04-01 10:00:00', 2525],
-        ] as $activityId => [$startDateTime, $elapsedTimeInSeconds]) {
+            '1' => ['2023-04-01 10:00:00', 2712, 165, 12.4],
+            '2' => ['2024-04-01 10:00:00', 2525, null, null],
+            '3' => ['2025-04-01 10:00:00', 2525, 171, 18.6],
+        ] as $activityId => [$startDateTime, $elapsedTimeInSeconds, $averageHeartRate, $temperature]) {
             $activityRepository->add(ActivityWithRawData::fromState(
                 activity: ActivityBuilder::fromDefaults()
                     ->withActivityId(ActivityId::fromUnprefixed((string) $activityId))
@@ -145,7 +147,12 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
                     ->withSportType(SportType::RUN)
                     ->withStartDateTime(SerializableDateTime::fromString($startDateTime))
                     ->withElapsedTimeInSeconds($elapsedTimeInSeconds)
-                    ->build(),
+                    ->withAverageHeartRate($averageHeartRate)
+                    ->build()
+                    ->withWeather(null === $temperature ? null : Weather::fromState([
+                        'temperature_2m' => $temperature,
+                        'weathercode' => 0,
+                    ])),
                 rawData: [],
             ));
         }
@@ -183,6 +190,66 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
             'Local 10k 2',
             $crawler->filter('table.data-table tbody tr:has(td.text-primary) td:nth-child(2)')->text(),
         );
+
+        $chart = Json::decode((string) $crawler->filter('[data-echarts-options]')->attr('data-echarts-options'));
+        $this->assertSame(
+            [
+                'Race time' => [['2023-04-01', 2712], ['2024-04-01', 2525], ['2025-04-01', 2525]],
+                'Average heart rate' => [['2023-04-01', 165], ['2025-04-01', 171]],
+                'Temperature' => [['2023-04-01', 12], ['2025-04-01', 19]],
+            ],
+            array_map(
+                static fn (array $data): array => array_column($data, 'value'),
+                array_column($chart['series'], 'data', 'name'),
+            ),
+        );
+        $this->assertSame([0, 1, 2], array_column($chart['series'], 'yAxisIndex'));
+        $this->assertSame(['show' => true, 'selected' => ['Temperature' => false]], $chart['legend']);
+        $this->assertSame('Temperature: <strong>12°C</strong>', $chart['series'][2]['data'][0]['tooltip']);
+        $this->assertSame('01-04-2023', $chart['series'][2]['data'][0]['date']);
+    }
+
+    public function testRenderRaceWithoutHeartRatesAndWeather(): void
+    {
+        $activityRepository = $this->getContainer()->get(ActivityRepository::class);
+        foreach (['1' => '2024-04-01 10:00:00', '2' => '2025-04-01 10:00:00'] as $activityId => $startDateTime) {
+            $activityRepository->add(ActivityWithRawData::fromState(
+                activity: ActivityBuilder::fromDefaults()
+                    ->withActivityId(ActivityId::fromUnprefixed((string) $activityId))
+                    ->withStartDateTime(SerializableDateTime::fromString($startDateTime))
+                    ->build(),
+                rawData: [],
+            ));
+        }
+        $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
+            ->withType(ActivityCollectionType::RACE)
+            ->withActivityIds(ActivityIds::fromArray([
+                ActivityId::fromUnprefixed('1'),
+                ActivityId::fromUnprefixed('2'),
+            ]))
+            ->build());
+
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
+
+        $this->assertResponseIsSuccessful();
+        $chart = Json::decode((string) $crawler->filter('[data-echarts-options]')->attr('data-echarts-options'));
+        $this->assertSame(['Race time'], array_column($chart['series'], 'name'));
+        $this->assertCount(1, $chart['yAxis']);
+        $this->assertSame(['show' => false], $chart['legend']);
+    }
+
+    public function testRenderRaceWithOneRace(): void
+    {
+        $this->provideFullTestSet();
+        $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
+            ->withType(ActivityCollectionType::RACE)
+            ->withActivityIds(ActivityIds::fromArray([ActivityId::fromUnprefixed('9830227112')]))
+            ->build());
+
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(0, $crawler->filter('[data-echarts-options]'));
     }
 
     public function testRenderRaceWithRaceDistance(): void
