@@ -391,7 +391,7 @@ Operator: Operátor
 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': 'Opcionális alcím a navigációs sávban való megjelenítéshez. Hasznos az alkalmazás több példányának megkülönböztetéséhez. Hagyd üresen a letiltásához.'
 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': 'Opcionális. Az e dátum előtt rögzített tevékenységek nem kerülnek importálásra. Hagyd üresen a letiltásához. ⚠️ Ennek módosítása a tevékenységek importálása után törli az e dátum előtt rögzített tevékenységeket.'
 'Optional. Leave empty to always apply this goal.': 'Opcionális. Hagyd üresen, hogy ez a cél mindig érvényes legyen.'
-'Optional. Pace is calculated from this distance and the race time, instead of the recorded distance.': 'Optional. Pace is calculated from this distance and the race time, instead of the recorded distance.'
+'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.': 'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.'
 'PHP date format documentation': 'PHP date format documentation'
 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.'
 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'PHP dátumformátum a normál dátumokhoz, pl. a d-m-Y így jelenik meg: 01-01-2025.'
