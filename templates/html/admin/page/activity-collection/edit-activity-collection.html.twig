@@ -13,7 +13,7 @@
                     <label for="activity-collection-name">{{ "Name"|trans }}</label>
                     <input type="text" id="activity-collection-name" name="name" required value="{{ activityCollection ? activityCollection.getName() }}">
                 </div>
-                <div>
+                <div class="group/collection-type">
                     {% set currentType = activityCollection ? activityCollection.getType() : null %}
                     <label for="activity-collection-type">{{ "Type"|trans({}, 'admin') }}</label>
                     <select id="activity-collection-type" name="type">
@@ -22,6 +22,20 @@
                         {% endfor %}
                     </select>
                     <p class="description">{{ "The type decides how the collection page is laid out."|trans({}, 'admin') }}</p>
+                    <div class="hidden mt-4 group-has-[option[value=race]:checked]/collection-type:block">
+                        {% set raceDistance = activityCollection ? activityCollection.getRaceDistance() : null %}
+                        {% set raceDistanceUnit = raceDistance ? raceDistance.getSymbol() : renderUnitSymbol('distance') %}
+                        <label for="activity-collection-race-distance">{{ "Race distance"|trans({}, 'admin') }}</label>
+                        <div class="mt-1 flex gap-2">
+                            <input type="number" step="any" min="0" id="activity-collection-race-distance" name="raceDistance" value="{{ raceDistance ? raceDistance.toFloat() }}">
+                            <select name="raceDistanceUnit" class="w-auto">
+                                {% for unit in ['km', 'mi'] %}
+                                    <option value="{{ unit }}" {{ unit == raceDistanceUnit ? 'selected' }}>{{ unit }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <p class="description">{{ "Optional. Pace is calculated from this distance and the race time, instead of the recorded distance."|trans({}, 'admin') }}</p>
+                    </div>
                 </div>
                 <div>
                     <label for="activity-collection-description">{{ "Description"|trans({}, 'admin') }}</label>

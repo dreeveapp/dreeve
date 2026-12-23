@@ -15,6 +15,7 @@ use App\Domain\Activity\SportType\SportType;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
@@ -41,6 +42,8 @@ class ManageActivityCollectionFormRequestHandlerTest extends AdminWebTestCase
         $this->assertSame('', $form->filter('input[name="name"]')->attr('value'));
         $this->assertSame(['other', 'trip', 'event', 'race'], $form->filter('select[name="type"] option')->extract(['value']));
         $this->assertCount(0, $form->filter('select[name="type"] option[selected]'));
+        $this->assertSame('', $form->filter('input[name="raceDistance"]')->attr('value'));
+        $this->assertSame('km', $form->filter('select[name="raceDistanceUnit"] option[selected]')->attr('value'));
         $this->assertSame('', $form->filter('textarea[name="description"]')->text());
         $this->assertCount(0, $crawler->filter('a.btn--danger'));
         $this->assertCount(0, $form->filter('input[name="activityIds[]"]'));
@@ -65,7 +68,8 @@ class ManageActivityCollectionFormRequestHandlerTest extends AdminWebTestCase
             ->withName('Transalp 2025')
             ->withDescription('Four days across the Alps')
             ->withCoverMediaItemId(MediaItemId::fromUnprefixed('cover'))
-            ->withType(ActivityCollectionType::EVENT)
+            ->withType(ActivityCollectionType::RACE)
+            ->withRaceDistance(Mile::from(26.2))
             ->withUseRouteMapAsCover(true)
             ->withActivityIds(ActivityIds::fromArray([
                 ActivityId::fromUnprefixed('3'),
@@ -98,7 +102,9 @@ class ManageActivityCollectionFormRequestHandlerTest extends AdminWebTestCase
         $this->assertSame('/admin/collections', $form->attr('data-redirect'));
         $this->assertSame('activityCollection-1', $form->filter('input[type="hidden"][name="activityCollectionId"]')->attr('value'));
         $this->assertSame('Transalp 2025', $form->filter('input[name="name"]')->attr('value'));
-        $this->assertSame('event', $form->filter('select[name="type"] option[selected]')->attr('value'));
+        $this->assertSame('race', $form->filter('select[name="type"] option[selected]')->attr('value'));
+        $this->assertSame('26.2', $form->filter('input[name="raceDistance"]')->attr('value'));
+        $this->assertSame('mi', $form->filter('select[name="raceDistanceUnit"] option[selected]')->attr('value'));
         $this->assertSame('Four days across the Alps', $form->filter('textarea[name="description"]')->text());
         $this->assertSame(
             [['url' => '/files/activity-collections/cover.jpg', 'name' => 'cover.jpg', 'id' => 'mediaItem-cover']],

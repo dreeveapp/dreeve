@@ -391,6 +391,7 @@ Operator: Operateur
 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': "Sous-titre optionnel à afficher dans la barre de navigation. Utile pour distinguer plusieurs instances de l'application. Laissez vide pour désactiver."
 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': "Optionnel. Aucune activité enregistrée avant cette date ne sera importée. Laissez vide pour désactiver. ⚠️ Modifier cette valeur après l'import d'activités supprimera les activités enregistrées avant cette date."
 'Optional. Leave empty to always apply this goal.': 'Optionnel. Laissez vide pour toujours appliquer cet objectif.'
+'Optional. Pace is calculated from this distance and the race time, instead of the recorded distance.': 'Optional. Pace is calculated from this distance and the race time, instead of the recorded distance.'
 'PHP date format documentation': 'documentation du format de date PHP'
 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'Format de date PHP pour les dates longues. Par ex. F j, Y affiche January 1, 2025.'
 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'Format de date PHP pour les dates normales, par ex. d-m-Y donne 01-01-2025.'
@@ -415,6 +416,7 @@ Places: Lieux
 Provider: Fournisseur
 Queued: 'En attente'
 Queueing...: 'Mise en attente...'
+'Race distance': 'Race distance'
 Radius: Rayon
 'Recording device': "Appareil d'enregistrement"
 'Recording device management': "Gestion des appareils d'enregistrement"
