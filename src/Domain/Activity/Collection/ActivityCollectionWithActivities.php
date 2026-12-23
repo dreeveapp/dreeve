@@ -82,6 +82,15 @@ final class ActivityCollectionWithActivities
         ]);
     }
 
+    public function getFastestActivity(): Activity
+    {
+        $fastestTime = $this->activities->min(static fn (Activity $activity): int => $activity->getElapsedTimeInSeconds());
+        $activity = $this->activities->find(static fn (Activity $activity): bool => $activity->getElapsedTimeInSeconds() === $fastestTime);
+        assert($activity instanceof Activity);
+
+        return $activity;
+    }
+
     public function getStartDate(): SerializableDateTime
     {
         $activity = $this->activities->getFirst();

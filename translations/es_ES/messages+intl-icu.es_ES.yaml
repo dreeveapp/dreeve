@@ -55,6 +55,7 @@ Best: Mejor
 'Best effort': 'Mejor esfuerzo'
 'Best efforts': 'Mejores esfuerzos'
 'Best efforts for {sportType}': 'Mejores esfuerzos para {sportType}'
+'Best time': 'Best time'
 'Bike light': 'Luz de bicicleta'
 'Bike radar': 'Radar de bicicleta'
 Boxing: Boxeo
@@ -384,6 +385,7 @@ Previous: Anterior
 Progress: Progreso
 'Purchase price': 'Precio de compra'
 Race: Carrera
+Races: Races
 'Racquet & Paddle Sports': 'Deportes de raqueta y pala'
 'Racquet Ball': Racquetball
 Rank: Clasificación
@@ -410,6 +412,7 @@ Reset: Reset
 'Rest days': 'Días de descanso'
 'Rest days in last 7 days': 'Días de descanso en los últimos 7 días'
 'Rest days vs. active days': 'Días de descanso vs. días activos'
+Results: Results
 Retired: Retirado
 Rewind: Rewind
 'Rewind comparisons are only available on larger screens.': 'Las comparativas de Rewind solo están disponibles en pantallas más grandes.'

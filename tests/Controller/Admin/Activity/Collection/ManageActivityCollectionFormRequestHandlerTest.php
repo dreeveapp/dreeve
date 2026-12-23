@@ -39,7 +39,7 @@ class ManageActivityCollectionFormRequestHandlerTest extends AdminWebTestCase
         $this->assertStringStartsWith('activityCollection-', $activityCollectionId);
         $this->assertSame('/admin/collections/'.$activityCollectionId.'/edit', $form->attr('data-redirect'));
         $this->assertSame('', $form->filter('input[name="name"]')->attr('value'));
-        $this->assertSame(['other', 'trip', 'event'], $form->filter('select[name="type"] option')->extract(['value']));
+        $this->assertSame(['other', 'trip', 'event', 'race'], $form->filter('select[name="type"] option')->extract(['value']));
         $this->assertCount(0, $form->filter('select[name="type"] option[selected]'));
         $this->assertSame('', $form->filter('textarea[name="description"]')->text());
         $this->assertCount(0, $crawler->filter('a.btn--danger'));
