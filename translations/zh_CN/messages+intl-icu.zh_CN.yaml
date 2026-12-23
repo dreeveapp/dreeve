@@ -55,6 +55,7 @@ Best: 最佳
 'Best effort': 最佳努力
 'Best efforts': 最佳努力
 'Best efforts for {sportType}': '{sportType}最佳努力'
+'Best time': 'Best time'
 'Bike light': 'Bike light'
 'Bike radar': 'Bike radar'
 Boxing: Boxing
@@ -384,6 +385,7 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: 比赛
+Races: Races
 'Racquet & Paddle Sports': 球拍和桨类运动
 'Racquet Ball': 壁球
 Rank: Rank
@@ -410,6 +412,7 @@ Reset: Reset
 'Rest days': 休息日
 'Rest days in last 7 days': 最近7天的休息日
 'Rest days vs. active days': '休息日 训练如 对比'
+Results: Results
 Retired: Retired
 Rewind: 回顾
 'Rewind comparisons are only available on larger screens.': 回顾对比仅适用于大屏幕。

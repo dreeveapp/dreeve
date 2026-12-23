@@ -45,6 +45,7 @@
                 {% if activityCollection.getDescription() %}
                     <p class="mt-1 text-xs text-gray-500">{{ activityCollection.getDescription()|e }}</p>
                 {% endif %}
+{% block headerDetails %}
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-600 mt-2">
                     <span class="inline-flex items-center gap-1.5">
                         {{ svg('calendar', 'size-3.5', 'text-gray-400') }}
@@ -63,6 +64,7 @@
                         </span>
                     {% endif %}
                 </div>
+{% endblock %}
                 {% set places = activityCollectionWithActivities.getPlaces() %}
                 {% if places is not empty %}
                     <div class="flex flex-wrap gap-2 mt-3">

@@ -19,12 +19,14 @@ use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Activity\Collection\ActivityCollectionBuilder;
 use App\Tests\Domain\Media\MediaItemBuilder;
 use App\Tests\MatchesVersionlessSnapshots;
 use App\Tests\ProvideTestData;
+use Symfony\Component\DomCrawler\Crawler;
 
 class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
 {
@@ -123,6 +125,61 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
         $this->assertStringNotContainsString('Days away', $crawler->text());
         $this->assertCount(3, $crawler->filter('table.data-table tbody tr'));
         $this->assertStringContainsString('"showStartMarker":true', (string) $crawler->filter('[data-leaflet]')->attr('data-leaflet'));
+    }
+
+    public function testRenderRace(): void
+    {
+        $activityRepository = $this->getContainer()->get(ActivityRepository::class);
+        foreach ([
+            '1' => ['2023-04-01 10:00:00', 2712],
+            '2' => ['2024-04-01 10:00:00', 2525],
+            '3' => ['2025-04-01 10:00:00', 2525],
+        ] as $activityId => [$startDateTime, $elapsedTimeInSeconds]) {
+            $activityRepository->add(ActivityWithRawData::fromState(
+                activity: ActivityBuilder::fromDefaults()
+                    ->withActivityId(ActivityId::fromUnprefixed((string) $activityId))
+                    ->withName('Local 10k '.$activityId)
+                    ->withSportType(SportType::RUN)
+                    ->withStartDateTime(SerializableDateTime::fromString($startDateTime))
+                    ->withElapsedTimeInSeconds($elapsedTimeInSeconds)
+                    ->build(),
+                rawData: [],
+            ));
+        }
+        $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
+            ->withName('Local 10k')
+            ->withType(ActivityCollectionType::RACE)
+            ->withActivityIds(ActivityIds::fromArray([
+                ActivityId::fromUnprefixed('1'),
+                ActivityId::fromUnprefixed('2'),
+                ActivityId::fromUnprefixed('3'),
+            ]))
+            ->build());
+
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('Race', $crawler->filter('span.pill--neutral')->text());
+        $this->assertStringContainsString('Races 3', $crawler->text());
+        $this->assertStringContainsString('Best time 42:05', $crawler->text());
+        $this->assertStringNotContainsString('days', $crawler->text());
+        $this->assertSame('Results', $crawler->filter('details h3')->text());
+        $this->assertSame(
+            ['Date', 'Activity', 'Distance', 'Time', 'Pace', 'HR', 'Elevation', 'Weather'],
+            $crawler->filter('table.data-table thead th')->each(static fn (Crawler $cell): string => $cell->text()),
+        );
+        $this->assertSame(
+            ['Local 10k 3', 'Local 10k 2', 'Local 10k 1'],
+            $crawler->filter('table.data-table tbody tr td:nth-child(2)')->each(static fn (Crawler $cell): string => $cell->text()),
+        );
+        $this->assertSame(
+            ['42:05'],
+            $crawler->filter('table.data-table td.text-primary')->each(static fn (Crawler $cell): string => $cell->text()),
+        );
+        $this->assertSame(
+            'Local 10k 2',
+            $crawler->filter('table.data-table tbody tr:has(td.text-primary) td:nth-child(2)')->text(),
+        );
     }
 
     public function testRenderWithDescent(): void

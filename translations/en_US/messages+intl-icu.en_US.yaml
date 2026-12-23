@@ -55,6 +55,7 @@ Best: Best
 'Best effort': 'Best effort'
 'Best efforts': 'Best efforts'
 'Best efforts for {sportType}': 'Best efforts for {sportType}'
+'Best time': 'Best time'
 'Bike light': 'Bike light'
 'Bike radar': 'Bike radar'
 Boxing: Boxing
@@ -384,6 +385,7 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: Race
+Races: Races
 'Racquet & Paddle Sports': 'Racquet & Paddle Sports'
 'Racquet Ball': 'Racquet Ball'
 Rank: Rank
@@ -410,6 +412,7 @@ Reset: Reset
 'Rest days': 'Rest days'
 'Rest days in last 7 days': 'Rest days in last 7 days'
 'Rest days vs. active days': 'Rest days vs. active days'
+Results: Results
 Retired: Retired
 Rewind: Rewind
 'Rewind comparisons are only available on larger screens.': 'Rewind comparisons are only available on larger screens.'

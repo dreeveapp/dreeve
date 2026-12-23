@@ -55,6 +55,7 @@ Best: Legjobb
 'Best effort': 'Legjobb teljesítmény'
 'Best efforts': 'Legjobb teljesítmények'
 'Best efforts for {sportType}': 'Legjobb teljesítmények ({sportType})'
+'Best time': 'Best time'
 'Bike light': Kerékpárlámpa
 'Bike radar': Kerékpárradar
 Boxing: Boxing
@@ -384,6 +385,7 @@ Previous: Előző
 Progress: Progress
 'Purchase price': Vételár
 Race: Verseny
+Races: Races
 'Racquet & Paddle Sports': 'Ütős sportok'
 'Racquet Ball': 'Squash labda'
 Rank: Helyezés
@@ -410,6 +412,7 @@ Reset: Reset
 'Rest days': Pihenőnapok
 'Rest days in last 7 days': 'Pihenőnapok az utolsó 7 napban'
 'Rest days vs. active days': 'Pihenőnapok vs. aktív napok'
+Results: Results
 Retired: Retired
 Rewind: Visszatekintő
 'Rewind comparisons are only available on larger screens.': 'A visszatekintő összehasonlítások csak nagyobb képernyőkön érhetők el.'

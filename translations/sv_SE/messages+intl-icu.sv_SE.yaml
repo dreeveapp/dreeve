@@ -55,6 +55,7 @@ Best: Bästa
 'Best effort': 'Bästa resultatet'
 'Best efforts': 'Bästa Insatser'
 'Best efforts for {sportType}': 'Bästa resultaten för {sportType}'
+'Best time': 'Best time'
 'Bike light': 'Bike light'
 'Bike radar': 'Bike radar'
 Boxing: Boxing
@@ -384,6 +385,7 @@ Previous: Previous
 Progress: Progress
 'Purchase price': 'Purchase price'
 Race: Tävling
+Races: Races
 'Racquet & Paddle Sports': 'Rack & Paddel Sporter'
 'Racquet Ball': Racketboll
 Rank: Rank
@@ -410,6 +412,7 @@ Reset: Reset
 'Rest days': Vilodagar
 'Rest days in last 7 days': 'Vilodagar de senaste 7 dagarna'
 'Rest days vs. active days': 'Vilodagar kontra aktiva dagar'
+Results: Results
 Retired: Retired
 Rewind: Tillbakablick
 'Rewind comparisons are only available on larger screens.': 'Tillbakablickar är endast tillgängliga på större skärmar.'

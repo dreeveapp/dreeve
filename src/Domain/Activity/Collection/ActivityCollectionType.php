@@ -12,6 +12,7 @@ enum ActivityCollectionType: string implements TranslatableInterface
     case OTHER = 'other';
     case TRIP = 'trip';
     case EVENT = 'event';
+    case RACE = 'race';
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
@@ -19,6 +20,7 @@ enum ActivityCollectionType: string implements TranslatableInterface
             self::OTHER => $translator->trans('Other', locale: $locale),
             self::TRIP => $translator->trans('Trip', locale: $locale),
             self::EVENT => $translator->trans('Event', locale: $locale),
+            self::RACE => $translator->trans('Race', locale: $locale),
         };
     }
 
@@ -27,6 +29,7 @@ enum ActivityCollectionType: string implements TranslatableInterface
         return match ($this) {
             self::TRIP => 'collection--type--trip',
             self::EVENT => 'collection--type--event',
+            self::RACE => 'collection--type--race',
             default => 'collection--type--generic',
         };
     }
