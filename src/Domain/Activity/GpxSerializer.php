@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Activity;
 
+use App\Domain\Activity\Stream\ActivityStream;
 use App\Domain\Activity\Stream\ActivityStreamRepository;
 use App\Domain\Activity\Stream\StreamType;
 use App\Infrastructure\Serialization\Escape;
@@ -24,7 +25,7 @@ final readonly class GpxSerializer
         $activity = $this->activityRepository->find($activityId);
         $activitySteams = $this->activityStreamRepository->findByActivityId($activity->getId());
 
-        if (!($latLngStream = $activitySteams->filterOnType(StreamType::LAT_LNG)) instanceof Stream\ActivityStream) {
+        if (!($latLngStream = $activitySteams->filterOnType(StreamType::LAT_LNG)) instanceof ActivityStream) {
             return null;
         }
         $timeStream = $activitySteams->filterOnType(StreamType::TIME)?->getData() ?? [];

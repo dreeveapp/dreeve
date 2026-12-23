@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Doctrine\Migrations;
 
+use Symfony\Component\Console\Command\Command;
 use Doctrine\DBAL\Exception\ConnectionException;
 use Symfony\Component\Console\ConsoleEvents;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
@@ -23,7 +24,7 @@ final class DatabaseSchemaCheckConsoleSubscriber
     public function onConsoleCommand(ConsoleCommandEvent $event): void
     {
         $command = $event->getCommand();
-        if (!$command instanceof \Symfony\Component\Console\Command\Command) {
+        if (!$command instanceof Command) {
             return;
         }
 

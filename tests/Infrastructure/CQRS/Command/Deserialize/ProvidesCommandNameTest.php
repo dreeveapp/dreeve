@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\CQRS\Command\Deserialize;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Domain\Activity\DeleteActivities\DeleteActivities;
 use App\Domain\Gear\AddGear\AddGear;
 use App\Domain\Gear\Maintenance\UpdateGearMaintenanceConfig\UpdateGearMaintenanceConfig;
@@ -19,7 +20,7 @@ class ProvidesCommandNameTest extends TestCase
      *
      * @param class-string<\App\Infrastructure\CQRS\Command\Deserialize\DeserializableCommand> $command
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('provideCommands')]
+    #[DataProvider('provideCommands')]
     public function testItDerivesTheCommandName(string $command, string $expectedName): void
     {
         $this->assertSame($expectedName, $command::getCommandName());

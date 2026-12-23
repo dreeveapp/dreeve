@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Http;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use App\Infrastructure\Http\ServerErrorLogger;
 use App\Tests\Infrastructure\ValueObject\Identifier\FakeUuidFactory;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -39,7 +40,7 @@ class ServerErrorLoggerTest extends TestCase
         $this->assertEquals('0025176c', $reference);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('provideNonServerErrorStatusCodes')]
+    #[DataProvider('provideNonServerErrorStatusCodes')]
     public function testItIgnoresAnythingThatIsNotAServerError(int $statusCode): void
     {
         $this->logger

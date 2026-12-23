@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\Import\StravaImport\ImportActivities\Pipeline;
 
+use App\Infrastructure\ValueObject\Geography\Coordinate;
+use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use App\Domain\Activity\Route\RouteGeography;
 use App\Domain\Geography\Country\RouteGeographyAnalyzer;
 use App\Domain\Integration\Geocoding\Nominatim\CouldNotReverseGeocodeAddress;
@@ -26,7 +28,7 @@ final readonly class AnalyzeRouteGeography implements ActivityImportStep
         $sportType = $activity->getSportType();
 
         $routeGeography = $activity->getRouteGeography();
-        if (!$routeGeography->isReversedGeocoded() && $activity->getStartingCoordinate() instanceof \App\Infrastructure\ValueObject\Geography\Coordinate) {
+        if (!$routeGeography->isReversedGeocoded() && $activity->getStartingCoordinate() instanceof Coordinate) {
             if ($activity->isZwiftRide()) {
                 if (($zwiftMap = $activity->getLeafletMap()) instanceof ZwiftMap) {
                     $routeGeography = $routeGeography->updateWith([
@@ -45,7 +47,7 @@ final readonly class AnalyzeRouteGeography implements ActivityImportStep
 
         if (!$activity->getRouteGeography()->hasBeenAnalyzedForRouteGeography()
             && !$activity->isZwiftRide()
-            && $sportType->supportsReverseGeocoding() && $activity->getEncodedPolyline() instanceof \App\Infrastructure\ValueObject\Geography\EncodedPolyline) {
+            && $sportType->supportsReverseGeocoding() && $activity->getEncodedPolyline() instanceof EncodedPolyline) {
             $routeGeography = $routeGeography->updateWith([
                 RouteGeography::PASSED_TROUGH_COUNTRIES => $this->routeGeographyAnalyzer->analyzeForPolyline(
                     $activity->getEncodedPolyline()

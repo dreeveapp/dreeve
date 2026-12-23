@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Settings;
 
+use Cron\CronExpression;
 use App\Domain\Import\ImportMode;
 use App\Domain\Settings\DaemonSettings;
 use App\Infrastructure\Config\ManagedMode;
@@ -42,7 +43,7 @@ class DaemonSettingsTest extends TestCase
             [
                 CronAction::create(
                     id: CronActionId::RUN_STRAVA_IMPORT,
-                    expression: new \Cron\CronExpression('0 3 * * *'),
+                    expression: new CronExpression('0 3 * * *'),
                 ),
             ],
             $settings->getConfiguredCronActions()->forDaemon(

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Activity\Collection;
 
+use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Domain\Activity\Activities;
 use App\Infrastructure\ECharts\EChartsCallback;
 use App\Infrastructure\Measurement\UnitSystem;
@@ -64,7 +65,7 @@ final readonly class RaceHistoryChart
                 ];
             }
 
-            if ($weather = $activity->getWeather()) {
+            if (($weather = $activity->getWeather()) instanceof Weather) {
                 $temperature = $weather->getTemperatureInCelsius()->toUnitSystem($this->unitSystem);
                 $roundedTemperature = (int) round($temperature->toFloat());
                 $temperatures[] = [

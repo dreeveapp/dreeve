@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Daemon;
 
+use WyriHaximus\React\Cron;
 use App\Console\Cache\PruneRenderCacheConsoleCommand;
 use App\Console\Import\RefreshActivitiesFromFilesConsoleCommand;
 use App\Console\Import\RunAutomationRulesBackfillConsoleCommand;
@@ -128,7 +129,7 @@ final class SystemDaemon implements Daemon
             $output[] = sprintf('<info> - %s: %s</info>', $job['key'], $job['expression']);
         }
 
-        \WyriHaximus\React\Cron::create(...$actions)->on('error', function (\Throwable $throwable): void {
+        Cron::create(...$actions)->on('error', function (\Throwable $throwable): void {
             $this->getConsoleOutput()->writeln(sprintf('<error>%s</error>', $throwable->getMessage()));
         });
 

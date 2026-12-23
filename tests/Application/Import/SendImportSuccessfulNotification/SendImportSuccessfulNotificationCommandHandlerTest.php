@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Application\Import\SendImportSuccessfulNotification;
 
+use App\Domain\Activity\Activity;
 use App\Application\AppUrl;
 use App\Application\Import\ImportedActivities;
 use App\Application\Import\SendImportSuccessfulNotification\SendImportSuccessfulNotification;
@@ -86,7 +87,7 @@ class SendImportSuccessfulNotificationCommandHandlerTest extends ContainerTestCa
         );
 
         $handler->handle(new SendImportSuccessfulNotification(ImportedActivities::fromArray(array_map(
-            static fn (int $number): \App\Domain\Activity\Activity => ActivityBuilder::fromDefaults()
+            static fn (int $number): Activity => ActivityBuilder::fromDefaults()
                 ->withActivityId(ActivityId::fromUnprefixed((string) $number))
                 ->build(),
             range(1, 3),
