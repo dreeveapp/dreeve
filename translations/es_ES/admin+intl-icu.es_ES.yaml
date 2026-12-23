@@ -300,7 +300,7 @@ Latitude: Latitud
 'Local backup': 'Copia de seguridad local'
 Locale: Idioma
 'Locate by time': 'Ubicar por hora'
-'Locating...': Ubicando...
+Locating...: Ubicando...
 'Location set': 'Ubicación definida'
 Log: Registro
 'Log maintenance': 'Registrar mantenimiento'
@@ -546,7 +546,7 @@ Success: Éxito
 'Suggest with AI': 'Sugerir con IA'
 Suggested: Sugerido
 'Suggested trips': 'Viajes sugeridos'
-'Suggesting...': 'Buscando sugerencias...'
+Suggesting...: 'Buscando sugerencias...'
 "Suggestions based on your activities that aren't in a collection yet.": 'Sugerencias basadas en tus actividades que aún no están en una colección.'
 Sunday: Domingo
 'Supported types': 'Tipos soportados'
@@ -698,7 +698,7 @@ exactly: exactamente
 'exactly at': 'exactamente a las'
 ftp: ftp
 'greater than': 'mayor que'
-'high': alta
+high: alta
 'hours used': 'horas usadas'
 is: es
 'is none of': 'no es ninguno de'
@@ -706,9 +706,9 @@ is: es
 'is one of': 'es uno de'
 'kilometers used': 'kilómetros usados'
 'less than': 'menor que'
-'low': baja
+low: baja
 'max {max} MB each': 'máx {max} MB cada uno'
-'medium': media
+medium: media
 'miles used': 'millas usadas'
 minutes: minutos
 'on': el
