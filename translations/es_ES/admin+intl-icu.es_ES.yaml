@@ -391,7 +391,7 @@ Operator: Operador
 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': 'Subtítulo opcional para mostrar en la barra de navegación. Útil para distinguir entre múltiples instancias de la aplicación. Déjalo en blanco para desactivarlo.'
 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': 'Opcional. Las actividades registradas antes de esta fecha no se importarán. Déjalo en blanco para desactivarlo. ⚠️ Cambiar esto después de haber importado actividades eliminará las registradas antes de esta fecha.'
 'Optional. Leave empty to always apply this goal.': 'Opcional. Déjalo en blanco para aplicar siempre este objetivo.'
-'Optional. Pace is calculated from this distance and the race time, instead of the recorded distance.': 'Optional. Pace is calculated from this distance and the race time, instead of the recorded distance.'
+'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.': 'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.'
 'PHP date format documentation': 'documentación del formato de fecha de PHP'
 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'Formato de fecha de PHP para las fechas largas. P. ej., F j, Y muestra January 1, 2025.'
 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'Formato de fecha de PHP para fechas normales, ej. d-m-Y se muestra como 01-01-2025.'
