@@ -9,6 +9,8 @@ use App\Domain\Activity\ActivityIds;
 use App\Domain\Media\MediaItemId;
 use App\Infrastructure\Eventing\EventBus;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Measurement\Length\Kilometer;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Repository\DbalRepository;
 use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -25,14 +27,16 @@ final readonly class DbalActivityCollectionRepository extends DbalRepository imp
 
     public function add(ActivityCollection $activityCollection): void
     {
-        $sql = 'INSERT INTO ActivityCollection (activityCollectionId, name, description, type, activityIds, coverMediaItemId, useRouteMapAsCover, createdOn)
-                VALUES (:activityCollectionId, :name, :description, :type, :activityIds, :coverMediaItemId, :useRouteMapAsCover, :createdOn)';
+        $sql = 'INSERT INTO ActivityCollection (activityCollectionId, name, description, type, raceDistance, raceDistanceUnit, activityIds, coverMediaItemId, useRouteMapAsCover, createdOn)
+                VALUES (:activityCollectionId, :name, :description, :type, :raceDistance, :raceDistanceUnit, :activityIds, :coverMediaItemId, :useRouteMapAsCover, :createdOn)';
 
         $this->connection->executeStatement($sql, [
             'activityCollectionId' => $activityCollection->getId(),
             'name' => $activityCollection->getName(),
             'description' => $activityCollection->getDescription(),
             'type' => $activityCollection->getType()->value,
+            'raceDistance' => $activityCollection->getRaceDistance()?->toFloat(),
+            'raceDistanceUnit' => $activityCollection->getRaceDistance()?->getSymbol(),
             'activityIds' => Json::encode($activityCollection->getActivityIds()),
             'coverMediaItemId' => $activityCollection->getCoverMediaItemId(),
             'useRouteMapAsCover' => (int) $activityCollection->useRouteMapAsCover(),
@@ -48,6 +52,8 @@ final readonly class DbalActivityCollectionRepository extends DbalRepository imp
                     name = :name,
                     description = :description,
                     type = :type,
+                    raceDistance = :raceDistance,
+                    raceDistanceUnit = :raceDistanceUnit,
                     activityIds = :activityIds,
                     coverMediaItemId = :coverMediaItemId,
                     useRouteMapAsCover = :useRouteMapAsCover
@@ -58,6 +64,8 @@ final readonly class DbalActivityCollectionRepository extends DbalRepository imp
             'name' => $activityCollection->getName(),
             'description' => $activityCollection->getDescription(),
             'type' => $activityCollection->getType()->value,
+            'raceDistance' => $activityCollection->getRaceDistance()?->toFloat(),
+            'raceDistanceUnit' => $activityCollection->getRaceDistance()?->getSymbol(),
             'activityIds' => Json::encode($activityCollection->getActivityIds()),
             'coverMediaItemId' => $activityCollection->getCoverMediaItemId(),
             'useRouteMapAsCover' => (int) $activityCollection->useRouteMapAsCover(),
@@ -129,6 +137,11 @@ final readonly class DbalActivityCollectionRepository extends DbalRepository imp
             name: (string) $result['name'],
             description: $result['description'],
             type: ActivityCollectionType::from($result['type']),
+            raceDistance: match ($result['raceDistanceUnit']) {
+                'km' => Kilometer::from((float) $result['raceDistance']),
+                'mi' => Mile::from((float) $result['raceDistance']),
+                default => null,
+            },
             activityIds: ActivityIds::fromArray(array_map(
                 ActivityId::fromString(...),
                 Json::decode($result['activityIds']),
