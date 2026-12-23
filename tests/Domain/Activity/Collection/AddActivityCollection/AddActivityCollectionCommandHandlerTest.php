@@ -14,6 +14,7 @@ use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\Measurement\Length\Mile;
 use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
@@ -26,7 +27,9 @@ class AddActivityCollectionCommandHandlerTest extends ContainerTestCase
         $this->getContainer()->get(CommandBus::class)->dispatch(AddActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => '  Mallorca  ',
-            'type' => 'trip',
+            'type' => 'race',
+            'raceDistance' => '26.2',
+            'raceDistanceUnit' => 'mi',
             'description' => '  Spring cycling week  ',
             'activityIds' => ['activity-1', 'Morning ride (activity-2)'],
             'useRouteMapAsCover' => 'true',
@@ -38,7 +41,8 @@ class AddActivityCollectionCommandHandlerTest extends ContainerTestCase
         $activityCollection = $this->getContainer()->get(ActivityCollectionRepository::class)->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertSame('Mallorca', $activityCollection->getName());
         $this->assertSame('Spring cycling week', $activityCollection->getDescription());
-        $this->assertSame(ActivityCollectionType::TRIP, $activityCollection->getType());
+        $this->assertSame(ActivityCollectionType::RACE, $activityCollection->getType());
+        $this->assertEquals(Mile::from(26.2), $activityCollection->getRaceDistance());
         $this->assertEquals(ActivityIds::fromArray([ActivityId::fromUnprefixed('1'), ActivityId::fromUnprefixed('2')]), $activityCollection->getActivityIds());
         $this->assertEquals(SerializableDateTime::fromString('2023-10-17 16:15:04'), $activityCollection->getCreatedOn());
         $this->assertEquals(MediaItemId::fromUnprefixed('0025176c-5652-11ee-923d-02424dd627d5'), $activityCollection->getCoverMediaItemId());
@@ -60,11 +64,13 @@ class AddActivityCollectionCommandHandlerTest extends ContainerTestCase
             'name' => 'Mallorca',
             'type' => 'event',
             'description' => '   ',
+            'raceDistance' => 'ignored',
         ])));
 
         $activityCollection = $this->getContainer()->get(ActivityCollectionRepository::class)->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertNull($activityCollection->getDescription());
         $this->assertNull($activityCollection->getCoverMediaItemId());
+        $this->assertNull($activityCollection->getRaceDistance());
         $this->assertSame(ActivityCollectionType::EVENT, $activityCollection->getType());
         $this->assertEquals(ActivityIds::empty(), $activityCollection->getActivityIds());
         $this->assertFalse($activityCollection->useRouteMapAsCover());

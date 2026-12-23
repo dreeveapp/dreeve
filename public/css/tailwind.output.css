@@ -2270,6 +2270,9 @@
   :is(:where(.group\/resting-hr):has(:is(option[value=fixed]:checked)) .group-has-\[option\[value\=fixed\]\:checked\]\/resting-hr\:block) {
     display: block;
   }
+  :is(:where(.group\/collection-type):has(:is(option[value=race]:checked)) .group-has-\[option\[value\=race\]\:checked\]\/collection-type\:block) {
+    display: block;
+  }
   :is(:where(.group\/filter)[data-active] .group-data-active\/filter\:block) {
     display: block;
   }

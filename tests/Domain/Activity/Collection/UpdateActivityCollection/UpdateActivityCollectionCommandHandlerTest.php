@@ -21,6 +21,7 @@ use App\Infrastructure\CQRS\Command\Bus\CommandBus;
 use App\Infrastructure\CQRS\Command\CouldNotProcessCommand;
 use App\Infrastructure\CQRS\Command\Deserialize\CouldNotDeserializeCommand;
 use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Serialization\Input;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
@@ -68,7 +69,9 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
         $this->getContainer()->get(CommandBus::class)->dispatch(UpdateActivityCollection::fromPayload(Input::from([
             'activityCollectionId' => 'activityCollection-1',
             'name' => '  Transalp 2025  ',
-            'type' => 'event',
+            'type' => 'race',
+            'raceDistance' => '42.195',
+            'raceDistanceUnit' => 'km',
             'description' => '   ',
             'activityIds' => ['activity-3', 'activity-3'],
             'activityIdToAdd' => 'Col du Tourmalet (activity-2)',
@@ -82,7 +85,8 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
         $activityCollection = $activityCollectionRepository->find(ActivityCollectionId::fromUnprefixed('1'));
         $this->assertSame('Transalp 2025', $activityCollection->getName());
         $this->assertNull($activityCollection->getDescription());
-        $this->assertSame(ActivityCollectionType::EVENT, $activityCollection->getType());
+        $this->assertSame(ActivityCollectionType::RACE, $activityCollection->getType());
+        $this->assertEquals(Kilometer::from(42.195), $activityCollection->getRaceDistance());
         $this->assertEquals(
             ActivityIds::fromArray([ActivityId::fromUnprefixed('3'), ActivityId::fromUnprefixed('2')]),
             $activityCollection->getActivityIds(),
@@ -96,6 +100,8 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
             'activityCollectionId' => 'activityCollection-1',
             'name' => 'Transalp 2025',
             'type' => 'event',
+            'raceDistance' => '42.195',
+            'raceDistanceUnit' => 'km',
             'activityIds' => ['activity-3', 'activity-2'],
             'activityIdToAdd' => '',
             'addActivitiesFrom' => '2025-06-10',
@@ -113,6 +119,7 @@ class UpdateActivityCollectionCommandHandlerTest extends ContainerTestCase
             $activityCollection->getActivityIds(),
         );
         $this->assertFalse($activityCollection->useRouteMapAsCover());
+        $this->assertNull($activityCollection->getRaceDistance());
     }
 
     public function testHandleReplacesTheCoverImage(): void

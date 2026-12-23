@@ -52,6 +52,7 @@ final readonly class UpdateActivityCollectionCommandHandler implements CommandHa
             ->withName($command->getName())
             ->withDescription($command->getDescription())
             ->withType($command->getType())
+            ->withRaceDistance($command->getRaceDistance())
             ->withActivityIds($activityIds)
             ->withUseRouteMapAsCover($command->useRouteMapAsCover());
 

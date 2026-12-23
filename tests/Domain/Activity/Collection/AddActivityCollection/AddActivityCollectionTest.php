@@ -53,6 +53,21 @@ class AddActivityCollectionTest extends TestCase
             'The type is invalid.',
         ];
 
+        yield 'race distance not a number' => [
+            ['activityCollectionId' => 'activityCollection-1', 'name' => 'Marathon', 'type' => 'race', 'raceDistance' => 'marathon', 'raceDistanceUnit' => 'km'],
+            'The "raceDistance" must be a number greater than 0.',
+        ];
+
+        yield 'race distance of zero' => [
+            ['activityCollectionId' => 'activityCollection-1', 'name' => 'Marathon', 'type' => 'race', 'raceDistance' => '0', 'raceDistanceUnit' => 'km'],
+            'The "raceDistance" must be a number greater than 0.',
+        ];
+
+        yield 'invalid race distance unit' => [
+            ['activityCollectionId' => 'activityCollection-1', 'name' => 'Marathon', 'type' => 'race', 'raceDistance' => '42.195', 'raceDistanceUnit' => 'm'],
+            'The "raceDistanceUnit" is invalid.',
+        ];
+
         yield 'activity ids not a list' => [
             ['activityCollectionId' => 'activityCollection-1', 'name' => 'Mallorca', 'type' => 'trip', 'activityIds' => 'activity-1'],
             'The "activityIds" must be a list.',
