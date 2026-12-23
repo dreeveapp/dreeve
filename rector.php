@@ -19,6 +19,11 @@ return RectorConfig::configure()
         __DIR__.'/src',
         __DIR__.'/tests',
     ])
+    ->withImportNames(
+        importDocBlockNames: false,
+        importShortClasses: false,
+        removeUnusedImports: false,
+    )
     ->withPhpSets(php86: true)
     ->withComposerBased(
         phpunit: true,

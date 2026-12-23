@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Strava;
 
+use Symfony\Component\HttpFoundation\Response;
 use App\Controller\Strava\StravaOAuthRequestHandler;
 use App\Domain\Import\ImportMode;
 use App\Domain\Strava\InsufficientStravaAccessTokenScopes;
@@ -42,7 +43,7 @@ class StravaOAuthRequestHandlerTest extends ContainerTestCase
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame('/', $response->getTargetUrl());
-        $this->assertSame(\Symfony\Component\HttpFoundation\Response::HTTP_FOUND, $response->getStatusCode());
+        $this->assertSame(Response::HTTP_FOUND, $response->getStatusCode());
         $this->assertSame(0, $this->httpClient->getRequestsCount());
     }
 

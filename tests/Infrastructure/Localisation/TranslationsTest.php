@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Infrastructure\Localisation;
 
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use App\Console\ExtractTranslationsConsoleCommand;
 use App\Infrastructure\Localisation\Locale;
 use App\Infrastructure\ValueObject\String\KernelProjectDir;
@@ -17,7 +18,7 @@ class TranslationsTest extends ContainerTestCase
     private KernelProjectDir $kernelProjectDir;
     private ExtractorInterface $extractor;
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
+    #[DoesNotPerformAssertions]
     public function testAllTranslationsHaveBeenExtracted(): void
     {
         $catalogue = new MessageCatalogue(Locale::en_US->value);

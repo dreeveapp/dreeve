@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Twig;
 
+use Symfony\Component\HttpFoundation\Request;
 use App\Application\AppUrl;
 use App\Domain\Activity\Activity;
 use App\Domain\Activity\SportType\SportType;
@@ -54,7 +55,7 @@ final readonly class UrlTwigExtension
     #[AsTwigFunction('redirectUrl')]
     public function toRedirectUrl(string $default): string
     {
-        if (!($request = $this->requestStack->getCurrentRequest()) instanceof \Symfony\Component\HttpFoundation\Request) {
+        if (!($request = $this->requestStack->getCurrentRequest()) instanceof Request) {
             return $default;
         }
         $redirectTo = RedirectTo::fromRequest($request, $this->appUrl);

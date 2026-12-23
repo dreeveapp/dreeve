@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Dashboard\Widget;
 
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use App\Domain\Dashboard\InvalidDashboardLayout;
 use App\Domain\Dashboard\Widget\DaytimeStats\DayTimeStatsWidget;
 use App\Domain\Dashboard\Widget\WidgetConfiguration;
@@ -14,7 +15,7 @@ class DayTimeStatsWidgetTest extends ContainerTestCase
 {
     private DayTimeStatsWidget $widget;
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
+    #[DoesNotPerformAssertions]
     public function testGuardValidConfigurationAcceptsANightThatStartsAfterMidnight(): void
     {
         $this->widget->guardValidConfiguration(WidgetConfiguration::empty()->add('morningStartHour', 4)->add('afternoonStartHour', 11)->add('eveningStartHour', 17)->add('nightStartHour', 1));
