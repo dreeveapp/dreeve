@@ -15,7 +15,10 @@ use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemIds;
 use App\Domain\Media\MediaItemPath;
 use App\Domain\Media\MediaItemRepository;
+use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
+use App\Infrastructure\Measurement\Length\Mile;
+use App\Infrastructure\Measurement\Velocity\KmPerHour;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\Latitude;
 use App\Infrastructure\ValueObject\Geography\Longitude;
@@ -179,6 +182,50 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
         $this->assertSame(
             'Local 10k 2',
             $crawler->filter('table.data-table tbody tr:has(td.text-primary) td:nth-child(2)')->text(),
+        );
+    }
+
+    public function testRenderRaceWithRaceDistance(): void
+    {
+        $activityRepository = $this->getContainer()->get(ActivityRepository::class);
+        foreach ([
+            '1' => ['2024-04-01 10:00:00', 10.4, 3000],
+            '2' => ['2025-04-01 10:00:00', 9.7, 2500],
+        ] as $activityId => [$startDateTime, $distanceInKilometer, $elapsedTimeInSeconds]) {
+            $activityRepository->add(ActivityWithRawData::fromState(
+                activity: ActivityBuilder::fromDefaults()
+                    ->withActivityId(ActivityId::fromUnprefixed((string) $activityId))
+                    ->withSportType(SportType::RUN)
+                    ->withStartDateTime(SerializableDateTime::fromString($startDateTime))
+                    ->withDistance(Kilometer::from($distanceInKilometer))
+                    ->withAverageSpeed(KmPerHour::from(15))
+                    ->withMovingTimeInSeconds(2400)
+                    ->withElapsedTimeInSeconds($elapsedTimeInSeconds)
+                    ->build(),
+                rawData: [],
+            ));
+        }
+        $this->getContainer()->get(ActivityCollectionRepository::class)->add(ActivityCollectionBuilder::fromDefaults()
+            ->withName('Local 10k')
+            ->withType(ActivityCollectionType::RACE)
+            ->withRaceDistance(Mile::from(6.2))
+            ->withActivityIds(ActivityIds::fromArray([
+                ActivityId::fromUnprefixed('1'),
+                ActivityId::fromUnprefixed('2'),
+            ]))
+            ->build());
+
+        $crawler = $this->client->request('GET', '/collections/activityCollection-1');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('Distance 6.2 mi', $crawler->text());
+        $this->assertSame(
+            ['Date', 'Activity', 'Time', 'Pace', 'HR', 'Elevation', 'Weather'],
+            $crawler->filter('table.data-table thead th')->each(static fn (Crawler $cell): string => $cell->text()),
+        );
+        $this->assertSame(
+            ['4:11/km', '5:01/km'],
+            $crawler->filter('table.data-table tbody tr td:nth-child(4)')->each(static fn (Crawler $cell): string => $cell->text()),
         );
     }
 

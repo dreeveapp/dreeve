@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Activity\Collection;
 
+use App\Domain\Activity\Activity;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityIds;
 use App\Domain\Media\MediaItem;
@@ -11,6 +12,8 @@ use App\Domain\Media\MediaItemId;
 use App\Infrastructure\Eventing\RecordsEvents;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Mile;
+use App\Infrastructure\Measurement\UnitSystem;
+use App\Infrastructure\Measurement\Velocity\KmPerHour;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -184,6 +187,17 @@ final class ActivityCollection
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
 
         return $activityCollection;
+    }
+
+    public function getAverageSpeedFor(Activity $activity): KmPerHour
+    {
+        $raceDistance = $this->getRaceDistance();
+        $elapsedTimeInSeconds = $activity->getElapsedTimeInSeconds();
+        if (null === $raceDistance || 0 === $elapsedTimeInSeconds) {
+            return $activity->getAverageSpeed();
+        }
+
+        return KmPerHour::from($raceDistance->toUnitSystem(UnitSystem::METRIC)->toFloat() / $elapsedTimeInSeconds * 3600);
     }
 
     public function getActivityIds(): ActivityIds
