@@ -40,7 +40,7 @@ final readonly class GetActivityStreams implements AITool
             It requires the activity ID as input and returns, per available stream, the number of recorded points plus the minimum, maximum and average value.
             It also returns the time spent in each heart rate zone, together with the bpm range of each zone as configured on the day of the activity.
             It also returns, per heart rate, power, speed and cadence stream, the value distribution: the time spent in consecutive value buckets, with the unit of the bucket values.
-            It does NOT return the raw time-series, so it cannot be used to analyse how a value evolved over the course of the activity.
+            It does NOT return the raw time-series. To analyse how power, heart rate or cadence evolved over the course of the activity, use get_activity_time_series.
             Example requests include “What was my average and max power on activity 12345?”, “How long was I in zone 2 on activity 12345?”, “How long did I ride above 250 W?” or “How much of my run was faster than 5:00/km?”
             DESC;
     }
