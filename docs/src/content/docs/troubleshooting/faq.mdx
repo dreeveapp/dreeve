@@ -56,6 +56,27 @@ Almost always one of three things:
 </details>
 
 <details>
+<summary>What does the warning icon next to my activity mean?</summary>
+
+The warning icon in the activities overview of the admin panel means that the activity is missing its **weather** data,
+its **location** data, or both. Dreeve looks these up during import, based on the activity's starting point.
+
+![Warning icon and retry button](/assets/images/retry-weather-and-reverse-geocoding.png "The warning icon and retry button in the activities overview")
+
+There are two common causes:
+
+1. **The lookup failed.** The weather or location service could not be reached during the import.
+2. **The sport type was changed after the import.** Dreeve skips the lookup for certain sport types. Changing the
+   sport type in the admin panel does not trigger a new lookup.
+
+Click the **Retry weather and reverse geocoding** button on the activity's row to fetch the missing data.
+
+Until then, the activity is considered incomplete. Without a location, for example, it doesn't show up on the heatmap
+and doesn't count towards your country milestones.
+
+</details>
+
+<details>
 <summary>Where do my files go after they're imported?</summary>
 
 They are **deleted** from `watch/`. That happens whether the import succeeded, was skipped as a duplicate, or
