@@ -191,13 +191,14 @@ final class ActivityCollection
 
     public function getAverageSpeedFor(Activity $activity): KmPerHour
     {
-        $raceDistance = $this->getRaceDistance();
         $elapsedTimeInSeconds = $activity->getElapsedTimeInSeconds();
-        if (null === $raceDistance || 0 === $elapsedTimeInSeconds) {
+        if (0 === $elapsedTimeInSeconds) {
             return $activity->getAverageSpeed();
         }
 
-        return KmPerHour::from($raceDistance->toUnitSystem(UnitSystem::METRIC)->toFloat() / $elapsedTimeInSeconds * 3600);
+        $distance = $this->getRaceDistance() ?? $activity->getDistance();
+
+        return KmPerHour::from($distance->toUnitSystem(UnitSystem::METRIC)->toFloat() / $elapsedTimeInSeconds * 3600);
     }
 
     public function getActivityIds(): ActivityIds

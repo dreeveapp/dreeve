@@ -146,6 +146,8 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
                     ->withName('Local 10k '.$activityId)
                     ->withSportType(SportType::RUN)
                     ->withStartDateTime(SerializableDateTime::fromString($startDateTime))
+                    ->withAverageSpeed(KmPerHour::from(15))
+                    ->withMovingTimeInSeconds(2400)
                     ->withElapsedTimeInSeconds($elapsedTimeInSeconds)
                     ->withAverageHeartRate($averageHeartRate)
                     ->build()
@@ -189,6 +191,10 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
         $this->assertSame(
             'Local 10k 2',
             $crawler->filter('table.data-table tbody tr:has(td.text-primary) td:nth-child(2)')->text(),
+        );
+        $this->assertSame(
+            ['4:13/km', '4:13/km', '4:31/km'],
+            $crawler->filter('table.data-table tbody tr td:nth-child(5)')->each(static fn (Crawler $cell): string => $cell->text()),
         );
 
         $chart = Json::decode((string) $crawler->filter('[data-echarts-options]')->attr('data-echarts-options'));
