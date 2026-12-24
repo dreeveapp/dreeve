@@ -11,7 +11,7 @@ use App\Infrastructure\Exception\EntityNotFound;
 
 final readonly class GetActivityTimeSeries implements AITool
 {
-    private const int INTERVAL_IN_SECONDS = 30;
+    private const int INTERVAL_IN_SECONDS = 10;
     private const int MAX_NUMBER_OF_ROWS = 250;
 
     public function __construct(

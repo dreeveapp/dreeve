@@ -109,7 +109,7 @@ class ToolboxTest extends ContainerTestCase
     public function testItAveragesTheActivityTimeSeriesPerInterval(): void
     {
         foreach ([
-            StreamType::TIME->value => [65, 70, 89, 90, null, 200, 209, 18000],
+            StreamType::TIME->value => [61, 65, 69, 90, null, 200, 209, 18000],
             StreamType::WATTS->value => [100, 0, 200, null, 999, 300, 301, 250],
             StreamType::HEART_RATE->value => [0, 140, 151, 0, 190, 150, 150, 145],
             StreamType::CADENCE->value => [80, 0, null, 90, 100, null, null, 85],
@@ -125,12 +125,12 @@ class ToolboxTest extends ContainerTestCase
 
         $this->assertSame(
             Json::encode([
-                'intervalInSeconds' => 30,
+                'intervalInSeconds' => 10,
                 'columns' => ['offsetInSeconds', 'powerInWatts', 'heartRate', 'cadence'],
                 'rows' => [
                     [60, 100, 146, 40],
                     [90, null, null, 90],
-                    [180, 301, 150, null],
+                    [200, 301, 150, null],
                     [18000, 250, 145, 85],
                 ],
             ]),
@@ -155,16 +155,16 @@ class ToolboxTest extends ContainerTestCase
 
         $timeSeries = Json::decode($this->executeTool('get_activity_time_series', ['activityId' => '987654321']));
 
-        $this->assertSame(60, $timeSeries['intervalInSeconds']);
-        $this->assertCount(150, $timeSeries['rows']);
+        $this->assertSame(40, $timeSeries['intervalInSeconds']);
+        $this->assertCount(225, $timeSeries['rows']);
         $this->assertSame([0, 2], $timeSeries['rows'][0]);
-        $this->assertSame([8940, 300], $timeSeries['rows'][149]);
+        $this->assertSame([8960, 300], $timeSeries['rows'][224]);
     }
 
     public function testItReturnsNoActivityTimeSeriesRowsWithoutATimeStream(): void
     {
         $this->assertSame(
-            '{"intervalInSeconds":30,"columns":["offsetInSeconds"],"rows":[]}',
+            '{"intervalInSeconds":10,"columns":["offsetInSeconds"],"rows":[]}',
             $this->executeTool('get_activity_time_series', ['activityId' => '123456789']),
         );
     }
