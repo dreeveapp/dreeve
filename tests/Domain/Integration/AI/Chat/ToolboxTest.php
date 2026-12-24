@@ -87,6 +87,7 @@ class ToolboxTest extends ContainerTestCase
         yield 'get_activity_by_id for an unknown activity' => ['get_activity_by_id', ['activityId' => '1'], 'Activity "activity-1" does not exist.'];
         yield 'get_activity_by_id for an unknown numeric activity id' => ['get_activity_by_id', ['activityId' => 1], 'Activity "activity-1" does not exist.'];
         yield 'get_activity_streams for an unknown activity' => ['get_activity_streams', ['activityId' => '1'], 'Activity "activity-1" does not exist.'];
+        yield 'get_activity_time_series for an unknown activity' => ['get_activity_time_series', ['activityId' => '1'], 'Activity "activity-1" does not exist.'];
         yield 'get_streaks with an unknown sport type' => ['get_streaks', ['sportType' => 'Ride,Flying'], '"Flying" is not a known sport type.'];
         yield 'get_training_volume with an invalid date' => ['get_training_volume', ['from' => '2025-13-01', 'to' => '2025-12-31'], '"from" must be a date in YYYY-MM-DD format.'];
         yield 'get_training_volume with a reversed date range' => ['get_training_volume', ['from' => '2025-02-01', 'to' => '2025-01-01'], '"from" must not be later than "to".'];
@@ -105,12 +106,51 @@ class ToolboxTest extends ContainerTestCase
         $this->assertSame('{"maintenanceTasks":[]}', $this->executeTool('list_gear_maintenance_tasks', []));
     }
 
+    public function testItAveragesTheActivityTimeSeriesPerInterval(): void
+    {
+        foreach ([
+            StreamType::TIME->value => [65, 70, 89, 90, null, 200, 209],
+            StreamType::WATTS->value => [100, 0, 200, null, 999, 300, 301],
+            StreamType::HEART_RATE->value => [0, 140, 151, 0, 190, 150, 150],
+            StreamType::CADENCE->value => [80, 0, null, 90, 100, null, null],
+        ] as $streamType => $data) {
+            $this->getContainer()->get(ActivityStreamRepository::class)->add(
+                ActivityStreamBuilder::fromDefaults()
+                    ->withActivityId(ActivityId::fromUnprefixed('987654321'))
+                    ->withStreamType(StreamType::from($streamType))
+                    ->withData($data)
+                    ->build()
+            );
+        }
+
+        $this->assertSame(
+            Json::encode([
+                'intervalInSeconds' => 30,
+                'columns' => ['offsetInSeconds', 'powerInWatts', 'heartRate', 'cadence'],
+                'rows' => [
+                    [60, 100, 146, 40],
+                    [90, null, null, 90],
+                    [180, 301, 150, null],
+                ],
+            ]),
+            $this->executeTool('get_activity_time_series', ['activityId' => '987654321']),
+        );
+    }
+
+    public function testItReturnsNoActivityTimeSeriesRowsWithoutATimeStream(): void
+    {
+        $this->assertSame(
+            '{"intervalInSeconds":30,"columns":["offsetInSeconds"],"rows":[]}',
+            $this->executeTool('get_activity_time_series', ['activityId' => '123456789']),
+        );
+    }
+
     public function testItRegistersAllTools(): void
     {
         $tools = $this->getContainer()->get(Toolbox::class)->getTools();
         usort($tools, static fn (Tool $a, Tool $b): int => $a->getName() <=> $b->getName());
 
-        $this->assertCount(19, $tools);
+        $this->assertCount(20, $tools);
         $this->assertMatchesJsonSnapshot(Json::encode(array_map(
             static fn (Tool $tool): array => [
                 'name' => $tool->getName(),

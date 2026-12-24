@@ -92,7 +92,24 @@
     },
     {
         "name": "get_activity_streams",
-        "description": "Retrieves aggregated stream statistics for a specific activity using its unique activity ID.\nUse this tool when the user asks about heart rate, power or speed ranges within an activity, or about the time spent in each heart rate zone.\nIt requires the activity ID as input and returns, per available stream, the number of recorded points plus the minimum, maximum and average value.\nIt also returns the time spent in each heart rate zone, together with the bpm range of each zone as configured on the day of the activity.\nIt also returns, per heart rate, power, speed and cadence stream, the value distribution: the time spent in consecutive value buckets, with the unit of the bucket values.\nIt does NOT return the raw time-series, so it cannot be used to analyse how a value evolved over the course of the activity.\nExample requests include “What was my average and max power on activity 12345?”, “How long was I in zone 2 on activity 12345?”, “How long did I ride above 250 W?” or “How much of my run was faster than 5:00/km?”",
+        "description": "Retrieves aggregated stream statistics for a specific activity using its unique activity ID.\nUse this tool when the user asks about heart rate, power or speed ranges within an activity, or about the time spent in each heart rate zone.\nIt requires the activity ID as input and returns, per available stream, the number of recorded points plus the minimum, maximum and average value.\nIt also returns the time spent in each heart rate zone, together with the bpm range of each zone as configured on the day of the activity.\nIt also returns, per heart rate, power, speed and cadence stream, the value distribution: the time spent in consecutive value buckets, with the unit of the bucket values.\nIt does NOT return the raw time-series. To analyse how power, heart rate or cadence evolved over the course of the activity, use get_activity_time_series.\nExample requests include “What was my average and max power on activity 12345?”, “How long was I in zone 2 on activity 12345?”, “How long did I ride above 250 W?” or “How much of my run was faster than 5:00/km?”",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "activityId": {
+                    "type": "string",
+                    "description": "The id of the activity."
+                }
+            },
+            "required": [
+                "activityId"
+            ],
+            "additionalProperties": false
+        }
+    },
+    {
+        "name": "get_activity_time_series",
+        "description": "Retrieves how power, heart rate and cadence evolved over the course of a specific activity, using its unique activity ID.\nUse this tool when the user asks about change over time within an activity, for example how much the heart rate drifted during a set of intervals.\nIt requires the activity ID as input and returns rows with the columns named in \"columns\", only for the streams that have data.\nEach row covers \"intervalInSeconds\" seconds and holds the averages of the values recorded in that time. This is not a workout interval, and efforts shorter than it are smoothed out.\n\"offsetInSeconds\" is the start of the row, counted from the start of the activity. Missing rows are gaps in the recording and a null value means nothing was recorded for that stream.\nExample requests include “Did my heart rate drift during the 3x20 minute intervals on activity 12345?” or “Did my power fade towards the end of activity 12345?”",
         "parameters": {
             "type": "object",
             "properties": {
