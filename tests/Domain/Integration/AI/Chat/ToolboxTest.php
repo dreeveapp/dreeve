@@ -109,10 +109,10 @@ class ToolboxTest extends ContainerTestCase
     public function testItAveragesTheActivityTimeSeriesPerInterval(): void
     {
         foreach ([
-            StreamType::TIME->value => [65, 70, 89, 90, null, 200, 209],
-            StreamType::WATTS->value => [100, 0, 200, null, 999, 300, 301],
-            StreamType::HEART_RATE->value => [0, 140, 151, 0, 190, 150, 150],
-            StreamType::CADENCE->value => [80, 0, null, 90, 100, null, null],
+            StreamType::TIME->value => [65, 70, 89, 90, null, 200, 209, 18000],
+            StreamType::WATTS->value => [100, 0, 200, null, 999, 300, 301, 250],
+            StreamType::HEART_RATE->value => [0, 140, 151, 0, 190, 150, 150, 145],
+            StreamType::CADENCE->value => [80, 0, null, 90, 100, null, null, 85],
         ] as $streamType => $data) {
             $this->getContainer()->get(ActivityStreamRepository::class)->add(
                 ActivityStreamBuilder::fromDefaults()
@@ -131,10 +131,34 @@ class ToolboxTest extends ContainerTestCase
                     [60, 100, 146, 40],
                     [90, null, null, 90],
                     [180, 301, 150, null],
+                    [18000, 250, 145, 85],
                 ],
             ]),
             $this->executeTool('get_activity_time_series', ['activityId' => '987654321']),
         );
+    }
+
+    public function testItWidensTheActivityTimeSeriesIntervalToCapTheRows(): void
+    {
+        foreach ([
+            StreamType::TIME->value => range(0, 8970, 30),
+            StreamType::WATTS->value => range(1, 300),
+        ] as $streamType => $data) {
+            $this->getContainer()->get(ActivityStreamRepository::class)->add(
+                ActivityStreamBuilder::fromDefaults()
+                    ->withActivityId(ActivityId::fromUnprefixed('987654321'))
+                    ->withStreamType(StreamType::from($streamType))
+                    ->withData($data)
+                    ->build()
+            );
+        }
+
+        $timeSeries = Json::decode($this->executeTool('get_activity_time_series', ['activityId' => '987654321']));
+
+        $this->assertSame(60, $timeSeries['intervalInSeconds']);
+        $this->assertCount(150, $timeSeries['rows']);
+        $this->assertSame([0, 2], $timeSeries['rows'][0]);
+        $this->assertSame([8940, 300], $timeSeries['rows'][149]);
     }
 
     public function testItReturnsNoActivityTimeSeriesRowsWithoutATimeStream(): void

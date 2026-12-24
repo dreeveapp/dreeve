@@ -12,6 +12,7 @@ use App\Infrastructure\Exception\EntityNotFound;
 final readonly class GetActivityTimeSeries implements AITool
 {
     private const int INTERVAL_IN_SECONDS = 30;
+    private const int MAX_NUMBER_OF_ROWS = 250;
 
     public function __construct(
         private ActivitySummaryRepository $activitySummaryRepository,
@@ -30,7 +31,7 @@ final readonly class GetActivityTimeSeries implements AITool
             Retrieves how power, heart rate and cadence evolved over the course of a specific activity, using its unique activity ID.
             Use this tool when the user asks about change over time within an activity, for example how much the heart rate drifted during a set of intervals.
             It requires the activity ID as input and returns rows with the columns named in "columns", only for the streams that have data.
-            Each row covers "intervalInSeconds" seconds and holds the averages of the values recorded in that time. This is not a workout interval, and efforts shorter than it are smoothed out.
+            Each row covers "intervalInSeconds" seconds and holds the averages of the values recorded in that time. This is not a workout interval, and efforts shorter than it are smoothed out. Long activities get a wider interval.
             "offsetInSeconds" is the start of the row, counted from the start of the activity. Missing rows are gaps in the recording and a null value means nothing was recorded for that stream.
             Example requests include “Did my heart rate drift during the 3x20 minute intervals on activity 12345?” or “Did my power fade towards the end of activity 12345?”
             DESC;
@@ -75,17 +76,29 @@ final readonly class GetActivityTimeSeries implements AITool
         }
         ksort($slots);
 
+        $slotsPerRow = 0;
+        do {
+            ++$slotsPerRow;
+            $groupedSlots = [];
+            foreach ($slots as $slot => $values) {
+                $groupedSlots[intdiv($slot, $slotsPerRow)][] = $values;
+            }
+        } while (count($groupedSlots) > self::MAX_NUMBER_OF_ROWS);
+
+        $intervalInSeconds = $slotsPerRow * self::INTERVAL_IN_SECONDS;
+
         $rows = [];
-        foreach ($slots as $slot => $values) {
-            $row = [$slot * self::INTERVAL_IN_SECONDS];
+        foreach ($groupedSlots as $group => $slotsInGroup) {
+            $row = [$group * $intervalInSeconds];
             foreach (array_keys($columns) as $column) {
-                $row[] = isset($values[$column]) ? (int) round(array_sum($values[$column]) / count($values[$column])) : null;
+                $values = array_merge(...array_column($slotsInGroup, $column));
+                $row[] = [] === $values ? null : (int) round(array_sum($values) / count($values));
             }
             $rows[] = $row;
         }
 
         return [
-            'intervalInSeconds' => self::INTERVAL_IN_SECONDS,
+            'intervalInSeconds' => $intervalInSeconds,
             'columns' => ['offsetInSeconds', ...array_values($columns)],
             'rows' => $rows,
         ];
