@@ -7,7 +7,6 @@ namespace App\Application\Import\CalculateActivityMetrics\Pipeline;
 use App\Domain\Activity\Route\ExplorerTile\ExplorerTileScanner;
 use App\Domain\Activity\Scan\ActivityScanRepository;
 use App\Domain\Activity\Scan\ActivityScanType;
-use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\SportType\SportTypes;
 use App\Infrastructure\Console\ProgressIndicator;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -31,10 +30,7 @@ final readonly class CalculateActivityExplorerTiles implements CalculateActivity
         foreach ($this->activityScanRepository->findActivityIdsThatNeedScanning(
             type: ActivityScanType::EXPLORER_TILES,
             subjectId: '',
-            sportTypes: SportTypes::fromArray(array_values(array_filter(
-                SportType::cases(),
-                fn (SportType $sportType): bool => $sportType->supportsReverseGeocoding()
-            ))),
+            sportTypes: SportTypes::thatSupportReverseGeocoding(),
             requiredStreamTypes: [],
         ) as $activityId) {
             if (!$this->explorerTileScanner->scan($activityId)) {

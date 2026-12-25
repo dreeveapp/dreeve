@@ -6,6 +6,7 @@ namespace App\Domain\Activity\Route;
 
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\SportType\SportType;
+use App\Domain\Activity\SportType\SportTypes;
 use App\Domain\Activity\WorkoutType;
 use App\Domain\Activity\WorldType;
 use App\Domain\Gear\GearId;
@@ -32,13 +33,7 @@ final readonly class ActivityBasedRouteRepository extends DbalRepository impleme
         $results = $this->connection->executeQuery(
             sql: $query,
             params: [
-                'sportTypes' => array_map(
-                    fn (SportType $sportType) => $sportType->value,
-                    array_filter(
-                        SportType::cases(),
-                        fn (SportType $sportType): bool => $sportType->supportsReverseGeocoding()
-                    )
-                ),
+                'sportTypes' => SportTypes::thatSupportReverseGeocoding()->toValues(),
                 'worldType' => WorldType::REAL_WORLD->value,
             ],
             types: [
@@ -79,13 +74,7 @@ final readonly class ActivityBasedRouteRepository extends DbalRepository impleme
         $results = $this->connection->executeQuery(
             sql: $query,
             params: [
-                'sportTypes' => array_map(
-                    fn (SportType $sportType) => $sportType->value,
-                    array_filter(
-                        SportType::cases(),
-                        fn (SportType $sportType): bool => $sportType->supportsReverseGeocoding()
-                    )
-                ),
+                'sportTypes' => SportTypes::thatSupportReverseGeocoding()->toValues(),
                 'worldType' => WorldType::REAL_WORLD->value,
             ],
             types: [
