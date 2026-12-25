@@ -68,6 +68,7 @@ class ManageActivityOverviewRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $form->filter('select[name="filters[device]"]'));
         $this->assertCount(1, $form->filter('select[name="filters[importSource]"]'));
         $this->assertCount(1, $form->filter('select[name="filters[hasImages]"]'));
+        $this->assertCount(1, $form->filter('select[name="filters[hasMissingData]"]'));
         $this->assertSame(
             ['peakPowerOutputs' => 'Peak power outputs', 'bestEfforts' => 'Best efforts'],
             array_combine(
@@ -149,6 +150,14 @@ class ManageActivityOverviewRequestHandlerTest extends AdminWebTestCase
 
         $this->assertCount(0, $rows->eq(1)->filter('span.text-amber-500 svg'));
         $this->assertCount(0, $rows->eq(1)->filter('form[data-dispatch-command="enrich-activity"]'));
+
+        $crawler = $this->client->request('GET', '/admin/activities?filters[hasMissingData]=true');
+
+        $this->assertResponseIsSuccessful();
+        $rows = $crawler->filter('table.data-table tbody tr');
+        $this->assertCount(1, $rows);
+        $this->assertCount(1, $rows->eq(0)->filter('span.text-amber-500 svg'));
+        $this->assertSame('true', $crawler->filter('select[name="filters[hasMissingData]"] option[selected]')->attr('value'));
     }
 
     public function testFiltersTheTableOnSportType(): void
