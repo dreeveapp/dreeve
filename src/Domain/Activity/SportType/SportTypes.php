@@ -51,6 +51,22 @@ final class SportTypes extends BackedEnumCollection
         ));
     }
 
+    public static function thatSupportWeather(): SportTypes
+    {
+        return self::fromArray(array_filter(
+            SportType::cases(),
+            fn (SportType $sportType): bool => $sportType->supportsWeather()
+        ));
+    }
+
+    public static function thatSupportReverseGeocoding(): SportTypes
+    {
+        return self::fromArray(array_filter(
+            SportType::cases(),
+            fn (SportType $sportType): bool => $sportType->supportsReverseGeocoding()
+        ));
+    }
+
     public static function thatSupportsBestEfforts(): SportTypes
     {
         $sportTypes = SportTypes::empty();

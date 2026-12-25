@@ -20,6 +20,7 @@ use App\Domain\Activity\SportType\SportType;
 use App\Domain\Gear\DbalGearRepository;
 use App\Domain\Gear\GearId;
 use App\Domain\Gear\GearRepository;
+use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemRepository;
 use App\Infrastructure\Eventing\EventBus;
@@ -105,6 +106,24 @@ class DbalActivityOverviewRepositoryTest extends ContainerTestCase
         );
 
         $this->assertSame($expected, $overview->getItems()[0]->canBeEnriched());
+
+        $withMissingData = $this->activityOverviewRepository->find(
+            pagination: Pagination::fromOffsetAndLimit(
+                offset: 0,
+                limit: 10,
+            ),
+            filters: ActivityOverviewFilters::fromRequest(new Request(query: ['filters' => ['hasMissingData' => 'true']])),
+        );
+        $this->assertSame((int) $expected, $withMissingData->getTotal());
+
+        $withoutMissingData = $this->activityOverviewRepository->find(
+            pagination: Pagination::fromOffsetAndLimit(
+                offset: 0,
+                limit: 10,
+            ),
+            filters: ActivityOverviewFilters::fromRequest(new Request(query: ['filters' => ['hasMissingData' => 'false']])),
+        );
+        $this->assertSame((int) !$expected, $withoutMissingData->getTotal());
     }
 
     /**
@@ -126,6 +145,16 @@ class DbalActivityOverviewRepositoryTest extends ContainerTestCase
         yield 'already reverse geocoded but still without weather' => [
             $withStartingCoordinate()->withRouteGeography(RouteGeography::create([RouteGeography::IS_REVERSE_GEOCODED => true])),
             true,
+        ];
+        yield 'has weather but is not reverse geocoded' => [
+            $withStartingCoordinate()->withWeather(Weather::fromState(['temperature_2m' => 18.5])),
+            true,
+        ];
+        yield 'both reverse geocoded and with weather' => [
+            $withStartingCoordinate()
+                ->withRouteGeography(RouteGeography::create([RouteGeography::IS_REVERSE_GEOCODED => true]))
+                ->withWeather(Weather::fromState(['temperature_2m' => 18.5])),
+            false,
         ];
         yield 'sport type supports neither' => [
             $withStartingCoordinate()->withSportType(SportType::VIRTUAL_RIDE),
