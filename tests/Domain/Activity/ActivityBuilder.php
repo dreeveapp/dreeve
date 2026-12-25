@@ -17,11 +17,13 @@ use App\Domain\Activity\WorkoutType;
 use App\Domain\Activity\WorldType;
 use App\Domain\Gear\GearId;
 use App\Domain\Gear\Sensor\ConnectedSensors;
+use App\Domain\Integration\Weather\OpenMeteo\Weather;
 use App\Domain\Media\MediaItemId;
 use App\Domain\Media\MediaItemIds;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\Velocity\KmPerHour;
+use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\String\ExternalReferenceId;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
@@ -57,6 +59,7 @@ final class ActivityBuilder
     private array $mediaItemIds = [];
     private ?string $polyline = null;
     private RouteGeography $routeGeography;
+    private ?Weather $weather = null;
     private ?GearId $gearId = null;
     private bool $isCommute = false;
     private bool $isGroupActivity = false;
@@ -115,7 +118,7 @@ final class ActivityBuilder
             mediaItemIds: MediaItemIds::fromArray($this->mediaItemIds),
             polyline: $this->polyline,
             routeGeography: $this->routeGeography,
-            weather: null,
+            weather: $this->weather instanceof Weather ? Json::encode($this->weather) : null,
             gearId: $this->gearId,
             isCommute: $this->isCommute,
             isGroupActivity: $this->isGroupActivity,
@@ -156,7 +159,7 @@ final class ActivityBuilder
             mediaItemIds: MediaItemIds::fromArray($this->mediaItemIds),
             polyline: $this->polyline,
             routeGeography: $this->routeGeography,
-            weather: null,
+            weather: $this->weather instanceof Weather ? Json::encode($this->weather) : null,
             gearId: $this->gearId,
             isCommute: $this->isCommute,
             isGroupActivity: $this->isGroupActivity,
@@ -254,6 +257,13 @@ final class ActivityBuilder
     public function withRouteGeography(RouteGeography $routeGeography): self
     {
         $this->routeGeography = $routeGeography;
+
+        return $this;
+    }
+
+    public function withWeather(?Weather $weather): self
+    {
+        $this->weather = $weather;
 
         return $this;
     }

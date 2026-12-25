@@ -19,7 +19,8 @@ final readonly class ActivityOverviewFilters extends Filters
             && null === $this->getDevice()
             && !$this->getImportSource() instanceof ImportSource
             && !$this->getExcludedFrom() instanceof ActivityExclusion
-            && null === $this->hasImages();
+            && null === $this->hasImages()
+            && null === $this->hasMissingData();
     }
 
     public function getSportType(): ?SportType
@@ -70,6 +71,15 @@ final readonly class ActivityOverviewFilters extends Filters
     public function hasImages(): ?bool
     {
         return match ($this->getString('hasImages')) {
+            'true' => true,
+            'false' => false,
+            default => null,
+        };
+    }
+
+    public function hasMissingData(): ?bool
+    {
+        return match ($this->getString('hasMissingData')) {
             'true' => true,
             'false' => false,
             default => null,

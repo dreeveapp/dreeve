@@ -9,16 +9,22 @@ use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityName;
 use App\Domain\Activity\ImportSource;
 use App\Domain\Activity\SportType\SportType;
+use App\Domain\Activity\SportType\SportTypes;
 use App\Domain\Gear\GearId;
 use App\Domain\Gear\RecordingDevice\RecordingDeviceId;
 use App\Infrastructure\Repository\DbalRepository;
 use App\Infrastructure\Repository\Overview;
 use App\Infrastructure\Repository\Pagination;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
+use Doctrine\DBAL\ArrayParameterType;
 
 final readonly class DbalActivityOverviewRepository extends DbalRepository implements ActivityOverviewRepository
 {
     private const string HAS_IMAGES_EXPRESSION = 'COALESCE(JSON_ARRAY_LENGTH(a.mediaItemIds), 0) > 0';
+    private const string HAS_MISSING_DATA_EXPRESSION = 'a.startingCoordinateLatitude IS NOT NULL AND (
+        (a.sportType IN (:reverseGeocodingSportTypes) AND JSON_EXTRACT(a.routeGeography, "$.is_reverse_geocoded") IS NULL)
+        OR (a.sportType IN (:weatherSportTypes) AND a.weather IS NULL)
+    )';
 
     public function find(Pagination $pagination, ActivityOverviewFilters $filters): Overview
     {
@@ -81,6 +87,12 @@ final readonly class DbalActivityOverviewRepository extends DbalRepository imple
             }
             if (null !== $hasImages = $filters->hasImages()) {
                 $builder->andWhere($hasImages ? self::HAS_IMAGES_EXPRESSION : 'NOT ('.self::HAS_IMAGES_EXPRESSION.')');
+            }
+            if (null !== $hasMissingData = $filters->hasMissingData()) {
+                $builder
+                    ->andWhere($hasMissingData ? self::HAS_MISSING_DATA_EXPRESSION : 'NOT ('.self::HAS_MISSING_DATA_EXPRESSION.')')
+                    ->setParameter('reverseGeocodingSportTypes', SportTypes::thatSupportReverseGeocoding()->toValues(), ArrayParameterType::STRING)
+                    ->setParameter('weatherSportTypes', SportTypes::thatSupportWeather()->toValues(), ArrayParameterType::STRING);
             }
         }
 
