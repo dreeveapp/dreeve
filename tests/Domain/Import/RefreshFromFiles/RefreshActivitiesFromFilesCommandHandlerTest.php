@@ -38,6 +38,7 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
                     ->withDescent(null)
                     ->withWorkoutRpe(WorkoutRpe::fromFitValue(70))
                     ->withWorkoutFeel(75)
+                    ->withAverageHeartRate(99)
                     ->build(),
                 rawData: ['raw' => $activityId],
             ));
@@ -64,7 +65,7 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
 
         $this->getContainer()->get(KeyValueStore::class)->save(KeyValue::fromState(
             key: Key::ACTIVITY_FILE_REFRESH,
-            value: Value::fromString('["descent", "workoutRpe", "workoutFeel", "droppedField"]'),
+            value: Value::fromString('["descent", "workoutRpe", "workoutFeel", "averageHeartRate", "droppedField"]'),
         ));
 
         $output = new SpyOutput();
@@ -88,11 +89,13 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
         $this->assertNull($fit->getActivity()->getWorkoutRpe());
         $this->assertNull($fit->getActivity()->getWorkoutFeel());
         $this->assertSame(['raw' => 'fit'], $fit->getRawData());
+        $this->assertSame(125, $fit->getActivity()->getAverageHeartRate());
         $this->assertSame(10, $activityRepository->find(ActivityId::fromUnprefixed('gpx'))->getDescent()?->toInt());
         $this->assertNull($activityRepository->find(ActivityId::fromUnprefixed('broken'))->getDescent());
         $this->assertNull($activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getDescent());
         $this->assertSame(70, $activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getWorkoutRpe()?->toInt());
         $this->assertSame(75, $activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getRawWorkoutFeel());
+        $this->assertSame(99, $activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getAverageHeartRate());
 
         $this->assertFalse($this->getContainer()->get(ActivityFieldsToRefresh::class)->hasAny());
     }
