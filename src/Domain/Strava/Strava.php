@@ -250,7 +250,7 @@ class Strava implements ResetInterface
     {
         return Json::decode($this->request('api/v3/activities/'.$activityId->toUnprefixedString().'/streams', 'GET', [
             'query' => [
-                'keys' => implode(',', array_map(fn (StreamType $streamType) => $streamType->value, StreamType::cases())),
+                'keys' => implode(',', array_map(fn (StreamType $streamType): string => $streamType->value, StreamType::cases())),
             ],
             'headers' => [
                 'Authorization' => 'Bearer '.$this->getAccessToken(),

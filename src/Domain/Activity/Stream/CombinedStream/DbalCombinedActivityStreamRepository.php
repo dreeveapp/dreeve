@@ -126,7 +126,7 @@ final readonly class DbalCombinedActivityStreamRepository extends DbalRepository
                     'unitSystem' => $unitSystem->value,
                     'timeStreamType' => CombinedStreamType::TIME->value,
                     'otherStreamTypes' => array_map(
-                        fn (CombinedStreamType $streamType) => $streamType->getStreamType()->value,
+                        fn (CombinedStreamType $streamType): string => $streamType->getStreamType()->value,
                         CombinedStreamTypes::othersFor($activityType)->toArray()
                     ),
                     'sportTypes' => $activityType->getSportTypes()->toValues(),

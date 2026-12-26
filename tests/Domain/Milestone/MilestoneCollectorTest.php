@@ -137,7 +137,7 @@ class MilestoneCollectorTest extends ContainerTestCase
         $collector = $this->createCollector();
         $milestones = $collector->discoverAll()->toArray();
 
-        $categories = array_unique(array_map(fn (Milestone $m) => $m->getCategory()->value, $milestones));
+        $categories = array_unique(array_map(fn (Milestone $m): string => $m->getCategory()->value, $milestones));
         $this->assertGreaterThan(1, count($categories));
 
         $dates = array_map(fn (Milestone $m): string => $m->getAchievedOn()->format('Y-m-d H:i:s'), $milestones);

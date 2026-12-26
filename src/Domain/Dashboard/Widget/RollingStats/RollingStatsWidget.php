@@ -60,7 +60,7 @@ final readonly class RollingStatsWidget implements Widget, DependsOnCurrentDay
         return WidgetConfiguration::empty()
             ->add('rollingWindowInDays', 7)
             ->add('daysToDisplay', 365)
-            ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
+            ->add('metricsDisplayOrder', array_map(fn (StatsContext $context): string => $context->value, StatsContext::defaultSortingOrder()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void
