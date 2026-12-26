@@ -47,6 +47,13 @@ class GpxFileParserTest extends ActivityFileParserTestCase
         );
     }
 
+    public function testParseIgnoresHeartRateDropouts(): void
+    {
+        $parsed = $this->parser->parse($this->rawFileFromFixture('activity-heart-rate-dropout.gpx'));
+
+        $this->assertSame(141, $parsed->getActivity()->getAverageHeartRate());
+    }
+
     public function testParseEmptyContentsThrows(): void
     {
         $rawActivityFile = RawActivityFile::from(Path::fromString('does-not-exist.gpx'), '');

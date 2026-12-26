@@ -225,8 +225,11 @@ final readonly class FitFileParser implements ActivityFileParser
                 velocityStream: $streamMap[StreamType::VELOCITY->value]
             )->toKmPerHour(),
             maxSpeed: MetersPerSecond::fromOptional($session->float('enhanced_max_speed') ?? $session->float('max_speed') ?? Math::maxFloat($streamMap[StreamType::VELOCITY->value]))->toKmPerHour(),
-            averageHeartRate: null !== $averageHeartRate && $averageHeartRate > 0 ? $averageHeartRate : Math::average($streamMap[StreamType::HEART_RATE->value]),
-            maxHeartRate: null !== $maxHeartRate && $maxHeartRate > 0 ? $maxHeartRate : Math::max($streamMap[StreamType::HEART_RATE->value]),
+            averageHeartRate: StreamMath::averageHeartRateWithoutDropouts(
+                heartRates: $streamMap[StreamType::HEART_RATE->value],
+                reportedAverage: $averageHeartRate,
+            ) ?? Math::average(array_filter($streamMap[StreamType::HEART_RATE->value])),
+            maxHeartRate: null !== $maxHeartRate && $maxHeartRate > 0 ? $maxHeartRate : Math::max(array_filter($streamMap[StreamType::HEART_RATE->value])),
             averageCadence: $session->roundedInt('avg_cadence') ?? Math::average($streamMap[StreamType::CADENCE->value]),
             movingTimeInSeconds: (int) round($this->resolveMovingTime($session) ?? 0.0),
             elapsedTimeInSeconds: $session->roundedInt('total_elapsed_time') ?? 0,

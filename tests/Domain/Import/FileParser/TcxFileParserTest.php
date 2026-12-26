@@ -62,6 +62,13 @@ class TcxFileParserTest extends ActivityFileParserTestCase
         );
     }
 
+    public function testParseIgnoresHeartRateDropouts(): void
+    {
+        $parsed = $this->parser->parse($this->rawFileFromFixture('activity-heart-rate-dropout.tcx'));
+
+        $this->assertSame(141, $parsed->getActivity()->getAverageHeartRate());
+    }
+
     public function testParseEmptyContentsThrows(): void
     {
         $rawActivityFile = RawActivityFile::from(Path::fromString('does-not-exist.tcx'), '');
