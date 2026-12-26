@@ -53,7 +53,7 @@ final readonly class ActivityStreamValueDistributionCalculator
                 ksort($valueDistribution);
             } elseif (StreamType::HEART_RATE === $streamType) {
                 /** @var array<int, int<1, max>> $valueDistribution */
-                $valueDistribution = array_count_values(array_filter($stream->getData(), fn (mixed $item): bool => !is_null($item)));
+                $valueDistribution = array_count_values(array_filter($stream->getData()));
                 ksort($valueDistribution);
             } elseif (StreamType::CADENCE === $streamType) {
                 /** @var array<int, int<1, max>> $valueDistribution */
