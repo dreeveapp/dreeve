@@ -57,7 +57,7 @@ final readonly class ActivityGridWidget implements Widget, DependsOnCurrentDay
     public function getDefaultConfiguration(): WidgetConfiguration
     {
         return WidgetConfiguration::empty()
-            ->add('metricsDisplayOrder', array_map(fn (ActivityGridType $type) => $type->value, ActivityGridType::cases()));
+            ->add('metricsDisplayOrder', array_map(fn (ActivityGridType $type): string => $type->value, ActivityGridType::cases()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void

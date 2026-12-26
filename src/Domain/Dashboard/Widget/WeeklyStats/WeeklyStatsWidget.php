@@ -57,7 +57,7 @@ final readonly class WeeklyStatsWidget implements Widget, DependsOnCurrentDay
     {
         return WidgetConfiguration::empty()
             ->add('weeksToDisplay', 52)
-            ->add('metricsDisplayOrder', array_map(fn (StatsContext $context) => $context->value, StatsContext::defaultSortingOrder()));
+            ->add('metricsDisplayOrder', array_map(fn (StatsContext $context): string => $context->value, StatsContext::defaultSortingOrder()));
     }
 
     public function guardValidConfiguration(WidgetConfiguration $configuration): void

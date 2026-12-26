@@ -86,7 +86,7 @@ final readonly class DbalActivitySplitRepository extends DbalRepository implemen
     public function findActivityIdsWithoutGap(): ActivityIds
     {
         $supportedSportTypes = array_map(
-            fn (SportType $sportType) => $sportType->value,
+            fn (SportType $sportType): string => $sportType->value,
             array_filter(
                 SportType::cases(),
                 fn (SportType $sportType): bool => $sportType->getActivityType()->supportsGapStats(),
@@ -113,14 +113,14 @@ final readonly class DbalActivitySplitRepository extends DbalRepository implemen
     public function findActivityIdsThatNeedSplitCalculation(): ActivityIds
     {
         $supportedSportTypes = array_map(
-            fn (SportType $sportType) => $sportType->value,
+            fn (SportType $sportType): string => $sportType->value,
             array_filter(
                 SportType::cases(),
                 fn (SportType $sportType): bool => $sportType->supportsSplits(),
             ),
         );
         $supportedImportSources = array_map(
-            fn (ImportSource $importSource) => $importSource->value,
+            fn (ImportSource $importSource): string => $importSource->value,
             ImportSource::fileBasedSources(),
         );
 

@@ -107,7 +107,7 @@ final readonly class DbalActivityStreamMetricRepository extends DbalRepository i
             $this->connection->executeQuery($sql, [
                 'metricType' => ActivityStreamMetricType::VALUE_DISTRIBUTION->value,
                 'streamTypes' => array_map(
-                    fn (StreamType $streamType) => $streamType->value,
+                    fn (StreamType $streamType): string => $streamType->value,
                     StreamType::thatSupportDistributionValues()
                 ),
             ], [

@@ -61,7 +61,7 @@ final readonly class DbalActivityBestEffortRepository extends DbalRepository imp
                     'timeStreamType' => StreamType::TIME->value,
                     'distanceStreamType' => StreamType::DISTANCE->value,
                     'sportTypes' => array_map(
-                        fn (SportType $sportType) => $sportType->value,
+                        fn (SportType $sportType): string => $sportType->value,
                         array_filter(SportType::cases(), fn (SportType $sportType): bool => $sportType->supportsBestEffortsStats())
                     ),
                 ],
