@@ -81,6 +81,13 @@ class FitFileParserTest extends ActivityFileParserTestCase
         );
     }
 
+    public function testParseIgnoresHeartRateDropouts(): void
+    {
+        $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-with-heart-rate-dropout.json'));
+
+        $this->assertSame(141, $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity()->getAverageHeartRate());
+    }
+
     public function testParseSessionWithoutRecords(): void
     {
         $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-session-only.json'));

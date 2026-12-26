@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Import\FileParser;
 
+use App\Domain\Activity\Math;
 use App\Domain\Activity\Stream\StreamType;
 use App\Infrastructure\ValueObject\Geography\Coordinate;
 use App\Infrastructure\ValueObject\Geography\GeoMath;
@@ -107,6 +108,18 @@ final readonly class StreamMath
         }
 
         return $active;
+    }
+
+    /**
+     * @param list<?int> $heartRates
+     */
+    public static function averageHeartRateWithoutDropouts(array $heartRates, ?int $reportedAverage): ?int
+    {
+        if (in_array(0, $heartRates, true)) {
+            return Math::average(array_filter($heartRates));
+        }
+
+        return 0 === $reportedAverage ? null : $reportedAverage;
     }
 
     /**
