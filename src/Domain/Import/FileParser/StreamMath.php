@@ -115,11 +115,11 @@ final readonly class StreamMath
      */
     public static function averageHeartRateWithoutDropouts(array $heartRates, ?int $reportedAverage): ?int
     {
-        if (in_array(0, $heartRates, true)) {
-            return Math::average(array_filter($heartRates));
+        if ($reportedAverage > 0 && !in_array(0, $heartRates, true)) {
+            return $reportedAverage;
         }
 
-        return 0 === $reportedAverage ? null : $reportedAverage;
+        return Math::average(array_filter($heartRates));
     }
 
     /**

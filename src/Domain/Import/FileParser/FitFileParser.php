@@ -228,7 +228,7 @@ final readonly class FitFileParser implements ActivityFileParser
             averageHeartRate: StreamMath::averageHeartRateWithoutDropouts(
                 heartRates: $streamMap[StreamType::HEART_RATE->value],
                 reportedAverage: $averageHeartRate,
-            ) ?? Math::average(array_filter($streamMap[StreamType::HEART_RATE->value])),
+            ),
             maxHeartRate: null !== $maxHeartRate && $maxHeartRate > 0 ? $maxHeartRate : Math::max(array_filter($streamMap[StreamType::HEART_RATE->value])),
             averageCadence: $session->roundedInt('avg_cadence') ?? Math::average($streamMap[StreamType::CADENCE->value]),
             movingTimeInSeconds: (int) round($this->resolveMovingTime($session) ?? 0.0),
