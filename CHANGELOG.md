@@ -1,3 +1,33 @@
+# [v5.9.8](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.8) - 2026-12-26
+
+## New features
+* Add a new activity collection type "Race"
+* Add a detailed view mode to the activities overview
+* Add starting location tokens to the automation rules
+* Keep track of login attempts in a separate log file
+* Add a "Has missing data" filter to the admin activity overview
+
+## Improvements
+* Replace the filter dropdowns with a filter drawer
+* Include normalized power and best power efforts in the activity AI tools
+
+## Bug fixes
+* Fix result counts and totals that were not always updated after filtering
+
+## Technical details
+* ISSUE #3261: Improve filter UX by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3266
+* ISSUE #3263: Add starting location tokens to the automation rules by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3279
+* ISSUE #3278: Detailed activity list with route maps by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3281
+* ISSUE #3280: Log login attempts to a separate log file by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3282
+* ISSUE #3284: Return normalized power and best power efforts from the activity AI tools by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3285
+* ISSUE #3288: New Shoutrrr release available: v0.28.0 by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3289
+* ISSUE #3283: Add race collections by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3290
+* ISSUE #3291: Animated logo by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3292
+* ISSUE #3284: Add a get_activity_time_series AI tool by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3297
+* ISSUE #3299: Support filtering the activity overview on missing data by @robiningelbrecht in https://github.com/dreeveapp/dreeve/pull/3300
+
+**Full Changelog**: https://github.com/dreeveapp/dreeve/compare/v5.9.7...v5.9.8
+
 # [v5.9.7](https://github.com/dreeveapp/dreeve/releases/tag/v5.9.7) - 2026-12-19
 
 > [!WARNING]

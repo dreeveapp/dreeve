@@ -8,7 +8,7 @@ final readonly class AppVersion
 {
     private const int MAJOR = 5;
     private const int MINOR = 9;
-    private const int PATCH = 7;
+    private const int PATCH = 8;
 
     public static function getSemanticVersion(): string
     {
