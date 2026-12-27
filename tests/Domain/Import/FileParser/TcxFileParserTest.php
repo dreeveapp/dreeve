@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Domain\Import\FileParser;
 
+use App\Domain\Activity\Lap\ActivityLap;
 use App\Domain\Activity\SportType\SportType;
 use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Import\FileParser\ActivityLapsMapper;
@@ -17,6 +18,7 @@ use App\Infrastructure\ValueObject\Time\SerializableTimezone;
 use App\Tests\Domain\Activity\IncrementingActivityIdFactory;
 use App\Tests\Domain\Activity\Lap\IncrementingActivityLapIdFactory;
 use App\Tests\Infrastructure\Time\Clock\PausedClock;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class TcxFileParserTest extends ActivityFileParserTestCase
 {
@@ -99,6 +101,32 @@ class TcxFileParserTest extends ActivityFileParserTestCase
         // no real altitude data, after which the mapper drops the stream: an altitude
         // series of nothing but zeroes conveys no elevation.
         $this->assertNull($parsed->getStreams()->filterOnType(StreamType::ALTITUDE));
+    }
+
+    /**
+     * @param list<float> $expectedLapDistances
+     * @param list<int>   $expectedLapMovingTimes
+     */
+    #[DataProvider('provideFilesWithLapsToContinue')]
+    public function testParseContinuesLapFromWhereThePreviousOneEnded(string $fixture, array $expectedLapDistances, array $expectedLapMovingTimes): void
+    {
+        $parsed = $this->parser->parse($this->rawFileFromFixture($fixture));
+
+        $laps = $parsed->getLaps()->toArray();
+        $this->assertSame($expectedLapDistances, array_map(static fn (ActivityLap $lap): float => $lap->getDistance()->toFloat(), $laps));
+        $this->assertSame($expectedLapMovingTimes, array_map(static fn (ActivityLap $lap): int => $lap->getMovingTimeInSeconds(), $laps));
+        $this->assertSame(array_sum($expectedLapDistances) / 1000, $parsed->getActivity()->getDistance()->toFloat());
+        $this->assertSame(array_sum($expectedLapMovingTimes), $parsed->getActivity()->getMovingTimeInSeconds());
+    }
+
+    /**
+     * @return iterable<string, array{string, list<float>, list<int>}>
+     */
+    public static function provideFilesWithLapsToContinue(): iterable
+    {
+        yield 'laps do not share a trackpoint' => ['activity-laps-without-shared-trackpoint.tcx', [60.0, 70.0], [20, 21]];
+        yield 'rests of a pool swim have no trackpoints' => ['activity-pool-swim-with-rests.tcx', [50.0, 0.0, 50.0], [40, 0, 41]];
+        yield 'distance restarts at every lap' => ['activity-distance-restarts-at-every-lap.tcx', [60.0, 64.0], [20, 20]];
     }
 
     public function testParseFileWithBomAndLeadingWhitespace(): void

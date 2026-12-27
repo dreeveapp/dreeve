@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities>
+    <Activity Sport="Other">
+      <Id>2021-09-08T00:00:00Z</Id>
+      <Lap StartTime="2021-09-08T00:00:00Z">
+        <TotalTimeSeconds>40</TotalTimeSeconds>
+        <DistanceMeters>50</DistanceMeters>
+        <Track>
+          <Trackpoint>
+            <Time>2021-09-08T00:00:00Z</Time>
+            <DistanceMeters>0</DistanceMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2021-09-08T00:00:20Z</Time>
+            <DistanceMeters>25</DistanceMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2021-09-08T00:00:40Z</Time>
+            <DistanceMeters>50</DistanceMeters>
+          </Trackpoint>
+        </Track>
+      </Lap>
+      <Lap StartTime="2021-09-08T00:00:40Z">
+        <TotalTimeSeconds>90</TotalTimeSeconds>
+        <DistanceMeters>0</DistanceMeters>
+      </Lap>
+      <Lap StartTime="2021-09-08T00:02:10Z">
+        <TotalTimeSeconds>41</TotalTimeSeconds>
+        <DistanceMeters>50</DistanceMeters>
+        <Track>
+          <Trackpoint>
+            <Time>2021-09-08T00:02:30Z</Time>
+            <DistanceMeters>75</DistanceMeters>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2021-09-08T00:02:51Z</Time>
+            <DistanceMeters>100</DistanceMeters>
+          </Trackpoint>
+        </Track>
+      </Lap>
+    </Activity>
+  </Activities>
+</TrainingCenterDatabase>
