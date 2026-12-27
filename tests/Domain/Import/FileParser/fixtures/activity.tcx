@@ -9,6 +9,7 @@
         <MaximumSpeed>6.0</MaximumSpeed>
         <Calories>42</Calories>
         <AverageHeartRateBpm><Value>125</Value></AverageHeartRateBpm>
+        <MaximumHeartRateBpm><Value>0</Value></MaximumHeartRateBpm>
         <Track>
           <Trackpoint>
             <Time>2021-09-08T00:00:00Z</Time>

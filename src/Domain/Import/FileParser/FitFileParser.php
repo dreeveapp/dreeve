@@ -272,6 +272,7 @@ final readonly class FitFileParser implements ActivityFileParser
             function (array $fields, int $index): ParsedActivityLap {
                 $lap = Input::from($fields);
                 $averageHeartRate = $lap->roundedInt('avg_heart_rate');
+                $maxHeartRate = $lap->roundedInt('max_heart_rate');
 
                 return ParsedActivityLap::create(
                     lapNumber: $index + 1,
@@ -283,6 +284,11 @@ final readonly class FitFileParser implements ActivityFileParser
                     maxSpeed: MetersPerSecond::from($lap->float('enhanced_max_speed') ?? $lap->float('max_speed') ?? 0.0),
                     elevationDifference: Meter::from($lap->float('total_ascent') ?? 0.0),
                     averageHeartRate: 0 !== $averageHeartRate ? $averageHeartRate : null,
+                    maxHeartRate: 0 !== $maxHeartRate ? $maxHeartRate : null,
+                    averagePower: $lap->roundedInt('avg_power'),
+                    maxPower: $lap->roundedInt('max_power'),
+                    averageCadence: $lap->roundedInt('avg_cadence'),
+                    maxCadence: $lap->roundedInt('max_cadence'),
                 );
             },
             $lapMessages,

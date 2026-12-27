@@ -19,6 +19,11 @@ final readonly class ParsedActivityLap
         private MetersPerSecond $maxSpeed,
         private Meter $elevationDifference,
         private ?int $averageHeartRate,
+        private ?int $maxHeartRate,
+        private ?int $averagePower,
+        private ?int $maxPower,
+        private ?int $averageCadence,
+        private ?int $maxCadence,
     ) {
     }
 
@@ -32,6 +37,11 @@ final readonly class ParsedActivityLap
         MetersPerSecond $maxSpeed,
         Meter $elevationDifference,
         ?int $averageHeartRate,
+        ?int $maxHeartRate,
+        ?int $averagePower,
+        ?int $maxPower,
+        ?int $averageCadence,
+        ?int $maxCadence,
     ): self {
         return new self(
             lapNumber: $lapNumber,
@@ -43,6 +53,11 @@ final readonly class ParsedActivityLap
             maxSpeed: $maxSpeed,
             elevationDifference: $elevationDifference,
             averageHeartRate: $averageHeartRate,
+            maxHeartRate: $maxHeartRate,
+            averagePower: $averagePower,
+            maxPower: $maxPower,
+            averageCadence: $averageCadence,
+            maxCadence: $maxCadence,
         );
     }
 
@@ -89,5 +104,30 @@ final readonly class ParsedActivityLap
     public function getAverageHeartRate(): ?int
     {
         return $this->averageHeartRate;
+    }
+
+    public function getMaxHeartRate(): ?int
+    {
+        return $this->maxHeartRate;
+    }
+
+    public function getAveragePower(): ?int
+    {
+        return $this->averagePower;
+    }
+
+    public function getMaxPower(): ?int
+    {
+        return $this->maxPower;
+    }
+
+    public function getAverageCadence(): ?int
+    {
+        return $this->averageCadence;
+    }
+
+    public function getMaxCadence(): ?int
+    {
+        return $this->maxCadence;
     }
 }
