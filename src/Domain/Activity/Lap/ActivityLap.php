@@ -300,6 +300,11 @@ final readonly class ActivityLap implements SupportsAITooling
             'maxSpeedInMetersPerSecond' => $this->getMaxSpeed(),
             'elevationDifferenceInMeter' => $this->getElevationDifference(),
             'averageHeartRate' => $this->getAverageHeartRate(),
+            'averagePowerInWatts' => $this->getAveragePower(),
+            'maxPowerInWatts' => $this->getMaxPower(),
+            'averageCadence' => $this->getAverageCadence(),
+            'maxCadence' => $this->getMaxCadence(),
+            'maxHeartRate' => $this->getMaxHeartRate(),
         ];
     }
 }

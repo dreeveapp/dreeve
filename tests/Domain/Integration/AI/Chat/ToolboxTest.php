@@ -312,6 +312,11 @@ class ToolboxTest extends ContainerTestCase
 
         $this->getContainer()->get(ActivityLapRepository::class)->add(ActivityLapBuilder::fromDefaults()
             ->withActivityId(ActivityId::fromUnprefixed('123456789'))
+            ->withAveragePower(250)
+            ->withMaxPower(410)
+            ->withAverageCadence(88)
+            ->withMaxCadence(104)
+            ->withMaxHeartRate(171)
             ->build()
         );
 

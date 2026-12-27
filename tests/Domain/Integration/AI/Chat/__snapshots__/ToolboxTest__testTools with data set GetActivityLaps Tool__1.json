@@ -9,7 +9,12 @@
             "averageSpeedInMetersPerSecond": 3,
             "maxSpeedInMetersPerSecond": 8,
             "elevationDifferenceInMeter": 2,
-            "averageHeartRate": null
+            "averageHeartRate": null,
+            "averagePowerInWatts": 250,
+            "maxPowerInWatts": 410,
+            "averageCadence": 88,
+            "maxCadence": 104,
+            "maxHeartRate": 171
         }
     ],
     "totalLapCount": 1
