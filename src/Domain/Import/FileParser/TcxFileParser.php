@@ -162,6 +162,10 @@ final readonly class TcxFileParser implements ActivityFileParser
         $hasNonZeroAltitude = $this->hasNonZeroAltitude($activityXml);
 
         $lapIndex = 0;
+        // Laps rarely share a trackpoint, so keep track of where the previous one ended. Otherwise the
+        // stretch up to the first trackpoint of the next lap is not counted.
+        $previousLapEndTime = null;
+        $previousLapEndDistance = null;
         foreach ($activityXml->Lap as $lap) {
             $lapAltitudes = [];
             $lapTimes = [];
@@ -206,13 +210,19 @@ final readonly class TcxFileParser implements ActivityFileParser
                 }
             }
 
-            $laps[] = $this->buildLap(
+            $laps[] = $parsedLap = $this->buildLap(
                 index: $lapIndex++,
                 lap: $lap,
                 elevationGain: StreamMath::elevationGain($lapAltitudes),
-                activeSeconds: StreamMath::activeSeconds($lapTimes),
-                trackpointDistance: $this->trackpointDistance($lapDistances),
+                activeSeconds: StreamMath::activeSeconds([$previousLapEndTime, ...$lapTimes]),
+                trackpointDistance: $this->trackpointDistance($lapDistances, $previousLapEndDistance),
             );
+
+            // Laps without trackpoints (e.g. the rests of a pool swim) only have their summary.
+            $previousLapEndTime = array_last(array_filter($lapTimes, static fn (?int $time): bool => null !== $time))
+                ?? (null !== $previousLapEndTime ? $previousLapEndTime + $parsedLap->getElapsedTimeInSeconds() : null);
+            $previousLapEndDistance = array_last(array_filter($lapDistances, static fn (?float $distance): bool => null !== $distance))
+                ?? (null !== $previousLapEndDistance ? $previousLapEndDistance + $parsedLap->getDistance()->toFloat() : null);
         }
 
         return [$laps, $streams, $startTimestamp];
@@ -249,14 +259,17 @@ final readonly class TcxFileParser implements ActivityFileParser
     /**
      * @param list<?float> $distances
      */
-    private function trackpointDistance(array $distances): ?float
+    private function trackpointDistance(array $distances, ?float $previousLapEndDistance): ?float
     {
         $values = array_values(array_filter($distances, static fn (?float $distance): bool => null !== $distance));
         if ([] === $values) {
             return null;
         }
 
-        return $values[count($values) - 1] - $values[0];
+        // Some exporters restart the distance at every lap, there is no previous lap to continue from then.
+        $start = null !== $previousLapEndDistance && $previousLapEndDistance <= $values[0] ? $previousLapEndDistance : $values[0];
+
+        return $values[count($values) - 1] - $start;
     }
 
     /**
