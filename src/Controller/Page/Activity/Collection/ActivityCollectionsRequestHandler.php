@@ -19,6 +19,7 @@ use App\Infrastructure\Cache\Context\CacheContexts;
 use App\Infrastructure\Cache\Tag\CacheTags;
 use App\Infrastructure\Cache\Tag\RootCacheTag;
 use App\Infrastructure\Http\Response\HtmlResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
@@ -38,15 +39,17 @@ final readonly class ActivityCollectionsRequestHandler
     }
 
     #[Route(path: '/collections', name: 'activity_collections', methods: ['GET'])]
-    public function handle(): HtmlResponse
+    public function handle(Request $request): HtmlResponse
     {
         if (!$this->activityCollectionRepository->hasActivityCollectionsWithActivities()) {
             throw new NotFoundHttpException('Not found');
         }
 
+        $view = ActivityCollectionsView::tryFrom((string) $request->query->get('view')) ?? ActivityCollectionsView::TILES;
+
         return $this->pageRenderer->render(
             cacheability: Cacheability::for(
-                cacheKey: 'activity-collections',
+                cacheKey: sprintf('activity-collections.%s', $view->value),
                 cacheTags: CacheTags::of(
                     RootCacheTag::ACTIVITY_COLLECTIONS,
                     RootCacheTag::ACTIVITIES,
@@ -55,7 +58,7 @@ final readonly class ActivityCollectionsRequestHandler
                 ),
                 cacheContexts: CacheContexts::of(AuthenticatedCacheContext::class),
             ),
-            render: fn (): string => $this->renderFor(),
+            render: fn (): string => $this->renderFor($view),
             navigationSection: NavigationSection::ACTIVITY_COLLECTIONS,
             metadata: new PageMetadata(
                 title: new TranslatableMessage('Activity collections'),
@@ -63,7 +66,7 @@ final readonly class ActivityCollectionsRequestHandler
         );
     }
 
-    private function renderFor(): string
+    private function renderFor(ActivityCollectionsView $view): string
     {
         $activityCollections = $this->activityCollectionRepository->findAll();
         $activityCollectionsWithActivities = ActivityCollectionsWithActivities::create(
@@ -80,6 +83,7 @@ final readonly class ActivityCollectionsRequestHandler
                 ),
             )),
             'leafletMap' => new RealWorldMap(),
+            'view' => $view,
         ]);
     }
 }
