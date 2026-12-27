@@ -370,7 +370,7 @@ Monday: Montag
 Notes: Notizen
 'Notification services': Benachrichtungsdienste
 Notifications: Benachrichtigungen
-'Notify when an import was successful': 'Benachrichtigung bei erfolgreichem Import'
+'Notify me when an import has run': 'Notify me when an import has run'
 'Number of activities to display': 'Anzahl der anzuzeigenden Aktivitäten'
 'Number of challenges to display': 'Anzahl der anzuzeigenden Herausforderungen'
 'Number of days to display': 'Number of days to display'
@@ -486,7 +486,7 @@ Security: Sicherheit
 'Select sensors': 'Sensoren auswählen'
 'Select sport types': 'Sportarten auswählen'
 'Select the serviced gear…': 'Gewartete Ausrüstung auswählen…'
-'Sends a notification after every successful import.': 'Sendet eine Benachrichtung nach jedem erfolgreichen Import.'
+'Sends a notification after every import.': 'Sends a notification after every import.'
 'Sends a notification when a new app version is available. Requires a configured notification service.': 'Sendet eine Benachrichtigung, wenn eine neue App-Version verfügbar ist. Erfordert einen konfigurierten Benachrichtigungsdienst.'
 'Sends a notification when gear maintenance is due. Requires a configured notification service.': 'Sendet eine Benachrichtigung, wenn eine Ausrüstungswartung fällig ist. Erfordert einen konfigurierten Benachrichtigungsdienst.'
 Sensors: Sensors

@@ -370,7 +370,7 @@ Monday: Hétfő
 Notes: Notes
 'Notification services': 'Értesítési szolgáltatások'
 Notifications: Notifications
-'Notify when an import was successful': 'Értesítés sikeres importáláskor'
+'Notify me when an import has run': 'Notify me when an import has run'
 'Number of activities to display': 'Megjelenítendő tevékenységek száma'
 'Number of challenges to display': 'Megjelenítendő kihívások száma'
 'Number of days to display': 'Number of days to display'
@@ -486,7 +486,7 @@ Security: Biztonság
 'Select sensors': 'Érzékelők kiválasztása'
 'Select sport types': 'Sporttípusok kiválasztása'
 'Select the serviced gear…': 'Válaszd ki a szervizelt felszerelést…'
-'Sends a notification after every successful import.': 'Értesítést küld minden sikeres importálás után.'
+'Sends a notification after every import.': 'Sends a notification after every import.'
 'Sends a notification when a new app version is available. Requires a configured notification service.': 'Értesítést küld, ha új alkalmazásverzió érhető el. Beállított értesítési szolgáltatást igényel.'
 'Sends a notification when gear maintenance is due. Requires a configured notification service.': 'Értesítést küld, ha esedékes a felszerelés karbantartása. Beállított értesítési szolgáltatást igényel.'
 Sensors: Érzékelők

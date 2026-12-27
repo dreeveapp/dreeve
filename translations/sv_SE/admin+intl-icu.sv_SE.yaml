@@ -370,7 +370,7 @@ Monday: Monday
 Notes: Notes
 'Notification services': 'Notification services'
 Notifications: Notifications
-'Notify when an import was successful': 'Notify when an import was successful'
+'Notify me when an import has run': 'Notify me when an import has run'
 'Number of activities to display': 'Number of activities to display'
 'Number of challenges to display': 'Number of challenges to display'
 'Number of days to display': 'Number of days to display'
@@ -486,7 +486,7 @@ Security: Security
 'Select sensors': 'Select sensors'
 'Select sport types': 'Select sport types'
 'Select the serviced gear…': 'Select the serviced gear…'
-'Sends a notification after every successful import.': 'Sends a notification after every successful import.'
+'Sends a notification after every import.': 'Sends a notification after every import.'
 'Sends a notification when a new app version is available. Requires a configured notification service.': 'Sends a notification when a new app version is available. Requires a configured notification service.'
 'Sends a notification when gear maintenance is due. Requires a configured notification service.': 'Sends a notification when gear maintenance is due. Requires a configured notification service.'
 Sensors: Sensors
