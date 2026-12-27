@@ -73,6 +73,17 @@
               </ns3:TPX>
             </Extensions>
           </Trackpoint>
+          <!-- Strap lost its signal: 0 bpm stays in the stream, but not in the average. -->
+          <Trackpoint>
+            <Time>2021-09-08T00:00:40Z</Time>
+            <Position>
+              <LatitudeDegrees>45.2</LatitudeDegrees>
+              <LongitudeDegrees>22.7</LongitudeDegrees>
+            </Position>
+            <AltitudeMeters>130</AltitudeMeters>
+            <DistanceMeters>150</DistanceMeters>
+            <HeartRateBpm><Value>0</Value></HeartRateBpm>
+          </Trackpoint>
         </Track>
       </Lap>
       <Creator>
