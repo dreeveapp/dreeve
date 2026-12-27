@@ -210,19 +210,32 @@ final readonly class TcxFileParser implements ActivityFileParser
                 }
             }
 
-            $laps[] = $parsedLap = $this->buildLap(
+            $parsedLap = $this->buildLap(
                 index: $lapIndex++,
                 lap: $lap,
                 elevationGain: StreamMath::elevationGain($lapAltitudes),
                 activeSeconds: StreamMath::activeSeconds([$previousLapEndTime, ...$lapTimes]),
-                trackpointDistance: $this->trackpointDistance($lapDistances, $previousLapEndDistance),
+                trackpointDistance: $this->trackpointDistance(
+                    distances: $lapDistances,
+                    previousLapEndDistance: $previousLapEndDistance,
+                ),
             );
+            $laps[] = $parsedLap;
 
             // Laps without trackpoints (e.g. the rests of a pool swim) only have their summary.
-            $previousLapEndTime = array_last(array_filter($lapTimes, static fn (?int $time): bool => null !== $time))
-                ?? (null !== $previousLapEndTime ? $previousLapEndTime + $parsedLap->getElapsedTimeInSeconds() : null);
-            $previousLapEndDistance = array_last(array_filter($lapDistances, static fn (?float $distance): bool => null !== $distance))
-                ?? (null !== $previousLapEndDistance ? $previousLapEndDistance + $parsedLap->getDistance()->toFloat() : null);
+            $recordedTimes = array_filter($lapTimes, static fn (?int $time): bool => null !== $time);
+            if ([] !== $recordedTimes) {
+                $previousLapEndTime = array_last($recordedTimes);
+            } elseif (null !== $previousLapEndTime) {
+                $previousLapEndTime += $parsedLap->getElapsedTimeInSeconds();
+            }
+
+            $recordedDistances = array_filter($lapDistances, static fn (?float $distance): bool => null !== $distance);
+            if ([] !== $recordedDistances) {
+                $previousLapEndDistance = array_last($recordedDistances);
+            } elseif (null !== $previousLapEndDistance) {
+                $previousLapEndDistance += $parsedLap->getDistance()->toFloat();
+            }
         }
 
         return [$laps, $streams, $startTimestamp];
