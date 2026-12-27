@@ -44,19 +44,10 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="shrink-0 inline-flex" role="radiogroup" aria-label="{{ "List view"|trans }}">
-                            {% for view in [
-                                {'value': 'compact', 'label': 'Compact list'|trans, 'class': 'rounded-s-lg', 'icon': 'M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z'},
-                                {'value': 'detailed', 'label': 'Detailed list'|trans, 'class': '-ms-px rounded-e-lg', 'icon': 'M3 5h6v5H3V5Zm0 9h6v5H3v-5Zm10-8h8m-8 3h5m-5 6h8m-8 3h5'},
-                            ] %}
-                                <div class="flex">
-                                    <input type="radio" id="dataTableView-{{ view.value }}" name="dataTableView" data-dataTable-view-option="{{ view.value }}" class="sr-only peer"{% if view.value == 'compact' %} checked{% endif %}>
-                                    <label for="dataTableView-{{ view.value }}" title="{{ view.label }}" aria-label="{{ view.label }}" class="{{ view.class }} inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
-                                        <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ view.icon }}"/></svg>
-                                    </label>
-                                </div>
-                            {% endfor %}
-                        </div>
+                        {% include 'html/component/view-switch.html.twig' with {views: [
+                            {'value': 'compact', 'label': 'Compact list'|trans, 'icon': 'M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z'},
+                            {'value': 'detailed', 'label': 'Detailed list'|trans, 'icon': 'M3 5h6v5H3V5Zm0 9h6v5H3v-5Zm10-8h8m-8 3h5m-5 6h8m-8 3h5'},
+                        ]} only %}
                     </div>
                     {% set numberOfResults = '<span class="font-bold" data-dataTable-result-count>' ~ activityTotals.getTotalActivities() ~ '</span>' %}
                     {% embed 'html/data-table/filter/drawer.html.twig' with {showResultsLabel: "Show {numberOfResults} results"|trans({'{numberOfResults}': numberOfResults})} %}
