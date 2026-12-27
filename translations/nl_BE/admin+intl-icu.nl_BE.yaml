@@ -370,7 +370,7 @@ Monday: Maandag
 Notes: Notes
 'Notification services': Meldingsdiensten
 Notifications: Notifications
-'Notify when an import was successful': 'Melden wanneer een import geslaagd is'
+'Notify me when an import has run': 'Notify me when an import has run'
 'Number of activities to display': 'Aantal te tonen activiteiten'
 'Number of challenges to display': 'Aantal te tonen uitdagingen'
 'Number of days to display': 'Number of days to display'
@@ -486,7 +486,7 @@ Security: Beveiliging
 'Select sensors': 'Sensoren selecteren'
 'Select sport types': 'Sporttypes selecteren'
 'Select the serviced gear…': 'Selecteer de onderhouden uitrusting…'
-'Sends a notification after every successful import.': 'Stuurt een melding na elke geslaagde import.'
+'Sends a notification after every import.': 'Sends a notification after every import.'
 'Sends a notification when a new app version is available. Requires a configured notification service.': 'Stuurt een melding wanneer er een nieuwe versie van de app beschikbaar is. Vereist een geconfigureerde meldingsdienst.'
 'Sends a notification when gear maintenance is due. Requires a configured notification service.': 'Stuurt een melding wanneer onderhoud van uitrusting nodig is. Vereist een geconfigureerde meldingsdienst.'
 Sensors: Sensoren
