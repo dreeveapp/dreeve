@@ -5,7 +5,7 @@ description: "Automatically download your Garmin Connect activities as .fit file
 
 Dreeve imports anything dropped into its `watch/` folder. Getting your Garmin activities *into* that
 folder is what the **Garmin connector** does: it periodically lists new activities, downloads the
-original `.fit` files and drops them in. No manual exports.
+original files, almost always `.fit`, and drops them in. No manual exports.
 
 ```
 Garmin Connect → connector → watch/ → Dreeve imports it
@@ -17,15 +17,18 @@ part of Dreeve itself, it only writes files into the folder you
 already mount.
 
 :::note[Important]
-This uses Garmin's unofficial API. Garmin does not document or support it and has
-changed the authentication flow before, so expect occasional breakage. Read
-[An unofficial API](/connectors/garmin-connect/#an-unofficial-api)
-before you rely on it.
+The connector uses Garmin's official Personal API. Garmin only allows a key to be used for personal,
+non-commercial purposes, and every key expires.
 :::
 
 ## Setup
 
-### 1. Add the container
+### 1. Create an API key
+
+Create a key in your [Garmin Connect settings](https://connect.garmin.com/app/settings/personalApiToken).
+You choose how long it stays valid, from 30 days to 1 year.
+
+### 2. Add the container
 
 Add this alongside the `app` and `daemon` services in your
 [docker-compose.yml](/getting-started/installation/#docker-composeyml):
@@ -40,34 +43,21 @@ Add this alongside the `app` and `daemon` services in your
       # The same ./watch folder the app and daemon mount.
       - ./watch:/watch
       - ./garmin/state:/state
-      - ./garmin/tokens:/tokens
     env_file: ./.env
 ```
 
-### 2. Configure it
+### 3. Configure it
 
 Add to your `.env`:
 
 ```dotenv title=".env"
-GARMIN_EMAIL=you@example.com
-GARMIN_PASSWORD=your-garmin-password
+GARMIN_API_KEY=your-api-key
 # How far back to reach on the very first run. A date (2026-01-01), a relative
 # offset (-30d, 720h) or 'now'.
 SINCE=-30d
 ```
 
 `SINCE` only matters for the first run.
-
-### 3. Log in
-
-```bash
-> docker compose run --rm garmin-connector login
-```
-
-This is the only command that ever uses your password.
-
-On success your session is stored in `./garmin/tokens` and refreshes itself from then on. You can
-remove `GARMIN_PASSWORD` from your `.env` afterward; nothing else needs it.
 
 ### 4. Start it
 
@@ -95,19 +85,19 @@ on purpose. Fetch the status by running:
 
 | Key | Meaning                                                                                                             |
 |---|---------------------------------------------------------------------------------------------------------------------|
-| `healthy` | `false` once authentication is broken, or when three `POLL_INTERVAL`s have passed without a completed cycle.        |
+| `healthy` | `false` once Garmin rejects the API key, or when three `POLL_INTERVAL`s have passed without a completed cycle.        |
 | `cycles` | Cycles attempted since that start, successful or not.                                                               |
 | `lastSuccessfulSync` | End of the last cycle that completed. `null` until the first one does.                                              |
 | `nextRunAt` | When the next cycle is due, jitter and backoff included.                                                            |
 | `backoffSeconds` | How long the connector is currently backing off after a rate limit. `0` when all is well.                           |
-| `authentication` | `ok`, or the error Garmin returned. Anything else means the session is dead and `login` has to be run again.        |
+| `authentication` | `ok`, or why Garmin rejected the API key. Anything else means you need a [new key](https://connect.garmin.com/app/settings/personalApiToken).                  |
 | `lastError` | The last failure message, cleared by the next successful cycle.                                                     |
 | `lastCycle` | What the last cycle did. `null` before the first one.                                                               |
 | `lastCycle.listed` | Activities Garmin returned for the window                                                                           |
 | `lastCycle.delivered` | Files written to the watch folder this cycle. Capped by `MAX_DOWNLOADS_PER_CYCLE`.                                  |
 | `lastCycle.failed` | Downloads that went wrong and will be retried.                                                                      |
 | `lastCycle.skipped` | Activities older than `SINCE`, so deliberately not fetched.                                                         |
-| `lastCycle.withoutFile` | Activities Garmin has no file for.                                                                                  |
+| `lastCycle.withoutFile` | Activities without an original file. They are recorded as `no-file` and not tried again.                            |
 | `lastCycle.backlog` | Same as the top-level `backlog`.                                                                                    |
 | `backlog` | Activities still owed a download, whatever cycle they were listed in. This is the number to watch during a backfill. |
 | `activities` | The whole ledger counted by [status](#commands).           |
@@ -116,10 +106,7 @@ on purpose. Fetch the status by running:
 
 | Variable | Default        | What it does |
 |---|----------------|---|
-| `GARMIN_EMAIL` | -              | **Required.** Also accepts `GARMIN_EMAIL_FILE` for Docker secrets. |
-| `GARMIN_PASSWORD` | -              | Only needed to log in. Also accepts `GARMIN_PASSWORD_FILE`. |
-| `GARMIN_IS_CN` | `false`        | Use Garmin China. |
-| `GARMINTOKENS` | `/tokens`      | Where the session is stored. Mount it as a volume. |
+| `GARMIN_API_KEY` | -              | **Required.** Your [API key](https://connect.garmin.com/app/settings/personalApiToken). Also accepts `GARMIN_API_KEY_FILE` for Docker secrets. |
 | `WATCH_DIR` | `/watch`       | Dreeve's watch folder. |
 | `STATE_DIR` | `/state`       | Where the ledger is stored. Mount it as a volume. |
 | `SINCE` | -              | **Required on the first run.** A date (`2026-01-01`), an ISO instant, a relative offset (`-30d`, `720h`) or `now`. Resolved once, then remembered. |
@@ -128,7 +115,6 @@ on purpose. Fetch the status by running:
 | `LOOKBACK_DAYS` | `7`            | Re-lists the last few days each cycle, catching watches that synced late and activities edited afterwards. |
 | `MAX_DOWNLOADS_PER_CYCLE` | `25`           | The per-cycle cap. See above. |
 | `DOWNLOAD_DELAY_SECONDS` | `2`            | Pause between downloads. |
-| `FALLBACK_FORMAT` | `tcx`          | `tcx`, `gpx` or `none`, for activities that have no `.fit` file. |
 | `ON_CONFLICT` | `skip`         | `skip` or `overwrite`, when the file is already in the watch folder. |
 | `MAX_ATTEMPTS` | `5`            | How often an activity may fail before it is left alone. |
 | `MAX_BACKOFF_SECONDS` | `21600`        | Cap on the backoff after a rate limit (6 hours). |
@@ -146,9 +132,6 @@ After changing it, run `docker compose up -d --force-recreate`.
 ## Commands
 
 ```bash
-# Log in. Once, interactively.
-> docker compose run --rm garmin-connector login
-
 # Run a single cycle and exit.
 > docker compose run --rm garmin-connector sync-once
 
@@ -159,33 +142,21 @@ After changing it, run `docker compose up -d --force-recreate`.
 > docker compose exec garmin-connector dreeve-garmin-connector status
 ```
 
-## Elevation on watches without a barometer
+## Upgrading from v1
 
-Garmin watches without a barometer (Forerunner 245, 55, 165…) record altitude from GPS, so the
-elevation gain written in their `.fit` files is often inflated. Dreeve uses the values exactly as the
-watch recorded them.
+v2 replaces the email, password and `login` command with an API key. A v1 setup that pulls the new
+image does not start until you add one.
 
-If you want Garmin Connect's corrected values instead (its "Elevation Corrections" setting),
-**[dreeve-garmin-elevation](https://github.com/M3c4tr0x/dreeve-garmin-elevation)** is a
-community-maintained add-on that sits between the connector and the `watch/` folder. For each new
-activity it downloads Garmin's corrected TCX, writes its altitude and elevation gain into the `.fit`
-and keeps everything else as is.
+1. [Create an API key](https://connect.garmin.com/app/settings/personalApiToken) and add it to your
+   `.env` as `GARMIN_API_KEY`.
+2. Remove `GARMIN_EMAIL`, `GARMIN_PASSWORD`, `GARMIN_IS_CN`, `GARMINTOKENS`, `ALLOW_PASSWORD_LOGIN` and `FALLBACK_FORMAT`,
+   including their `_FILE` variants.
+3. Remove the `./garmin/tokens:/tokens` volume from your `docker-compose.yml` and delete the
+   `./garmin/tokens` folder.
+4. Keep `./garmin/state`. It records what was already downloaded, so nothing is fetched twice.
+5. Pull the new image and recreate the container:
 
-```text
-Garmin Connect → connector → dreeve-garmin-elevation → watch/ → Dreeve imports it
+```bash
+> docker compose pull garmin-connector
+> docker compose up -d garmin-connector
 ```
-
-:::note
-This is a third-party project, maintained separately from Dreeve. See its
-[repository and setup guide](https://github.com/M3c4tr0x/dreeve-garmin-elevation#readme)
-for current requirements and support.
-:::
-
-## An unofficial API
-
-The connector is built on [cyberjunky/python-garminconnect](https://github.com/cyberjunky/python-garminconnect), which talks to
-the same endpoints Garmin's own mobile app does. Garmin neither documents nor supports this, and
-using it is at your own risk.
-
-**When Garmin changes something**, the symptom is a burst of authentication errors in the logs.
-Check for a newer version of the Docker image first.
