@@ -103,7 +103,6 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
 
         $countImported = 0;
         $countSkipped = 0;
-        $countFailed = 0;
 
         $files = $this->watchDirectory->listFiles()->toArray();
         $countTotalFilesInWatchDirectory = count($files);
@@ -150,7 +149,7 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
                 $this->watchDirectory->deleteFile($filePath);
 
                 $output->writeln(sprintf('  => <error>[%d/%d] Could not import "%s": %s</error>', $delta, $countTotalFilesInWatchDirectory, $filePath->getFilename(), $e->getMessage()));
-                ++$countFailed;
+                $command->getFailedFileImports()->increment();
                 continue;
             }
 
@@ -206,7 +205,7 @@ final readonly class ImportActivityFilesCommandHandler implements CommandHandler
             '  => Imported %d, skipped %d, failed %d activity file(s)',
             $countImported,
             $countSkipped,
-            $countFailed,
+            count($command->getFailedFileImports()),
         ));
     }
 }

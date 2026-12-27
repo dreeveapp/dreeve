@@ -7,6 +7,7 @@ namespace App\Console\Import;
 use App\Application\AppIsNotReady;
 use App\Application\AppStatusChecker;
 use App\Application\Import\CalculateActivityMetrics\CalculateActivityMetrics;
+use App\Application\Import\FailedFileImports;
 use App\Application\Import\FileImport\ImportActivityFiles\ImportActivityFiles;
 use App\Application\Import\ImportedActivities;
 use App\Application\Import\SendImportSuccessfulNotification\SendImportSuccessfulNotification;
@@ -79,6 +80,7 @@ final class RunFileImportConsoleCommand extends Command
         }
 
         $importedActivities = ImportedActivities::empty();
+        $failedFileImports = new FailedFileImports();
         try {
             $this->appStatusChecker->ensureIsReadyForFileImport();
 
@@ -86,6 +88,7 @@ final class RunFileImportConsoleCommand extends Command
                 $this->commandBus->dispatch(new ImportActivityFiles(
                     output: $output,
                     importedActivities: $importedActivities,
+                    failedFileImports: $failedFileImports,
                 ));
             }
             $this->commandBus->dispatch(new CalculateActivityMetrics($output));
