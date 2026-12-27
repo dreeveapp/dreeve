@@ -29,14 +29,26 @@ final class Version20261226214649 extends ActivityFieldRefreshMigration
                 'streamType' => StreamType::HEART_RATE->value,
             ]
         );
+
+        $this->addSql('ALTER TABLE ActivityLap ADD COLUMN maxHeartRate INTEGER DEFAULT NULL');
+        $this->addSql('ALTER TABLE ActivityLap ADD COLUMN averagePower INTEGER DEFAULT NULL');
+        $this->addSql('ALTER TABLE ActivityLap ADD COLUMN maxPower INTEGER DEFAULT NULL');
+        $this->addSql('ALTER TABLE ActivityLap ADD COLUMN averageCadence INTEGER DEFAULT NULL');
+        $this->addSql('ALTER TABLE ActivityLap ADD COLUMN maxCadence INTEGER DEFAULT NULL');
     }
 
     public function postUp(Schema $schema): void
     {
         $this->activityFieldsToRefresh->add(RefreshableActivityField::AVERAGE_HEART_RATE);
+        $this->activityFieldsToRefresh->add(RefreshableActivityField::LAPS);
     }
 
     public function down(Schema $schema): void
     {
+        $this->addSql('ALTER TABLE ActivityLap DROP COLUMN maxHeartRate');
+        $this->addSql('ALTER TABLE ActivityLap DROP COLUMN averagePower');
+        $this->addSql('ALTER TABLE ActivityLap DROP COLUMN maxPower');
+        $this->addSql('ALTER TABLE ActivityLap DROP COLUMN averageCadence');
+        $this->addSql('ALTER TABLE ActivityLap DROP COLUMN maxCadence');
     }
 }
