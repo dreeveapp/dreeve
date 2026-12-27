@@ -111,6 +111,7 @@ Dark: Dark
 Dashboard: Dashboard
 Date: Date
 Day: Day
+Days: Days
 'Days away': 'Days away'
 'Days completed': 'Days completed'
 'Days needed': 'Days needed'
@@ -591,6 +592,7 @@ Thinking...: Thinking...
 'This week': 'This week'
 Thu: Thu
 Thu.: Thu.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
 Time: Time
 'Time in gear': 'Time in gear'
@@ -618,6 +620,7 @@ Title: Title
 Trip: Trip
 Tue: Tue
 Tue.: Tue.
+Type: Type
 'Unchanged compared to yesterday': 'Unchanged compared to yesterday'
 Unspecified: Unspecified
 'Upcoming maintenance': 'Upcoming maintenance'

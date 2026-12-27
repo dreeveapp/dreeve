@@ -111,6 +111,7 @@ Dark: Dunkel
 Dashboard: Dashboard
 Date: Datum
 Day: Tag
+Days: Days
 'Days away': 'Verbleibende Tage'
 'Days completed': 'Absolvierte Tage'
 'Days needed': 'Benötigte Tage'
@@ -591,6 +592,7 @@ Thinking...: Denke...
 'This week': 'Diese Woche'
 Thu: Do
 Thu.: Do.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Mit dieser Aktivität neu besuchte Kacheln'
 Time: Zeit
 'Time in gear': 'Zeit je Gang'
@@ -618,6 +620,7 @@ Title: Titel
 Trip: Tour
 Tue: Di
 Tue.: Di.
+Type: Type
 'Unchanged compared to yesterday': 'Unverändert gegenüber gestern'
 Unspecified: 'Nicht spezifiziert'
 'Upcoming maintenance': 'Anstehende Wartungen'

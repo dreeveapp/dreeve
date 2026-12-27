@@ -111,6 +111,7 @@ Dark: Dark
 Dashboard: Dashboard
 Date: Datum
 Day: Dag
+Days: Days
 'Days away': 'Days away'
 'Days completed': 'Days completed'
 'Days needed': 'Dagen nodig'
@@ -591,6 +592,7 @@ Thinking...: 'Aan het nadenken...'
 'This week': 'Deze week'
 Thu: Do
 Thu.: Do.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
 Time: Tijd
 'Time in gear': 'Tijd per versnelling'
@@ -618,6 +620,7 @@ Title: Titel
 Trip: Trip
 Tue: Di
 Tue.: Di.
+Type: Type
 'Unchanged compared to yesterday': 'Onveranderd ten opzichte van gisteren'
 Unspecified: 'Niet gespecificeerd'
 'Upcoming maintenance': 'Komend onderhoud'

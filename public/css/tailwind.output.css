@@ -2282,6 +2282,12 @@
   :is(:where(.group\/copy)[data-copied] .group-data-\[copied\]\/copy\:visible) {
     visibility: visible;
   }
+  :is(:where(.group\/collections)[data-dataTable-view="compact"] .group-data-\[dataTable-view\=compact\]\/collections\:block) {
+    display: block;
+  }
+  :is(:where(.group\/collections)[data-dataTable-view="compact"] .group-data-\[dataTable-view\=compact\]\/collections\:hidden) {
+    display: none;
+  }
   :is(:where(.group\/route)[data-state="empty"] .group-data-\[state\=empty\]\/route\:inline) {
     display: inline;
   }

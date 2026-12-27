@@ -1,16 +1,23 @@
+<div class="group/collections" data-view-switch="collections">
 <div class="flex items-center justify-between gap-4 mb-4">
     {% include 'html/navigation/breadcrumbs.html.twig' with {'breadcrumbs': [{
         'url': 'collections',
         'label': 'Activity collections'|trans
     }], 'disableMargin': true} %}
-    {% include 'html/navigation/admin-edit-link.html.twig' with {
-        path: 'admin/collections',
-        redirectTo: 'collections',
-        title: "Manage activity collections"|trans,
-        label: "Manage"|trans({}, 'admin')
-    } %}
+    <div class="flex items-center gap-2">
+        {% include 'html/component/view-switch.html.twig' with {views: [
+            {'value': 'tiles', 'label': 'Tiles'|trans, 'icon': 'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z'},
+            {'value': 'compact', 'label': 'Compact list'|trans, 'icon': 'M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z'},
+        ]} only %}
+        {% include 'html/navigation/admin-edit-link.html.twig' with {
+            path: 'admin/collections',
+            redirectTo: 'collections',
+            title: "Manage activity collections"|trans,
+            label: "Manage"|trans({}, 'admin')
+        } %}
+    </div>
 </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 group-data-[dataTable-view=compact]/collections:hidden">
         {% for activityCollectionWithActivities in activityCollectionsWithActivities %}
             {% set activityCollection = activityCollectionWithActivities.getActivityCollection() %}
             {%~ set isRace = activityCollection.getType() == enum('App\\Domain\\Activity\\Collection\\ActivityCollectionType').RACE %}
@@ -104,3 +111,80 @@
             </a>
         {% endfor %}
     </div>
+    <div class="hidden p-4 bg-white border border-gray-200 rounded-lg shadow-xs group-data-[dataTable-view=compact]/collections:block">
+        <div class="scroll-area overflow-auto max-h-[calc(100vh-285px)]">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th scope="col" class="text-left">
+                        {{ "Name"|trans }}
+                    </th>
+                    <th scope="col" class="text-left">
+                        {{ "Type"|trans }}
+                    </th>
+                    <th scope="col">
+                        {{ "Date"|trans }}
+                    </th>
+                    <th scope="col">
+                        {{ "Days"|trans }}
+                    </th>
+                    <th scope="col">
+                        {{ "Activities"|trans }}
+                    </th>
+                    <th scope="col" title="{{ "Distance"|trans }}">
+                        {{ "Dist."|trans }}
+                    </th>
+                    <th scope="col" title="{{ "Elevation"|trans }}">
+                        {{ "Elev."|trans }}
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for activityCollectionWithActivities in activityCollectionsWithActivities %}
+                    {% set activityCollection = activityCollectionWithActivities.getActivityCollection() %}
+                    <tr class="group/row">
+                        <td class="whitespace-nowrap text-left">
+                            <div class="flex items-center gap-1.5">
+                                {% set countryCodes = activityCollectionWithActivities.getCountryCodes() %}
+                                {% if countryCodes is not empty %}
+                                    <span class="flex items-center gap-1">
+                                        {% for countryCode in countryCodes %}
+                                            <img src="{{ countryCode|countryIcon }}" width="15" class="rounded-xs" alt="{{ countryCode|upper }}">
+                                        {% endfor %}
+                                    </span>
+                                {% endif %}
+                                <a class="block max-w-100 truncate font-medium text-blue-600 hover:underline"
+                                   title="{{ activityCollection.getName() }}"
+                                   href="{{ relativeUrl(path('activity_collection', {activityCollectionId: activityCollection.getId()})) }}">
+                                    {{ activityCollection.getName() }}
+                                </a>
+                            </div>
+                        </td>
+                        <td class="whitespace-nowrap text-left">
+                            {{ activityCollection.getType()|trans }}
+                        </td>
+                        <td class="whitespace-nowrap">
+                            {{ activityCollectionWithActivities.getStartDate()|formatDate('normal') }}
+                            {% if activityCollectionWithActivities.getNumberOfDays() > 1 %}
+                                - {{ activityCollectionWithActivities.getEndDate()|formatDate('normal') }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            {{ activityCollectionWithActivities.getNumberOfDays() }}
+                        </td>
+                        <td>
+                            {{ activityCollectionWithActivities.getActivities()|length }}
+                        </td>
+                        <td class="whitespace-nowrap">
+                            {{ activityCollectionWithActivities.getDistance()|renderMeasurement(0) }}
+                        </td>
+                        <td class="whitespace-nowrap">
+                            {{ activityCollectionWithActivities.getElevation()|renderMeasurement(0) }}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

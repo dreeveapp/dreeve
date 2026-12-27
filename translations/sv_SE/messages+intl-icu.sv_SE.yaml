@@ -111,6 +111,7 @@ Dark: Dark
 Dashboard: Översikt
 Date: Datum
 Day: Day
+Days: Days
 'Days away': 'Days away'
 'Days completed': 'Days completed'
 'Days needed': 'Dagar saknade'
@@ -591,6 +592,7 @@ Thinking...: Tänker...
 'This week': 'This week'
 Thu: Tor
 Thu.: Thu.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
 Time: Tid
 'Time in gear': 'Time in gear'
@@ -618,6 +620,7 @@ Title: Title
 Trip: Trip
 Tue: Tis
 Tue.: Tue.
+Type: Type
 'Unchanged compared to yesterday': 'Unchanged compared to yesterday'
 Unspecified: Ospecificerad
 'Upcoming maintenance': 'Upcoming maintenance'

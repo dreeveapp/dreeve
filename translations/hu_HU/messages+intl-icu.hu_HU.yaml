@@ -111,6 +111,7 @@ Dark: Dark
 Dashboard: Irányítópult
 Date: Dátum
 Day: Nap
+Days: Days
 'Days away': 'Days away'
 'Days completed': 'Days completed'
 'Days needed': 'Szükséges napok'
@@ -591,6 +592,7 @@ Thinking...: Gondolkodás...
 'This week': 'Ez a hét'
 Thu: Cs
 Thu.: Csüt.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
 Time: Idő
 'Time in gear': 'Idő a felszereléssel'
@@ -618,6 +620,7 @@ Title: Cím
 Trip: Trip
 Tue: K
 Tue.: Kedd
+Type: Type
 'Unchanged compared to yesterday': 'Változatlan a tegnapihoz képest'
 Unspecified: Meghatározatlan
 'Upcoming maintenance': 'Közelgő karbantartás'
