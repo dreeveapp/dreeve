@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Application\Import\FileImport\ImportActivityFiles;
 
+use App\Application\Import\FailedFileImports;
 use App\Application\Import\FileImport\ImportActivityFiles\ImportActivityFiles;
 use App\Application\Import\FileImport\ImportActivityFiles\ImportActivityFilesCommandHandler;
 use App\Application\Import\FileImport\ImportActivityFiles\Pipeline\AnalyzeRouteGeography;
@@ -54,7 +55,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
 
         $output = new SpyOutput();
         $importedActivities = ImportedActivities::empty();
-        $this->handler->handle(new ImportActivityFiles($output, $importedActivities));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: $importedActivities,
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $fileImports = $this->getConnection()
             ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
@@ -101,7 +106,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/Ride_2026-07-02.TCX', $this->fixture('activity.tcx'));
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $fileImports = $this->getConnection()
             ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
@@ -123,7 +132,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/ride3.tcx', $bytes);
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $this->assertCount(3, $this->getConnection()
             ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
@@ -157,7 +170,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/run2.gpx', $bytes);
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $fileImports = $this->getConnection()
             ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
@@ -175,7 +192,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/'.$filename, 'just some text');
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $this->assertCount(0, $this->getConnection()
             ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
@@ -206,7 +227,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
 
         $output = new SpyOutput();
         $importedActivities = ImportedActivities::empty();
-        $this->handler->handle(new ImportActivityFiles($output, $importedActivities));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: $importedActivities,
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $activities = $importedActivities->toArray();
         usort($activities, static fn (Activity $a, Activity $b): int => $a->getStartDate() <=> $b->getStartDate());
@@ -255,7 +280,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/race.fit', $this->fixture('activity-multisport.fit'));
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         foreach (array_keys($fileImports) as $filename) {
             $this->assertStringContainsString(sprintf('Skipping "%s", activity was already imported', $filename), (string) $output);
@@ -270,7 +299,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/ride.tcx', $this->fixture('activity.tcx'));
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $fileImports = array_column(
             $this->getConnection()->executeQuery('SELECT * FROM FileImport')->fetchAllAssociative(),
@@ -291,7 +324,12 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->watchStorage->write('watch/ride.tcx', $this->fixture('activity.tcx'));
 
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $failedFileImports = new FailedFileImports();
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: $failedFileImports,
+        ));
 
         $fileImports = array_column(
             $this->getConnection()->executeQuery('SELECT * FROM FileImport')->fetchAllAssociative(),
@@ -299,6 +337,7 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
             'originalFilename',
         );
         $this->assertCount(3, $fileImports);
+        $this->assertCount(2, $failedFileImports);
 
         $this->assertSame(FileImportStatus::FAILED->value, $fileImports['broken.tcx']['status']);
         $this->assertNull($fileImports['broken.tcx']['activityId']);
@@ -337,7 +376,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
     public function testHandleWithoutImportDirectoryIsNoOp(): void
     {
         $output = new SpyOutput();
-        $this->handler->handle(new ImportActivityFiles($output, ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: $output,
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $this->assertCount(0, $this->getConnection()
             ->executeQuery('SELECT * FROM FileImport ORDER BY importedOn ASC')
@@ -358,7 +401,11 @@ class ImportActivityFilesCommandHandlerTest extends ContainerTestCase
         $this->cacheableRenderer->render($cacheability, $render(...));
 
         $this->watchStorage->write('watch/ride.tcx', $this->fixture('activity.tcx'));
-        $this->handler->handle(new ImportActivityFiles(new SpyOutput(), ImportedActivities::empty()));
+        $this->handler->handle(new ImportActivityFiles(
+            output: new SpyOutput(),
+            importedActivities: ImportedActivities::empty(),
+            failedFileImports: new FailedFileImports(),
+        ));
 
         $this->cacheableRenderer->render($cacheability, $render(...));
         $this->assertEquals(1, $render->renderCount);
