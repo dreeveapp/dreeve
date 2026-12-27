@@ -125,34 +125,29 @@ class ActivityTokenProviderTest extends TestCase
         }
     }
 
-    public function testResolveStartCoordinateStateOfZwiftRide(): void
+    #[DataProvider('provideStatesOfZwiftRides')]
+    public function testResolveStartCoordinateStateOfZwiftRide(string $state, string $expectedValue): void
     {
         $context = TokenizerContext::empty()->with(
             ActivityBuilder::fromDefaults()
                 ->withWorldType(WorldType::ZWIFT)
-                ->withRouteGeography(RouteGeography::create(['state' => 'new-york']))
+                ->withRouteGeography(RouteGeography::create(['state' => $state]))
                 ->build()
         );
 
         $this->assertSame(
-            'New York',
+            $expectedValue,
             $this->buildProvider(UnitSystem::METRIC)->resolve($this->buildStartCoordinateToken('state'), $context)
         );
     }
 
-    public function testResolveStartCoordinateStateOfZwiftRideWithRealState(): void
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideStatesOfZwiftRides(): iterable
     {
-        $context = TokenizerContext::empty()->with(
-            ActivityBuilder::fromDefaults()
-                ->withWorldType(WorldType::ZWIFT)
-                ->withRouteGeography(RouteGeography::create(['state' => 'England']))
-                ->build()
-        );
-
-        $this->assertSame(
-            'England',
-            $this->buildProvider(UnitSystem::METRIC)->resolve($this->buildStartCoordinateToken('state'), $context)
-        );
+        yield 'Zwift world' => ['new-york', 'New York'];
+        yield 'real state' => ['England', 'England'];
     }
 
     #[DataProvider('provideNullableTokens')]

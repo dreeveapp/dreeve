@@ -62,11 +62,19 @@ class CalculateStreamValueDistributionTest extends ContainerTestCase
                 ->build(),
             []
         ));
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('5'))
+                ->withSportType(SportType::RIDE)
+                ->withStartDateTime(SerializableDateTime::fromString('2021-03-01'))
+                ->build(),
+            []
+        ));
 
         $stream = ActivityStreamBuilder::fromDefaults()
             ->withActivityId(ActivityId::fromUnprefixed('4'))
             ->withStreamType(StreamType::WATTS)
-            ->withData(Json::decode((string) file_get_contents(__DIR__.'/../../../../fixtures/strava/streams/watts.json')))
+            ->withData([0, 0, ...Json::decode((string) file_get_contents(__DIR__.'/../../../../fixtures/strava/streams/watts.json'))])
             ->build();
         $this->getContainer()->get(ActivityStreamRepository::class)->add($stream);
 
@@ -80,7 +88,7 @@ class CalculateStreamValueDistributionTest extends ContainerTestCase
         $stream = ActivityStreamBuilder::fromDefaults()
             ->withActivityId(ActivityId::fromUnprefixed('4'))
             ->withStreamType(StreamType::HEART_RATE)
-            ->withData(Json::decode((string) file_get_contents(__DIR__.'/../../../../fixtures/strava/streams/watts.json')))
+            ->withData([0, 0, 120, 120, 130])
             ->build();
         $this->getContainer()->get(ActivityStreamRepository::class)->add($stream);
 
@@ -119,6 +127,13 @@ class CalculateStreamValueDistributionTest extends ContainerTestCase
             ->build();
         $this->getContainer()->get(ActivityStreamRepository::class)->add($stream);
 
+        $stream = ActivityStreamBuilder::fromDefaults()
+            ->withActivityId(ActivityId::fromUnprefixed('5'))
+            ->withStreamType(StreamType::HEART_RATE)
+            ->withData([120, 120, 130])
+            ->build();
+        $this->getContainer()->get(ActivityStreamRepository::class)->add($stream);
+
         $this->getContainer()->get(ActivityStreamMetricRepository::class)->add(ActivityStreamMetric::create(
             activityId: ActivityId::fromUnprefixed('5'),
             streamType: StreamType::WATTS,
@@ -135,7 +150,7 @@ class CalculateStreamValueDistributionTest extends ContainerTestCase
             $settingsRepository,
         )->process($output);
 
-        $this->assertStringEndsWith("  => Calculated value distribution for 4 streams (3 s)\n", (string) $output);
+        $this->assertStringEndsWith("  => Calculated value distribution for 6 streams (3 s)\n", (string) $output);
         $this->assertCompressedDatabaseQueryMatchesSnapshot(
             'SELECT activityId, streamType, metricType, data FROM ActivityStreamMetric WHERE metricType = :metricType',
             ['metricType' => ActivityStreamMetricType::VALUE_DISTRIBUTION->value],

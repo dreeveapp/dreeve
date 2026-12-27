@@ -121,11 +121,14 @@ class FitFileParserTest extends ActivityFileParserTestCase
         );
     }
 
-    public function testParseUsesStreamAveragePowerWhenSessionValueDeviatesTooMuch(): void
+    public function testParseUsesStreamAveragesWhenSessionValuesAreUnreliable(): void
     {
         $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-with-deviating-session-avg-power.json'));
 
-        $this->assertSame(113, $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity()->getAveragePower());
+        $activity = $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity();
+
+        $this->assertSame(113, $activity->getAveragePower());
+        $this->assertSame(141, $activity->getAverageHeartRate());
     }
 
     public function testParseFixesNikeRunClubSessionUnits(): void

@@ -27,8 +27,17 @@ final readonly class ActivityStreamValueDistributionCalculator
         $activity = $this->activityRepository->find($activityId);
         $sportType = $activity->getSportType();
 
+        $existingDistributions = $this->activityStreamMetricRepository->findByActivityIdAndMetricType(
+            activityId: $activityId,
+            metricType: ActivityStreamMetricType::VALUE_DISTRIBUTION,
+        );
+
         $countCalculatedStreams = 0;
         foreach (StreamType::thatSupportDistributionValues() as $streamType) {
+            if ($existingDistributions->filterOnStreamType($streamType) instanceof ActivityStreamMetric) {
+                continue;
+            }
+
             $stream = null;
             try {
                 $stream = $this->activityStreamRepository->findOneByActivityAndStreamType(
@@ -53,7 +62,7 @@ final readonly class ActivityStreamValueDistributionCalculator
                 ksort($valueDistribution);
             } elseif (StreamType::HEART_RATE === $streamType) {
                 /** @var array<int, int<1, max>> $valueDistribution */
-                $valueDistribution = array_count_values(array_filter($stream->getData(), fn (mixed $item): bool => !is_null($item)));
+                $valueDistribution = array_count_values(array_filter($stream->getData()));
                 ksort($valueDistribution);
             } elseif (StreamType::CADENCE === $streamType) {
                 /** @var array<int, int<1, max>> $valueDistribution */

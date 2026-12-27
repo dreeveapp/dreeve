@@ -49,6 +49,7 @@ final readonly class RefreshActivitiesFromFilesCommandHandler implements Command
                     RefreshableActivityField::DESCENT => $activity->withDescent($parsedActivityFile->getActivity()->getDescent()),
                     RefreshableActivityField::WORKOUT_RPE => $activity->withWorkoutRpe($parsedActivityFile->getActivity()->getWorkoutRpe()),
                     RefreshableActivityField::WORKOUT_FEEL => $activity->withWorkoutFeel($parsedActivityFile->getActivity()->getRawWorkoutFeel()),
+                    RefreshableActivityField::AVERAGE_HEART_RATE => $activity->withAverageHeartRate($parsedActivityFile->getActivity()->getAverageHeartRate()),
                 };
             }
 
