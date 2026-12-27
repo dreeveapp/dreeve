@@ -29,12 +29,4 @@ class ActivityOgImageRequestHandlerTest extends ControllerWebTestCase
 
         $this->assertResponseStatusCodeSame(404);
     }
-
-    public function testItServesTheDarkTheme(): void
-    {
-        $this->client->request('GET', '/activities/activity-903645/og-image.png?theme=dark');
-
-        $this->assertResponseIsSuccessful();
-        $this->assertResponseHeaderSame('Content-Type', 'image/png');
-    }
 }

@@ -81,13 +81,6 @@ class FitFileParserTest extends ActivityFileParserTestCase
         );
     }
 
-    public function testParseIgnoresHeartRateDropouts(): void
-    {
-        $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-with-heart-rate-dropout.json'));
-
-        $this->assertSame(141, $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity()->getAverageHeartRate());
-    }
-
     public function testParseSessionWithoutRecords(): void
     {
         $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-session-only.json'));
@@ -128,11 +121,14 @@ class FitFileParserTest extends ActivityFileParserTestCase
         );
     }
 
-    public function testParseUsesStreamAveragePowerWhenSessionValueDeviatesTooMuch(): void
+    public function testParseUsesStreamAveragesWhenSessionValuesAreUnreliable(): void
     {
         $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-with-deviating-session-avg-power.json'));
 
-        $this->assertSame(113, $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity()->getAveragePower());
+        $activity = $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity();
+
+        $this->assertSame(113, $activity->getAveragePower());
+        $this->assertSame(141, $activity->getAverageHeartRate());
     }
 
     public function testParseFixesNikeRunClubSessionUnits(): void

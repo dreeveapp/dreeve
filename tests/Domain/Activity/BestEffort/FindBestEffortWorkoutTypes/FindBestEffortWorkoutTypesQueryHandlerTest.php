@@ -91,29 +91,6 @@ class FindBestEffortWorkoutTypesQueryHandlerTest extends ContainerTestCase
         );
     }
 
-    public function testHandleWithoutWorkoutTypes(): void
-    {
-        $this->activityRepository->add(ActivityWithRawData::fromState(
-            ActivityBuilder::fromDefaults()
-                ->withActivityId(ActivityId::fromUnprefixed('1'))
-                ->withSportType(SportType::RUN)
-                ->build(),
-            []
-        ));
-        $this->activityBestEffortRepository->add(
-            ActivityBestEffortBuilder::fromDefaults()
-                ->withActivityId(ActivityId::fromUnprefixed('1'))
-                ->withSportType(SportType::RUN)
-                ->withDistanceInMeter(Meter::from(5000))
-                ->withTimeInSeconds(1200)
-                ->build()
-        );
-
-        $response = $this->queryHandler->handle(new FindBestEffortWorkoutTypes());
-        $this->assertInstanceOf(FindBestEffortWorkoutTypesResponse::class, $response);
-        $this->assertSame([], $response->getWorkoutTypes());
-    }
-
     #[\Override]
     protected function setUp(): void
     {

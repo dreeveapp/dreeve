@@ -79,11 +79,13 @@ class ApiFirewallTest extends ControllerWebTestCase
         $this->assertStringContainsString('text/html', (string) $this->client->getResponse()->headers->get('Content-Type'));
     }
 
-    public function testItDoesNotStartASession(): void
+    public function testItDoesNotStartASessionOrLogAnAcceptedToken(): void
     {
         $this->client->request('GET', '/api/v1/status', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$this->token]);
 
+        $this->assertResponseIsSuccessful();
         $this->assertSame([], $this->client->getResponse()->headers->getCookies());
+        $this->assertSame([], $this->getContainer()->get('monolog.handler.login_attempts')->getRecords());
     }
 
     public function testItLogsARejectedToken(): void
@@ -102,14 +104,6 @@ class ApiFirewallTest extends ControllerWebTestCase
             'reason' => 'Invalid credentials.',
         ], $record->context);
         $this->assertStringNotContainsString($rejectedToken, Json::encode($record->toArray()));
-    }
-
-    public function testItDoesNotLogAnAcceptedToken(): void
-    {
-        $this->client->request('GET', '/api/v1/status', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$this->token]);
-
-        $this->assertResponseIsSuccessful();
-        $this->assertSame([], $this->getContainer()->get('monolog.handler.login_attempts')->getRecords());
     }
 
     public function testItDoesNotLeakTheApiUserIntoTheNextRequest(): void
