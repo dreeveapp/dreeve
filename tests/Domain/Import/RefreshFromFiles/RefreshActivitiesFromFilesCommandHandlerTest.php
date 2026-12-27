@@ -7,6 +7,9 @@ namespace App\Tests\Domain\Import\RefreshFromFiles;
 use App\Domain\Activity\ActivityId;
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
+use App\Domain\Activity\Lap\ActivityLap;
+use App\Domain\Activity\Lap\ActivityLapId;
+use App\Domain\Activity\Lap\ActivityLapRepository;
 use App\Domain\Activity\WorkoutRpe;
 use App\Domain\Import\FileImportId;
 use App\Domain\Import\FileImportRepository;
@@ -21,6 +24,7 @@ use App\Infrastructure\KeyValue\Value;
 use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Tests\ContainerTestCase;
 use App\Tests\Domain\Activity\ActivityBuilder;
+use App\Tests\Domain\Activity\Lap\ActivityLapBuilder;
 use App\Tests\Domain\Import\FileImportBuilder;
 use App\Tests\SpyOutput;
 
@@ -44,6 +48,16 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
             ));
         }
 
+        $activityLapRepository = $this->getContainer()->get(ActivityLapRepository::class);
+        foreach (['fit', 'untouched'] as $activityId) {
+            $activityLapRepository->add(
+                ActivityLapBuilder::fromDefaults()
+                    ->withLapId(ActivityLapId::fromUnprefixed($activityId))
+                    ->withActivityId(ActivityId::fromUnprefixed($activityId))
+                    ->build()
+            );
+        }
+
         $fileImportRepository = $this->getContainer()->get(FileImportRepository::class);
         $imports = [
             ['1', 'morning-run.fit', (string) file_get_contents(__DIR__.'/../FileParser/fixtures/activity.fit'), 'fit'],
@@ -65,7 +79,7 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
 
         $this->getContainer()->get(KeyValueStore::class)->save(KeyValue::fromState(
             key: Key::ACTIVITY_FILE_REFRESH,
-            value: Value::fromString('["descent", "workoutRpe", "workoutFeel", "averageHeartRate", "droppedField"]'),
+            value: Value::fromString('["descent", "workoutRpe", "workoutFeel", "averageHeartRate", "laps", "droppedField"]'),
         ));
 
         $output = new SpyOutput();
@@ -96,6 +110,19 @@ class RefreshActivitiesFromFilesCommandHandlerTest extends ContainerTestCase
         $this->assertSame(70, $activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getWorkoutRpe()?->toInt());
         $this->assertSame(75, $activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getRawWorkoutFeel());
         $this->assertSame(99, $activityRepository->find(ActivityId::fromUnprefixed('untouched'))->getAverageHeartRate());
+
+        $fitLaps = $activityLapRepository->findBy(ActivityId::fromUnprefixed('fit'))->toArray();
+        $this->assertCount(1, $fitLaps);
+        $this->assertNotEquals(ActivityLapId::fromUnprefixed('fit'), $fitLaps[0]->getLapId());
+        $this->assertSame(12, $fitLaps[0]->getElapsedTimeInSeconds());
+        $this->assertSame(125, $fitLaps[0]->getAverageHeartRate());
+        $this->assertSame(
+            ['untouched'],
+            array_map(
+                static fn (ActivityLap $lap): string => $lap->getLapId()->toUnprefixedString(),
+                $activityLapRepository->findBy(ActivityId::fromUnprefixed('untouched'))->toArray(),
+            ),
+        );
 
         $this->assertFalse($this->getContainer()->get(ActivityFieldsToRefresh::class)->hasAny());
     }

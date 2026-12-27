@@ -6,6 +6,7 @@ namespace App\Domain\Import\RefreshFromFiles;
 
 use App\Domain\Activity\ActivityRepository;
 use App\Domain\Activity\ActivityWithRawData;
+use App\Domain\Activity\Lap\ActivityLapRepository;
 use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\StoredActivityFiles;
 use App\Infrastructure\CQRS\Command\Command;
@@ -17,6 +18,7 @@ final readonly class RefreshActivitiesFromFilesCommandHandler implements Command
     public function __construct(
         private StoredActivityFiles $storedActivityFiles,
         private ActivityRepository $activityRepository,
+        private ActivityLapRepository $activityLapRepository,
         private ActivityFieldsToRefresh $activityFieldsToRefresh,
         private ImportDataLock $importDataLock,
     ) {
@@ -45,6 +47,15 @@ final readonly class RefreshActivitiesFromFilesCommandHandler implements Command
 
             $activity = $activityWithRawData->getActivity();
             foreach ($fields as $field) {
+                if (RefreshableActivityField::LAPS === $field) {
+                    $this->activityLapRepository->deleteForActivity($activityId);
+                    foreach ($parsedActivityFile->getLaps() as $lap) {
+                        $this->activityLapRepository->add($lap->withActivityId($activityId));
+                    }
+
+                    continue;
+                }
+
                 $activity = match ($field) {
                     RefreshableActivityField::DESCENT => $activity->withDescent($parsedActivityFile->getActivity()->getDescent()),
                     RefreshableActivityField::WORKOUT_RPE => $activity->withWorkoutRpe($parsedActivityFile->getActivity()->getWorkoutRpe()),
