@@ -45,6 +45,11 @@ final readonly class ActivityLapsMapper
                 maxSpeed: $parsedLap->getMaxSpeed(),
                 elevationDifference: $parsedLap->getElevationDifference(),
                 averageHeartRate: $parsedLap->getAverageHeartRate(),
+                maxHeartRate: null,
+                averagePower: null,
+                maxPower: null,
+                averageCadence: null,
+                maxCadence: null,
             ));
         }
 

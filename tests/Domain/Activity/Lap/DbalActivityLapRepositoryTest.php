@@ -21,6 +21,11 @@ class DbalActivityLapRepositoryTest extends ContainerTestCase
             ->withLapId(ActivityLapId::fromUnprefixed('test'))
             ->withActivityId(ActivityId::fromUnprefixed('test'))
             ->withLapNumber(2)
+            ->withMaxHeartRate(171)
+            ->withAveragePower(0)
+            ->withMaxPower(312)
+            ->withAverageCadence(88)
+            ->withMaxCadence(104)
             ->build();
         $this->activityLapRepository->add($activityLapTwo);
 

@@ -31,10 +31,12 @@ final readonly class DbalActivityLapRepository extends DbalRepository implements
     {
         $sql = 'INSERT INTO ActivityLap (
             lapId, activityId, lapNumber, name, elapsedTimeInSeconds, movingTimeInSeconds, distance,
-            averageSpeed, minAverageSpeed, maxAverageSpeed, maxSpeed, elevationDifference, averageHeartRate
+            averageSpeed, minAverageSpeed, maxAverageSpeed, maxSpeed, elevationDifference, averageHeartRate, maxHeartRate,
+            averagePower, maxPower, averageCadence, maxCadence
         ) VALUES(
             :lapId, :activityId, :lapNumber, :name, :elapsedTimeInSeconds, :movingTimeInSeconds, :distance,
-            :averageSpeed, :minAverageSpeed, :maxAverageSpeed, :maxSpeed, :elevationDifference, :averageHeartRate
+            :averageSpeed, :minAverageSpeed, :maxAverageSpeed, :maxSpeed, :elevationDifference, :averageHeartRate, :maxHeartRate,
+            :averagePower, :maxPower, :averageCadence, :maxCadence
         )';
 
         $this->connection->executeStatement($sql, [
@@ -51,6 +53,11 @@ final readonly class DbalActivityLapRepository extends DbalRepository implements
             'maxSpeed' => $lap->getMaxSpeed()->toFloat(),
             'elevationDifference' => $lap->getElevationDifference()->toInt(),
             'averageHeartRate' => $lap->getAverageHeartRate(),
+            'maxHeartRate' => $lap->getMaxHeartRate(),
+            'averagePower' => $lap->getAveragePower(),
+            'maxPower' => $lap->getMaxPower(),
+            'averageCadence' => $lap->getAverageCadence(),
+            'maxCadence' => $lap->getMaxCadence(),
         ]);
     }
 
@@ -91,6 +98,11 @@ final readonly class DbalActivityLapRepository extends DbalRepository implements
             maxSpeed: MetersPerSecond::from($result['maxSpeed']),
             elevationDifference: Meter::from($result['elevationDifference']),
             averageHeartRate: $result['averageHeartRate'],
+            maxHeartRate: $result['maxHeartRate'],
+            averagePower: $result['averagePower'],
+            maxPower: $result['maxPower'],
+            averageCadence: $result['averageCadence'],
+            maxCadence: $result['maxCadence'],
         );
     }
 }

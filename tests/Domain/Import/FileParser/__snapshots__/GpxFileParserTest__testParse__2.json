@@ -12,6 +12,11 @@
         "maxAverageSpeed": 13.618501998204,
         "maxSpeed": 13.618501998204,
         "elevationDifference": 10,
-        "averageHeartRate": 125
+        "averageHeartRate": 125,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     }
 ]
