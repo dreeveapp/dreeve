@@ -14,6 +14,7 @@ use App\Domain\Import\ImportMode;
 use App\Domain\Import\Lock\ImportDataLock;
 use App\Domain\Import\WatchDirectory;
 use App\Infrastructure\CQRS\Command\Bus\CommandBus;
+use App\Infrastructure\CQRS\Command\DomainCommand;
 use App\Infrastructure\FileSystem\PermissionChecker;
 use App\Infrastructure\Serialization\Json;
 use App\Tests\Console\ConsoleCommandTestCase;
@@ -47,7 +48,43 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
         $this->assertInstanceOf(ImportActivityFiles::class, $dispatchedCommands[0]);
         $this->assertInstanceOf(CalculateActivityMetrics::class, $dispatchedCommands[1]);
         $this->assertEquals(
-            new SendImportSuccessfulNotification(ImportedActivities::empty()),
+            new SendImportSuccessfulNotification(
+                importedActivities: ImportedActivities::empty(),
+                numberOfFailedFiles: 0,
+            ),
+            $dispatchedCommands[2],
+        );
+    }
+
+    public function testNotifiesAboutFailedFileImports(): void
+    {
+        $this->watchStorage->write('watch/ride.fit', 'raw-fit-bytes');
+
+        $dispatchedCommands = [];
+        $commandBus = $this->createMock(CommandBus::class);
+        $commandBus
+            ->expects($this->exactly(3))
+            ->method('dispatch')
+            ->willReturnCallback(static function (DomainCommand $command) use (&$dispatchedCommands): void {
+                if ($command instanceof ImportActivityFiles) {
+                    $command->getFailedFileImports()->increment();
+                }
+                $dispatchedCommands[] = $command;
+            });
+
+        $command = $this->buildCommand($commandBus);
+
+        $application = new Application();
+        $application->addCommand($command);
+
+        $commandTester = new CommandTester($application->find(RunFileImportConsoleCommand::NAME));
+        $commandTester->execute(['command' => $command->getName()]);
+
+        $this->assertEquals(
+            new SendImportSuccessfulNotification(
+                importedActivities: ImportedActivities::empty(),
+                numberOfFailedFiles: 1,
+            ),
             $dispatchedCommands[2],
         );
     }
