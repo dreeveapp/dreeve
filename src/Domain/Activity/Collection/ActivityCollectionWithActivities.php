@@ -152,6 +152,22 @@ final class ActivityCollectionWithActivities
     }
 
     /**
+     * @return array<string, int|string>
+     */
+    public function getSortables(): array
+    {
+        return [
+            'name' => mb_strtolower($this->activityCollection->getName()),
+            'type' => $this->activityCollection->getType()->value,
+            'start-date' => $this->getStartDate()->getTimestamp(),
+            'days' => $this->getNumberOfDays(),
+            'activities' => count($this->activities),
+            'distance' => (int) ($this->getDistance()->toFloat() * 1000),
+            'elevation' => (int) $this->getElevation()->toFloat(),
+        ];
+    }
+
+    /**
      * @return string[]
      */
     public function getCountryCodes(): array
