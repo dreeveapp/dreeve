@@ -1,7 +1,7 @@
 import {ClusterRenderer} from "./cluster-renderer";
 import {ColumnManager} from "./column-manager";
 import {Sorter} from "./sorter";
-import {viewStorage} from "./storage";
+import {initViewSwitch} from "./view-switch";
 import {initFilters} from "./filter-controls";
 import {debounce} from "../../utils";
 import {HistoryMode} from "../../core/history";
@@ -27,20 +27,7 @@ export default function initDataTables(rootNode) {
             new ColumnManager(wrapper, settings.name).init();
         }
 
-        const storedView = viewStorage.get(settings.name);
-        wrapper.querySelectorAll('[data-dataTable-view-option]').forEach((option) => {
-            const view = option.getAttribute('data-dataTable-view-option');
-            if (view === storedView) {
-                option.checked = true;
-                wrapper.setAttribute('data-dataTable-view', view);
-            }
-
-            option.addEventListener('change', () => {
-                wrapper.setAttribute('data-dataTable-view', view);
-                viewStorage.set(settings.name, view);
-                clusterRenderer.refresh();
-            });
-        });
+        initViewSwitch(wrapper, settings.name, () => clusterRenderer.refresh());
 
         let unsortedRows = null;
         let dataRows = null;

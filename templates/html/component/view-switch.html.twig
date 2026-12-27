@@ -1,0 +1,10 @@
+<div class="shrink-0 inline-flex" role="radiogroup" aria-label="{{ "List view"|trans }}">
+    {% for view in views %}
+        <div class="flex">
+            <input type="radio" id="dataTableView-{{ view.value }}" name="dataTableView" data-dataTable-view-option="{{ view.value }}" class="sr-only peer"{% if loop.first %} checked{% endif %}>
+            <label for="dataTableView-{{ view.value }}" title="{{ view.label }}" aria-label="{{ view.label }}" class="{{ loop.first ? 'rounded-s-lg' : '-ms-px' }}{{ loop.last ? ' rounded-e-lg' }} inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
+                <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ view.icon }}"/></svg>
+            </label>
+        </div>
+    {% endfor %}
+</div>
