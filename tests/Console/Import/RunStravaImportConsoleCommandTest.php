@@ -74,7 +74,10 @@ class RunStravaImportConsoleCommandTest extends ConsoleCommandTestCase
             );
         }
         $this->assertEquals(
-            new SendImportSuccessfulNotification(ImportedActivities::empty()),
+            new SendImportSuccessfulNotification(
+                importedActivities: ImportedActivities::empty(),
+                numberOfFailedFiles: 0,
+            ),
             $dispatchedCommands[7],
         );
     }

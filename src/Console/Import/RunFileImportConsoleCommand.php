@@ -110,7 +110,10 @@ final class RunFileImportConsoleCommand extends Command
             return Command::SUCCESS;
         }
 
-        $this->commandBus->dispatch(new SendImportSuccessfulNotification($importedActivities));
+        $this->commandBus->dispatch(new SendImportSuccessfulNotification(
+            importedActivities: $importedActivities,
+            numberOfFailedFiles: count($failedFileImports),
+        ));
 
         $output->writeln(sprintf(
             '<info>%s</info>',

@@ -33,39 +33,37 @@ final readonly class SendImportSuccessfulNotificationCommandHandler implements C
 
         $importedActivities = $command->getImportedActivities();
         $numberOfImportedActivities = count($importedActivities);
+        $numberOfFailedFiles = $command->getNumberOfFailedFiles();
 
-        if (0 === $numberOfImportedActivities) {
-            $this->commandBus->dispatch(new SendNotification(
-                title: 'Import successful',
-                message: 'New import of your stats was successful',
-                tags: ['+1'],
-                actionUrl: $this->appUrl,
-            ));
-
-            return;
-        }
+        $messages = [];
+        $actionUrl = $this->appUrl;
+        $actionLabel = 'Open app';
 
         if (1 === $numberOfImportedActivities) {
             /** @var Activity $activity */
             $activity = $importedActivities->getFirst();
 
-            $this->commandBus->dispatch(new SendNotification(
-                title: 'Import successful',
-                message: '1 new activity was imported',
-                tags: ['+1'],
-                actionUrl: $this->appUrl->withPath($this->urlGenerator->generate('activity', ['activityId' => (string) $activity->getId()])),
-                actionLabel: 'Open activity',
-            ));
+            $messages[] = '1 new activity was imported';
+            $actionUrl = $this->appUrl->withPath($this->urlGenerator->generate('activity', ['activityId' => (string) $activity->getId()]));
+            $actionLabel = 'Open activity';
+        } elseif ($numberOfImportedActivities > 1) {
+            $messages[] = sprintf('%d new activities were imported', $numberOfImportedActivities);
+            $actionUrl = $this->appUrl->withPath($this->urlGenerator->generate('activities'));
+            $actionLabel = 'Open activities';
+        }
 
-            return;
+        if (1 === $numberOfFailedFiles) {
+            $messages[] = '1 file could not be imported';
+        } elseif ($numberOfFailedFiles > 1) {
+            $messages[] = sprintf('%d files could not be imported', $numberOfFailedFiles);
         }
 
         $this->commandBus->dispatch(new SendNotification(
-            title: 'Import successful',
-            message: sprintf('%d new activities were imported', $numberOfImportedActivities),
-            tags: ['+1'],
-            actionUrl: $this->appUrl->withPath($this->urlGenerator->generate('activities')),
-            actionLabel: 'Open activities',
+            title: 'Import finished',
+            message: [] === $messages ? 'No new activities were imported' : implode(', ', $messages),
+            tags: [$numberOfFailedFiles > 0 ? 'warning' : '+1'],
+            actionUrl: $actionUrl,
+            actionLabel: $actionLabel,
         ));
     }
 }

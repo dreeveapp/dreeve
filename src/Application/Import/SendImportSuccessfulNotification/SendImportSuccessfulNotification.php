@@ -11,11 +11,17 @@ final readonly class SendImportSuccessfulNotification extends DomainCommand
 {
     public function __construct(
         private ImportedActivities $importedActivities,
+        private int $numberOfFailedFiles,
     ) {
     }
 
     public function getImportedActivities(): ImportedActivities
     {
         return $this->importedActivities;
+    }
+
+    public function getNumberOfFailedFiles(): int
+    {
+        return $this->numberOfFailedFiles;
     }
 }

@@ -134,7 +134,10 @@ final class RunStravaImportConsoleCommand extends Command
         $this->importDataLock->release();
 
         $this->resourceUsage->stopTimer();
-        $this->commandBus->dispatch(new SendImportSuccessfulNotification($importedActivities));
+        $this->commandBus->dispatch(new SendImportSuccessfulNotification(
+            importedActivities: $importedActivities,
+            numberOfFailedFiles: 0,
+        ));
 
         $output->writeln(sprintf(
             '<info>%s</info>',
