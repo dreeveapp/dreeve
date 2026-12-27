@@ -34,7 +34,7 @@ final readonly class ActivityStreamValueDistributionCalculator
 
         $countCalculatedStreams = 0;
         foreach (StreamType::thatSupportDistributionValues() as $streamType) {
-            if ($existingDistributions->filterOnStreamType($streamType)) {
+            if ($existingDistributions->filterOnStreamType($streamType) instanceof ActivityStreamMetric) {
                 continue;
             }
 
