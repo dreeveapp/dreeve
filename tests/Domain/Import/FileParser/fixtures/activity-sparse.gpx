@@ -48,6 +48,16 @@
           <power>220</power>
         </extensions>
       </trkpt>
+      <!-- Strap lost its signal: 0 bpm stays in the stream, but not in the average. -->
+      <trkpt lat="45.003" lon="22.503">
+        <ele>130</ele>
+        <time>2021-09-08T00:00:40Z</time>
+        <extensions>
+          <gpxtpx:TrackPointExtension>
+            <gpxtpx:hr>0</gpxtpx:hr>
+          </gpxtpx:TrackPointExtension>
+        </extensions>
+      </trkpt>
     </trkseg>
   </trk>
 </gpx>
