@@ -12,7 +12,12 @@
         "maxAverageSpeed": 0.976,
         "maxSpeed": 1.051,
         "elevationDifference": 0,
-        "averageHeartRate": 129
+        "averageHeartRate": 129,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     },
     {
         "lapId": "activityLap-2",
@@ -27,7 +32,12 @@
         "maxAverageSpeed": 0.976,
         "maxSpeed": 0,
         "elevationDifference": 0,
-        "averageHeartRate": 137
+        "averageHeartRate": 137,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     },
     {
         "lapId": "activityLap-3",
@@ -42,7 +52,12 @@
         "maxAverageSpeed": 0.976,
         "maxSpeed": 1.027,
         "elevationDifference": 0,
-        "averageHeartRate": 142
+        "averageHeartRate": 142,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     },
     {
         "lapId": "activityLap-4",
@@ -57,7 +72,12 @@
         "maxAverageSpeed": 0.976,
         "maxSpeed": 0,
         "elevationDifference": 0,
-        "averageHeartRate": 131
+        "averageHeartRate": 131,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     },
     {
         "lapId": "activityLap-5",
@@ -72,7 +92,12 @@
         "maxAverageSpeed": 0.976,
         "maxSpeed": 0.774,
         "elevationDifference": 0,
-        "averageHeartRate": 122
+        "averageHeartRate": 122,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     },
     {
         "lapId": "activityLap-6",
@@ -87,6 +112,11 @@
         "maxAverageSpeed": 0.976,
         "maxSpeed": 0,
         "elevationDifference": 0,
-        "averageHeartRate": 113
+        "averageHeartRate": 113,
+        "maxHeartRate": null,
+        "averagePower": null,
+        "maxPower": null,
+        "averageCadence": null,
+        "maxCadence": null
     }
 ]

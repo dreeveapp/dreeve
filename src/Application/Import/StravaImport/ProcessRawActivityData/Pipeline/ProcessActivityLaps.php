@@ -50,6 +50,11 @@ final readonly class ProcessActivityLaps implements ProcessRawDataStep
                     maxSpeed: MetersPerSecond::from($lap['max_speed']),
                     elevationDifference: Meter::from($lap['total_elevation_gain'] ?? 0),
                     averageHeartRate: empty($lap['average_heartrate']) ? null : (int) round($lap['average_heartrate']),
+                    maxHeartRate: empty($lap['max_heartrate']) ? null : (int) round($lap['max_heartrate']),
+                    averagePower: !empty($lap['device_watts']) && isset($lap['average_watts']) ? (int) round($lap['average_watts']) : null,
+                    maxPower: null,
+                    averageCadence: isset($lap['average_cadence']) ? (int) round($lap['average_cadence']) : null,
+                    maxCadence: null,
                 ));
                 ++$countLapsAdded;
             }

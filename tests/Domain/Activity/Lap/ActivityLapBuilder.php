@@ -24,6 +24,11 @@ final class ActivityLapBuilder
     private readonly MetersPerSecond $maxAverageSpeed;
     private MetersPerSecond $maxSpeed;
     private readonly Meter $elevationDifference;
+    private ?int $maxHeartRate = null;
+    private ?int $averagePower = null;
+    private ?int $maxPower = null;
+    private ?int $averageCadence = null;
+    private ?int $maxCadence = null;
 
     private function __construct()
     {
@@ -58,6 +63,11 @@ final class ActivityLapBuilder
             maxSpeed: $this->maxSpeed,
             elevationDifference: $this->elevationDifference,
             averageHeartRate: null,
+            maxHeartRate: $this->maxHeartRate,
+            averagePower: $this->averagePower,
+            maxPower: $this->maxPower,
+            averageCadence: $this->averageCadence,
+            maxCadence: $this->maxCadence,
         );
     }
 
@@ -92,6 +102,41 @@ final class ActivityLapBuilder
     public function withMaxSpeed(MetersPerSecond $maxSpeed): self
     {
         $this->maxSpeed = $maxSpeed;
+
+        return $this;
+    }
+
+    public function withAveragePower(int $averagePower): self
+    {
+        $this->averagePower = $averagePower;
+
+        return $this;
+    }
+
+    public function withMaxPower(int $maxPower): self
+    {
+        $this->maxPower = $maxPower;
+
+        return $this;
+    }
+
+    public function withAverageCadence(int $averageCadence): self
+    {
+        $this->averageCadence = $averageCadence;
+
+        return $this;
+    }
+
+    public function withMaxCadence(int $maxCadence): self
+    {
+        $this->maxCadence = $maxCadence;
+
+        return $this;
+    }
+
+    public function withMaxHeartRate(int $maxHeartRate): self
+    {
+        $this->maxHeartRate = $maxHeartRate;
 
         return $this;
     }
