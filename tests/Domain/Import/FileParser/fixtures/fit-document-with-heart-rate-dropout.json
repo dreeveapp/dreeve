@@ -1,6 +1,0 @@
-{"name":"file_id","fields":{"product_name":"Edge 530"}}
-{"name":"session","fields":{"sport":2,"sub_sport":7,"start_time":1000000000,"total_distance":100.0,"total_timer_time":20,"total_elapsed_time":21,"avg_heart_rate":94,"max_heart_rate":142}}
-{"name":"lap","fields":{"start_time":1000000000,"total_distance":100.0,"total_timer_time":20,"total_elapsed_time":21,"avg_heart_rate":94}}
-{"name":"record","fields":{"timestamp":1000000000,"distance":0.0,"enhanced_speed":5.0,"heart_rate":0}}
-{"name":"record","fields":{"timestamp":1000000010,"distance":50.0,"enhanced_speed":5.0,"heart_rate":140}}
-{"name":"record","fields":{"timestamp":1000000020,"distance":100.0,"enhanced_speed":5.0,"heart_rate":142}}
