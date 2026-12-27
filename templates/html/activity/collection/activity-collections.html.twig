@@ -112,37 +112,58 @@
         {% endfor %}
     </div>
     <div class="hidden p-4 bg-white border border-gray-200 rounded-lg shadow-xs group-data-[dataTable-view=compact]/collections:block">
-        <div class="scroll-area overflow-auto max-h-[calc(100vh-285px)]">
-            <table class="data-table">
+        <div class="scroll-area overflow-auto">
+            <table class="data-table" data-sortable-table>
                 <thead>
                 <tr>
-                    <th scope="col" class="text-left">
-                        {{ "Name"|trans }}
+                    <th scope="col" data-dataTable-sort="name" class="text-left">
+                        <div class="flex items-center">
+                            {{ "Name"|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
-                    <th scope="col" class="text-left">
-                        {{ "Type"|trans }}
+                    <th scope="col" data-dataTable-sort="type" class="text-left">
+                        <div class="flex items-center">
+                            {{ "Type"|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
-                    <th scope="col">
-                        {{ "Date"|trans }}
+                    <th scope="col" data-dataTable-sort="start-date">
+                        <div class="flex items-center justify-center">
+                            {{ "Date"|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
-                    <th scope="col">
-                        {{ "Days"|trans }}
+                    <th scope="col" data-dataTable-sort="days">
+                        <div class="flex items-center justify-center">
+                            {{ "Days"|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
-                    <th scope="col">
-                        {{ "Activities"|trans }}
+                    <th scope="col" data-dataTable-sort="activities">
+                        <div class="flex items-center justify-center">
+                            {{ "Activities"|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
-                    <th scope="col" title="{{ "Distance"|trans }}">
-                        {{ "Dist."|trans }}
+                    <th scope="col" data-dataTable-sort="distance" title="{{ "Distance"|trans }}">
+                        <div class="flex items-center justify-center">
+                            {{ "Dist."|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
-                    <th scope="col" title="{{ "Elevation"|trans }}">
-                        {{ "Elev."|trans }}
+                    <th scope="col" data-dataTable-sort="elevation" title="{{ "Elevation"|trans }}">
+                        <div class="flex items-center justify-center">
+                            {{ "Elev."|trans }}
+                            {{ svg('sorting-icon') }}
+                        </div>
                     </th>
                 </tr>
                 </thead>
                 <tbody>
                 {% for activityCollectionWithActivities in activityCollectionsWithActivities %}
                     {% set activityCollection = activityCollectionWithActivities.getActivityCollection() %}
-                    <tr class="group/row">
+                    <tr class="group/row" data-sort-values="{{ activityCollectionWithActivities.getSortables()|json_encode|e('html_attr') }}">
                         <td class="whitespace-nowrap text-left">
                             <div class="flex items-center gap-1.5">
                                 {% set countryCodes = activityCollectionWithActivities.getCountryCodes() %}
