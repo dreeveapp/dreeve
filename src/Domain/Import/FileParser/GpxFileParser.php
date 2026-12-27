@@ -348,6 +348,11 @@ final readonly class GpxFileParser implements ActivityFileParser
             maxSpeed: MetersPerSecond::from([] !== $speeds ? max($speeds) : 0.0),
             elevationDifference: Meter::from($elevationGain),
             averageHeartRate: empty($averageHeartRate) ? null : (int) round($averageHeartRate),
+            maxHeartRate: null,
+            averagePower: null,
+            maxPower: null,
+            averageCadence: null,
+            maxCadence: null,
         );
     }
 

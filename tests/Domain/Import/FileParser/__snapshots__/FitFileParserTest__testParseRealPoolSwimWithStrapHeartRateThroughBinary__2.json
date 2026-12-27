@@ -13,10 +13,10 @@
         "maxSpeed": 1.051,
         "elevationDifference": 0,
         "averageHeartRate": 129,
-        "maxHeartRate": null,
+        "maxHeartRate": 141,
         "averagePower": null,
         "maxPower": null,
-        "averageCadence": null,
+        "averageCadence": 30,
         "maxCadence": null
     },
     {
@@ -33,10 +33,10 @@
         "maxSpeed": 0,
         "elevationDifference": 0,
         "averageHeartRate": 137,
-        "maxHeartRate": null,
+        "maxHeartRate": 141,
         "averagePower": null,
         "maxPower": null,
-        "averageCadence": null,
+        "averageCadence": 0,
         "maxCadence": null
     },
     {
@@ -53,10 +53,10 @@
         "maxSpeed": 1.027,
         "elevationDifference": 0,
         "averageHeartRate": 142,
-        "maxHeartRate": null,
+        "maxHeartRate": 150,
         "averagePower": null,
         "maxPower": null,
-        "averageCadence": null,
+        "averageCadence": 31,
         "maxCadence": null
     },
     {
@@ -73,10 +73,10 @@
         "maxSpeed": 0,
         "elevationDifference": 0,
         "averageHeartRate": 131,
-        "maxHeartRate": null,
+        "maxHeartRate": 146,
         "averagePower": null,
         "maxPower": null,
-        "averageCadence": null,
+        "averageCadence": 0,
         "maxCadence": null
     },
     {
@@ -93,10 +93,10 @@
         "maxSpeed": 0.774,
         "elevationDifference": 0,
         "averageHeartRate": 122,
-        "maxHeartRate": null,
+        "maxHeartRate": 132,
         "averagePower": null,
         "maxPower": null,
-        "averageCadence": null,
+        "averageCadence": 23,
         "maxCadence": null
     },
     {
@@ -113,10 +113,10 @@
         "maxSpeed": 0,
         "elevationDifference": 0,
         "averageHeartRate": 113,
-        "maxHeartRate": null,
+        "maxHeartRate": 117,
         "averagePower": null,
         "maxPower": null,
-        "averageCadence": null,
+        "averageCadence": 0,
         "maxCadence": null
     }
 ]

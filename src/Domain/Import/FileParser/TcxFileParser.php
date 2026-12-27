@@ -255,6 +255,7 @@ final readonly class TcxFileParser implements ActivityFileParser
         $distance = $trackpointDistance ?? $this->floatChild($lap, 'DistanceMeters') ?? 0.0;
 
         $averageHeartRate = $this->intChild($lap->AverageHeartRateBpm, 'Value');
+        $maxHeartRate = $this->intChild($lap->MaximumHeartRateBpm, 'Value');
 
         return ParsedActivityLap::create(
             lapNumber: $index + 1,
@@ -266,6 +267,11 @@ final readonly class TcxFileParser implements ActivityFileParser
             maxSpeed: MetersPerSecond::from($this->floatChild($lap, 'MaximumSpeed') ?? 0.0),
             elevationDifference: Meter::from($elevationGain),
             averageHeartRate: empty($averageHeartRate) ? null : $averageHeartRate,
+            maxHeartRate: empty($maxHeartRate) ? null : $maxHeartRate,
+            averagePower: null,
+            maxPower: null,
+            averageCadence: null,
+            maxCadence: null,
         );
     }
 

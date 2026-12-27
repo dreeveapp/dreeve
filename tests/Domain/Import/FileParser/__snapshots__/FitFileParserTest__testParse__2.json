@@ -13,10 +13,10 @@
         "maxSpeed": 6,
         "elevationDifference": 10,
         "averageHeartRate": 125,
-        "maxHeartRate": null,
-        "averagePower": null,
-        "maxPower": null,
-        "averageCadence": null,
-        "maxCadence": null
+        "maxHeartRate": 140,
+        "averagePower": 205,
+        "maxPower": 300,
+        "averageCadence": 82,
+        "maxCadence": 96
     }
 ]
