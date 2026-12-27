@@ -111,6 +111,7 @@ Dark: Escuro
 Dashboard: Painel
 Date: Data
 Day: Dia
+Days: Days
 'Days away': 'Dias restantes'
 'Days completed': 'Dias concluídos'
 'Days needed': 'Dias necessários'
@@ -591,6 +592,7 @@ Thinking...: Pensando...
 'This week': 'Esta semana'
 Thu: Qui
 Thu.: Qui.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Quadrados visitados pela primeira vez nesta atividade'
 Time: Tempo
 'Time in gear': 'Tempo por marcha'
@@ -618,6 +620,7 @@ Title: Título
 Trip: Viagem
 Tue: Ter
 Tue.: Ter.
+Type: Type
 'Unchanged compared to yesterday': 'Inalterado em comparação a ontem'
 Unspecified: 'Não especificado'
 'Upcoming maintenance': 'Manutenção futura'

@@ -111,6 +111,7 @@ Dark: Oscuro
 Dashboard: 'Panel de control'
 Date: Fecha
 Day: Día
+Days: Days
 'Days away': 'Días fuera'
 'Days completed': 'Días completados'
 'Days needed': 'Días necesarios'
@@ -591,6 +592,7 @@ Thinking...: Pensando...
 'This week': 'Esta semana'
 Thu: Jue
 Thu.: Jue.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Cuadrículas visitadas por primera vez en esta actividad'
 Time: Tiempo
 'Time in gear': 'Tiempo en equipamiento'
@@ -618,6 +620,7 @@ Title: Título
 Trip: Viaje
 Tue: Mar
 Tue.: Mar.
+Type: Type
 'Unchanged compared to yesterday': 'Sin cambios en comparación con ayer'
 Unspecified: 'No especificado'
 'Upcoming maintenance': 'Próximo mantenimiento'

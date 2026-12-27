@@ -111,6 +111,7 @@ Dark: Dark
 Dashboard: 仪表板
 Date: 日期
 Day: Day
+Days: Days
 'Days away': 'Days away'
 'Days completed': 'Days completed'
 'Days needed': 所需天数
@@ -591,6 +592,7 @@ Thinking...: 思考中...
 'This week': 'This week'
 Thu: 周四
 Thu.: Thu.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
 Time: 时间
 'Time in gear': 'Time in gear'
@@ -618,6 +620,7 @@ Title: Title
 Trip: Trip
 Tue: 周二
 Tue.: Tue.
+Type: Type
 'Unchanged compared to yesterday': 'Unchanged compared to yesterday'
 Unspecified: 未指定
 'Upcoming maintenance': 'Upcoming maintenance'

@@ -111,6 +111,7 @@ Dark: Sombre
 Dashboard: 'Tableau de bord'
 Date: Date
 Day: Jour
+Days: Days
 'Days away': "Jours d'absence"
 'Days completed': 'Jours réalisés'
 'Days needed': 'Jours nécessaires'
@@ -591,6 +592,7 @@ Thinking...: Réfléchit...
 'This week': 'Cette semaine'
 Thu: Jeu
 Thu.: Jeu.
+Tiles: Tiles
 'Tiles visited for the first time in this activity': 'Tuiles visitées pour la première fois lors de cette activité'
 Time: Temps
 'Time in gear': 'Temps par matériel'
@@ -618,6 +620,7 @@ Title: Titre
 Trip: Voyage
 Tue: Mar
 Tue.: Mar.
+Type: Type
 'Unchanged compared to yesterday': 'Inchangé par rapport à hier'
 Unspecified: 'Non spécifié'
 'Upcoming maintenance': 'Maintenance à venir'
