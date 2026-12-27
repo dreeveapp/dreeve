@@ -27,8 +27,17 @@ final readonly class ActivityStreamValueDistributionCalculator
         $activity = $this->activityRepository->find($activityId);
         $sportType = $activity->getSportType();
 
+        $existingDistributions = $this->activityStreamMetricRepository->findByActivityIdAndMetricType(
+            activityId: $activityId,
+            metricType: ActivityStreamMetricType::VALUE_DISTRIBUTION,
+        );
+
         $countCalculatedStreams = 0;
         foreach (StreamType::thatSupportDistributionValues() as $streamType) {
+            if ($existingDistributions->filterOnStreamType($streamType)) {
+                continue;
+            }
+
             $stream = null;
             try {
                 $stream = $this->activityStreamRepository->findOneByActivityAndStreamType(
