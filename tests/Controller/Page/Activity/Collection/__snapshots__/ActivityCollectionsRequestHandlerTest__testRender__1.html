@@ -1,6 +1,5 @@
 <html><body><main class="p-4 md:ml-64 sidebar-collapsed:md:ml-16 h-auto min-h-screen pt-20 text-gray-900">
-        <div class="group/collections" data-view-switch="collections">
-<div class="flex items-center justify-between gap-4 mb-4">
+        <div class="flex items-center justify-between gap-4 mb-4">
     <nav class="flex min-w-0 max-w-full overflow-hidden " aria-label="Breadcrumb">
     <ol class="flex min-w-0 items-center gap-x-1 text-xs font-medium">
         <li class="inline-flex items-center shrink-0">
@@ -17,23 +16,17 @@
             </ol>
 </nav>
     <div class="flex items-center gap-2">
-        <div class="shrink-0 inline-flex" role="radiogroup" aria-label="List view">
-            <div class="flex">
-            <input type="radio" id="dataTableView-tiles" name="dataTableView" data-datatable-view-option="tiles" class="sr-only peer" checked>
-            <label for="dataTableView-tiles" title="Tiles" aria-label="Tiles" class="rounded-s-lg inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
-                <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"></path></svg>
-            </label>
-        </div>
-            <div class="flex">
-            <input type="radio" id="dataTableView-compact" name="dataTableView" data-datatable-view-option="compact" class="sr-only peer">
-            <label for="dataTableView-compact" title="Compact list" aria-label="Compact list" class="-ms-px rounded-e-lg inline-flex items-center cursor-pointer p-2.5 bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 peer-checked:relative peer-checked:text-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:hover:text-primary peer-checked:hover:bg-primary/20 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40 transition-colors duration-75">
-                <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z"></path></svg>
-            </label>
-        </div>
-    </div>
+        <div class="shrink-0 inline-flex" role="group" aria-label="List view">
+                            <a href="/collections" title="Tiles" aria-label="Tiles" aria-current="page" class="rounded-s-lg inline-flex items-center p-2.5 border relative text-primary border-primary bg-primary-soft hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary/40 transition-colors duration-75">
+                    <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"></path></svg>
+                </a>
+                            <a href="/collections?view=compact" title="Compact list" aria-label="Compact list" class="-ms-px rounded-e-lg inline-flex items-center p-2.5 border bg-white border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary/40 transition-colors duration-75">
+                    <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 7h10M10 12h10M10 17h10M5 7.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Zm0 5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1Z"></path></svg>
+                </a>
+                    </div>
             </div>
 </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 group-data-[dataTable-view=compact]/collections:hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 <a href="/collections/activityCollection-2" aria-label="Gran fondo" class="group group/image flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3 shadow-xs hover:border-primary transition">
                 <div class="no-dark h-40 relative overflow-hidden rounded-lg bg-gray-200">
                                                                     <div class="absolute inset-0 z-0 pointer-events-none" style="background-color:#bbbbb7" data-leaflet='{"polylineUrl":"\/api\/internal\/collections\/activityCollection-2\/polylines","tileLayer":"https:\/\/tile.openstreetmap.org\/{z}\/{x}\/{y}.png","minZoom":1,"maxZoom":17,"imageOverlay":null,"bounds":[],"interactive":false}'></div>
@@ -226,215 +219,5 @@
                 </div>
             </a>
             </div>
-    <div class="hidden p-4 bg-white border border-gray-200 rounded-lg shadow-xs group-data-[dataTable-view=compact]/collections:block">
-        <div class="scroll-area overflow-auto">
-            <table class="data-table" data-sortable-table>
-                <thead>
-                <tr>
-                    <th scope="col" data-datatable-sort="name" class="text-left">
-                        <div class="flex items-center">
-                            Name
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                    <th scope="col" data-datatable-sort="type" class="text-left">
-                        <div class="flex items-center">
-                            Type
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                    <th scope="col" data-datatable-sort="start-date">
-                        <div class="flex items-center justify-center">
-                            Date
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                    <th scope="col" data-datatable-sort="days">
-                        <div class="flex items-center justify-center">
-                            Days
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                    <th scope="col" data-datatable-sort="activities">
-                        <div class="flex items-center justify-center">
-                            Activities
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                    <th scope="col" data-datatable-sort="distance" title="Distance">
-                        <div class="flex items-center justify-center">
-                            Dist.
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                    <th scope="col" data-datatable-sort="elevation" title="Elevation">
-                        <div class="flex items-center justify-center">
-                            Elev.
-                            <div class="ml-1.5 group sorting-icon" aria-sort="none">
-<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
-</div>
-                        </div>
-                    </th>
-                </tr>
-                </thead>
-                <tbody>
-                                                        <tr class="group/row" data-sort-values='{"name":"gran fondo","type":"event","start-date":1693947938,"days":1,"activities":1,"distance":6106,"elevation":9}'>
-                        <td class="whitespace-nowrap text-left">
-                            <div class="flex items-center gap-1.5">
-                                                                                                    <span class="flex items-center gap-1">
-                                                                                    <img src="/assets/images/flags/be.svg" width="15" class="rounded-xs" alt="BE">
-                                                                            </span>
-                                                                <a class="block max-w-100 truncate font-medium text-blue-600 hover:underline" title="Gran fondo" href="/collections/activityCollection-2">
-                                    Gran fondo
-                                </a>
-                            </div>
-                        </td>
-                        <td class="whitespace-nowrap text-left">
-                            Event
-                        </td>
-                        <td class="whitespace-nowrap">
-                            05-09-2023
-                                                    </td>
-                        <td>
-                            1
-                        </td>
-                        <td>
-                            1
-                        </td>
-                        <td class="whitespace-nowrap">
-                            6<span class="text-xxs ml-px whitespace-nowrap">km</span>
-                        </td>
-                        <td class="whitespace-nowrap">
-                            9<span class="text-xxs ml-px whitespace-nowrap">m</span>
-                        </td>
-                    </tr>
-                                                        <tr class="group/row" data-sort-values='{"name":"local 7.3k","type":"race","start-date":1693861538,"days":9,"activities":2,"distance":12212,"elevation":18}'>
-                        <td class="whitespace-nowrap text-left">
-                            <div class="flex items-center gap-1.5">
-                                                                                                <a class="block max-w-100 truncate font-medium text-blue-600 hover:underline" title="Local 7.3k" href="/collections/activityCollection-5">
-                                    Local 7.3k
-                                </a>
-                            </div>
-                        </td>
-                        <td class="whitespace-nowrap text-left">
-                            Race
-                        </td>
-                        <td class="whitespace-nowrap">
-                            04-09-2023
-                                                            - 12-09-2023
-                                                    </td>
-                        <td>
-                            9
-                        </td>
-                        <td>
-                            2
-                        </td>
-                        <td class="whitespace-nowrap">
-                            12<span class="text-xxs ml-px whitespace-nowrap">km</span>
-                        </td>
-                        <td class="whitespace-nowrap">
-                            18<span class="text-xxs ml-px whitespace-nowrap">m</span>
-                        </td>
-                    </tr>
-                                                        <tr class="group/row" data-sort-values='{"name":"marathon","type":"race","start-date":1693861538,"days":1,"activities":1,"distance":6106,"elevation":9}'>
-                        <td class="whitespace-nowrap text-left">
-                            <div class="flex items-center gap-1.5">
-                                                                                                <a class="block max-w-100 truncate font-medium text-blue-600 hover:underline" title="Marathon" href="/collections/activityCollection-6">
-                                    Marathon
-                                </a>
-                            </div>
-                        </td>
-                        <td class="whitespace-nowrap text-left">
-                            Race
-                        </td>
-                        <td class="whitespace-nowrap">
-                            04-09-2023
-                                                    </td>
-                        <td>
-                            1
-                        </td>
-                        <td>
-                            1
-                        </td>
-                        <td class="whitespace-nowrap">
-                            6<span class="text-xxs ml-px whitespace-nowrap">km</span>
-                        </td>
-                        <td class="whitespace-nowrap">
-                            9<span class="text-xxs ml-px whitespace-nowrap">m</span>
-                        </td>
-                    </tr>
-                                                        <tr class="group/row" data-sort-values='{"name":"summer trip","type":"trip","start-date":1690536843,"days":35,"activities":2,"distance":45963,"elevation":293}'>
-                        <td class="whitespace-nowrap text-left">
-                            <div class="flex items-center gap-1.5">
-                                                                                                <a class="block max-w-100 truncate font-medium text-blue-600 hover:underline" title="Summer trip" href="/collections/activityCollection-1">
-                                    Summer trip
-                                </a>
-                            </div>
-                        </td>
-                        <td class="whitespace-nowrap text-left">
-                            Trip
-                        </td>
-                        <td class="whitespace-nowrap">
-                            28-07-2023
-                                                            - 31-08-2023
-                                                    </td>
-                        <td>
-                            35
-                        </td>
-                        <td>
-                            2
-                        </td>
-                        <td class="whitespace-nowrap">
-                            46<span class="text-xxs ml-px whitespace-nowrap">km</span>
-                        </td>
-                        <td class="whitespace-nowrap">
-                            293<span class="text-xxs ml-px whitespace-nowrap">m</span>
-                        </td>
-                    </tr>
-                                                        <tr class="group/row" data-sort-values='{"name":"ski week","type":"trip","start-date":1673686800,"days":2,"activities":2,"distance":20000,"elevation":0}'>
-                        <td class="whitespace-nowrap text-left">
-                            <div class="flex items-center gap-1.5">
-                                                                                                <a class="block max-w-100 truncate font-medium text-blue-600 hover:underline" title="Ski week" href="/collections/activityCollection-4">
-                                    Ski week
-                                </a>
-                            </div>
-                        </td>
-                        <td class="whitespace-nowrap text-left">
-                            Trip
-                        </td>
-                        <td class="whitespace-nowrap">
-                            14-01-2023
-                                                            - 15-01-2023
-                                                    </td>
-                        <td>
-                            2
-                        </td>
-                        <td>
-                            2
-                        </td>
-                        <td class="whitespace-nowrap">
-                            20<span class="text-xxs ml-px whitespace-nowrap">km</span>
-                        </td>
-                        <td class="whitespace-nowrap">
-                            0<span class="text-xxs ml-px whitespace-nowrap">m</span>
-                        </td>
-                    </tr>
-                                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
 
     </main></body></html>

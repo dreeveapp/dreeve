@@ -102,7 +102,7 @@ class ActivityCollectionsRequestHandlerTest extends AdminWebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertStringEndsWith(
-            'activity-collections.auth=anon',
+            'activity-collections.tiles.auth=anon',
             (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
         );
         $this->assertResponseHeaderSame(
@@ -110,6 +110,15 @@ class ActivityCollectionsRequestHandlerTest extends AdminWebTestCase
             'settings.appearance, activity.collections, activities, activity.images, activity.route',
         );
         $this->assertStringNotContainsString('Not started yet', (string) $this->client->getResponse()->getContent());
+        $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
+
+        $this->client->request('GET', '/collections?view=compact');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringEndsWith(
+            'activity-collections.compact.auth=anon',
+            (string) $this->client->getResponse()->headers->get('X-Dreeve-Cache-Key'),
+        );
         $this->assertMatchesPageSnapshot((string) $this->client->getResponse()->getContent());
     }
 
