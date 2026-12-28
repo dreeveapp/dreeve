@@ -78,7 +78,7 @@
         "symfony/uid": "8.2.*",
         "symfony/yaml": "8.2.*",
         "twig/twig": "^3.29",
-        "web-token/jwt-library": "^4.2",
+        "web-token/jwt-library": "^5.0",
         "wyrihaximus/react-cron": "^5.3"
     },
     "require-dev": {
