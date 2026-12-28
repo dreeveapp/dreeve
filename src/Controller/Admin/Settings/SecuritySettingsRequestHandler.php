@@ -9,7 +9,6 @@ use App\Domain\Settings\SettingsGroup;
 use App\Domain\Settings\SettingsRepository;
 use App\Domain\Settings\UpdateSettings\UpdateSettings;
 use App\Infrastructure\Config\AdminAllowedIpAddresses;
-use App\Infrastructure\Http\ClientIpResolver;
 use App\Infrastructure\Http\Response\HtmlResponse;
 use App\Infrastructure\Security\Admin\AdminUserName;
 use App\Infrastructure\Security\Oidc\OidcCaFilePath;
@@ -32,7 +31,6 @@ final readonly class SecuritySettingsRequestHandler
         private SettingsRepository $settingsRepository,
         private AdminUserName $adminUserName,
         private AdminAllowedIpAddresses $adminAllowedIpAddresses,
-        private ClientIpResolver $clientIpResolver,
         private ApiToken $apiKey,
         private McpToken $mcpKey,
         #[\SensitiveParameter]
@@ -51,7 +49,7 @@ final readonly class SecuritySettingsRequestHandler
             'settings' => $this->settingsRepository->findGroup(SettingsGroup::SECURITY),
             'adminUsername' => $this->adminUserName,
             'adminAllowedIpAddresses' => $this->adminAllowedIpAddresses,
-            'clientIpAddress' => $this->clientIpResolver->resolve($request),
+            'clientIpAddress' => $request->getClientIp(),
             'apiKey' => $this->apiKey,
             'mcpKey' => $this->mcpKey,
             'oidcConfig' => $this->oidcConfig,
