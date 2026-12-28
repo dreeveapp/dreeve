@@ -41,24 +41,57 @@
                 </svg>
             </summary>
             <div class="mt-4 relative overflow-x-auto">
-                <table class="data-table">
+                <table class="data-table" data-sortable-table>
                     <thead>
                     <tr>
-                        <th scope="col" class="narrow">{{ "Date"|trans }}</th>
+                        <th scope="col" class="narrow" data-dataTable-sort="start-date">
+                            <div class="flex items-center justify-center">
+                                {{ "Date"|trans }}
+                                {{ svg('sorting-icon') }}
+                            </div>
+                        </th>
                         <th scope="col" class="text-left narrow">{{ "Activity"|trans }}</th>
                         {% if not raceDistance %}
-                            <th scope="col">{{ "Distance"|trans }}</th>
+                            <th scope="col" data-dataTable-sort="distance">
+                                <div class="flex items-center justify-center">
+                                    {{ "Distance"|trans }}
+                                    {{ svg('sorting-icon') }}
+                                </div>
+                            </th>
                         {% endif %}
-                        <th scope="col">{{ "Time"|trans }}</th>
-                        <th scope="col">{% if activityCollectionWithActivities.getActivities().getFirst().getSportType().getVelocityUnit().isPace() %}{{ "Pace"|trans }}{% else %}{{ "Speed"|trans }}{% endif %}</th>
-                        <th scope="col">{{ "HR"|trans }}</th>
-                        <th scope="col">{{ "Elevation"|trans }}</th>
+                        <th scope="col" data-dataTable-sort="elapsed-time">
+                            <div class="flex items-center justify-center">
+                                {{ "Time"|trans }}
+                                {{ svg('sorting-icon') }}
+                            </div>
+                        </th>
+                        <th scope="col" data-dataTable-sort="speed">
+                            <div class="flex items-center justify-center">
+                                {% if activityCollectionWithActivities.getActivities().getFirst().getSportType().getVelocityUnit().isPace() %}{{ "Pace"|trans }}{% else %}{{ "Speed"|trans }}{% endif %}
+                                {{ svg('sorting-icon') }}
+                            </div>
+                        </th>
+                        <th scope="col" data-dataTable-sort="heart-rate">
+                            <div class="flex items-center justify-center">
+                                {{ "HR"|trans }}
+                                {{ svg('sorting-icon') }}
+                            </div>
+                        </th>
+                        <th scope="col" data-dataTable-sort="elevation">
+                            <div class="flex items-center justify-center">
+                                {{ "Elevation"|trans }}
+                                {{ svg('sorting-icon') }}
+                            </div>
+                        </th>
                         <th scope="col">{{ "Weather"|trans }}</th>
                     </tr>
                     </thead>
                     <tbody>
                     {% for activity in activityCollectionWithActivities.getActivities().reverse() %}
-                        <tr>
+                        {% set sortValues = activity.getSortables()|merge({
+                            'speed': activityCollectionWithActivities.getActivityCollection().getAverageSpeedFor(activity).toFloat(),
+                        }) %}
+                        <tr data-sort-values="{{ sortValues|json_encode|e('html_attr') }}">
                             <td class="narrow whitespace-nowrap">
                                 {{ activity.getStartDate()|formatDate() }}
                             </td>
