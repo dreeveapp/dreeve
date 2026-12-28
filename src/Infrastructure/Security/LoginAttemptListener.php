@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Security;
 
-use App\Infrastructure\Http\ClientIpResolver;
 use App\Infrastructure\Security\Oidc\OidcAuthenticator;
 use Monolog\Attribute\WithMonologChannel;
 use Psr\Log\LoggerInterface;
@@ -25,7 +24,6 @@ final readonly class LoginAttemptListener
 
     public function __construct(
         private LoggerInterface $logger,
-        private ClientIpResolver $clientIpResolver,
     ) {
     }
 
@@ -80,7 +78,7 @@ final readonly class LoginAttemptListener
                 default => $authenticator::class,
             },
             'username' => $passport?->getBadge(UserBadge::class)?->getUserIdentifier(),
-            'ip' => $this->clientIpResolver->resolve($request),
+            'ip' => $request->getClientIp(),
             'user_agent' => $request->headers->get('User-Agent'),
         ];
     }
