@@ -32,6 +32,6 @@ final class Weeks extends Collection
             $start = $start->addWeeks(1);
         }
 
-        return Weeks::fromArray(array_values($weeks));
+        return self::fromArray(array_values($weeks));
     }
 }

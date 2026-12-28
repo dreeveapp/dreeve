@@ -18,5 +18,5 @@ interface Unit extends \Stringable, \JsonSerializable
 
     public function toInt(): int;
 
-    public function subtract(Unit $value): self;
+    public function subtract(self $value): self;
 }

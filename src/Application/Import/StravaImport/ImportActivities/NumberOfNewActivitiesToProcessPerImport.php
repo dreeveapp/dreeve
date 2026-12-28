@@ -14,7 +14,7 @@ final readonly class NumberOfNewActivitiesToProcessPerImport
         }
     }
 
-    public static function fromInt(int $value): NumberOfNewActivitiesToProcessPerImport
+    public static function fromInt(int $value): self
     {
         return new self($value);
     }

@@ -25,7 +25,7 @@ final readonly class GearId extends Identifier
         return str_starts_with($unprefixed, 'b') || str_starts_with($unprefixed, 'g');
     }
 
-    public function matches(GearId $other): bool
+    public function matches(self $other): bool
     {
         if ($this->toUnprefixedString() === $other->toUnprefixedString()) {
             return true;

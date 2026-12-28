@@ -51,7 +51,7 @@ class UnitTest extends TestCase
 
     public function testSubtractItShouldThrow(): void
     {
-        $this->expectExceptionObject(new \InvalidArgumentException('Cannot subtract value of type "App\Infrastructure\Measurement\Length\Kilometer" with type "App\Infrastructure\Measurement\Length\Mile"'));
+        $this->expectExceptionObject(new \InvalidArgumentException('Cannot subtract value of type "' . Kilometer::class . '" with type "' . Mile::class . '"'));
         Kilometer::from(220)->subtract(Mile::from(210));
     }
 

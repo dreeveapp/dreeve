@@ -48,7 +48,7 @@ final readonly class ExplorerTiles
         return self::fromFlippedTileKeys($tiles);
     }
 
-    public function without(ExplorerTiles $other): self
+    public function without(self $other): self
     {
         return new self(array_values(array_diff($this->tiles, $other->tiles)));
     }

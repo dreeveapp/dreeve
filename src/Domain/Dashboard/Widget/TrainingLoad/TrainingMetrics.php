@@ -31,7 +31,7 @@ final class TrainingMetrics
     /**
      * @param array<string, int> $intensities
      */
-    public static function create(array $intensities): TrainingMetrics
+    public static function create(array $intensities): self
     {
         return new self($intensities);
     }

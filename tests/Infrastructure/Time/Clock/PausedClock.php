@@ -15,12 +15,12 @@ readonly class PausedClock implements Clock
     {
     }
 
-    public static function on(SerializableDateTime $on): PausedClock
+    public static function on(SerializableDateTime $on): self
     {
         return new self(new MockClock($on));
     }
 
-    public static function fromString(string $dateTime): PausedClock
+    public static function fromString(string $dateTime): self
     {
         return self::on(SerializableDateTime::fromString($dateTime));
     }

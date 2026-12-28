@@ -40,11 +40,11 @@ final readonly class Json
 
     public static function encodeAndCompress(mixed $value, int $depth = 512): CompressedString
     {
-        return CompressedString::fromUncompressed(Json::encode($value, $depth));
+        return CompressedString::fromUncompressed(self::encode($value, $depth));
     }
 
     public static function uncompressAndDecode(string $json, bool $assoc = true, int $depth = 512): mixed
     {
-        return Json::decode(CompressedString::fromCompressed($json)->uncompress(), $assoc, $depth);
+        return self::decode(CompressedString::fromCompressed($json)->uncompress(), $assoc, $depth);
     }
 }

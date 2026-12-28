@@ -22,12 +22,12 @@ final readonly class Kilogram implements Weight, ConvertableToUnitSystem
         return Pound::from($this->value / Pound::FACTOR_TO_KG);
     }
 
-    public function toKilogram(): Kilogram
+    public function toKilogram(): self
     {
         return $this;
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Kilogram|Pound
+    public function toUnitSystem(UnitSystem $unitSystem): self|Pound
     {
         if (UnitSystem::METRIC === $unitSystem) {
             return $this;

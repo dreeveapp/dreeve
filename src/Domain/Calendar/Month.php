@@ -96,7 +96,7 @@ final readonly class Month
         return self::fromDate($date);
     }
 
-    public function isBefore(Month $other): bool
+    public function isBefore(self $other): bool
     {
         if ($this->getYear() < $other->getYear()) {
             return true;
@@ -108,7 +108,7 @@ final readonly class Month
         return $this->getMonth() < $other->getMonth();
     }
 
-    public function isAfter(Month $other): bool
+    public function isAfter(self $other): bool
     {
         if ($this->getYear() > $other->getYear()) {
             return true;

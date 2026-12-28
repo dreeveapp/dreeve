@@ -145,7 +145,7 @@ final class SegmentEffort implements SupportsAITooling
         return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()));
     }
 
-    public function getElapsedTimeGapFormatted(SegmentEffort $bestEffort): string
+    public function getElapsedTimeGapFormatted(self $bestEffort): string
     {
         return $this->formatDurationAsClock((int) round($this->getElapsedTimeInSeconds()) - (int) round($bestEffort->getElapsedTimeInSeconds()));
     }

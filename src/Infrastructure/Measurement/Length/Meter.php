@@ -27,7 +27,7 @@ final readonly class Meter implements ConvertableToMeter, ConvertableToUnitSyste
         return Kilometer::from($this->value / 1000);
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Meter|Foot
+    public function toUnitSystem(UnitSystem $unitSystem): self|Foot
     {
         if (UnitSystem::METRIC === $unitSystem) {
             return $this;
@@ -36,7 +36,7 @@ final readonly class Meter implements ConvertableToMeter, ConvertableToUnitSyste
         return $this->toFoot();
     }
 
-    public function toMeter(): Meter
+    public function toMeter(): self
     {
         return $this;
     }

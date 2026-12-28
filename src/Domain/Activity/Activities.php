@@ -39,12 +39,12 @@ final class Activities extends Collection
     {
         $activitiesPerActivityType = [];
         foreach ($activityTypes as $activityType) {
-            $activitiesPerActivityType[$activityType->value] = Activities::empty();
+            $activitiesPerActivityType[$activityType->value] = self::empty();
         }
 
         foreach ($this as $activity) {
             $activityType = $activity->getSportType()->getActivityType()->value;
-            $activitiesPerActivityType[$activityType] ??= Activities::empty();
+            $activitiesPerActivityType[$activityType] ??= self::empty();
             $activitiesPerActivityType[$activityType]->add($activity);
         }
 

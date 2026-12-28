@@ -28,9 +28,9 @@ enum CombinedStreamType: string implements TranslatableInterface
     public function getStreamType(): StreamType
     {
         return match ($this) {
-            CombinedStreamType::PACE, CombinedStreamType::VELOCITY => StreamType::VELOCITY,
-            CombinedStreamType::STEPS_PER_MINUTE => StreamType::CADENCE,
-            CombinedStreamType::GRADE => StreamType::GRADE,
+            self::PACE, self::VELOCITY => StreamType::VELOCITY,
+            self::STEPS_PER_MINUTE => StreamType::CADENCE,
+            self::GRADE => StreamType::GRADE,
             default => StreamType::from($this->value),
         };
     }
@@ -38,15 +38,15 @@ enum CombinedStreamType: string implements TranslatableInterface
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
         return match ($this) {
-            CombinedStreamType::DISTANCE => $translator->trans('Distance'),
-            CombinedStreamType::ALTITUDE => $translator->trans('Elevation'),
-            CombinedStreamType::HEART_RATE => $translator->trans('Heart rate'),
-            CombinedStreamType::CADENCE,
-            CombinedStreamType::STEPS_PER_MINUTE => $translator->trans('Cadence'),
-            CombinedStreamType::WATTS => $translator->trans('Power'),
-            CombinedStreamType::PACE => $translator->trans('Pace'),
-            CombinedStreamType::VELOCITY => $translator->trans('Speed'),
-            CombinedStreamType::TEMP => $translator->trans('Temperature'),
+            self::DISTANCE => $translator->trans('Distance'),
+            self::ALTITUDE => $translator->trans('Elevation'),
+            self::HEART_RATE => $translator->trans('Heart rate'),
+            self::CADENCE,
+            self::STEPS_PER_MINUTE => $translator->trans('Cadence'),
+            self::WATTS => $translator->trans('Power'),
+            self::PACE => $translator->trans('Pace'),
+            self::VELOCITY => $translator->trans('Speed'),
+            self::TEMP => $translator->trans('Temperature'),
             default => throw new \RuntimeException(sprintf('Cannot translate CombinedStreamType "%s"', $this->value)),
         };
     }
@@ -54,14 +54,14 @@ enum CombinedStreamType: string implements TranslatableInterface
     public function getSuffix(UnitSystem $unitSystem, SportType $sportType): string
     {
         return match ($this) {
-            CombinedStreamType::HEART_RATE => 'bpm',
-            CombinedStreamType::CADENCE => 'rpm',
-            CombinedStreamType::STEPS_PER_MINUTE => 'spm',
-            CombinedStreamType::WATTS => 'watt',
-            CombinedStreamType::PACE => $unitSystem->paceSymbol(),
-            CombinedStreamType::ALTITUDE => $unitSystem->elevationSymbol(),
-            CombinedStreamType::VELOCITY => $sportType->getVelocityUnit()->speedSymbol($unitSystem),
-            CombinedStreamType::TEMP => $unitSystem->temperatureSymbol(),
+            self::HEART_RATE => 'bpm',
+            self::CADENCE => 'rpm',
+            self::STEPS_PER_MINUTE => 'spm',
+            self::WATTS => 'watt',
+            self::PACE => $unitSystem->paceSymbol(),
+            self::ALTITUDE => $unitSystem->elevationSymbol(),
+            self::VELOCITY => $sportType->getVelocityUnit()->speedSymbol($unitSystem),
+            self::TEMP => $unitSystem->temperatureSymbol(),
             default => throw new \RuntimeException('Suffix not supported for '.$this->value),
         };
     }
@@ -69,14 +69,14 @@ enum CombinedStreamType: string implements TranslatableInterface
     public function getSeriesColor(): string
     {
         return match ($this) {
-            CombinedStreamType::ALTITUDE => '#a6a6a6',
-            CombinedStreamType::HEART_RATE => '#ee6666',
-            CombinedStreamType::CADENCE,
-            CombinedStreamType::STEPS_PER_MINUTE => '#91cc75',
-            CombinedStreamType::WATTS => '#73c0de',
-            CombinedStreamType::PACE,
-            CombinedStreamType::VELOCITY => '#fac858',
-            CombinedStreamType::TEMP => '#fc8452',
+            self::ALTITUDE => '#a6a6a6',
+            self::HEART_RATE => '#ee6666',
+            self::CADENCE,
+            self::STEPS_PER_MINUTE => '#91cc75',
+            self::WATTS => '#73c0de',
+            self::PACE,
+            self::VELOCITY => '#fac858',
+            self::TEMP => '#fc8452',
             default => '#cccccc',
         };
     }

@@ -33,7 +33,7 @@ final readonly class KmPerHour implements Velocity
         return MetersPerSecond::from(round($this->value * 0.2777777778, 3));
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): KmPerHour|MilesPerHour
+    public function toUnitSystem(UnitSystem $unitSystem): self|MilesPerHour
     {
         if (UnitSystem::METRIC === $unitSystem) {
             return $this;

@@ -141,7 +141,7 @@ final class Activity
     public static function createFromRawStravaData(array $rawData): self
     {
         $startDate = SerializableDateTime::createFromFormat(
-            format: Activity::DATE_TIME_FORMAT,
+            format: self::DATE_TIME_FORMAT,
             datetime: $rawData['start_date_local'],
             timezone: SerializableTimezone::default(),
         );

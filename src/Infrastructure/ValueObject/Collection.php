@@ -112,7 +112,7 @@ abstract class Collection implements \Countable, \IteratorAggregate, \JsonSerial
     /**
      * @param Collection<T> $collection
      */
-    public function mergeWith(Collection $collection): static
+    public function mergeWith(self $collection): static
     {
         foreach ($collection as $item) {
             $this->add($item);

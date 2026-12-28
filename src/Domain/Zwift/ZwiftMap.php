@@ -95,7 +95,7 @@ final readonly class ZwiftMap implements LeafletMap
                 && $coordinate->getLatitude()->toFloat() >= $bounds[1]->getLatitude()->toFloat()
                 && $coordinate->getLongitude()->toFloat() >= $bounds[0]->getLongitude()->toFloat()
                 && $coordinate->getLongitude()->toFloat() <= $bounds[1]->getLongitude()->toFloat()) {
-                return new ZwiftMap(
+                return new self(
                     mapName: $mapName,
                     bounds: $bounds
                 );

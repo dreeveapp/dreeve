@@ -53,7 +53,7 @@ final readonly class Pagination
         return intdiv($this->offset, $this->limit) + 1;
     }
 
-    public function next(): Pagination
+    public function next(): self
     {
         return new self($this->offset + $this->limit, $this->limit);
     }

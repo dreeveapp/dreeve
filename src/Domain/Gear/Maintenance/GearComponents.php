@@ -34,7 +34,7 @@ final class GearComponents extends Collection
         return $gearIds->unique();
     }
 
-    public function withoutRetired(): GearComponents
+    public function withoutRetired(): self
     {
         return $this->filter(static fn (GearComponent $gearComponent): bool => !$gearComponent->isRetired());
     }
@@ -44,9 +44,9 @@ final class GearComponents extends Collection
         return $this->resolveUsageWindowsFor($gearComponent)->getGearIdsActiveOn($now);
     }
 
-    public function getParentComponentsOf(GearComponent $gearComponent, SerializableDateTime $on): GearComponents
+    public function getParentComponentsOf(GearComponent $gearComponent, SerializableDateTime $on): self
     {
-        $parentComponents = GearComponents::empty();
+        $parentComponents = self::empty();
         foreach ($gearComponent->getInstallations() as $installation) {
             if (!$installation->isActiveOn($on)) {
                 continue;

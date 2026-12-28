@@ -41,8 +41,7 @@ final readonly class PageMetadataRenderer
             throw new \LogicException('Page metadata can only be rendered for a request');
         }
 
-        $description = $metadata->getDescription();
-        $description ??= $this->cacheableRenderer->render(
+        $description = $metadata->getDescription() ?? $this->cacheableRenderer->render(
             cacheability: Cacheability::for(
                 cacheKey: 'page-metadata.description',
                 cacheTags: CacheTags::of(
