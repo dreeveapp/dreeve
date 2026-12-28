@@ -3,31 +3,61 @@
         Zwift stats
     </h3>
     <div class="relative overflow-auto max-h-65">
-        <table class="data-table">
+        <table class="data-table" data-sortable-table>
             <thead>
             <tr>
-                <th scope="col" class="narrow sticky left-0 bg-gray-50">
-                    World
+                <th scope="col" class="narrow sticky left-0 bg-gray-50" data-datatable-sort="world">
+                    <div class="flex items-center justify-center">
+                        World
+                        <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                    </div>
                 </th>
-                <th scope="col" class="narrow">
-                    # workouts
+                <th scope="col" class="narrow" data-datatable-sort="workouts">
+                    <div class="flex items-center justify-center">
+                        # workouts
+                        <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                    </div>
                 </th>
-                <th scope="col">
-                    Dist.
+                <th scope="col" data-datatable-sort="distance">
+                    <div class="flex items-center justify-center">
+                        Dist.
+                        <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                    </div>
                 </th>
-                <th scope="col">
-                    Elev.
+                <th scope="col" data-datatable-sort="elevation">
+                    <div class="flex items-center justify-center">
+                        Elev.
+                        <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                    </div>
                 </th>
-                <th scope="col">
-                    Moving time
+                <th scope="col" data-datatable-sort="moving-time">
+                    <div class="flex items-center justify-center">
+                        Moving time
+                        <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                    </div>
                 </th>
-                <th scope="col">
-                    Cal.
+                <th scope="col" data-datatable-sort="calories">
+                    <div class="flex items-center justify-center">
+                        Cal.
+                        <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                    </div>
                 </th>
             </tr>
             </thead>
             <tbody>
-                            <tr class="group/row">
+                                            <tr class="group/row" data-sort-values='{"world":"watopia","workouts":1,"distance":33.548,"elevation":278,"moving-time":3786,"calories":695}'>
                     <th scope="row" class="narrow sticky left-0 bg-white font-medium text-gray-900 whitespace-nowrap">
                         <div class="flex items-center gap-x-2">
                             <img class="shrink-0 size-10 object-cover lazy rounded-sm" src="/assets/placeholder.webp" data-src="/assets/images/maps/thumbs/zwift-watopia.webp" alt="Watopia">

@@ -3,32 +3,58 @@
         {{ widgetTitle|e }}
     </h3>
     <div class="relative overflow-auto max-h-65">
-        <table class="data-table">
+        <table class="data-table" data-sortable-table>
             <thead>
             <tr>
-                <th scope="col" class="narrow sticky left-0 bg-gray-50">
-                    {{ "World"|trans }}
+                <th scope="col" class="narrow sticky left-0 bg-gray-50" data-dataTable-sort="world">
+                    <div class="flex items-center justify-center">
+                        {{ "World"|trans }}
+                        {{ svg('sorting-icon') }}
+                    </div>
                 </th>
-                <th scope="col" class="narrow">
-                    # {{ "workouts"|trans }}
+                <th scope="col" class="narrow" data-dataTable-sort="workouts">
+                    <div class="flex items-center justify-center">
+                        # {{ "workouts"|trans }}
+                        {{ svg('sorting-icon') }}
+                    </div>
                 </th>
-                <th scope="col">
-                    {{ "Dist."|trans }}
+                <th scope="col" data-dataTable-sort="distance">
+                    <div class="flex items-center justify-center">
+                        {{ "Dist."|trans }}
+                        {{ svg('sorting-icon') }}
+                    </div>
                 </th>
-                <th scope="col">
-                    {{ "Elev."|trans }}
+                <th scope="col" data-dataTable-sort="elevation">
+                    <div class="flex items-center justify-center">
+                        {{ "Elev."|trans }}
+                        {{ svg('sorting-icon') }}
+                    </div>
                 </th>
-                <th scope="col">
-                    {{ "Moving time"|trans }}
+                <th scope="col" data-dataTable-sort="moving-time">
+                    <div class="flex items-center justify-center">
+                        {{ "Moving time"|trans }}
+                        {{ svg('sorting-icon') }}
+                    </div>
                 </th>
-                <th scope="col">
-                    {{ "Cal."|trans }}
+                <th scope="col" data-dataTable-sort="calories">
+                    <div class="flex items-center justify-center">
+                        {{ "Cal."|trans }}
+                        {{ svg('sorting-icon') }}
+                    </div>
                 </th>
             </tr>
             </thead>
             <tbody>
             {% for statistic in statsPerWorld %}
-                <tr class="group/row">
+                {% set sortValues = {
+                    'world': statistic.zwiftWorld.getLabel()|lower,
+                    'workouts': statistic.numberOfActivities,
+                    'distance': statistic.distance.toFloat(),
+                    'elevation': statistic.elevation.toFloat(),
+                    'moving-time': statistic.movingTime.toFloat(),
+                    'calories': statistic.calories,
+                } %}
+                <tr class="group/row" data-sort-values="{{ sortValues|json_encode|e('html_attr') }}">
                     <th scope="row"
                         class="narrow sticky left-0 bg-white font-medium text-gray-900 whitespace-nowrap">
                         <div class="flex items-center gap-x-2">
