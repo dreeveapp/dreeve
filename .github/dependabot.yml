@@ -28,8 +28,15 @@ updates:
       - "robiningelbrecht"
     labels:
       - "tech debt"
+    groups:
+      symfony-ai:
+        patterns:
+          - 'symfony/ai-*'
+          - 'symfony/mcp-bundle'
+      symfony:
+        patterns:
+          - 'symfony/*'
     ignore:
-      - dependency-name: 'symfony/*'
       - dependency-name: '*'
         update-types:
           ['version-update:semver-patch', 'version-update:semver-minor']
