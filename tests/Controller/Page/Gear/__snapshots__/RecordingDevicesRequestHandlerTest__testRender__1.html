@@ -42,19 +42,39 @@
         </li>
     </ul>
     <!-- RECORDING DEVICES -->
-    <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+    <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs" data-sortable-table>
         <h3 class="mb-4 text-lg font-semibold">
             Recording devices
         </h3>
         <div class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] px-4 py-3 bg-gray-50 text-gray-500 text-xxs uppercase font-semibold">
-            <div>Recording device</div>
-            <div>Dist.</div>
-            <div class="hidden lg:block">Moving time</div>
+            <div data-datatable-sort="name" class="flex items-center cursor-pointer">
+                Recording device
+                <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+            </div>
+            <div data-datatable-sort="distance" class="flex items-center cursor-pointer">
+                Dist.
+                <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+            </div>
+            <div data-datatable-sort="moving-time" class="hidden lg:flex items-center cursor-pointer">
+                Moving time
+                <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+            </div>
             <div class="hidden lg:block">Last 12 months</div>
-            <div class="hidden lg:block">Last used</div>
+            <div data-datatable-sort="last-used" class="hidden lg:flex items-center cursor-pointer">
+                Last used
+                <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+            </div>
             <div></div>
         </div>
-                                <details class="group/row border-t border-gray-100">
+                                <details class="group/row border-t border-gray-100" data-sort-values='{"name":"polar vantage m","distance":161.669,"moving-time":9752,"last-used":1694552738}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Polar Vantage M</div>
@@ -152,7 +172,7 @@
         </div>
     </details>
 
-                                <details class="group/row border-t border-gray-100">
+                                <details class="group/row border-t border-gray-100" data-sort-values='{"name":"zwift","distance":67.096,"moving-time":7572,"last-used":1693499735}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Zwift</div>
@@ -233,7 +253,7 @@
         </div>
     </details>
 
-                                <details class="group/row border-t border-gray-100">
+                                <details class="group/row border-t border-gray-100" data-sort-values='{"name":"rouvy","distance":33.548,"moving-time":3786,"last-used":1690821335}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Rouvy</div>

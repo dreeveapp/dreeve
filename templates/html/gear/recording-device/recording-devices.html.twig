@@ -19,16 +19,28 @@
     <!-- GEAR SUB MENU -->
     {% include 'html/gear/gear-sub-menu.html.twig' with {activeMenuItem: 'recordingDevices'} %}
     <!-- RECORDING DEVICES -->
-    <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+    <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs" data-sortable-table>
         <h3 class="mb-4 text-lg font-semibold">
             {{ "Recording devices"|trans }}
         </h3>
         <div class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] px-4 py-3 bg-gray-50 text-gray-500 text-xxs uppercase font-semibold">
-            <div>{{ "Recording device"|trans }}</div>
-            <div>{{ "Dist."|trans }}</div>
-            <div class="hidden lg:block">{{ "Moving time"|trans }}</div>
+            <div data-dataTable-sort="name" class="flex items-center cursor-pointer">
+                {{ "Recording device"|trans }}
+                {{ svg('sorting-icon') }}
+            </div>
+            <div data-dataTable-sort="distance" class="flex items-center cursor-pointer">
+                {{ "Dist."|trans }}
+                {{ svg('sorting-icon') }}
+            </div>
+            <div data-dataTable-sort="moving-time" class="hidden lg:flex items-center cursor-pointer">
+                {{ "Moving time"|trans }}
+                {{ svg('sorting-icon') }}
+            </div>
             <div class="hidden lg:block">{{ "Last 12 months"|trans }}</div>
-            <div class="hidden lg:block">{{ "Last used"|trans }}</div>
+            <div data-dataTable-sort="last-used" class="hidden lg:flex items-center cursor-pointer">
+                {{ "Last used"|trans }}
+                {{ svg('sorting-icon') }}
+            </div>
             <div></div>
         </div>
         {% for device in devices %}
@@ -45,6 +57,12 @@
             shareOfMovingTime: totalMovingTime.toInt() > 0 ? device.getTimeTracked().toInt() / totalMovingTime.toInt() * 100 : 0,
             monthlyDistances: usage.getDistancesFor(lastTwelveMonths),
             lastUsedOn: usage.getLastUsedOn(),
+            sortValues: {
+                'name': device.getName()|lower,
+                'distance': device.getDistanceTracked().toFloat(),
+                'moving-time': device.getTimeTracked().toInt(),
+                'last-used': usage.getLastUsedOn().getTimestamp()
+            },
             usageStats: [
                 {label: "workouts"|trans, value: device.getNumberOfWorkouts()|formatNumber(0)},
                 {label: "Elev."|trans, value: device.getElevationTracked()|renderMeasurement(0)},

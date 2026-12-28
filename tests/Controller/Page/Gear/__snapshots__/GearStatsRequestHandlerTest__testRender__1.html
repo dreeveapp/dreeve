@@ -36,20 +36,40 @@
         </li>
     </ul>
     <!-- GEAR -->
-            <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+            <div class="mb-4 p-4 bg-white border border-gray-200 rounded-lg shadow-xs" data-sortable-table>
             <div class="mb-4 flex items-center gap-2">
                 <h3 class="text-lg font-semibold">Active gear</h3>
                 <span class="text-xs font-medium text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">3</span>
             </div>
             <div class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] px-4 py-3 bg-gray-50 text-gray-500 text-xxs uppercase font-semibold">
-                <div>Gear</div>
-                <div>Dist.</div>
-                <div class="hidden lg:block">Moving time</div>
+                <div data-datatable-sort="name" class="flex items-center cursor-pointer">
+                    Gear
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
+                <div data-datatable-sort="distance" class="flex items-center cursor-pointer">
+                    Dist.
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
+                <div data-datatable-sort="moving-time" class="hidden lg:flex items-center cursor-pointer">
+                    Moving time
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
                 <div class="hidden lg:block">Last 12 months</div>
-                <div class="hidden lg:block">Last used</div>
+                <div data-datatable-sort="last-used" class="hidden lg:flex items-center cursor-pointer">
+                    Last used
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
                 <div></div>
             </div>
-                                        <details class="group/row border-t border-gray-100">
+                                        <details class="group/row border-t border-gray-100" data-sort-values='{"name":"unspecified","distance":24.424,"moving-time":7790,"last-used":1694552738}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Unspecified</div>
@@ -145,7 +165,7 @@
         </div>
     </details>
 
-                                        <details class="group/row border-t border-gray-100">
+                                        <details class="group/row border-t border-gray-100" data-sort-values='{"name":"retro race bike","distance":275.474,"moving-time":26548,"last-used":1693499735}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Retro Race Bike</div>
@@ -241,7 +261,7 @@
         </div>
     </details>
 
-                                        <details class="group/row border-t border-gray-100">
+                                        <details class="group/row border-t border-gray-100" data-sort-values='{"name":"zwift hub","distance":12.415,"moving-time":1916,"last-used":1690536843}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Zwift hub</div>
@@ -339,7 +359,7 @@
 
                     </div>
         <!-- RETIRED GEAR -->
-            <details class="group/section p-4 mb-4 bg-white border border-gray-200 rounded-lg shadow-xs">
+            <details class="group/section p-4 mb-4 bg-white border border-gray-200 rounded-lg shadow-xs" data-sortable-table>
             <summary class="list-none cursor-pointer flex items-center justify-between select-none">
                 <div class="flex items-center gap-2">
                     <h3 class="text-lg font-semibold">Retired</h3>
@@ -350,15 +370,35 @@
                 </svg>
             </summary>
             <div class="mt-4 grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] px-4 py-3 bg-gray-50 text-gray-500 text-xxs uppercase font-semibold">
-                <div>Gear</div>
-                <div>Dist.</div>
-                <div class="hidden lg:block">Moving time</div>
+                <div data-datatable-sort="name" class="flex items-center cursor-pointer">
+                    Gear
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
+                <div data-datatable-sort="distance" class="flex items-center cursor-pointer">
+                    Dist.
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
+                <div data-datatable-sort="moving-time" class="hidden lg:flex items-center cursor-pointer">
+                    Moving time
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
                 <div class="hidden lg:block">Last 12 months</div>
-                <div class="hidden lg:block">Last used</div>
+                <div data-datatable-sort="last-used" class="hidden lg:flex items-center cursor-pointer">
+                    Last used
+                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                </div>
                 <div></div>
             </div>
             <div>
-                                                <details class="group/row border-t border-gray-100">
+                                                <details class="group/row border-t border-gray-100" data-sort-values='{"name":"zwift one","distance":0,"moving-time":3786,"last-used":1690734935}'>
         <summary class="grid items-center gap-x-4 grid-cols-[minmax(0,1fr)_6rem_0.75rem] lg:grid-cols-[minmax(0,1fr)_6rem_9rem_9rem_7rem_0.75rem] list-none cursor-pointer px-4 py-2.5 hover:bg-gray-50 select-none">
             <div class="min-w-0">
                 <div class="text-sm font-medium text-gray-900 truncate">Zwift One</div>
