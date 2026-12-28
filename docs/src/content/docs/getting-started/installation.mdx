@@ -166,10 +166,20 @@ so Dreeve uses the `X-Forwarded-For` header set by your reverse proxy to determi
 `TRUSTED_PROXIES` decides which peers are allowed to set that header, and defaults to `private_ranges`
 which trusts proxies running on private network ranges.
 
+Configure your reverse proxy to overwrite `X-Forwarded-For` with the IP address it sees.
+
+If your proxy appends to the header instead, set `TRUSTED_PROXIES` to only the addresses your proxies connect from, 
+for example `172.30.0.1`. With `private_ranges`, a visitor on another private network can otherwise spoof an allowed address.
+
+If there is another proxy or CDN in front of your reverse proxy, such as Cloudflare, your proxy must keep the incoming 
+`X-Forwarded-For` header for connections from that service and overwrite it for all others. Add the service's IP ranges 
+([Cloudflare's](https://www.cloudflare.com/ips/)) to `TRUSTED_PROXIES`, next to the address your proxy connects from.
+
 If you expose Dreeve's port directly to an untrusted network without a reverse proxy, 
 set `TRUSTED_PROXIES` to an empty value. This disables proxy trust, causing Dreeve to use the IP address of the direct connection instead.
 
 You can see which client IP address Dreeve resolved for your current request in the admin panel under **Settings → Security**.
+Check it before you set `ADMIN_ALLOWED_IPS`.
 
 ## Admin password
 
