@@ -31,6 +31,6 @@ final class RollingWindows extends Collection
             $day = $day->addDays(1);
         }
 
-        return RollingWindows::fromArray($rollingWindows);
+        return self::fromArray($rollingWindows);
     }
 }

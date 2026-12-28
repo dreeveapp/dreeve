@@ -22,7 +22,7 @@ final readonly class Fahrenheit implements ConvertableToUnitSystem
         return Celsius::from(round(5 / 9 * ($this->value - 32), 2));
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Celsius|Fahrenheit
+    public function toUnitSystem(UnitSystem $unitSystem): Celsius|self
     {
         if (UnitSystem::IMPERIAL === $unitSystem) {
             return $this;

@@ -36,7 +36,7 @@ final readonly class SecPerKm implements Pace
         return MetersPerSecond::from(round((1 / $this->value) * 1000, 3));
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): SecPerKm|SecPerMile
+    public function toUnitSystem(UnitSystem $unitSystem): self|SecPerMile
     {
         if (UnitSystem::METRIC === $unitSystem) {
             return $this;

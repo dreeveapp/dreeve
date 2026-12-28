@@ -208,22 +208,22 @@ class SerializableDateTime extends \DateTimeImmutable implements \JsonSerializab
         return (int) $this->format('j');
     }
 
-    public function isAfterOrOn(SerializableDateTime $that): bool
+    public function isAfterOrOn(self $that): bool
     {
         return $this >= $that;
     }
 
-    public function isBeforeOrOn(SerializableDateTime $that): bool
+    public function isBeforeOrOn(self $that): bool
     {
         return $this <= $that;
     }
 
-    public function isBefore(SerializableDateTime $that): bool
+    public function isBefore(self $that): bool
     {
         return $this < $that;
     }
 
-    public function isAfter(SerializableDateTime $that): bool
+    public function isAfter(self $that): bool
     {
         return $this > $that;
     }

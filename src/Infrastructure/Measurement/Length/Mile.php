@@ -29,7 +29,7 @@ final readonly class Mile implements ConvertableToMeter, ConvertableToUnitSystem
         return $this->toKilometer()->toMeter();
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Mile|Kilometer
+    public function toUnitSystem(UnitSystem $unitSystem): self|Kilometer
     {
         if (UnitSystem::IMPERIAL === $unitSystem) {
             return $this;

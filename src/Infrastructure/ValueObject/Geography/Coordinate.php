@@ -17,7 +17,7 @@ final readonly class Coordinate implements \JsonSerializable
     {
     }
 
-    public static function createFromLatAndLng(Latitude $latitude, Longitude $longitude): Coordinate
+    public static function createFromLatAndLng(Latitude $latitude, Longitude $longitude): self
     {
         return new self(
             $latitude,
@@ -25,7 +25,7 @@ final readonly class Coordinate implements \JsonSerializable
         );
     }
 
-    public static function createFromOptionalLatAndLng(?Latitude $latitude, ?Longitude $longitude): ?Coordinate
+    public static function createFromOptionalLatAndLng(?Latitude $latitude, ?Longitude $longitude): ?self
     {
         if (!$latitude instanceof Latitude) {
             return null;

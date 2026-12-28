@@ -63,7 +63,7 @@ enum ActivityType: string implements TranslatableInterface
 
     public function supportsWeeklyStats(): bool
     {
-        return ActivityType::OTHER !== $this;
+        return self::OTHER !== $this;
     }
 
     public function supportsPowerData(): bool

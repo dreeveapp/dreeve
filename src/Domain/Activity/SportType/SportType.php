@@ -295,38 +295,38 @@ enum SportType: string implements TranslatableInterface
     {
         return match ($this) {
             // RIDE.
-            SportType::RIDE, SportType::MOUNTAIN_BIKE_RIDE,
-            SportType::GRAVEL_RIDE, SportType::E_BIKE_RIDE,
-            SportType::E_MOUNTAIN_BIKE_RIDE, SportType::VIRTUAL_RIDE,
-            SportType::VELO_MOBILE => ActivityType::RIDE,
+            self::RIDE, self::MOUNTAIN_BIKE_RIDE,
+            self::GRAVEL_RIDE, self::E_BIKE_RIDE,
+            self::E_MOUNTAIN_BIKE_RIDE, self::VIRTUAL_RIDE,
+            self::VELO_MOBILE => ActivityType::RIDE,
             // RUN.
-            SportType::RUN, SportType::TRAIL_RUN, SportType::VIRTUAL_RUN => ActivityType::RUN,
+            self::RUN, self::TRAIL_RUN, self::VIRTUAL_RUN => ActivityType::RUN,
             // WALK.
-            SportType::WALK, SportType::HIKE => ActivityType::WALK,
+            self::WALK, self::HIKE => ActivityType::WALK,
             // WATER.
-            SportType::CANOEING, SportType::KAYAKING, SportType::KITE_SURF,
-            SportType::ROWING, SportType::STAND_UP_PADDLING,
-            SportType::SURFING, SportType::POOL_SWIM, SportType::OPEN_WATER_SWIM,
-            SportType::WIND_SURF, SportType::WAKEBOARDING => ActivityType::WATER_SPORTS,
+            self::CANOEING, self::KAYAKING, self::KITE_SURF,
+            self::ROWING, self::STAND_UP_PADDLING,
+            self::SURFING, self::POOL_SWIM, self::OPEN_WATER_SWIM,
+            self::WIND_SURF, self::WAKEBOARDING => ActivityType::WATER_SPORTS,
             // WINTER.
-            SportType::BACK_COUNTRY_SKI, SportType::ALPINE_SKI, SportType::NORDIC_SKI,
-            SportType::ICE_SKATE, SportType::SNOWBOARD, SportType::SNOWSHOE => ActivityType::WINTER_SPORTS,
+            self::BACK_COUNTRY_SKI, self::ALPINE_SKI, self::NORDIC_SKI,
+            self::ICE_SKATE, self::SNOWBOARD, self::SNOWSHOE => ActivityType::WINTER_SPORTS,
             // SKATING.
-            SportType::SKATEBOARD, SportType::INLINE_SKATE, SportType::ROLLER_SKI => ActivityType::SKATING,
+            self::SKATEBOARD, self::INLINE_SKATE, self::ROLLER_SKI => ActivityType::SKATING,
             // RACQUET_PADDLE_SPORTS.
-            SportType::BADMINTON, SportType::PICKLE_BALL, SportType::RACQUET_BALL,
-            SportType::SQUASH, SportType::TABLE_TENNIS, SportType::TENNIS, SportType::PADEL => ActivityType::RACQUET_PADDLE_SPORTS,
+            self::BADMINTON, self::PICKLE_BALL, self::RACQUET_BALL,
+            self::SQUASH, self::TABLE_TENNIS, self::TENNIS, self::PADEL => ActivityType::RACQUET_PADDLE_SPORTS,
             // FITNESS.
-            SportType::CROSSFIT, SportType::WEIGHT_TRAINING, SportType::WORKOUT, SportType::STAIR_STEPPER,
-            SportType::VIRTUAL_ROW, SportType::HIIT, SportType::ELLIPTICAL, SportType::DANCE, SportType::BOXING => ActivityType::FITNESS,
+            self::CROSSFIT, self::WEIGHT_TRAINING, self::WORKOUT, self::STAIR_STEPPER,
+            self::VIRTUAL_ROW, self::HIIT, self::ELLIPTICAL, self::DANCE, self::BOXING => ActivityType::FITNESS,
             // MIND_BODY_SPORTS.
-            SportType::PILATES, SportType::YOGA, SportType::PHYSICAL_THERAPY => ActivityType::MIND_BODY_SPORTS,
+            self::PILATES, self::YOGA, self::PHYSICAL_THERAPY => ActivityType::MIND_BODY_SPORTS,
             // OUTDOOR_SPORTS.
-            SportType::GOLF, SportType::DISC_GOLF, SportType::ROCK_CLIMBING, SportType::SAIL => ActivityType::OUTDOOR_SPORTS,
+            self::GOLF, self::DISC_GOLF, self::ROCK_CLIMBING, self::SAIL => ActivityType::OUTDOOR_SPORTS,
             // TEAM SPORTS.
-            SportType::SOCCER, SportType::BASKETBALL, SportType::VOLLEYBALL, SportType::CRICKET => ActivityType::TEAM_SPORTS,
+            self::SOCCER, self::BASKETBALL, self::VOLLEYBALL, self::CRICKET => ActivityType::TEAM_SPORTS,
             // ADAPTIVE_INCLUSIVE_SPORTS
-            SportType::HAND_CYCLE, SportType::WHEELCHAIR => ActivityType::ADAPTIVE_INCLUSIVE_SPORTS,
+            self::HAND_CYCLE, self::WHEELCHAIR => ActivityType::ADAPTIVE_INCLUSIVE_SPORTS,
         };
     }
 

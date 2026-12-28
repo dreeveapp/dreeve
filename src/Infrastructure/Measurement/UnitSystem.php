@@ -33,7 +33,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function distance(float $value): Kilometer|Mile
     {
-        if (UnitSystem::METRIC === $this) {
+        if (self::METRIC === $this) {
             return Kilometer::from($value);
         }
 
@@ -47,7 +47,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function elevation(float $value): Meter|Foot
     {
-        if (UnitSystem::METRIC === $this) {
+        if (self::METRIC === $this) {
             return Meter::from($value);
         }
 
@@ -61,7 +61,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function proximity(float $value): Meter|Foot
     {
-        if (UnitSystem::METRIC === $this) {
+        if (self::METRIC === $this) {
             return Meter::from($value);
         }
 
@@ -75,7 +75,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function speed(float $value): KmPerHour|MilesPerHour
     {
-        if (UnitSystem::METRIC === $this) {
+        if (self::METRIC === $this) {
             return KmPerHour::from($value);
         }
 
@@ -84,7 +84,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function weight(float $value): Kilogram|Pound
     {
-        if (UnitSystem::METRIC === $this) {
+        if (self::METRIC === $this) {
             return Kilogram::from($value);
         }
 
@@ -98,7 +98,7 @@ enum UnitSystem: string implements TranslatableInterface
 
     public function temperature(float $value): Celsius|Fahrenheit
     {
-        if (UnitSystem::METRIC === $this) {
+        if (self::METRIC === $this) {
             return Celsius::from($value);
         }
 

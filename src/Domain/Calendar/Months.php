@@ -21,7 +21,7 @@ final class Months extends Collection
         SerializableDateTime $startDate,
         SerializableDateTime $endDate,
     ): self {
-        $months = Months::empty();
+        $months = self::empty();
         $period = new \DatePeriod(
             $startDate->startOfMonth(),
             new \DateInterval('P1M'),

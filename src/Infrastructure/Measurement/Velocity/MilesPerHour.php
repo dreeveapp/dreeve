@@ -22,7 +22,7 @@ final readonly class MilesPerHour implements Velocity
         return KmPerHour::from($this->value * Mile::FACTOR_TO_KM);
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): MilesPerHour|KmPerHour
+    public function toUnitSystem(UnitSystem $unitSystem): self|KmPerHour
     {
         if (UnitSystem::IMPERIAL === $unitSystem) {
             return $this;

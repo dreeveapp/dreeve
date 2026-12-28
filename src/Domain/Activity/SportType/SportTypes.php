@@ -17,7 +17,7 @@ final class SportTypes extends BackedEnumCollection
         return SportType::class;
     }
 
-    public static function thatSupportPeakPowerOutputs(ActivityType $activityType): SportTypes
+    public static function thatSupportPeakPowerOutputs(ActivityType $activityType): self
     {
         return match ($activityType) {
             ActivityType::RIDE => self::fromArray([
@@ -35,7 +35,7 @@ final class SportTypes extends BackedEnumCollection
         };
     }
 
-    public static function thatSupportImagesForStravaRewind(): SportTypes
+    public static function thatSupportImagesForStravaRewind(): self
     {
         return self::fromArray(array_filter(
             SportType::cases(),
@@ -43,7 +43,7 @@ final class SportTypes extends BackedEnumCollection
         ));
     }
 
-    public static function virtual(): SportTypes
+    public static function virtual(): self
     {
         return self::fromArray(array_filter(
             SportType::cases(),
@@ -51,7 +51,7 @@ final class SportTypes extends BackedEnumCollection
         ));
     }
 
-    public static function thatSupportWeather(): SportTypes
+    public static function thatSupportWeather(): self
     {
         return self::fromArray(array_filter(
             SportType::cases(),
@@ -59,7 +59,7 @@ final class SportTypes extends BackedEnumCollection
         ));
     }
 
-    public static function thatSupportReverseGeocoding(): SportTypes
+    public static function thatSupportReverseGeocoding(): self
     {
         return self::fromArray(array_filter(
             SportType::cases(),
@@ -67,9 +67,9 @@ final class SportTypes extends BackedEnumCollection
         ));
     }
 
-    public static function thatSupportsBestEfforts(): SportTypes
+    public static function thatSupportsBestEfforts(): self
     {
-        $sportTypes = SportTypes::empty();
+        $sportTypes = self::empty();
 
         foreach (ActivityType::cases() as $activityType) {
             if (!$activityType->supportsBestEffortsStats()) {
@@ -84,7 +84,7 @@ final class SportTypes extends BackedEnumCollection
         return $sportTypes;
     }
 
-    public static function all(): SportTypes
+    public static function all(): self
     {
         return self::fromArray(SportType::cases());
     }

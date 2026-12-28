@@ -24,7 +24,7 @@ final readonly class Pound implements Weight, ConvertableToUnitSystem
         return Kilogram::from($this->value * self::FACTOR_TO_KG);
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Pound|Kilogram
+    public function toUnitSystem(UnitSystem $unitSystem): self|Kilogram
     {
         if (UnitSystem::IMPERIAL === $unitSystem) {
             return $this;

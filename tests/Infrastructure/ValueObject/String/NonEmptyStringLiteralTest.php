@@ -35,7 +35,7 @@ class NonEmptyStringLiteralTest extends TestCase
 
     public function testItShouldThrowWhenEmpty(): void
     {
-        $this->expectExceptionObject(new \InvalidArgumentException('App\\Tests\\Infrastructure\\ValueObject\\String\\TestNonEmptyStringLiteral can not be empty'));
+        $this->expectExceptionObject(new \InvalidArgumentException(TestNonEmptyStringLiteral::class . ' can not be empty'));
 
         TestNonEmptyStringLiteral::fromString('');
     }

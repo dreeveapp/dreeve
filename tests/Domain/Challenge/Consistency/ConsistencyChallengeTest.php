@@ -38,7 +38,7 @@ class ConsistencyChallengeTest extends TestCase
 
     public function testConvertKilometerToUnitItShouldThrow(): void
     {
-        $this->expectExceptionObject(new \RuntimeException('Cannot convert Kilometer to App\Infrastructure\Measurement\Time\Hour'));
+        $this->expectExceptionObject(new \RuntimeException('Cannot convert Kilometer to ' . Hour::class));
         ConsistencyChallenge::create(
             label: 'label',
             type: ChallengeConsistencyType::DISTANCE,
@@ -59,7 +59,7 @@ class ConsistencyChallengeTest extends TestCase
 
     public function testConvertMeterToUnitItShouldThrow(): void
     {
-        $this->expectExceptionObject(new \RuntimeException('Cannot convert Meter to App\Infrastructure\Measurement\Time\Hour'));
+        $this->expectExceptionObject(new \RuntimeException('Cannot convert Meter to ' . Hour::class));
         ConsistencyChallenge::create(
             label: 'label',
             type: ChallengeConsistencyType::DISTANCE,
@@ -80,7 +80,7 @@ class ConsistencyChallengeTest extends TestCase
 
     public function testConvertSecondsToUnitItShouldThrow(): void
     {
-        $this->expectExceptionObject(new \RuntimeException('Cannot convert Seconds to App\Infrastructure\Measurement\Length\Meter'));
+        $this->expectExceptionObject(new \RuntimeException('Cannot convert Seconds to ' . Meter::class));
         ConsistencyChallenge::create(
             label: 'label',
             type: ChallengeConsistencyType::DISTANCE,

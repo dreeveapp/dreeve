@@ -24,7 +24,7 @@ final readonly class Foot implements ConvertableToUnitSystem
         return Meter::from($this->value * self::FACTOR_TO_METER);
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Foot|Meter
+    public function toUnitSystem(UnitSystem $unitSystem): self|Meter
     {
         if (UnitSystem::IMPERIAL === $unitSystem) {
             return $this;

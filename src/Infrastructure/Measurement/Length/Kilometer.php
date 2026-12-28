@@ -29,7 +29,7 @@ final readonly class Kilometer implements ConvertableToMeter, ConvertableToUnitS
         return NauticalMile::from($this->value * self::FACTOR_TO_NAUTICAL_MILES);
     }
 
-    public function toUnitSystem(UnitSystem $unitSystem): Kilometer|Mile
+    public function toUnitSystem(UnitSystem $unitSystem): self|Mile
     {
         if (UnitSystem::METRIC === $unitSystem) {
             return $this;
