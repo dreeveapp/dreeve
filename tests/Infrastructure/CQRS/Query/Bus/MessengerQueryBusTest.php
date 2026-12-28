@@ -56,7 +56,7 @@ class MessengerQueryBusTest extends ContainerTestCase
 
     public function testAskWhenNotRegistered(): void
     {
-        $this->expectExceptionObject(new \InvalidArgumentException('The query has not a valid handler: ' . FindSomething::class));
+        $this->expectExceptionObject(new \InvalidArgumentException('The query has not a valid handler: '.FindSomething::class));
 
         $this->getContainer()->get(QueryBus::class)->ask(new FindSomething());
     }

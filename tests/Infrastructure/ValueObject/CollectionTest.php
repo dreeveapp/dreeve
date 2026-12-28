@@ -47,7 +47,7 @@ class CollectionTest extends TestCase
 
     public function testItShouldGuardCollectionItemType(): void
     {
-        $this->expectExceptionObject(new \InvalidArgumentException('Item must be an instance of ' . Name::class));
+        $this->expectExceptionObject(new \InvalidArgumentException('Item must be an instance of '.Name::class));
 
         ATestCollection::empty()->add('wrong');
     }
