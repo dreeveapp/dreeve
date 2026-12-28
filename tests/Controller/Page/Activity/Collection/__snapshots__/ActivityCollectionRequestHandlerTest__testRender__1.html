@@ -209,19 +209,47 @@
                     </svg>
                 </summary>
                 <div class="mt-4 relative overflow-x-auto">
-                    <table class="data-table">
+                    <table class="data-table" data-sortable-table>
                         <thead>
                         <tr>
-                            <th scope="col" class="narrow">Date</th>
+                            <th scope="col" class="narrow" data-datatable-sort="start-date">
+                                <div class="flex items-center justify-center">
+                                    Date
+                                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                                </div>
+                            </th>
                             <th scope="col" class="text-left narrow">Activity</th>
-                            <th scope="col">Distance</th>
-                            <th scope="col">Elevation</th>
-                            <th scope="col">Moving time</th>
+                            <th scope="col" data-datatable-sort="distance">
+                                <div class="flex items-center justify-center">
+                                    Distance
+                                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                                </div>
+                            </th>
+                            <th scope="col" data-datatable-sort="elevation">
+                                <div class="flex items-center justify-center">
+                                    Elevation
+                                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                                </div>
+                            </th>
+                            <th scope="col" data-datatable-sort="moving-time">
+                                <div class="flex items-center justify-center">
+                                    Moving time
+                                    <div class="ml-1.5 group sorting-icon" aria-sort="none">
+<svg class="size-2 text-gray-300 group-aria-desc:text-primary group-aria-asc:text-gray-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7 7.674 1.3a.91.91 0 0 0-1.348 0L1 7"></path></svg><svg class="size-2 text-gray-300 group-aria-asc:text-primary group-aria-desc:text-gray-200 transition-colors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 14 8"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m1 1 5.326 5.7a.909.909 0 0 0 1.348 0L13 1"></path></svg>
+</div>
+                                </div>
+                            </th>
                             <th scope="col">Weather</th>
                         </tr>
                         </thead>
                         <tbody>
-                                                    <tr>
+                                                    <tr data-sort-values='{"start-date":1690821335,"distance":33548,"elevation":278000,"moving-time":3786,"elapsed-time":3786,"power":192,"speed":31900,"heart-rate":154,"calories":695}'>
                                 <td class="narrow whitespace-nowrap">
                                     31-07-23
                                 </td>
@@ -240,7 +268,7 @@
                                 <td>
                                                                         -                                </td>
                             </tr>
-                                                    <tr>
+                                                    <tr data-sort-values='{"start-date":1693499735,"distance":33548,"elevation":278000,"moving-time":3786,"elapsed-time":3786,"power":192,"speed":31900,"heart-rate":154,"calories":695}'>
                                 <td class="narrow whitespace-nowrap">
                                     31-08-23
                                 </td>
@@ -259,7 +287,7 @@
                                 <td>
                                                                         -                                </td>
                             </tr>
-                                                    <tr>
+                                                    <tr data-sort-values='{"start-date":1693947938,"distance":6106,"elevation":9000,"moving-time":1001,"elapsed-time":1157,"power":93,"speed":21960,"heart-rate":133,"calories":163}'>
                                 <td class="narrow whitespace-nowrap">
                                     05-09-23
                                 </td>

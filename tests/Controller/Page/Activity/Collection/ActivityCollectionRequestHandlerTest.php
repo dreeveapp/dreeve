@@ -129,6 +129,12 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
         $this->assertStringContainsString('Total time', $crawler->text());
         $this->assertStringNotContainsString('Days away', $crawler->text());
         $this->assertCount(3, $crawler->filter('table.data-table tbody tr'));
+        $this->assertSame(
+            ['start-date', 'distance', 'elevation', 'elapsed-time'],
+            $crawler->filter('table[data-sortable-table] th[data-dataTable-sort]')->extract(['data-datatable-sort']),
+        );
+        $sortValues = Json::decode((string) $crawler->filter('table.data-table tbody tr')->first()->attr('data-sort-values'));
+        $this->assertArrayHasKey('elapsed-time', $sortValues);
         $this->assertStringContainsString('"showStartMarker":true', (string) $crawler->filter('[data-leaflet]')->attr('data-leaflet'));
     }
 
@@ -196,6 +202,8 @@ class ActivityCollectionRequestHandlerTest extends AdminWebTestCase
             ['4:13/km', '4:13/km', '4:31/km'],
             $crawler->filter('table.data-table tbody tr td:nth-child(5)')->each(static fn (Crawler $cell): string => $cell->text()),
         );
+        $sortValues = Json::decode((string) $crawler->filter('table.data-table tbody tr')->first()->attr('data-sort-values'));
+        $this->assertSame(2525, $sortValues['elapsed-time']);
 
         $chart = Json::decode((string) $crawler->filter('[data-echarts-options]')->attr('data-echarts-options'));
         $this->assertSame(

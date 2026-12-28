@@ -1037,6 +1037,7 @@ final class Activity
             'distance' => (int) ($this->getDistance()->toFloat() * 1000),
             'elevation' => (int) ($this->getElevation()->toFloat() * 1000),
             'moving-time' => $this->getMovingTimeInSeconds(),
+            'elapsed-time' => $this->getElapsedTimeInSeconds(),
             'power' => $this->getAveragePower(),
             'speed' => (int) ($this->getAverageSpeed()->toFloat() * 1000),
             'heart-rate' => $this->getAverageHeartRate(),
