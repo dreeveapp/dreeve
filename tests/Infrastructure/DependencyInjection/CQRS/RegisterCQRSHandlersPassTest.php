@@ -67,7 +67,7 @@ class RegisterCQRSHandlersPassTest extends TestCase
         yield 'command handler without command' => [
             RunOperationWithoutACommandCommandHandler::class,
             'app.command_handler',
-            'No corresponding object for CommandHandler "' . RunOperationWithoutACommandCommandHandler::class . '" found. Expected namespace: App\Tests\Infrastructure\CQRS\Command\Bus\RunOperationWithoutACommand',
+            'No corresponding object for CommandHandler "'.RunOperationWithoutACommandCommandHandler::class.'" found. Expected namespace: App\Tests\Infrastructure\CQRS\Command\Bus\RunOperationWithoutACommand',
         ];
         yield 'command ending with Command' => [
             RunAnOperationCommandCommandHandler::class,
@@ -77,12 +77,12 @@ class RegisterCQRSHandlersPassTest extends TestCase
         yield 'command handler with invalid name' => [
             RunOperationWithInvalidNameHandler::class,
             'app.command_handler',
-            'Fqcn "' . RunOperationWithInvalidNameHandler::class . '" does not end with "CommandHandler"',
+            'Fqcn "'.RunOperationWithInvalidNameHandler::class.'" does not end with "CommandHandler"',
         ];
         yield 'query handler without query' => [
             FindSomethingWithoutQueryQueryHandler::class,
             'app.query_handler',
-            'No corresponding object for QueryHandler "' . FindSomethingWithoutQueryQueryHandler::class . '" found. Expected namespace: App\Tests\Infrastructure\CQRS\Query\Bus\FindSomethingWithoutQuery\FindSomethingWithoutQuery',
+            'No corresponding object for QueryHandler "'.FindSomethingWithoutQueryQueryHandler::class.'" found. Expected namespace: App\Tests\Infrastructure\CQRS\Query\Bus\FindSomethingWithoutQuery\FindSomethingWithoutQuery',
         ];
         yield 'query ending with Query' => [
             FindSomethingQueryQueryHandler::class,
@@ -92,7 +92,7 @@ class RegisterCQRSHandlersPassTest extends TestCase
         yield 'query handler with invalid name' => [
             FindSomethingWithInvalidNameQuery::class,
             'app.query_handler',
-            'Fqcn "' . FindSomethingWithInvalidNameQuery::class . '" does not end with "QueryHandler"',
+            'Fqcn "'.FindSomethingWithInvalidNameQuery::class.'" does not end with "QueryHandler"',
         ];
     }
 }

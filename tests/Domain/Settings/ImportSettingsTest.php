@@ -65,7 +65,7 @@ class ImportSettingsTest extends TestCase
 
     public function testItThrowsForAnInvalidSportType(): void
     {
-        $this->expectExceptionObject(new \ValueError('"NotASportType" is not a valid backing value for enum ' . SportType::class));
+        $this->expectExceptionObject(new \ValueError('"NotASportType" is not a valid backing value for enum '.SportType::class));
 
         ImportSettings::fromArray(['sportTypesToImport' => ['NotASportType']]);
     }
