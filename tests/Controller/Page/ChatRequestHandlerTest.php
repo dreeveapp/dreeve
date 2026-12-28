@@ -28,7 +28,7 @@ use Symfony\AI\Agent\AgentInterface;
 use Symfony\AI\Platform\Message\Role;
 use Symfony\AI\Platform\Result\Stream\Delta\TextDelta;
 use Symfony\AI\Platform\Result\StreamResult;
-use Symfony\AI\Platform\Test\InMemoryPlatform;
+use Symfony\AI\Platform\Test\MockPlatformFactory;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Twig\Environment;
@@ -164,7 +164,7 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         );
 
         $agent = new Agent(
-            new InMemoryPlatform(static fn (): StreamResult => new StreamResult((static function (): \Generator {
+            MockPlatformFactory::createPlatform(static fn (): StreamResult => new StreamResult((static function (): \Generator {
                 yield new TextDelta('<img src=x onerror=alert(1)> **Hello**');
                 yield new TextDelta(' World');
             })())),
@@ -213,7 +213,7 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         );
 
         $agent = new Agent(
-            new InMemoryPlatform(static fn (): never => throw new \RuntimeException('Invalid API key')),
+            MockPlatformFactory::createPlatform(static fn (): never => throw new \RuntimeException('Invalid API key')),
             'model',
         );
 
@@ -255,7 +255,7 @@ class ChatRequestHandlerTest extends AdminWebTestCase
         );
 
         $agent = new Agent(
-            new InMemoryPlatform(static fn (): StreamResult => new StreamResult((static function (): \Generator {
+            MockPlatformFactory::createPlatform(static fn (): StreamResult => new StreamResult((static function (): \Generator {
                 yield new TextDelta(" \n");
             })())),
             'model',
