@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d5d19bab6691842056f6c7f9a6bc381f",
+    "content-hash": "9dd4d2d025710b81b24a2458f7c7d34a",
     "packages": [
         {
             "name": "adrenalinkin/doctrine-naming-strategy",
@@ -4427,16 +4427,16 @@
         },
         {
             "name": "symfony/ai-agent",
-            "version": "v0.14.1",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-agent.git",
-                "reference": "db62132492d85dfd0a7c90ec098c7e810b8f01bc"
+                "reference": "c47e2dc323c93b3db6b4bc7b8e71b9092706fde4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-agent/zipball/db62132492d85dfd0a7c90ec098c7e810b8f01bc",
-                "reference": "db62132492d85dfd0a7c90ec098c7e810b8f01bc",
+                "url": "https://api.github.com/repos/symfony/ai-agent/zipball/c47e2dc323c93b3db6b4bc7b8e71b9092706fde4",
+                "reference": "c47e2dc323c93b3db6b4bc7b8e71b9092706fde4",
                 "shasum": ""
             },
             "require": {
@@ -4445,7 +4445,7 @@
                 "phpdocumentor/reflection-docblock": "^5.4|^6.0",
                 "phpstan/phpdoc-parser": "^2.1",
                 "psr/log": "^3.0",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/clock": "^7.3|^8.0",
                 "symfony/http-client": "^7.3|^8.0",
                 "symfony/polyfill-php85": "^1.33",
@@ -4462,7 +4462,7 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpunit/phpunit": "^11.5.53",
-                "symfony/ai-store": "^0.14",
+                "symfony/ai-store": "^0.15",
                 "symfony/event-dispatcher": "^7.3|^8.0",
                 "symfony/stopwatch": "^7.3|^8.0",
                 "symfony/translation": "^7.3|^8.0",
@@ -4506,7 +4506,7 @@
                 "llm"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-agent/tree/v0.14.1"
+                "source": "https://github.com/symfony/ai-agent/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -4526,26 +4526,26 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-26T01:02:23+00:00",
-            "published-time": "2026-09-27T20:13:33+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:54:58+00:00"
         },
         {
             "name": "symfony/ai-anthropic-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-anthropic-platform.git",
-                "reference": "aa5e635b8fb2d9177cffaac424e1a76d87035b5c"
+                "reference": "354ee607be22a87c292f6e7c18a24b2182be5b84"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-anthropic-platform/zipball/aa5e635b8fb2d9177cffaac424e1a76d87035b5c",
-                "reference": "aa5e635b8fb2d9177cffaac424e1a76d87035b5c",
+                "url": "https://api.github.com/repos/symfony/ai-anthropic-platform/zipball/354ee607be22a87c292f6e7c18a24b2182be5b84",
+                "reference": "354ee607be22a87c292f6e7c18a24b2182be5b84",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -4593,7 +4593,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-anthropic-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-anthropic-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -4613,30 +4613,30 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:08:39+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:53:33+00:00"
         },
         {
             "name": "symfony/ai-azure-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-azure-platform.git",
-                "reference": "5e5a8e4e682f51984cebb78f7a1a7121ac036a78"
+                "reference": "12f32a7d806c88e4512ab1e59a99cab4d2e59020"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-azure-platform/zipball/5e5a8e4e682f51984cebb78f7a1a7121ac036a78",
-                "reference": "5e5a8e4e682f51984cebb78f7a1a7121ac036a78",
+                "url": "https://api.github.com/repos/symfony/ai-azure-platform/zipball/12f32a7d806c88e4512ab1e59a99cab4d2e59020",
+                "reference": "12f32a7d806c88e4512ab1e59a99cab4d2e59020",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-generic-platform": "^0.14",
-                "symfony/ai-meta-platform": "^0.14",
-                "symfony/ai-open-ai-platform": "^0.14",
-                "symfony/ai-open-responses-platform": "^0.14",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-generic-platform": "^0.15",
+                "symfony/ai-meta-platform": "^0.15",
+                "symfony/ai-open-ai-platform": "^0.15",
+                "symfony/ai-open-responses-platform": "^0.15",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -4684,7 +4684,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-azure-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-azure-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -4704,27 +4704,27 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:05+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:53:43+00:00"
         },
         {
             "name": "symfony/ai-deep-seek-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-deep-seek-platform.git",
-                "reference": "023f79b26e5cdb948bfc173f70f4b8bd80e4de76"
+                "reference": "6f41d286262959e6e7dc64d2adb06d14a785a4cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-deep-seek-platform/zipball/023f79b26e5cdb948bfc173f70f4b8bd80e4de76",
-                "reference": "023f79b26e5cdb948bfc173f70f4b8bd80e4de76",
+                "url": "https://api.github.com/repos/symfony/ai-deep-seek-platform/zipball/6f41d286262959e6e7dc64d2adb06d14a785a4cd",
+                "reference": "6f41d286262959e6e7dc64d2adb06d14a785a4cd",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-generic-platform": "^0.14",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-generic-platform": "^0.15",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -4771,7 +4771,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-deep-seek-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-deep-seek-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -4791,26 +4791,26 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:30+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:54:11+00:00"
         },
         {
             "name": "symfony/ai-gemini-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-gemini-platform.git",
-                "reference": "045bc9a38833123fadd5e77f3b9998ad9ec75d5c"
+                "reference": "e3a93ea9412d89f3b322fe19b1d756b90c68cd1b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-gemini-platform/zipball/045bc9a38833123fadd5e77f3b9998ad9ec75d5c",
-                "reference": "045bc9a38833123fadd5e77f3b9998ad9ec75d5c",
+                "url": "https://api.github.com/repos/symfony/ai-gemini-platform/zipball/e3a93ea9412d89f3b322fe19b1d756b90c68cd1b",
+                "reference": "e3a93ea9412d89f3b322fe19b1d756b90c68cd1b",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0",
                 "symfony/polyfill-php83": "^1.32"
             },
@@ -4819,7 +4819,7 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpunit/phpunit": "^11.5.53",
-                "symfony/ai-agent": "^0.14"
+                "symfony/ai-agent": "^0.15"
             },
             "type": "symfony-ai-platform",
             "extra": {
@@ -4860,7 +4860,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-gemini-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-gemini-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -4880,26 +4880,26 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:06+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:55:45+00:00"
         },
         {
             "name": "symfony/ai-generic-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-generic-platform.git",
-                "reference": "00c4fb6a922aa77ef311ab45205815a3ce43f455"
+                "reference": "30bb656d5122c09c03ad1685e33a87e8a0802f37"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-generic-platform/zipball/00c4fb6a922aa77ef311ab45205815a3ce43f455",
-                "reference": "00c4fb6a922aa77ef311ab45205815a3ce43f455",
+                "url": "https://api.github.com/repos/symfony/ai-generic-platform/zipball/30bb656d5122c09c03ad1685e33a87e8a0802f37",
+                "reference": "30bb656d5122c09c03ad1685e33a87e8a0802f37",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -4946,7 +4946,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-generic-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-generic-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -4966,26 +4966,26 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:49+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:53:28+00:00"
         },
         {
             "name": "symfony/ai-meta-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-meta-platform.git",
-                "reference": "c6cfaf5edeee5ce592cb7318952176af69d39b58"
+                "reference": "1a9d9a79b7f49a1526db54cb82139f2965054c27"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-meta-platform/zipball/c6cfaf5edeee5ce592cb7318952176af69d39b58",
-                "reference": "c6cfaf5edeee5ce592cb7318952176af69d39b58",
+                "url": "https://api.github.com/repos/symfony/ai-meta-platform/zipball/1a9d9a79b7f49a1526db54cb82139f2965054c27",
+                "reference": "1a9d9a79b7f49a1526db54cb82139f2965054c27",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-platform": "^0.14"
+                "symfony/ai-platform": "^0.15"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.1",
@@ -5032,7 +5032,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-meta-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-meta-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -5052,27 +5052,27 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:16+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:55:46+00:00"
         },
         {
             "name": "symfony/ai-mistral-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-mistral-platform.git",
-                "reference": "2f01d55bebb43d3be5af8ae3141cd1063412cdcc"
+                "reference": "0b875470208ca5a1bf332685c5800ab387383171"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-mistral-platform/zipball/2f01d55bebb43d3be5af8ae3141cd1063412cdcc",
-                "reference": "2f01d55bebb43d3be5af8ae3141cd1063412cdcc",
+                "url": "https://api.github.com/repos/symfony/ai-mistral-platform/zipball/0b875470208ca5a1bf332685c5800ab387383171",
+                "reference": "0b875470208ca5a1bf332685c5800ab387383171",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-generic-platform": "^0.14",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-generic-platform": "^0.15",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -5119,7 +5119,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-mistral-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-mistral-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -5139,33 +5139,34 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:06:39+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:55:09+00:00"
         },
         {
             "name": "symfony/ai-ollama-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-ollama-platform.git",
-                "reference": "b9ce401b67cf752ba2e4f239aa59a0ac7b15ab9d"
+                "reference": "f7268446c55934fd3032e7d6b1ee565601567742"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-ollama-platform/zipball/b9ce401b67cf752ba2e4f239aa59a0ac7b15ab9d",
-                "reference": "b9ce401b67cf752ba2e4f239aa59a0ac7b15ab9d",
+                "url": "https://api.github.com/repos/symfony/ai-ollama-platform/zipball/f7268446c55934fd3032e7d6b1ee565601567742",
+                "reference": "f7268446c55934fd3032e7d6b1ee565601567742",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
-                "phpunit/phpunit": "^11.5.53"
+                "phpunit/phpunit": "^11.5.53",
+                "symfony/ai-decision-platform": "^0.15"
             },
             "type": "symfony-ai-platform",
             "extra": {
@@ -5206,7 +5207,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-ollama-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-ollama-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -5226,27 +5227,27 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:58+00:00"
+            "time": "2026-10-23T07:49:59+00:00",
+            "published-time": "2026-10-23T07:53:50+00:00"
         },
         {
             "name": "symfony/ai-open-ai-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-open-ai-platform.git",
-                "reference": "58f0485dcf955c0c5c90ff0b9fc0c94e2f7ae49e"
+                "reference": "c1f8b0ffe29956cbdb574c31139c923584ad9904"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-open-ai-platform/zipball/58f0485dcf955c0c5c90ff0b9fc0c94e2f7ae49e",
-                "reference": "58f0485dcf955c0c5c90ff0b9fc0c94e2f7ae49e",
+                "url": "https://api.github.com/repos/symfony/ai-open-ai-platform/zipball/c1f8b0ffe29956cbdb574c31139c923584ad9904",
+                "reference": "c1f8b0ffe29956cbdb574c31139c923584ad9904",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-open-responses-platform": "^0.14",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-open-responses-platform": "^0.15",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -5299,7 +5300,7 @@
                 "whisper"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-open-ai-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-open-ai-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -5319,26 +5320,26 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:08:34+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:55:33+00:00"
         },
         {
             "name": "symfony/ai-open-responses-platform",
-            "version": "v0.14.0",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-open-responses-platform.git",
-                "reference": "008404ea302c68cbc5c5cd38ef44133e68153302"
+                "reference": "ab82622ca8c267f3347e75f81166a2003f75c438"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-open-responses-platform/zipball/008404ea302c68cbc5c5cd38ef44133e68153302",
-                "reference": "008404ea302c68cbc5c5cd38ef44133e68153302",
+                "url": "https://api.github.com/repos/symfony/ai-open-responses-platform/zipball/ab82622ca8c267f3347e75f81166a2003f75c438",
+                "reference": "ab82622ca8c267f3347e75f81166a2003f75c438",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "symfony/ai-platform": "^0.14",
+                "symfony/ai-platform": "^0.15",
                 "symfony/http-client": "^7.3|^8.0"
             },
             "require-dev": {
@@ -5385,7 +5386,7 @@
                 "platform"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-open-responses-platform/tree/v0.14.0"
+                "source": "https://github.com/symfony/ai-open-responses-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -5405,21 +5406,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-24T22:33:15+00:00",
-            "published-time": "2026-09-25T07:07:22+00:00"
+            "time": "2026-10-22T23:44:24+00:00",
+            "published-time": "2026-10-23T07:54:41+00:00"
         },
         {
             "name": "symfony/ai-platform",
-            "version": "v0.14.1",
+            "version": "v0.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ai-platform.git",
-                "reference": "b455008c751189b05556f0611a4f3690d6d8404b"
+                "reference": "fa3bcc147286c0eb87ff0b192cfd4fa5230033a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ai-platform/zipball/b455008c751189b05556f0611a4f3690d6d8404b",
-                "reference": "b455008c751189b05556f0611a4f3690d6d8404b",
+                "url": "https://api.github.com/repos/symfony/ai-platform/zipball/fa3bcc147286c0eb87ff0b192cfd4fa5230033a3",
+                "reference": "fa3bcc147286c0eb87ff0b192cfd4fa5230033a3",
                 "shasum": ""
             },
             "require": {
@@ -5525,7 +5526,7 @@
                 "voyage"
             ],
             "support": {
-                "source": "https://github.com/symfony/ai-platform/tree/v0.14.1"
+                "source": "https://github.com/symfony/ai-platform/tree/v0.15.0"
             },
             "funding": [
                 {
@@ -5545,8 +5546,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-26T01:36:04+00:00",
-            "published-time": "2026-09-27T20:13:29+00:00"
+            "time": "2026-10-22T23:08:39+00:00",
+            "published-time": "2026-10-23T07:54:03+00:00"
         },
         {
             "name": "symfony/asset",
