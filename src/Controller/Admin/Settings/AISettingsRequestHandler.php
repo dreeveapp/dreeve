@@ -32,7 +32,7 @@ final readonly class AISettingsRequestHandler
             'dispatchCommand' => UpdateSettings::getCommandName(),
             'group' => SettingsGroup::AI,
             'settings' => $this->settingsRepository->findGroup(SettingsGroup::AI),
-            'AIApiKey' => AIApiKey::fromServerVar(),
+            'isAIApiKeyConfigured' => AIApiKey::fromServerVar()->isConfigured(),
         ]));
     }
 }

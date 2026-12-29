@@ -47,9 +47,9 @@
                     </div>
                     <div data-dependent-on="aiProvider" data-visible-when="{{ aiProvidersRequiringApiKey|map(provider => provider.value)|join(',') }}">
                         <label for="aiKey">{{ "API key"|trans({}, 'admin') }}</label>
-                        <input type="text" id="aiKey" value="{{ AIApiKey }}" disabled>
+                        <input type="text" id="aiKey" value="{{ isAIApiKeyConfigured ? "Configured"|trans({}, 'admin') : "Not configured"|trans({}, 'admin') }}" disabled>
                         <p class="description">
-                            {{ "Configured via an environment variable and cannot be changed here."|trans({}, 'admin') }}
+                            {{ "Set through the {envVar} environment variable and cannot be changed here."|trans({'{envVar}': 'AI_API_KEY'}, 'admin') }}
                         </p>
                     </div>
                     <div data-dependent-on="aiProvider" data-visible-when="{{ aiProviderEnum.OLLAMA.value }}">
