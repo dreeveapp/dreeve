@@ -82,6 +82,7 @@ final readonly class ManageSegmentFormRequestHandler
             'dispatchCommand' => DuplicateSegment::getCommandName(),
             'segment' => $segment,
             'sportTypes' => $sportTypes,
+            'leafletConfig' => $this->settingsRepository->maps()->getLeafletConfig(),
         ]));
     }
 

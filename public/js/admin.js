@@ -21,6 +21,7 @@ import initSortableLists from "./components/sorting/sortable-list";
 import initAsyncContent from "./components/async-content";
 import {eventBus, Events} from "./core/event-bus";
 import initDrawers from "./components/overlay/drawer";
+import initLeafletMaps from "./features/maps/map-manager";
 
 initDrawers();
 
@@ -44,6 +45,7 @@ new FileDropzoneUpload(document).init();
 initImageDropZones(document);
 initDashboardLayout(document);
 initSortableLists(document);
+initLeafletMaps(document);
 
 // Async fragments arrive after the initial pass, so their components need initialising
 // too. Only the node-scoped, re-entrant initialisers belong here.

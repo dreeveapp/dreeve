@@ -9,6 +9,7 @@ use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\SegmentRepository;
 use App\Domain\Segment\SegmentType;
 use App\Infrastructure\Serialization\Json;
+use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\Controller\Admin\AdminWebTestCase;
 use App\Tests\Domain\Segment\SegmentBuilder;
@@ -91,6 +92,7 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
             ->withName(Name::fromString('Kwaremont'))
             ->withIsFavourite(true)
             ->withType(SegmentType::CUSTOM)
+            ->withPolyline(EncodedPolyline::fromString('_p~iF~ps|U_ulLnnqC_mqNvxq`@'))
             ->build());
         $this->client->loginUser($this->adminUser());
 
@@ -105,6 +107,11 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(0, $form->filter('select[name="sportType"] option[selected]'));
         $this->assertCount(1, $form->filter('select[name="sportType"] option[value="Run"]'));
         $this->assertCount(0, $form->filter('select[name="sportType"] option[value="Yoga"]'));
+        $this->assertCount(1, $crawler->filter('head link[rel="stylesheet"][href*="libraries/leaflet/leaflet.min.css"]'));
+        $this->assertStringContainsString('leafletConfig: {"polylineColor"', $crawler->filter('body script:not([src])')->text());
+        $map = Json::decode((string) $form->filter('[data-leaflet]')->attr('data-leaflet'));
+        $this->assertSame('/api/internal/segments/segment-1/polylines', $map['polylineUrl']);
+        $this->assertArrayNotHasKey('interactive', $map);
     }
 
     #[DataProvider('provideRedirectToQueryParams')]
