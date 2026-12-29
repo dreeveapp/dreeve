@@ -361,6 +361,9 @@ the running pod.
   count. The manifests set PHP's `memory_limit` to 4G with a 5Gi container
   ceiling. If you see OOMKills or failing imports as your history grows, bump
   both together (the ConfigMap and the container limit).
+- **Reverse proxy.** The Ingress is a reverse proxy in front of Dreeve. See
+  [Reverse proxy](/getting-started/reverse-proxy/) before you restrict admin
+  access with `ADMIN_ALLOWED_IPS`.
 - **Never scale above 1 replica.** SQLite. The `Recreate` strategy exists
   for the same reason.
 - **Upgrades.** `kubectl -n dreeve rollout restart deploy/dreeve` pulls the
