@@ -220,9 +220,8 @@ final readonly class FitFileParser implements ActivityFileParser
                 wattsStream: $streamMap[StreamType::WATTS->value]
             ),
             maxPower: $session->roundedInt('max_power') ?? Math::max($streamMap[StreamType::WATTS->value]),
-            averageSpeed: $this->resolveAverageSpeed(
-                session: $session,
-                velocityStream: $streamMap[StreamType::VELOCITY->value]
+            averageSpeed: MetersPerSecond::fromOptional(
+                $this->resolveAverageSpeed($session) ?? Math::averageFloat($streamMap[StreamType::VELOCITY->value])
             )->toKmPerHour(),
             maxSpeed: MetersPerSecond::fromOptional($session->float('enhanced_max_speed') ?? $session->float('max_speed') ?? Math::maxFloat($streamMap[StreamType::VELOCITY->value]))->toKmPerHour(),
             averageHeartRate: StreamMath::averageHeartRateWithoutDropouts(
@@ -280,7 +279,7 @@ final readonly class FitFileParser implements ActivityFileParser
                     elapsedTimeInSeconds: $lap->roundedInt('total_elapsed_time') ?? 0,
                     movingTimeInSeconds: (int) round($this->resolveMovingTime($lap) ?? 0.0),
                     distance: Meter::from($lap->float('total_distance') ?? 0.0),
-                    averageSpeed: MetersPerSecond::from($this->resolveLapAverageSpeed($lap)),
+                    averageSpeed: MetersPerSecond::from($this->resolveAverageSpeed($lap) ?? 0.0),
                     maxSpeed: MetersPerSecond::from($lap->float('enhanced_max_speed') ?? $lap->float('max_speed') ?? 0.0),
                     elevationDifference: Meter::from($lap->float('total_ascent') ?? 0.0),
                     averageHeartRate: 0 !== $averageHeartRate ? $averageHeartRate : null,
@@ -294,27 +293,6 @@ final readonly class FitFileParser implements ActivityFileParser
             $lapMessages,
             array_keys($lapMessages),
         );
-    }
-
-    private function resolveLapAverageSpeed(Input $lap): float
-    {
-        if (null !== $speed = $this->averageSpeedFromMovingTime($lap)) {
-            return $speed;
-        }
-
-        if (null !== $averageSpeed = $lap->float('enhanced_avg_speed') ?? $lap->float('avg_speed')) {
-            return $averageSpeed;
-        }
-
-        // Laps without a speed summary (e.g. Huawei Health exports) still
-        // carry distance and timer time; derive the average from those.
-        $totalDistance = $lap->float('total_distance');
-        $totalTimerTime = $lap->float('total_timer_time');
-        if (null !== $totalDistance && null !== $totalTimerTime && $totalTimerTime > 0.0) {
-            return $totalDistance / $totalTimerTime;
-        }
-
-        return 0.0;
     }
 
     /**
@@ -433,32 +411,6 @@ final readonly class FitFileParser implements ActivityFileParser
     }
 
     /**
-     * Some exporters (e.g. Huawei Health via Health Sync) omit the session speed
-     * summaries entirely; fall back to the FIT-spec definition of avg_speed
-     * (total distance over timer time), then to the velocity stream.
-     *
-     * @param list<mixed> $velocityStream
-     */
-    private function resolveAverageSpeed(Input $session, array $velocityStream): MetersPerSecond
-    {
-        if (null !== $speed = $this->averageSpeedFromMovingTime($session)) {
-            return MetersPerSecond::from($speed);
-        }
-
-        if (null !== $averageSpeed = $session->float('enhanced_avg_speed') ?? $session->float('avg_speed')) {
-            return MetersPerSecond::from($averageSpeed);
-        }
-
-        $totalDistance = $session->float('total_distance');
-        $totalTimerTime = $session->float('total_timer_time');
-        if (null !== $totalDistance && null !== $totalTimerTime && $totalTimerTime > 0.0) {
-            return MetersPerSecond::from($totalDistance / $totalTimerTime);
-        }
-
-        return MetersPerSecond::fromOptional(Math::averageFloat($velocityStream));
-    }
-
-    /**
      * @param list<mixed> $wattsStream
      */
     private function resolveAveragePower(Input $session, array $wattsStream): ?int
@@ -484,15 +436,25 @@ final readonly class FitFileParser implements ActivityFileParser
         return $message->float('total_moving_time') ?? $message->float('total_timer_time');
     }
 
-    private function averageSpeedFromMovingTime(Input $message): ?float
+    private function resolveAverageSpeed(Input $message): ?float
     {
         $totalDistance = $message->float('total_distance');
         $totalMovingTime = $message->float('total_moving_time');
-        if (null === $totalDistance || null === $totalMovingTime || $totalMovingTime <= 0.0) {
-            return null;
+        if (null !== $totalDistance && null !== $totalMovingTime && $totalMovingTime > 0.0) {
+            return $totalDistance / $totalMovingTime;
         }
 
-        return $totalDistance / $totalMovingTime;
+        if (null !== $averageSpeed = $message->float('enhanced_avg_speed') ?? $message->float('avg_speed')) {
+            return $averageSpeed;
+        }
+
+        // Some exporters (e.g. Huawei Health) omit the speed summaries, derive it from distance and timer time.
+        $totalTimerTime = $message->float('total_timer_time');
+        if (null !== $totalDistance && null !== $totalTimerTime && $totalTimerTime > 0.0) {
+            return $totalDistance / $totalTimerTime;
+        }
+
+        return null;
     }
 
     /**

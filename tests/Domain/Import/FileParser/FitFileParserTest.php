@@ -135,11 +135,27 @@ class FitFileParserTest extends ActivityFileParserTestCase
     {
         $this->givenFitToolReturns((string) file_get_contents(__DIR__.'/fixtures/fit-document-nike-run-club.json'));
 
-        $activity = $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity();
+        $parsedFile = $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''));
+        $activity = $parsedFile->getActivity();
 
         $this->assertEqualsWithDelta(11.606, $activity->getAverageSpeed()->toFloat(), 0.001);
         $this->assertEqualsWithDelta(18.356, $activity->getMaxSpeed()->toFloat(), 0.001);
         $this->assertSame(70, $activity->getAverageCadence());
+        $this->assertSame(0.0, $parsedFile->getLaps()->toArray()[0]->getAverageSpeed()->toFloat());
+    }
+
+    public function testParseDerivesAverageSpeedFromVelocityStream(): void
+    {
+        $this->givenFitToolReturns(implode("\n", [
+            Json::encode(['name' => 'file_id', 'fields' => []]),
+            Json::encode(['name' => 'session', 'fields' => ['sport' => 2, 'start_time' => self::START_FIT_SECONDS]]),
+            Json::encode(['name' => 'record', 'fields' => ['timestamp' => self::START_FIT_SECONDS, 'speed' => 2.0]]),
+            Json::encode(['name' => 'record', 'fields' => ['timestamp' => self::START_FIT_SECONDS + 1, 'speed' => 4.0]]),
+        ]));
+
+        $activity = $this->parser->parse(RawActivityFile::from(Path::fromString('/tmp/activity.fit'), ''))->getActivity();
+
+        $this->assertEqualsWithDelta(10.8, $activity->getAverageSpeed()->toFloat(), 0.001);
     }
 
     public function testParseMergesRecordsSplitAcrossSameTimestamp(): void
