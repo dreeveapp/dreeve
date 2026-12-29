@@ -45,9 +45,9 @@ final readonly class RescanCustomSegmentsListener
             return;
         }
 
-        $activityType = $this->activityRepository->find($activityId)->getSportType()->getActivityType();
+        $sportType = $this->activityRepository->find($activityId)->getSportType();
         foreach ($this->segmentRepository->findByType(SegmentType::CUSTOM) as $segment) {
-            if ($segment->getSportType()->getActivityType() !== $activityType) {
+            if (!$segment->getMatchingSportTypes()->has($sportType)) {
                 continue;
             }
             if (!($polyline = $segment->getPolyline()) instanceof EncodedPolyline) {
