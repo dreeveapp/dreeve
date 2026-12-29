@@ -100,9 +100,9 @@ APP_URL=http://localhost:8080
 # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
 TZ=Etc/GMT
 
-# Used to sign the admin session cookie. Generate one with: openssl rand -hex 32
-# Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
-APP_SECRET=change-me-to-a-long-random-string
+# Generate one with: openssl rand -hex 32
+# See the "App secret" section below.
+APP_SECRET=
 
 # Admin panel credentials.
 ADMIN_USERNAME=admin
@@ -157,27 +157,19 @@ ADMIN_PASSWORD_HASH=''
 Serving Dreeve from a subdirectory such as `https://your-domain.com/dreeve/` is not supported.
 :::
 
-## Running behind a reverse proxy
+## App secret
 
-Dreeve never sees your browser's IP address directly. When Dreeve runs behind Docker, 
-incoming connections typically arrive from the Docker bridge network’s gateway (something like `172.30.0.1`), 
-so Dreeve uses the `X-Forwarded-For` header set by your reverse proxy to determine the original client IP address.
+Generate a random secret key for your installation:
 
-`TRUSTED_PROXIES` decides which peers are allowed to set that header, and defaults to `private_ranges`
-which trusts proxies running on private network ranges.
+```bash
+> openssl rand -hex 32
+```
 
-If you use `ADMIN_ALLOWED_IPS`, set `TRUSTED_PROXIES` to only the addresses your proxies connect from, 
-for example `172.30.0.1`. With `private_ranges`, a visitor on another private network may be able to spoof an allowed address.
+Paste the output into your `.env` as the value of `APP_SECRET`.
 
-If there is another proxy or CDN in front of your reverse proxy, such as Cloudflare, your proxy must keep the incoming 
-`X-Forwarded-For` header for connections from that service and replace it for all others. Add the service's IP ranges 
-([Cloudflare's](https://www.cloudflare.com/ips/)) to `TRUSTED_PROXIES`, next to the address your proxy connects from.
-
-If you expose Dreeve's port directly to an untrusted network without a reverse proxy, 
-set `TRUSTED_PROXIES` to an empty value. This disables proxy trust, causing Dreeve to use the IP address of the direct connection instead.
-
-You can see which client IP address Dreeve resolved for your current request in the admin panel under **Settings → Security**.
-Check it before you set `ADMIN_ALLOWED_IPS`.
+:::note[Important]
+Dreeve won't start without it. The secret must be at least 32 characters long.
+:::
 
 ## Admin password
 
@@ -229,6 +221,28 @@ ADMIN_PASSWORD_HASH='$2y$13$bHxkUSQsfOt1T.dqbu8g4u/H6EXruv.lPUrwi.4NEGdkrKslTDAq
 </TabItem>
 
 </Tabs>
+
+## Running behind a reverse proxy
+
+Dreeve never sees your browser's IP address directly. When Dreeve runs behind Docker, 
+incoming connections typically arrive from the Docker bridge network’s gateway (something like `172.30.0.1`), 
+so Dreeve uses the `X-Forwarded-For` header set by your reverse proxy to determine the original client IP address.
+
+`TRUSTED_PROXIES` decides which peers are allowed to set that header, and defaults to `private_ranges`
+which trusts proxies running on private network ranges.
+
+If you use `ADMIN_ALLOWED_IPS`, set `TRUSTED_PROXIES` to only the addresses your proxies connect from, 
+for example `172.30.0.1`. With `private_ranges`, a visitor on another private network may be able to spoof an allowed address.
+
+If there is another proxy or CDN in front of your reverse proxy, such as Cloudflare, your proxy must keep the incoming 
+`X-Forwarded-For` header for connections from that service and replace it for all others. Add the service's IP ranges 
+([Cloudflare's](https://www.cloudflare.com/ips/)) to `TRUSTED_PROXIES`, next to the address your proxy connects from.
+
+If you expose Dreeve's port directly to an untrusted network without a reverse proxy, 
+set `TRUSTED_PROXIES` to an empty value. This disables proxy trust, causing Dreeve to use the IP address of the direct connection instead.
+
+You can see which client IP address Dreeve resolved for your current request in the admin panel under **Settings → Security**.
+Check it before you set `ADMIN_ALLOWED_IPS`.
 
 ## Running the application
 

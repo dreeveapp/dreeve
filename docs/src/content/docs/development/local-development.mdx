@@ -22,12 +22,18 @@ TZ=Europe/Brussels
 
 # Generate one with: openssl rand -hex 32
 # Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
-APP_SECRET=change-me-to-a-long-random-string
+APP_SECRET=
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=''
 
 IMPORT_MODE=files
 DEV_MODE_IS_ENABLED=1
+```
+
+Generate the app secret and paste the output into `APP_SECRET`:
+
+```bash
+> openssl rand -hex 32
 ```
 
 ## Install dependencies and boot containers
