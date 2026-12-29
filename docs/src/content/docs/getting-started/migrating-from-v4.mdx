@@ -87,13 +87,19 @@ IMPORT_MODE=stravaApi
 # The URL you reach the app on. Include the port if you use one.
 APP_URL=http://localhost:8080
 
-# Used to sign the admin session cookie. Generate one with: openssl rand -hex 32
+# Generate one with: openssl rand -hex 32
 # Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
-APP_SECRET=change-me-to-a-long-random-string
+APP_SECRET=
 
 # Admin panel credentials. Leave the hash empty for now, you generate it in step 5.
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD_HASH=''
+```
+
+Generate the app secret and paste the output into `APP_SECRET`:
+
+```bash
+> openssl rand -hex 32
 ```
 
 Your `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` and `STRAVA_REFRESH_TOKEN` stay exactly as they are, and
