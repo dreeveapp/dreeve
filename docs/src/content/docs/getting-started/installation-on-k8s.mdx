@@ -21,11 +21,24 @@ with a class that exists on **your** cluster - check with
 provider's default.
 :::
 
+## Generate the app secret
+
+Generate a random secret key for your installation:
+
+```bash
+> openssl rand -hex 32
+```
+
+Paste the output into `APP_SECRET` in the manifests below.
+
+:::note[Important]
+Dreeve won't start without it. The secret must be at least 32 characters long.
+:::
+
 ## The manifests
 
 Save the following as `dreeve.yaml`. Replace every `CHANGE-ME` value:
-Strava credentials, the app secret, the admin password hash, the hostname,
-and the storage class.
+Strava credentials, the app secret, the hostname and the storage class.
 
 ```yaml title="dreeve.yaml" mark=/CHANGE-ME/
 ---
@@ -58,8 +71,8 @@ stringData:
   # Dreeve does not start on an empty, placeholder or short (under 32 characters) secret.
   APP_SECRET: "CHANGE-ME"
   ADMIN_USERNAME: "admin"
-  # bcrypt hash - generate per the Dreeve docs
-  ADMIN_PASSWORD_HASH: "CHANGE-ME"
+  # bcrypt hash - leave empty for now, see "Admin password" below
+  ADMIN_PASSWORD_HASH: ""
   # Optional. Enables the activity upload API; omit it to keep the API closed.
   # DREEVE_API_KEY: "drv_..."
   # Optional. Enables the read-only MCP server; omit it to keep it disabled.
@@ -306,6 +319,28 @@ kubectl -n dreeve get pods -w
 ```
 
 Within about 30 seconds the pod should report `2/2 Running`.
+
+## Admin password
+
+`ADMIN_PASSWORD_HASH` holds a **bcrypt hash** of your admin password, not the password itself. The command
+that generates it runs inside the running pod:
+
+```bash
+kubectl -n dreeve exec -it deploy/dreeve -c app -- bin/console security:hash-password
+```
+
+Paste the hash into the Secret in `dreeve.yaml`. You don't need to escape the `$` characters here:
+
+```yaml title="dreeve.yaml"
+  ADMIN_PASSWORD_HASH: "$2y$13$..."
+```
+
+Then apply the change and restart the pod so it picks it up:
+
+```bash
+kubectl apply -f dreeve.yaml
+kubectl -n dreeve rollout restart deploy/dreeve
+```
 
 ## First run: import your data
 
