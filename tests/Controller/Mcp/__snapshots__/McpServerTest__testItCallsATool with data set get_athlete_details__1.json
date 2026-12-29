@@ -5,7 +5,7 @@
         "content": [
             {
                 "type": "text",
-                "text": "{\n    \"id\": \"07762321586c\",\n    \"firstname\": \"Robin\",\n    \"lastname\": \"Ingelbrecht\",\n    \"sex\": null,\n    \"birthDate\": \"1989-08-14\"\n}"
+                "text": "{\n    \"id\": \"07762321586c\",\n    \"firstname\": \"Robin\",\n    \"lastname\": \"Ingelbrecht\",\n    \"sex\": null,\n    \"birthDate\": \"1989-08-14\",\n    \"currentWeight\": {\n        \"on\": \"2020-01-01\",\n        \"weight\": 68,\n        \"unit\": \"kg\"\n    }\n}"
             }
         ],
         "isError": false,
@@ -14,7 +14,12 @@
             "firstname": "Robin",
             "lastname": "Ingelbrecht",
             "sex": null,
-            "birthDate": "1989-08-14"
+            "birthDate": "1989-08-14",
+            "currentWeight": {
+                "on": "2020-01-01",
+                "weight": 68,
+                "unit": "kg"
+            }
         }
     }
 }

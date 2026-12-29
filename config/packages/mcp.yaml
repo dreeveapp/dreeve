@@ -9,6 +9,7 @@ mcp:
                 Tools accept identifiers with or without their type prefix, for example "activity-123" or "123".
                 Dates use the YYYY-MM-DD format.
                 Field names state their unit, for example "distanceInKilometer". Splits follow the unit system the instance is configured with.
+                Body weight is returned with a separate "unit" field.
                 Every tool is read-only.
             http:
                 path: /mcp

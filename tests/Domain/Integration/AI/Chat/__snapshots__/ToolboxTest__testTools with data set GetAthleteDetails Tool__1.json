@@ -3,5 +3,10 @@
     "firstname": "Robin",
     "lastname": "Ingelbrecht",
     "sex": null,
-    "birthDate": "1989-08-14"
+    "birthDate": "1989-08-14",
+    "currentWeight": {
+        "on": "2020-01-01",
+        "weight": 68,
+        "unit": "kg"
+    }
 }

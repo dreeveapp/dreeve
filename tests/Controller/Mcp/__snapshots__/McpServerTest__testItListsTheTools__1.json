@@ -157,7 +157,7 @@
                     "required": [],
                     "additionalProperties": false
                 },
-                "description": "Retrieves the athlete’s personal details from the database.\nUse this tool when the user asks about their profile or personal information, such as weight, height, or other stored attributes.\nExample requests include “Show my profile details”.",
+                "description": "Retrieves the athlete’s personal details from the database.\nUse this tool when the user asks about their profile or personal information, such as weight or other stored attributes.\nThe current weight is included with the date it was recorded on and its unit. It is null when no weight is recorded.\nExample requests include “Show my profile details” and “What is my current weight?”.",
                 "annotations": {
                     "readOnlyHint": true
                 }

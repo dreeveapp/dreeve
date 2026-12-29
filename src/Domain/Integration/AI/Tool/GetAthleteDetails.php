@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Domain\Integration\AI\Tool;
 
 use App\Domain\Settings\SettingsRepository;
+use App\Infrastructure\Exception\EntityNotFound;
+use App\Infrastructure\Time\Clock\Clock;
 
 final readonly class GetAthleteDetails implements AITool
 {
     public function __construct(
         private SettingsRepository $settingsRepository,
+        private Clock $clock,
     ) {
     }
 
@@ -22,8 +25,9 @@ final readonly class GetAthleteDetails implements AITool
     {
         return <<<DESC
             Retrieves the athlete’s personal details from the database.
-            Use this tool when the user asks about their profile or personal information, such as weight, height, or other stored attributes.
-            Example requests include “Show my profile details”.
+            Use this tool when the user asks about their profile or personal information, such as weight or other stored attributes.
+            The current weight is included with the date it was recorded on and its unit. It is null when no weight is recorded.
+            Example requests include “Show my profile details” and “What is my current weight?”.
             DESC;
     }
 
@@ -34,6 +38,19 @@ final readonly class GetAthleteDetails implements AITool
 
     public function __invoke(ToolArguments $arguments): array
     {
-        return $this->settingsRepository->general()->getAthlete()->exportForAITooling();
+        $weightHistory = $this->settingsRepository->athleteWeight()->getHistory(
+            $this->settingsRepository->appearance()->getUnitSystem()
+        );
+
+        try {
+            $currentWeight = $weightHistory->find($this->clock->now())->exportForAITooling();
+        } catch (EntityNotFound) {
+            $currentWeight = null;
+        }
+
+        return [
+            ...$this->settingsRepository->general()->getAthlete()->exportForAITooling(),
+            'currentWeight' => $currentWeight,
+        ];
     }
 }
