@@ -181,6 +181,7 @@ Done: Done
 'Drag to reorder': 'Drag to reorder'
 'Drag to set the order in which sport types are displayed throughout the app.': 'Drag to set the order in which sport types are displayed throughout the app.'
 Duplicate: Duplicate
+'Duplicate segment': 'Duplicate segment'
 Duration: Duration
 'Each data point sums everything logged in the preceding number of days.': 'Each data point sums everything logged in the preceding number of days.'
 'Each period ends when the next one starts.': 'Each period ends when the next one starts.'
@@ -476,6 +477,7 @@ Security: Security
 'Segments will appear here once you create them from one of your activities.': 'Segments will appear here once you create them from one of your activities.'
 'Select a component first...': 'Select a component first...'
 'Select a component…': 'Select a component…'
+'Select a sport type…': 'Select a sport type…'
 'Select all': 'Select all'
 'Select at least one activity.': 'Select at least one activity.'
 'Select at least one rule.': 'Select at least one rule.'

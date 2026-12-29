@@ -99,6 +99,14 @@
                                         <span class="sr-only">{{ "Edit"|trans({}, 'admin') }}</span>
                                         {{ svg('pencil', 'size-5') }}
                                     </a>
+                                    <a href="{{ relativeUrlWithRedirectTo(path('admin_duplicate_segment', {segmentId: segment.getSegmentId()}), overviewUrl) }}"
+                                       class="inline-flex items-center justify-center text-gray-500 transition-colors hover:text-primary"
+                                       title="{{ "Duplicate"|trans({}, 'admin') }}">
+                                        <span class="sr-only">{{ "Duplicate"|trans({}, 'admin') }}</span>
+                                        <svg class="size-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M9 8v3a1 1 0 0 1-1 1H5m11 4h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-7a1 1 0 0 0-1 1v1m4 3v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7.13a1 1 0 0 1 .24-.65L7.7 8.35A1 1 0 0 1 8.46 8H13a1 1 0 0 1 1 1Z"/>
+                                        </svg>
+                                    </a>
                                 {% endif %}
                                 <a href="{{ relativeUrlWithRedirectTo(path('admin_delete_segment', {segmentId: segment.getSegmentId()}), overviewUrl) }}"
                                    class="inline-flex items-center justify-center text-gray-500 transition-colors hover:text-red-600"

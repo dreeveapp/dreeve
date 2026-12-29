@@ -181,6 +181,7 @@ Done: Klaar
 'Drag to reorder': 'Sleep om te herschikken'
 'Drag to set the order in which sport types are displayed throughout the app.': 'Sleep om de volgorde te bepalen waarin sporttypes in de hele app getoond worden.'
 Duplicate: Dupliceren
+'Duplicate segment': 'Duplicate segment'
 Duration: Duur
 'Each data point sums everything logged in the preceding number of days.': 'Elk datapunt telt alles op wat in het voorafgaande aantal dagen gelogd werd.'
 'Each period ends when the next one starts.': 'Each period ends when the next one starts.'
@@ -476,6 +477,7 @@ Security: Beveiliging
 'Segments will appear here once you create them from one of your activities.': 'Segments will appear here once you create them from one of your activities.'
 'Select a component first...': 'Selecteer eerst een onderdeel...'
 'Select a component…': 'Selecteer een onderdeel…'
+'Select a sport type…': 'Select a sport type…'
 'Select all': 'Alles selecteren'
 'Select at least one activity.': 'Selecteer minstens één activiteit.'
 'Select at least one rule.': 'Selecteer minstens één regel.'

@@ -181,6 +181,7 @@ Done: Fait
 'Drag to reorder': 'Glisser pour réorganiser'
 'Drag to set the order in which sport types are displayed throughout the app.': "Faites glisser pour définir l'ordre d'affichage des types de sport dans toute l'application."
 Duplicate: Dupliquer
+'Duplicate segment': 'Duplicate segment'
 Duration: Durée
 'Each data point sums everything logged in the preceding number of days.': 'Chaque point additionne tout ce qui a été enregistré sur le nombre de jours précédents.'
 'Each period ends when the next one starts.': 'Chaque période se termine au début de la suivante.'
@@ -476,6 +477,7 @@ Security: Securité
 'Segments will appear here once you create them from one of your activities.': "Les segments apparaîtront ici une fois créés à partir de l'une de vos activités."
 'Select a component first...': "Sélectionnez d'abord un composant..."
 'Select a component…': 'Sélectionnez un composant…'
+'Select a sport type…': 'Select a sport type…'
 'Select all': 'Tout sélectionner'
 'Select at least one activity.': 'Sélectionnez au moins une activité.'
 'Select at least one rule.': 'Sélectionnez au moins une règle.'
