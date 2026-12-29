@@ -39,6 +39,7 @@ class StreamMathTest extends TestCase
         yield 'only nulls' => [[null, null], 0.0, 0.0];
         yield 'climb below threshold' => [[10.0, 11.0, 10.5, 11.5], 0.0, 0.0];
         yield 'descent' => [[14.0, 12.0, 10.0, 5.0, 1.0], 0.0, 13.0];
+        yield 'descent with nulls' => [[9.0, null, 6.0, 3.0, null, null, 0.0], 0.0, 9.0];
         yield 'clean climb' => [array_map(floatval(...), range(0, 99)), 98.0, 0.0];
         yield 'clean climb with nulls' => [[0.0, null, 3.0, 6.0, null, null, 9.0], 9.0, 0.0];
         yield 'flat jitter' => [array_map(static fn (int $i): float => 100.0 + ($i % 2), range(0, 59)), 0.0, 0.0];
