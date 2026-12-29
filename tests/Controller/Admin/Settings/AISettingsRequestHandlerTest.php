@@ -12,6 +12,7 @@ class AISettingsRequestHandlerTest extends AdminWebTestCase
     public function testItRendersTheAISettingsPage(): void
     {
         $this->client->loginUser($this->adminUser());
+        $_SERVER['AI_API_KEY'] = $_ENV['AI_API_KEY'] = 'super-secret-ai-key';
 
         $crawler = $this->client->request('GET', '/admin/settings/ai');
 
@@ -47,6 +48,8 @@ class AISettingsRequestHandlerTest extends AdminWebTestCase
             'anthropic,azureOpenAI,deepseek,gemini,grok,huggingFace,openAI,openAILike,openAIResponses,mistral',
             $crawler->filter('#aiKey')->ancestors()->first()->attr('data-visible-when'),
         );
+        $this->assertSame('Configured', $crawler->filter('input#aiKey[disabled]')->attr('value'));
+        $this->assertStringNotContainsString('super-secret-ai-key', (string) $this->client->getResponse()->getContent());
         $this->assertSame('ollama', $crawler->filter('#aiUrl')->ancestors()->first()->attr('data-visible-when'));
         $this->assertSame('openAILike', $crawler->filter('#aiBaseUri')->ancestors()->first()->attr('data-visible-when'));
         $this->assertSame('azureOpenAI', $crawler->filter('#aiEndpoint')->ancestors()->first()->attr('data-visible-when'));
@@ -57,5 +60,16 @@ class AISettingsRequestHandlerTest extends AdminWebTestCase
         $selectedLink = $settingsPanel->filter('a[aria-selected="true"]');
         $this->assertCount(1, $selectedLink);
         $this->assertSame('AI', $selectedLink->text());
+    }
+
+    public function testItRendersAMissingAIApiKeyAsNotConfigured(): void
+    {
+        $this->client->loginUser($this->adminUser());
+        unset($_SERVER['AI_API_KEY'], $_ENV['AI_API_KEY']);
+
+        $crawler = $this->client->request('GET', '/admin/settings/ai');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('Not configured', $crawler->filter('input#aiKey[disabled]')->attr('value'));
     }
 }

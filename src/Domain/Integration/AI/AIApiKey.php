@@ -23,6 +23,11 @@ final readonly class AIApiKey implements \Stringable
         return '' === $this->apiKey;
     }
 
+    public function isConfigured(): bool
+    {
+        return !$this->isEmpty() && 'replace-me' !== $this->apiKey;
+    }
+
     public function __toString(): string
     {
         return $this->apiKey;
