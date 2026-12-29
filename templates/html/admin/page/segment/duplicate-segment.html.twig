@@ -1,4 +1,14 @@
 {% extends "html/admin/page/template.html.twig" %}
+{% block stylesheets %}
+    <link href="{{ relativeUrl(asset('libraries/leaflet/leaflet.min.css')) }}" rel="stylesheet"/>
+{% endblock %}
+{% block javascript %}
+    <script>
+        window.dreeve = Object.assign(window.dreeve ?? {}, {
+            leafletConfig: {{ leafletConfig|json_encode|raw }},
+        });
+    </script>
+{% endblock %}
 {% block main %}
     {% set overviewUrl = redirectUrl(relativeUrl(path('admin_manage_segment_overview'))) %}
     {% embed 'html/admin/component/modal.html.twig' with {closeUrl: overviewUrl} %}
@@ -13,6 +23,20 @@
                     </svg>
                     <span>{{ "Efforts are not calculated right away. Your activities are searched for this segment during the next import run, which runs every 5 minutes."|trans({}, 'admin') }}</span>
                 </div>
+                {% set leafletMap = segment.getLeafletMap() %}
+                {% if leafletMap %}
+                    {% set leafletOptions = {
+                        'polylineUrl': relativeUrl(path('segment_polylines', {segmentId: segment.getId()})),
+                        'tileLayer': leafletMap.getTileLayer(),
+                        'minZoom': leafletMap.getMinZoom(),
+                        'maxZoom': leafletMap.getMaxZoom(),
+                        'imageOverlay': leafletMap.getOverlayImageUrl(),
+                        'bounds': leafletMap.getBounds(),
+                        'showStartMarker': true,
+                        'showEndMarker': true,
+                    } %}
+                    <div class="isolate h-64 rounded-lg border border-gray-200" data-leaflet='{{ leafletOptions|json_encode }}'></div>
+                {% endif %}
                 <div>
                     <label for="segment-name">{{ "Name"|trans }}</label>
                     <input type="text" id="segment-name" name="name" required value="{{ "{label} (copy)"|trans({'{label}': segment.getName()}, 'admin') }}">
