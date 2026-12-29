@@ -7,6 +7,7 @@ namespace App\Controller\Admin\Segment;
 use App\Domain\Import\ImportMode;
 use App\Domain\Segment\AddCustomSegment\AddCustomSegment;
 use App\Domain\Segment\DeleteSegment\DeleteSegment;
+use App\Domain\Segment\DuplicateSegment\DuplicateSegment;
 use App\Domain\Segment\Segment;
 use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\SegmentRepository;
@@ -59,6 +60,28 @@ final readonly class ManageSegmentFormRequestHandler
         return new HtmlResponse($this->twig->render('html/admin/page/segment/edit-segment.html.twig', [
             'dispatchCommand' => UpdateSegment::getCommandName(),
             'segment' => $segment,
+        ]));
+    }
+
+    #[Route(path: '/admin/segments/{segmentId}/duplicate', name: 'admin_duplicate_segment', requirements: ['segmentId' => 'segment-[^/]+'], methods: ['GET'], priority: 10)]
+    public function handleDuplicate(string $segmentId): HtmlResponse
+    {
+        $segment = $this->findSegment($segmentId);
+        if ($segment->getType()->isImported()) {
+            throw new NotFoundHttpException('Segments imported from Strava cannot be duplicated');
+        }
+
+        $sportTypes = [];
+        foreach ($this->settingsRepository->appearance()->getSportTypesSortingOrder() as $sportType) {
+            if ($sportType->getActivityType()->supportsDistanceAndElevation()) {
+                $sportTypes[] = $sportType;
+            }
+        }
+
+        return new HtmlResponse($this->twig->render('html/admin/page/segment/duplicate-segment.html.twig', [
+            'dispatchCommand' => DuplicateSegment::getCommandName(),
+            'segment' => $segment,
+            'sportTypes' => $sportTypes,
         ]));
     }
 

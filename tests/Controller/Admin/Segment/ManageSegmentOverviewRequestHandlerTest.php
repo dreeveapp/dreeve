@@ -64,6 +64,10 @@ class ManageSegmentOverviewRequestHandlerTest extends AdminWebTestCase
             $crawler->filter('table.data-table tbody a[title="Edit"]')->attr('href'),
         );
         $this->assertSame(
+            '/admin/segments/segment-1/duplicate?redirectTo='.rawurlencode('/admin/segments'),
+            $crawler->filter('table.data-table tbody a[title="Duplicate"]')->attr('href'),
+        );
+        $this->assertSame(
             '/admin/segments/segment-1/delete?redirectTo='.rawurlencode('/admin/segments'),
             $crawler->filter('table.data-table tbody a[title="Delete"]')->attr('href'),
         );
@@ -89,6 +93,7 @@ class ManageSegmentOverviewRequestHandlerTest extends AdminWebTestCase
         ));
         $this->assertSame('imported', $crawler->filter('#filter-type option[selected]')->attr('value'));
         $this->assertCount(0, $crawler->filter('table.data-table tbody a[title="Edit"]'));
+        $this->assertCount(0, $crawler->filter('table.data-table tbody a[title="Duplicate"]'));
         $this->assertSame(
             '/admin/segments/segment-1/delete?redirectTo='.rawurlencode('/admin/segments?filters%5Btype%5D=imported&filters%5Bname%5D=kwa'),
             $crawler->filter('table.data-table tbody a[title="Delete"]')->attr('href'),

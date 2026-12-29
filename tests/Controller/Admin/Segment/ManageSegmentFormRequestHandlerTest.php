@@ -83,6 +83,30 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
         $this->assertSame('/admin/segments/segment-1/delete', $form->filter('a.btn--danger')->attr('href'));
     }
 
+    public function testRendersTheDuplicateFormPrefilledWithTheSegment(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        $this->getContainer()->get(SegmentRepository::class)->add(SegmentBuilder::fromDefaults()
+            ->withSegmentId(SegmentId::fromUnprefixed('1'))
+            ->withName(Name::fromString('Kwaremont'))
+            ->withIsFavourite(true)
+            ->withType(SegmentType::CUSTOM)
+            ->build());
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/segments/segment-1/duplicate');
+
+        $this->assertResponseIsSuccessful();
+        $form = $crawler->filter('form[data-dispatch-command="duplicate-segment"]');
+        $this->assertCount(1, $form);
+        $this->assertSame('segment-1', $form->filter('input[name="segmentId"]')->attr('value'));
+        $this->assertSame('Kwaremont (copy)', $form->filter('input[name="name"]')->attr('value'));
+        $this->assertCount(1, $form->filter('input[name="isFavourite"][checked]'));
+        $this->assertCount(0, $form->filter('select[name="sportType"] option[selected]'));
+        $this->assertCount(1, $form->filter('select[name="sportType"] option[value="Run"]'));
+        $this->assertCount(0, $form->filter('select[name="sportType"] option[value="Yoga"]'));
+    }
+
     #[DataProvider('provideRedirectToQueryParams')]
     public function testRendersTheDeleteConfirmation(string $query, string $expectedRedirect): void
     {
@@ -138,6 +162,9 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
     {
         yield 'editing a Strava segment' => [ImportMode::FILES, SegmentType::IMPORTED, '/admin/segments/segment-1/edit'];
         yield 'editing an unknown segment' => [ImportMode::FILES, SegmentType::CUSTOM, '/admin/segments/segment-2/edit'];
+        yield 'duplicating a Strava segment' => [ImportMode::FILES, SegmentType::IMPORTED, '/admin/segments/segment-1/duplicate'];
+        yield 'duplicating an unknown segment' => [ImportMode::FILES, SegmentType::CUSTOM, '/admin/segments/segment-2/duplicate'];
+        yield 'duplicating in Strava API mode' => [ImportMode::STRAVA_API, SegmentType::CUSTOM, '/admin/segments/segment-1/duplicate'];
         yield 'deleting an unknown segment' => [ImportMode::FILES, SegmentType::CUSTOM, '/admin/segments/segment-2/delete'];
         yield 'editing in Strava API mode' => [ImportMode::STRAVA_API, SegmentType::CUSTOM, '/admin/segments/segment-1/edit'];
         yield 'deleting in Strava API mode' => [ImportMode::STRAVA_API, SegmentType::CUSTOM, '/admin/segments/segment-1/delete'];
