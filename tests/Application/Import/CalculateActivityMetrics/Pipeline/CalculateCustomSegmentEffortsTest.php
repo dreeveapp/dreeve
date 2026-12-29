@@ -54,6 +54,13 @@ class CalculateCustomSegmentEffortsTest extends ContainerTestCase
             ->withPolyline($segmentPolyline)
             ->build());
 
+        $segmentRepository->add(SegmentBuilder::fromDefaults()
+            ->withSegmentId(SegmentId::fromUnprefixed('custom-kayak'))
+            ->withType(SegmentType::CUSTOM)
+            ->withSportType(SportType::KAYAKING)
+            ->withPolyline($segmentPolyline)
+            ->build());
+
         $activityRepository = $this->getContainer()->get(ActivityRepository::class);
         $activityStreamRepository = $this->getContainer()->get(ActivityStreamRepository::class);
         foreach ([
@@ -62,6 +69,8 @@ class CalculateCustomSegmentEffortsTest extends ContainerTestCase
             ['reversed', SportType::RIDE, 'reversed'],
             ['run', SportType::RUN, 'exact-pass'],
             ['far-away', SportType::RIDE, 'exact-pass'],
+            ['kayak', SportType::KAYAKING, 'exact-pass'],
+            ['swim', SportType::OPEN_WATER_SWIM, 'exact-pass'],
         ] as [$id, $sportType, $fixture]) {
             $activityRepository->add(ActivityWithRawData::fromState(
                 ActivityBuilder::fromDefaults()
@@ -96,6 +105,7 @@ class CalculateCustomSegmentEffortsTest extends ContainerTestCase
         $this->assertEquals(
             [
                 ['segmentId' => 'segment-custom', 'activityId' => 'activity-exact-pass', 'startDateTime' => '2025-01-01 10:00:37', 'elapsedTimeInSeconds' => 125.0, 'distance' => 1000, 'averageWatts' => 209.5, 'averageHeartRate' => 145, 'maxHeartRate' => 149],
+                ['segmentId' => 'segment-custom-kayak', 'activityId' => 'activity-kayak', 'startDateTime' => '2025-01-01 10:00:37', 'elapsedTimeInSeconds' => 125.0, 'distance' => 1000, 'averageWatts' => 209.5, 'averageHeartRate' => 145, 'maxHeartRate' => 149],
                 ['segmentId' => 'segment-custom', 'activityId' => 'activity-two-laps', 'startDateTime' => '2025-01-01 10:00:37', 'elapsedTimeInSeconds' => 125.0, 'distance' => 1000, 'averageWatts' => 209.5, 'averageHeartRate' => 145, 'maxHeartRate' => 149],
                 ['segmentId' => 'segment-custom', 'activityId' => 'activity-two-laps', 'startDateTime' => '2025-01-01 10:08:08', 'elapsedTimeInSeconds' => 125.0, 'distance' => 1000, 'averageWatts' => 209.5, 'averageHeartRate' => 144, 'maxHeartRate' => 149],
             ],
@@ -117,13 +127,14 @@ class CalculateCustomSegmentEffortsTest extends ContainerTestCase
 
         $this->calculateCustomSegmentEfforts->process($output);
 
-        $this->assertEquals(3, $this->getConnection()->executeQuery('SELECT COUNT(*) FROM SegmentEffort')->fetchOne());
+        $this->assertEquals(4, $this->getConnection()->executeQuery('SELECT COUNT(*) FROM SegmentEffort')->fetchOne());
         $this->assertSame(
             "  => Scanned 0 activities for custom segment efforts (3 s)\n"
             ."  => Scanned 1 activities for custom segment efforts (3 s)\n"
             ."  => Scanned 2 activities for custom segment efforts (3 s)\n"
             ."  => Scanned 3 activities for custom segment efforts (3 s)\n"
-            ."  => Scanned 3 activities for custom segment efforts (3 s)\n",
+            ."  => Scanned 4 activities for custom segment efforts (3 s)\n"
+            ."  => Scanned 4 activities for custom segment efforts (3 s)\n",
             (string) $output,
         );
     }

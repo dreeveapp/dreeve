@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Domain\Segment;
 
+use App\Domain\Activity\ActivityType;
 use App\Domain\Activity\LeafletMap;
 use App\Domain\Activity\RealWorldMap;
 use App\Domain\Activity\SportType\SportType;
+use App\Domain\Activity\SportType\SportTypes;
 use App\Domain\Import\ImportMode;
 use App\Domain\Integration\AI\SupportsAITooling;
 use App\Domain\Segment\SegmentEffort\SegmentEffort;
@@ -203,6 +205,16 @@ final class Segment implements SupportsAITooling
     public function getSportType(): SportType
     {
         return $this->sportType;
+    }
+
+    public function getMatchingSportTypes(): SportTypes
+    {
+        $activityType = $this->sportType->getActivityType();
+
+        return match ($activityType) {
+            ActivityType::RIDE, ActivityType::RUN, ActivityType::WALK => $activityType->getSportTypes(),
+            default => SportTypes::fromArray([$this->sportType]),
+        };
     }
 
     public function isZwiftSegment(): bool

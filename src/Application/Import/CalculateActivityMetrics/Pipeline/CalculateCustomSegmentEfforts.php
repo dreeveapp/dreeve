@@ -41,7 +41,7 @@ final readonly class CalculateCustomSegmentEfforts implements CalculateActivityM
             foreach ($this->activityScanRepository->findActivityIdsThatNeedScanning(
                 type: ActivityScanType::CUSTOM_SEGMENT,
                 subjectId: (string) $segment->getId(),
-                sportTypes: $segment->getSportType()->getActivityType()->getSportTypes(),
+                sportTypes: $segment->getMatchingSportTypes(),
                 requiredStreamTypes: [StreamType::LAT_LNG],
             ) as $activityId) {
                 if (!$this->customSegmentScanner->scan(
