@@ -36,6 +36,8 @@ use App\Domain\Segment\SegmentEffort\SegmentEffortRepository;
 use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\SegmentRepository;
 use App\Domain\Segment\SegmentType;
+use App\Domain\Settings\SettingsGroup;
+use App\Domain\Settings\SettingsRepository;
 use App\Infrastructure\Measurement\Length\Kilometer;
 use App\Infrastructure\Measurement\Length\Meter;
 use App\Infrastructure\Measurement\UnitSystem;
@@ -167,6 +169,16 @@ class ToolboxTest extends ContainerTestCase
             '{"intervalInSeconds":10,"columns":["offsetInSeconds"],"rows":[]}',
             $this->executeTool('get_activity_time_series', ['activityId' => '123456789']),
         );
+    }
+
+    public function testItReturnsNoCurrentWeightWhenOnlyFutureWeightsAreRecorded(): void
+    {
+        $this->getContainer()->get(SettingsRepository::class)->saveGroup(
+            group: SettingsGroup::ATHLETE_WEIGHT,
+            data: ['weightHistory' => [['on' => '2023-10-18', 'weight' => 68]]],
+        );
+
+        $this->assertNull(Json::decode($this->executeTool('get_athlete_details', []))['currentWeight']);
     }
 
     public function testItRegistersAllTools(): void
