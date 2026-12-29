@@ -55,7 +55,7 @@ class OidcLoginRequestHandlerTest extends AdminWebTestCase
     {
         parent::setUp();
 
-        $this->signingKey = JWKFactory::createECKey('P-256', ['alg' => 'ES256', 'use' => 'sig', 'kid' => 'dreeve-test']);
+        $this->signingKey = new JWKFactory()->ec('P-256', ['alg' => 'ES256', 'use' => 'sig', 'kid' => 'dreeve-test']);
         $this->discoveryDocument = [
             'issuer' => self::ISSUER_URL,
             'authorization_endpoint' => 'https://idp.example.com/application/o/authorize/',
@@ -270,7 +270,7 @@ class OidcLoginRequestHandlerTest extends AdminWebTestCase
 
         $this->idToken = $this->signIdToken(
             $this->validClaims($loginAttempt),
-            JWKFactory::createECKey('P-256', ['alg' => 'ES256', 'use' => 'sig', 'kid' => 'dreeve-test']),
+            new JWKFactory()->ec('P-256', ['alg' => 'ES256', 'use' => 'sig', 'kid' => 'dreeve-test']),
         );
 
         $this->client->request('GET', '/admin/login/oidc/callback', ['code' => 'the-code', 'state' => $loginAttempt->getState()]);
@@ -361,7 +361,6 @@ class OidcLoginRequestHandlerTest extends AdminWebTestCase
     private function signIdToken(array $claims, JWK $key): string
     {
         $jws = new JWSBuilder(new AlgorithmManager([new ES256()]))
-            ->create()
             ->withPayload(Json::encode($claims))
             ->addSignature($key, ['alg' => 'ES256', 'kid' => 'dreeve-test'])
             ->build();
