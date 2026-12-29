@@ -113,6 +113,10 @@ ADMIN_PASSWORD_HASH=''
 # CIDR ranges are supported, so 192.168.1.0/24 allows your whole home network.
 # ADMIN_ALLOWED_IPS=192.168.1.10,192.168.1.11,10.0.0.0/24
 
+# Which peers Dreeve accepts X-Forwarded-* headers from. Defaults to private_ranges.
+# See https://docs.dreeve.app/getting-started/reverse-proxy/
+# TRUSTED_PROXIES=private_ranges
+
 # Optional login through your own identity provider (Authentik, Authelia, Pocket ID, ...).
 # See https://docs.dreeve.app/integrations/single-sign-on/
 # OIDC_ISSUER_URL=
@@ -121,9 +125,6 @@ ADMIN_PASSWORD_HASH=''
 # OIDC_ALLOWED_USERS=
 # Path to a CA certificate, only needed when your identity provider uses a private CA.
 # OIDC_CA_FILE=
-# Which peers Dreeve accepts X-Forwarded-* headers from. Defaults to private_ranges,
-# which is what you want in Docker. See the "Running behind a reverse proxy" section below.
-# TRUSTED_PROXIES=private_ranges
 
 # Enables the HTTP API that lets an external client upload activity files. Leave it unset
 # to keep the API closed; while it is unset every API request is rejected.
@@ -221,28 +222,6 @@ ADMIN_PASSWORD_HASH='$2y$13$bHxkUSQsfOt1T.dqbu8g4u/H6EXruv.lPUrwi.4NEGdkrKslTDAq
 </TabItem>
 
 </Tabs>
-
-## Running behind a reverse proxy
-
-Dreeve never sees your browser's IP address directly. When Dreeve runs behind Docker, 
-incoming connections typically arrive from the Docker bridge network’s gateway (something like `172.30.0.1`), 
-so Dreeve uses the `X-Forwarded-For` header set by your reverse proxy to determine the original client IP address.
-
-`TRUSTED_PROXIES` decides which peers are allowed to set that header, and defaults to `private_ranges`
-which trusts proxies running on private network ranges.
-
-If you use `ADMIN_ALLOWED_IPS`, set `TRUSTED_PROXIES` to only the addresses your proxies connect from, 
-for example `172.30.0.1`. With `private_ranges`, a visitor on another private network may be able to spoof an allowed address.
-
-If there is another proxy or CDN in front of your reverse proxy, such as Cloudflare, your proxy must keep the incoming 
-`X-Forwarded-For` header for connections from that service and replace it for all others. Add the service's IP ranges 
-([Cloudflare's](https://www.cloudflare.com/ips/)) to `TRUSTED_PROXIES`, next to the address your proxy connects from.
-
-If you expose Dreeve's port directly to an untrusted network without a reverse proxy, 
-set `TRUSTED_PROXIES` to an empty value. This disables proxy trust, causing Dreeve to use the IP address of the direct connection instead.
-
-You can see which client IP address Dreeve resolved for your current request in the admin panel under **Settings → Security**.
-Check it before you set `ADMIN_ALLOWED_IPS`.
 
 ## Running the application
 

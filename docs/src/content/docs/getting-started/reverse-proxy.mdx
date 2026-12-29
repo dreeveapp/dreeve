@@ -1,0 +1,32 @@
+---
+title: "Reverse proxy"
+description: "Run Dreeve behind a reverse proxy: configure TRUSTED_PROXIES so Dreeve sees the real client IP and ADMIN_ALLOWED_IPS works."
+---
+
+## How Dreeve finds the client IP
+
+Dreeve never sees your browser's IP address directly. When Dreeve runs behind Docker, 
+incoming connections typically arrive from the Docker bridge network’s gateway (something like `172.30.0.1`), 
+so Dreeve uses the `X-Forwarded-For` header set by your reverse proxy to determine the original client IP address.
+
+`TRUSTED_PROXIES` decides which peers are allowed to set that header, and defaults to `private_ranges`
+which trusts proxies running on private network ranges.
+
+### Behind a CDN
+
+If there is another proxy or CDN in front of your reverse proxy, such as Cloudflare, your proxy must keep the incoming 
+`X-Forwarded-For` header for connections from that service and replace it for all others. Add the service's IP ranges 
+([Cloudflare's](https://www.cloudflare.com/ips/)) to `TRUSTED_PROXIES`, next to the address your proxy connects from.
+
+### Without a reverse proxy
+
+If you expose Dreeve's port directly to an untrusted network without a reverse proxy, 
+set `TRUSTED_PROXIES` to an empty value. This disables proxy trust, causing Dreeve to use the IP address of the direct connection instead.
+
+## Restricting admin access by IP
+
+If you use `ADMIN_ALLOWED_IPS`, set `TRUSTED_PROXIES` to only the addresses your proxies connect from, 
+for example `172.30.0.1`. With `private_ranges`, a visitor on another private network may be able to spoof an allowed address.
+
+You can see which client IP address Dreeve resolved for your current request in the admin panel under **Settings → Security**.
+Check it before you set `ADMIN_ALLOWED_IPS`.

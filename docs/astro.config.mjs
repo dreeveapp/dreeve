@@ -108,6 +108,7 @@ export default defineConfig({
 										{ slug: 'getting-started/prerequisites', label: 'Prerequisites' },
 										{ slug: 'getting-started/installation', label: 'Installation' },
 										{ slug: 'getting-started/installation-on-k8s', label: 'Installation on Kubernetes' },
+										{ slug: 'getting-started/reverse-proxy', label: 'Reverse proxy' },
 									],
 								},
 								{
