@@ -25,6 +25,17 @@ You don't need an issue for:
 
 [Open an issue](https://github.com/dreeveapp/dreeve/issues/new/choose) · [Join the Discord](https://discord.gg/p4zpZyCHNc)
 
+## Code quality
+
+We take pride in how Dreeve's code is structured, and we want to keep it that way. Code that works is not enough to
+get merged. It also has to be readable, tested and maintainable.
+
+Before you write something new, look at how the codebase already solves a similar problem and follow that structure.
+Keep your changes as small and simple as the problem allows.
+
+You're welcome to use AI tools, we do so as well, but you are responsible for what you submit. Review and test your
+changes, make sure you can explain them. Pull requests with unreviewed AI output will be closed.
+
 ## Working on a pull request
 
 1. Fork the repository and set up your
