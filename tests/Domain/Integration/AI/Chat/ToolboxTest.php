@@ -186,7 +186,7 @@ class ToolboxTest extends ContainerTestCase
         $tools = $this->getContainer()->get(Toolbox::class)->getTools();
         usort($tools, static fn (Tool $a, Tool $b): int => $a->getName() <=> $b->getName());
 
-        $this->assertCount(20, $tools);
+        $this->assertCount(21, $tools);
         $this->assertMatchesJsonSnapshot(Json::encode(array_map(
             static fn (Tool $tool): array => [
                 'name' => $tool->getName(),
@@ -209,6 +209,8 @@ class ToolboxTest extends ContainerTestCase
         yield 'GetActivityStreams Tool' => ['get_activity_streams', ['activityId' => '123456789']];
         yield 'GetActivitySplits Tool' => ['get_activity_splits', ['activityId' => '123456789']];
         yield 'GetAthleteDetails Tool' => ['get_athlete_details', []];
+        yield 'GetAthleteWeightHistory Tool' => ['get_athlete_weight_history', []];
+        yield 'GetAthleteWeightHistory Tool with a limit' => ['get_athlete_weight_history', ['limit' => 2]];
         yield 'GetChallenges Tool' => ['get_challenges', []];
         yield 'GetDefaultHeartRateZone Tool' => ['get_heart_rate_zones', []];
         yield 'GetGear Tool' => ['get_gear', []];

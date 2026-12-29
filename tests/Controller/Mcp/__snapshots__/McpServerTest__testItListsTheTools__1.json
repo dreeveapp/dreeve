@@ -163,6 +163,24 @@
                 }
             },
             {
+                "name": "get_athlete_weight_history",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "limit": {
+                            "type": "integer",
+                            "description": "Maximum number of weights to return, newest first. Defaults to 10, at most 250."
+                        }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                },
+                "description": "Retrieves the athlete’s body weight history, sorted from newest to oldest.\nBy default only the 10 most recent weights are returned. Raise the \"limit\" when you need older weights.\nCompare \"totalWeightCount\" with the number of returned weights: if it is higher, do not present the list as complete.\nUse this tool when the user asks how their body weight changed over time.\nWhen the user only asks for their current weight, use get_athlete_details instead.\nExample requests include “How did my weight change?” and “Show my weight history”.",
+                "annotations": {
+                    "readOnlyHint": true
+                }
+            },
+            {
                 "name": "get_challenges",
                 "inputSchema": {
                     "type": "object",

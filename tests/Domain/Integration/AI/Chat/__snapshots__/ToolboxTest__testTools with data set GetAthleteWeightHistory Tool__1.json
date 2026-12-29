@@ -1,0 +1,25 @@
+{
+    "weights": [
+        {
+            "on": "2020-01-01",
+            "weight": 68,
+            "unit": "kg"
+        },
+        {
+            "on": "2019-12-01",
+            "weight": 69,
+            "unit": "kg"
+        },
+        {
+            "on": "2019-08-01",
+            "weight": 70,
+            "unit": "kg"
+        },
+        {
+            "on": "2019-07-01",
+            "weight": 71,
+            "unit": "kg"
+        }
+    ],
+    "totalWeightCount": 4
+}
