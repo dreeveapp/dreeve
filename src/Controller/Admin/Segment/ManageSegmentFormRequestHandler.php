@@ -74,7 +74,7 @@ final readonly class ManageSegmentFormRequestHandler
         $matchingSportTypes = $segment->getMatchingSportTypes();
         $sportTypes = [];
         foreach ($this->settingsRepository->appearance()->getSportTypesSortingOrder() as $sportType) {
-            if ($sportType->getActivityType()->supportsDistanceAndElevation() && !$matchingSportTypes->has($sportType)) {
+            if (!$matchingSportTypes->has($sportType)) {
                 $sportTypes[] = $sportType;
             }
         }

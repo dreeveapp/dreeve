@@ -33,10 +33,7 @@ final readonly class DuplicateSegment extends DomainCommand implements Deseriali
         $segmentId = SegmentId::fromString($input->string('segmentId') ?? throw CouldNotDeserializeCommand::invalidPayload('A "segmentId" is required.'));
         $name = Name::fromString($input->string('name') ?? throw CouldNotDeserializeCommand::invalidPayload('A "name" is required.'));
 
-        $sportType = SportType::tryFrom($input->string('sportType') ?? '');
-        if (!$sportType?->getActivityType()->supportsDistanceAndElevation()) {
-            throw CouldNotDeserializeCommand::invalidPayload('A valid "sportType" is required.');
-        }
+        $sportType = SportType::tryFrom($input->string('sportType') ?? '') ?? throw CouldNotDeserializeCommand::invalidPayload('A valid "sportType" is required.');
 
         return new self(
             segmentId: $segmentId,
