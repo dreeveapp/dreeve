@@ -1,4 +1,4 @@
-'# completed': '# completed'
+'# completed': 'N. completamenti'
 '42-day fitness trend': 'Trend di forma a 42 giorni'
 '7-day fatigue level': 'Livello di fatica a 7 giorni'
 '< 1.5: Good variety in training': '< 1.5: Buona varietà di allenamento'
@@ -9,14 +9,14 @@
 'A high score means you concentrate more training into fewer, heavier days.': 'Un punteggio alto significa che concentri più allenamento in meno giorni, ma più intensi.'
 'A:C Ratio': 'Rapporto A:C'
 'A:C optimal in': 'A:C ottimale tra'
-'AI integration settings': 'AI integration settings'
+'AI integration settings': 'Impostazioni integrazione IA'
 'ATL (Fatigue)': 'ATL (Fatica)'
 'Accumulated fatigue': 'Fatica accumulata'
 'Active days': 'Giornate attive'
-'Active gear': 'Active gear'
+'Active gear': 'Attrezzatura attiva'
 Activities: Attività
 Activity: Attività
-'Activity collections': 'Activity collections'
+'Activity collections': 'Raccolte di attività'
 'Activity count': 'Conteggio attività'
 'Activity heatmap': 'Mappa di calore delle attività'
 'Activity locations': 'Luoghi attività'
@@ -24,197 +24,197 @@ Activity: Attività
 'Acute Training Load (Fatigue) - 7-day exponentially weighted average of your daily training load. Represents short-term fatigue.': 'Carico di Allenamento Acuto (Fatica) - media esponenziale a 7 giorni del tuo carico giornaliero. Rappresenta la fatica a breve termine.'
 'Acute:Chronic Ratio - Ratio of ATL to CTL. Indicates injury risk.': 'Rapporto Acuto:Cronico - Rapporto tra ATL e CTL. Indica il rischio di infortuni.'
 'Adaptive & Inclusive Sports': 'Sport Adattati e Inclusivi'
-'Admin panel': 'Admin panel'
-'Aero sensor': 'Aero sensor'
+'Admin panel': 'Pannello di amministrazione'
+'Aero sensor': 'Sensore aerodinamico'
 Afternoon: Pomeriggio
 All: Tutti
-'All distances': 'All distances'
+'All distances': 'Tutte le distanze'
 'All time': 'Da sempre'
 'Alpine Ski': 'Sci alpino'
-'Analyze with WindAhead': 'Analyze with WindAhead'
+'Analyze with WindAhead': 'Analizza con WindAhead'
 Apr: Apr
 'Ask Mark something...': 'Chiedi qualcosa a Mark...'
 'Athlete profile': 'Profilo atleta'
-Attempts: Attempts
+Attempts: Tentativi
 Aug: Ago
-Average: Average
+Average: Media
 'Average gradient': 'Pendenza media'
-'Average heart rate': 'Average heart rate'
-'Avg distance': 'Avg distance'
-'Avg gradient': 'Avg gradient'
-'Avg pace': 'Avg pace'
-'Avg speed': 'Avg speed'
+'Average heart rate': 'Frequenza cardiaca media'
+'Avg distance': 'Distanza media'
+'Avg gradient': 'Pendenza media'
+'Avg pace': 'Andatura media'
+'Avg speed': 'Velocità media'
 'Back Country Ski': 'Sci fuoripista'
-'Back to app': 'Back to app'
-Badges: Badges
+'Back to app': "Torna all'app"
+Badges: Badge
 Badminton: Badminton
-Bananas: Bananas
+Bananas: Banane
 Basketball: Basket
-'Become a sponsor': 'Become a sponsor'
-'Below zone 1': 'Below zone 1'
+'Become a sponsor': 'Diventa sponsor'
+'Below zone 1': 'Sotto la zona 1'
 Best: Migliore
 'Best effort': 'Miglior sforzo'
 'Best efforts': 'Migliori Sforzi'
 'Best efforts for {sportType}': 'Migliori sforzi per {sportType}'
-'Best time': 'Best time'
-'Bike light': 'Bike light'
-'Bike radar': 'Bike radar'
-Boxing: Boxing
+'Best time': 'Miglior tempo'
+'Bike light': 'Luce per bici'
+'Bike radar': 'Radar per bici'
+Boxing: Pugilato
 'Build zone (–10)': 'Zona di costruzione (–10)'
-'Buy me a coffee': 'Buy me a coffee'
+'Buy me a coffee': 'Offrimi un caffè'
 'CTL (Fitness)': 'CTL (Forma)'
 Cadence: Cadenza
-'Cadence sensor': 'Cadence sensor'
+'Cadence sensor': 'Sensore di cadenza'
 Cal.: Cal.
 Calories: Calorie
 'Calories burned': 'Calorie bruciate'
-'Calories burnt': 'Calories burnt'
+'Calories burnt': 'Calorie bruciate'
 Canoeing: Canoa
 'Carbon saved': 'Emissioni di carbonio risparmiate'
 'Challenge consistency': 'Costanza nella sfida'
 Challenges: Sfide
 'Chronic Training Load (Fitness) - 42-day exponentially weighted average of your daily training load. Represents long-term training adaptation.': "Carico di Allenamento Cronico (Forma) - media esponenziale a 42 giorni del tuo carico giornaliero. Rappresenta l'adattamento a lungo termine."
-Clear: Clear
-'Clear all filters': 'Clear all filters'
+Clear: Cancella
+'Clear all filters': 'Cancella tutti i filtri'
 'Clear chat': 'Cancella chat'
-Close: Close
+Close: Chiudi
 'Cluster tiles': 'Tessere del cluster'
-Collections: Collections
-Columns: Columns
-Commute: Commute
+Collections: Raccolte
+Columns: Colonne
+Commute: 'Spostamento quotidiano'
 Commutes: 'Spostamenti quotidiani'
 'Commutes only': 'Solo spostamenti quotidiani'
-'Compact list': 'Compact list'
+'Compact list': 'Elenco compatto'
 Compare: Confronta
 'Compare to': 'Confronta con'
 'Completed {threshold} activities': 'Completate {threshold} attività'
-Components: Components
-'Configure gear maintenance': 'Configure gear maintenance'
-'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Congrats! You achieved {numberOfPRs} PRs in this activity.'
+Components: Componenti
+'Configure gear maintenance': "Configura la manutenzione dell'attrezzatura"
+'Congrats! You achieved {numberOfPRs} PRs in this activity.': 'Complimenti! Hai ottenuto {numberOfPRs} record personali in questa attività.'
 'Consider reducing load': 'Valuta di ridurre il carico'
-Consistency: Consistency
-Copied: Copied
-Copy: Copy
-'Copy link': 'Copy link'
-Cost: Cost
-'Could not determine your location': 'Could not determine your location'
-Country: Country
+Consistency: Costanza
+Copied: Copiato
+Copy: Copia
+'Copy link': 'Copia link'
+Cost: Costo
+'Could not determine your location': 'Impossibile determinare la tua posizione'
+Country: Paese
 Cricket: Cricket
 Crossfit: Crossfit
-'Crunching the numbers...': 'Crunching the numbers...'
+'Crunching the numbers...': 'Stiamo facendo i conti...'
 'Current Status': 'Stato attuale'
 Cycling: Ciclismo
 'Daily TRIMP': 'TRIMP giornaliero'
 'Daily activities': 'Attività giornaliere'
-Dance: Dance
-Dark: Dark
+Dance: Danza
+Dark: Scuro
 Dashboard: 'Schermata iniziale'
 Date: Data
-Day: Day
-Days: Days
-'Days away': 'Days away'
-'Days completed': 'Days completed'
+Day: Giorno
+Days: Giorni
+'Days away': 'Giorni in viaggio'
+'Days completed': 'Giorni completati'
 'Days needed': 'Giorni necessari'
-'Days to go': 'Days to go'
+'Days to go': 'Giorni mancanti'
 'Daytime stats': 'Statistiche giornaliere'
 Dec: Dic
-'Decreased compared to yesterday': 'Decreased compared to yesterday'
-Density: Density
-Descent: Descent
-'Detailed list': 'Detailed list'
+'Decreased compared to yesterday': 'Diminuito rispetto a ieri'
+Density: Densità
+Descent: Discesa
+'Detailed list': 'Elenco dettagliato'
 Details: Dettagli
 Device: Dispositivo
-'Disc Golf': 'Disc Golf'
+'Disc Golf': 'Disc golf'
 Dist.: Dist.
 Distance: Distanza
 'Distance & Elevation': 'Distanza e dislivello'
-'Distance (single activity)': 'Distance (single activity)'
+'Distance (single activity)': 'Distanza (singola attività)'
 'Distance breakdown': 'Analisi della distanza'
-'Distance distribution': 'Distance distribution'
+'Distance distribution': 'Distribuzione delle distanze'
 'Distance in {unit}': 'Distanza in {unit}'
 'Distance over time per gear': 'Distanza nel tempo per attrezzatura'
 'Distance per month per gear': 'Distanza per mese per attrezzatura'
 'Doing a mix of cycling, running, swimming, and strength work increases your variety score.': 'Alternare ciclismo, corsa, nuoto e lavoro di forza aumenta il tuo punteggio di varietà.'
-Download: Download
-'Download image': 'Download image'
-Duration: Duration
-'Dusting off the record books...': 'Dusting off the record books...'
-'E-Bike Ride': 'E-Bike Ride'
+Download: Scarica
+'Download image': 'Scarica immagine'
+Duration: Durata
+'Dusting off the record books...': 'Stiamo spolverando il libro dei record...'
+'E-Bike Ride': 'Uscita in e-bike'
 'E-Bike Rides': 'Uscite in e-bike'
-'E-Mountain Bike Ride': 'E-Mountain Bike Ride'
+'E-Mountain Bike Ride': 'Uscita in e-mountain bike'
 'E-Mountain Bike Rides': 'Uscite in e-mountain bike'
 Eddington: Eddington
-'Eddington number': 'Eddington number'
-'Eddington over time': 'Eddington over time'
-'Edit dashboard': 'Edit dashboard'
-'Edit this activity': 'Edit this activity'
-'Edit this activity collection': 'Edit this activity collection'
-'Edit this segment': 'Edit this segment'
+'Eddington number': 'Numero di Eddington'
+'Eddington over time': 'Eddington nel tempo'
+'Edit dashboard': 'Modifica schermata iniziale'
+'Edit this activity': 'Modifica questa attività'
+'Edit this activity collection': 'Modifica questa raccolta di attività'
+'Edit this segment': 'Modifica questo segmento'
 'Effort vs heart rate': 'Sforzo vs frequenza cardiaca'
-'Elapsed time': 'Elapsed time'
-'Electronic shifting': 'Electronic shifting'
+'Elapsed time': 'Tempo trascorso'
+'Electronic shifting': 'Cambio elettronico'
 Elev: Disl.
-Elev.: Elev.
+Elev.: Disl.
 Elevation: Dislivello
-'Elevation (single activity)': 'Elevation (single activity)'
-'Elevation gain': 'Elevation gain'
+'Elevation (single activity)': 'Dislivello (singola attività)'
+'Elevation gain': 'Dislivello positivo'
 'Elevation in {unit}': 'Dislivello in {unit}'
 Elliptical: Ellittica
-Energy: Energy
-'Energy burned across your activities': 'Energy burned across your activities'
-'Enjoying Dreeve? Support its development': 'Enjoying Dreeve? Support its development'
+Energy: Energia
+'Energy burned across your activities': 'Energia bruciata nelle tue attività'
+'Enjoying Dreeve? Support its development': 'Ti piace Dreeve? Sostieni il suo sviluppo'
 'Enter fullscreen mode': 'Entra in modalità schermo intero'
 Evening: Sera
-Event: Event
+Event: Evento
 'Excludes commutes': 'Esclude gli spostamenti casa-lavoro'
-'Excludes group activities': 'Excludes group activities'
+'Excludes group activities': 'Esclude le attività di gruppo'
 'Explorer tiles': 'Tessere esplorate'
-'Explorer tiles include all your activities': 'Explorer tiles include all your activities'
+'Explorer tiles include all your activities': 'Le tessere esplorate includono tutte le tue attività'
 'FTP history': 'Storico FTP'
-Fastest: Fastest
+Fastest: 'Più veloce'
 Favourite: Preferito
 Feb: Feb
-Feel: Feel
-'Filling up the bottles...': 'Filling up the bottles...'
+Feel: Sensazione
+'Filling up the bottles...': 'Stiamo riempiendo le borracce...'
 'Filter on KOM segments': 'Filtra sui segmenti KOM'
 'Filter on starred segments': 'Filtra sui segmenti preferiti'
-Filters: Filters
+Filters: Filtri
 'First activity in {countryName}': 'Prima attività in {countryName}'
 'First-ever activity recorded': 'Prima attività mai registrata'
-Firsts: Firsts
+Firsts: 'Prime volte'
 Fitness: 'Forma fisica'
 'Fitness may be declining due to low recent training load': 'La forma potrebbe essere in calo a causa del basso carico di allenamento recente'
 'Fitness may decline': 'La forma potrebbe calare'
 'Foot pod': 'Foot pod'
-'For example, an Eddington number of 70 would imply that a cyclist has cycled at least 70 km or miles in a day on at least 70 occasions. Achieving a high Eddington number is difficult, since moving from, say, 70 to 75 will (probably) require more than five new long-distance workouts, since any workout shorter than 75 km or miles will no longer be included in the reckoning.': 'For example, an Eddington number of 70 would imply that a cyclist has cycled at least 70 km or miles in a day on at least 70 occasions. Achieving a high Eddington number is difficult, since moving from, say, 70 to 75 will (probably) require more than five new long-distance workouts, since any workout shorter than 75 km or miles will no longer be included in the reckoning.'
+'For example, an Eddington number of 70 would imply that a cyclist has cycled at least 70 km or miles in a day on at least 70 occasions. Achieving a high Eddington number is difficult, since moving from, say, 70 to 75 will (probably) require more than five new long-distance workouts, since any workout shorter than 75 km or miles will no longer be included in the reckoning.': 'Ad esempio, un numero di Eddington pari a 70 significa che un ciclista ha percorso almeno 70 km o miglia in un giorno in almeno 70 occasioni. Raggiungere un numero di Eddington alto è difficile: passare, ad esempio, da 70 a 75 richiederà (probabilmente) più di cinque nuovi allenamenti sulla lunga distanza, perché quelli più corti di 75 km o miglia non rientreranno più nel conteggio.'
 'Form (TSB)': 'Forma (TSB)'
 Fri: Ven
-Fri.: Fri.
-'Front rings': 'Front rings'
-'Front shifts': 'Front shifts'
+Fri.: Ven.
+'Front rings': 'Corone anteriori'
+'Front shifts': 'Cambiate anteriori'
 GAP: GAP
-Gap: Gap
+Gap: Distacco
 Gear: Attrezzatura
 'Gear maintenance': 'Manutenzione attrezzatura'
 'Gear that is retired is disabled by default.': "L'attrezzatura dismessa è disabilitata di default."
 'Go to activity': "Vai all'attività"
-Goal: Goal
+Goal: Obiettivo
 Golf: Golf
 'Good training variety': 'Buona varietà di allenamento'
 'Google searches': 'Ricerche Google'
-Grad.: Grad.
-Gradient: Gradient
-'Gravel Ride': 'Gravel Ride'
+Grad.: Pend.
+Gradient: Pendenza
+'Gravel Ride': 'Uscita gravel'
 'Gravel Rides': 'Uscite gravel'
-'Group activities': 'Group activities'
-'Group activities only': 'Group activities only'
-'Group activity': 'Group activity'
+'Group activities': 'Attività di gruppo'
+'Group activities only': 'Solo attività di gruppo'
+'Group activity': 'Attività di gruppo'
 "Guidelines vary by individual; for more information see Joe Friel's 'The Cyclist's Training Bible' or TrainingPeaks' research documentation.": "Le linee guida variano da persona a persona; per maggiori informazioni consulta 'The Cyclist's Training Bible' di Joe Friel o la documentazione di ricerca di TrainingPeaks."
 HIIT: HIIT
 HR: FC
 'Hand Cycle': Handbike
 'Heart rate': 'Frequenza cardiaca'
-'Heart rate monitor': 'Heart rate monitor'
+'Heart rate monitor': Cardiofrequenzimetro
 'Heart rate zone distribution over the past month. For effective polarized training, your workouts should primarily fall within the following zones': "Distribuzione delle zone di frequenza cardiaca nell'ultimo mese. Per un allenamento polarizzato efficace, gli allenamenti dovrebbero ricadere principalmente nelle seguenti zone"
 'Heart rate zones': 'Zone frequenza cardiaca'
 Heatmap: 'Mappa di calore'
@@ -225,7 +225,7 @@ High: Alto
 'Highlight explorer tiles': 'Evidenzia le tessere esplorate'
 'Highlight visited countries': 'Evidenzia i paesi visitati'
 'Highly recovered and ready to perform': 'Recupero elevato e pronto a performare'
-Hike: Hike
+Hike: Escursione
 Hikes: Escursioni
 History: Cronologia
 'History (6 weeks)': 'Storico (6 settimane)'
@@ -236,13 +236,13 @@ History: Cronologia
 'How much training you do in total on days you train.': 'Quanto ti alleni complessivamente nei giorni in cui ti alleni.'
 'How often do you train': 'Con quale frequenza ti alleni'
 'Ice Skate': 'Pattinaggio su ghiaccio'
-Imperial: Imperial
+Imperial: Imperiale
 "In that time, I’ve covered {totalDistance}, that's {numberOfTripsAroundTheWorld} trips around the world 🌍 or {numberOfTripsToTheMoonPercent}% of the way to the moon 🌕, and climbed an elevation of {totalElevation} which is {timesMountEverest} times Mount Everest 🏔. All up that's {totalTimeRecorded} of moving time 🎉.": 'In questo periodo ho percorso {totalDistance}, pari a {numberOfTripsAroundTheWorld} giri del mondo 🌍 oppure al {numberOfTripsToTheMoonPercent}% del tragitto verso la luna 🌕, e accumulato {totalElevation} di dislivello, cioè {timesMountEverest} volte il Monte Everest 🏔. In totale fanno {totalTimeRecorded} di tempo in movimento 🎉.'
-'Increased compared to yesterday': 'Increased compared to yesterday'
+'Increased compared to yesterday': 'Aumentato rispetto a ieri'
 'Individual thresholds vary based on fitness level.': 'Le soglie individuali variano in base al livello di forma.'
 'Inline Skate': 'Pattinaggio in linea'
-'Installed on {component}': 'Installed on {component}'
-Intensity: Intensity
+'Installed on {component}': 'Installato su {component}'
+Intensity: Intensità
 Jan: Gen
 Jul: Lug
 Jun: Giu
@@ -250,45 +250,45 @@ KOM: KOM
 Kayaking: Kayak
 'Kite Surf': Kitesurf
 Lap: Giro
-'Last 12 months': 'Last 12 months'
-'Last 30 days': 'Last 30 days'
+'Last 12 months': 'Ultimi 12 mesi'
+'Last 30 days': 'Ultimi 30 giorni'
 'Last 7 days training load': 'Carico di allenamento negli ultimi 7 giorni'
 'Last activity': 'Ultima attività'
 'Last effort': 'Ultimo tentativo'
 'Last effort date': 'Data dell’ultimo sforzo'
 'Last maintenance': 'Ultima manutenzione'
-'Last month': 'Last month'
-'Last used': 'Last used'
-'Last week': 'Last week'
+'Last month': 'Mese scorso'
+'Last used': 'Ultimo utilizzo'
+'Last week': 'Settimana scorsa'
 'Last {numberOfDays} days': 'Ultimi {numberOfDays} giorni'
-'Latest records': 'Latest records'
-Lifetime: Lifetime
-Light: Light
+'Latest records': 'Ultimi record'
+Lifetime: 'Da sempre'
+Light: Chiaro
 'Light fatigue with good readiness. A great balance for quality training or longer efforts': 'Fatica leggera con buona prontezza. Un ottimo equilibrio per allenamenti di qualità o sforzi più lunghi'
-'List view': 'List view'
-Load: Load
+'List view': 'Vista elenco'
+Load: Carico
 'Load (CTL/ATL)': 'Carico (CTL/ATL)'
 Loading...: Caricamento...
-'Location access is blocked. Allow it in your browser settings to see your location.': 'Location access is blocked. Allow it in your browser settings to see your location.'
+'Location access is blocked. Allow it in your browser settings to see your location.': "L'accesso alla posizione è bloccato. Consentilo nelle impostazioni del browser per vedere la tua posizione."
 'Locations over the globe': 'Luoghi nel mondo'
 'Long run': 'Corsa lunga'
 'Longest activity': 'Attività più lunga'
 'Longest activity (h)': 'Attività più lunga (h)'
-'Longest day': 'Longest day'
+'Longest day': 'Giornata più lunga'
 'Longest distance': 'Distanza più lunga'
-'Longest streak': 'Longest streak'
+'Longest streak': 'Serie più lunga'
 'Longest streaks': 'Serie più lunghe'
-'Love Dreeve? Get a free sticker': 'Love Dreeve? Get a free sticker'
+'Love Dreeve? Get a free sticker': 'Ami Dreeve? Ricevi un adesivo gratis'
 Low: Basso
 'Low risk': 'Rischio basso'
 'Low training load': 'Carico di allenamento basso'
 Maintenance: Manutenzione
-'Manage activities': 'Manage activities'
-'Manage activity collections': 'Manage activity collections'
-'Manage gear': 'Manage gear'
-'Manage recording devices': 'Manage recording devices'
-'Manage segments': 'Manage segments'
-'Map settings': 'Map settings'
+'Manage activities': 'Gestisci attività'
+'Manage activity collections': 'Gestisci raccolte di attività'
+'Manage gear': 'Gestisci attrezzatura'
+'Manage recording devices': 'Gestisci dispositivi di registrazione'
+'Manage segments': 'Gestisci segmenti'
+'Map settings': 'Impostazioni mappa'
 'Map tiles at zoom level 14 that your activities passed through': 'Tessere della mappa a livello di zoom 14 attraversate dalle tue attività'
 Mar: Mar
 Max: Massimo
@@ -297,71 +297,71 @@ Max: Massimo
 'Max square': 'Quadrato più grande'
 May: Mag
 Medium: Medio
-Message: Message
-Metric: Metric
-'Metrics settings': 'Metrics settings'
-Milestones: Milestones
+Message: Messaggio
+Metric: Metrico
+'Metrics settings': 'Impostazioni metriche'
+Milestones: Traguardi
 'Mind & Body Sports': 'Sport Mente e Corpo'
 'Moderate fatigue with stable fitness. Well suited for consistent day-to-day training': 'Fatica moderata con forma stabile. Ben adatto a un allenamento costante giorno dopo giorno'
 'Moderate monotony': 'Monotonia moderata'
 Mon: Lun
-Mon.: Mon.
+Mon.: Lun.
 Monotony: Monotonia
-Month: Month
-Monthly: Monthly
+Month: Mese
+Monthly: Mensile
 'Monthly stats': 'Statistiche mensili'
 Morning: Mattina
 'Most elevation': 'Maggiore dislivello'
 'Most recent activities': 'Attività più recenti'
 'Most recent challenges': 'Sfide più recenti'
 'Most recent milestones': 'Traguardi più recenti'
-'Mountain Bike Ride': 'Mountain Bike Ride'
+'Mountain Bike Ride': 'Uscita in mountain bike'
 'Mountain Bike Rides': 'Uscite in mountain bike'
 'Moving time': 'Tempo in movimento'
-'Moving time by sport': 'Moving time by sport'
-'Moving time in hours': 'Moving time in hours'
-'Muscle oxygen sensor': 'Muscle oxygen sensor'
+'Moving time by sport': 'Tempo in movimento per sport'
+'Moving time in hours': 'Tempo in movimento in ore'
+'Muscle oxygen sensor': 'Sensore di ossigeno muscolare'
 Name: Nome
-Neutral: Neutral
+Neutral: Neutro
 'New personal best for': 'Nuovo record personale per'
-'New version available': 'New version available'
-'Newer activity: {name}': 'Newer activity: {name}'
-'Next milestone': 'Next milestone'
+'New version available': 'Nuova versione disponibile'
+'Newer activity: {name}': 'Attività più recente: {name}'
+'Next milestone': 'Prossimo traguardo'
 Night: Notte
 'No': 'No'
 'No activities': 'Nessuna attività'
 'No data available': 'Nessun dato disponibile'
-'No maintenance tasks': 'No maintenance tasks'
+'No maintenance tasks': 'Nessun intervento di manutenzione'
 'No milestones achieved yet': 'Nessun traguardo raggiunto finora'
 'No other options to compare with': "Nessun'altra opzione con cui confrontare"
-'No purchase price set': 'No purchase price set'
+'No purchase price set': 'Nessun prezzo di acquisto impostato'
 None: Nessuno
 'Nordic Ski': 'Sci nordico'
-Normal: Normal
-'Normalized power': 'Normalized power'
-'Not fitted': 'Not fitted'
+Normal: Normale
+'Normalized power': 'Potenza normalizzata'
+'Not fitted': 'Non montato'
 'Not supported': 'Non supportato'
 Nov: Nov
-Now: Now
-'Number of activities': 'Number of activities'
+Now: Adesso
+'Number of activities': 'Numero di attività'
 'Number of activities per month': 'Numero di attività al mese'
 'Number of times completed': 'Numero di completamenti'
 Oct: Ott
-'Older activity: {name}': 'Older activity: {name}'
+'Older activity: {name}': 'Attività meno recente: {name}'
 'Older effort': 'Sforzo meno recente'
 'On average, that works out to {dailyAverage} per day, a weekly average of {weeklyAverage} and a monthly average of {monthlyAverage} 🐣.': 'In media, questo equivale a {dailyAverage} al giorno, una media settimanale di {weeklyAverage} e una media mensile di {monthlyAverage} 🐣.'
-'On your own': 'On your own'
+'On your own': 'Per conto tuo'
 'One of your gear maintenance tasks is due': "Uno dei tuoi compiti di manutenzione dell'attrezzatura è in scadenza"
-"Oops, looks like you've wandered off the map! 🗺️": "Oops, looks like you've wandered off the map! 🗺️"
-'Open Water Swim': 'Open Water Swim'
+"Oops, looks like you've wandered off the map! 🗺️": 'Ops, sembra che tu sia finito fuori dalla mappa! 🗺️'
+'Open Water Swim': 'Nuoto in acque libere'
 'Optimal training range': 'Intervallo di allenamento ottimale'
-'Original file': 'Original file'
+'Original file': 'File originale'
 Other: Altro
 'Outdoor Sports': "Sport all'aperto"
-Over-fatigued: Over-fatigued
+Over-fatigued: Sovraffaticamento
 'Over-fatigued (–30)': 'Sovraffaticamento (–30)'
 'Overall weekly training stress': 'Stress di allenamento settimanale complessivo'
-'Overdue by {amount}': 'Overdue by {amount}'
+'Overdue by {amount}': 'In ritardo di {amount}'
 'PB badges': 'Badge record personali'
 'PET bottles produced': 'Bottiglie PET prodotte'
 Pace: Andatura
@@ -369,88 +369,88 @@ Padel: Padel
 'Peak fresh': 'Picco di freschezza'
 'Peak power outputs': 'Picchi di potenza'
 'Per {unit}': 'Per {unit}'
-'Perceived exertion': 'Perceived exertion'
+'Perceived exertion': 'Sforzo percepito'
 'Personal bests': 'Record personali'
 Photo: Foto
 Photos: Foto
-'Physical Therapy': 'Physical Therapy'
+'Physical Therapy': Fisioterapia
 'Pickle Ball': Pickleball
 Pilates: Pilates
-'Pizza slices': 'Pizza slices'
+'Pizza slices': 'Fette di pizza'
 'Polarised training (last 30 days)': 'Allenamento polarizzato (ultimi 30 giorni)'
-'Pool Swim': 'Pool Swim'
+'Pool Swim': 'Nuoto in piscina'
 Power: Potenza
-'Power meter': 'Power meter'
+'Power meter': 'Misuratore di potenza'
 'Powered by an estimated {caloriesBurned} calories, or roughly {numberOfPizzaSlices} slices of pizza 🍕.': "Consumato l'equivalente di {caloriesBurned} calorie, ovvero circa {numberOfPizzaSlices} fette di pizza 🍕."
 'Prev year': 'Anno precedente'
-Previous: Previous
-Progress: Progress
-'Purchase price': 'Purchase price'
+Previous: Precedente
+Progress: Avanzamento
+'Purchase price': 'Prezzo di acquisto'
 Race: Gara
-'Race distance': 'Race distance'
-'Race time': 'Race time'
-Races: Races
+'Race distance': 'Distanza di gara'
+'Race time': 'Tempo di gara'
+Races: Gare
 'Racquet & Paddle Sports': 'Sport con racchetta e pagaia'
 'Racquet Ball': Racquetball
-Rank: Rank
+Rank: Posizione
 Ranking: Classifica
-'Reached a max cluster of {tileCount} tiles': 'Reached a max cluster of {tileCount} tiles'
-'Reached a {size}×{size} max square': 'Reached a {size}×{size} max square'
+'Reached a max cluster of {tileCount} tiles': 'Raggiunto un cluster massimo di {tileCount} tessere'
+'Reached a {size}×{size} max square': 'Raggiunto un quadrato massimo di {size}×{size}'
 'Reached {threshold} hours total moving time': 'Raggiunte {threshold} ore di tempo totale in movimento'
 'Reached {threshold} total distance': 'Raggiunta distanza totale di {threshold}'
 'Reached {threshold} total elevation': 'Raggiunto dislivello totale di {threshold}'
-'Rear cogs': 'Rear cogs'
-'Rear shifts': 'Rear shifts'
-'Recalculating your suffer score...': 'Recalculating your suffer score...'
-Recent: Recent
+'Rear cogs': 'Pignoni posteriori'
+'Rear shifts': 'Cambiate posteriori'
+'Recalculating your suffer score...': 'Stiamo ricalcolando il tuo punteggio di sofferenza...'
+Recent: Recenti
 'Recent effort': 'Sforzo recente'
-'Recording device': 'Recording device'
+'Recording device': 'Dispositivo di registrazione'
 'Recording devices': 'Dispositivi di registrazione'
 'Recovery Timeline': 'Timeline del recupero'
 'Recovery forecast': 'Previsione di recupero'
 'Reduced carbon emission by commuting': 'Emissioni di carbonio ridotte grazie agli spostamenti casa-lavoro'
-'Register maintenance': 'Register maintenance'
-'Remove filter': 'Remove filter'
-Reset: Reset
+'Register maintenance': 'Registra manutenzione'
+'Remove filter': 'Rimuovi filtro'
+Reset: Reimposta
 'Rest Days': 'Giorni di riposo'
 'Rest days': 'Giorni di riposo'
 'Rest days in last 7 days': 'Giorni di riposo negli ultimi 7 giorni'
 'Rest days vs. active days': 'Giorni di riposo vs. giorni attivi'
-Results: Results
-Retired: Retired
+Results: Risultati
+Retired: Dismessa
 Rewind: Indietro
 'Rewind comparisons are only available on larger screens.': 'I confronti Rewind sono disponibili solo su schermi più grandi.'
-Ride: Ride
-Rides: Gare
+Ride: 'Uscita in bici'
+Rides: Uscite
 'Risk of detraining': 'Rischio di detraining'
 'Rock Climbing': 'Arrampicata su roccia'
 'Roller Ski': Skiroll
-'Rolling stats': 'Rolling stats'
+'Rolling stats': 'Statistiche su finestra mobile'
 Rowing: Canottaggio
-Run: Run
-Running: Running
+Run: Corsa
+Running: Corsa
 Runs: Corse
 Sail: Vela
 Sat: Sab
-Sat.: Sat.
+Sat.: Sab.
 Search: Cerca
-'Search by name or place...': 'Search by name or place...'
+'Search by name or place...': 'Cerca per nome o luogo...'
 'Search segment...': 'Cerca segmento...'
-"See what's new": "See what's new"
+"See what's new": 'Scopri le novità'
 Segments: Segmenti
 Sep: Set
-Share: Share
-Shifting: Shifting
-'Show all columns': 'Show all columns'
+Share: Condividi
+Shifting: Cambiate
+'Show all columns': 'Mostra tutte le colonne'
 'Show information': 'Mostra Informazione'
-'Show my location': 'Show my location'
-'Show photos': 'Show photos'
-'Show {numberOfResults} photos': 'Show {numberOfResults} photos'
-'Show {numberOfResults} results': 'Show {numberOfResults} results'
-'Show {numberOfResults} routes': 'Show {numberOfResults} routes'
+'Show my location': 'Mostra la mia posizione'
+'Show photos': 'Mostra foto'
+'Show {numberOfResults} photos': 'Mostra {numberOfResults} foto'
+'Show {numberOfResults} results': 'Mostra {numberOfResults} risultati'
+'Show {numberOfResults} routes': 'Mostra {numberOfResults} percorsi'
 'Shows how your TSB (Form) and A:C Ratio will recover over time if you take complete rest days.': 'Mostra come il tuo TSB (Forma) e il rapporto A:C recupereranno nel tempo se fai giorni di riposo completo.'
-'Similar activities': 'Similar activities'
-"Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": "Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure."
+'Similar activities': 'Attività simili'
+"Since I began working out {numberOfDaysAgo} ago on {startDate}, I've logged {totalDaysOfWorkingOut} active days of training and adventure.": 'Da quando ho iniziato ad allenarmi {numberOfDaysAgo} fa, il {startDate}, ho registrato {totalDaysOfWorkingOut} giorni attivi di allenamento e avventura.'
 Skateboard: Skateboard
 Skating: Pattinaggio
 'Slightly fresh': 'Leggermente fresco'
@@ -459,156 +459,156 @@ Snowboard: Snowboard
 Snowshoe: Ciaspolate
 Soccer: Calcio
 'Someone who regularly trains for 90 minutes will score higher than someone doing mostly short sessions.': 'Chi si allena regolarmente per 90 minuti otterrà un punteggio più alto rispetto a chi fa soprattutto sessioni brevi.'
-Sort: Sort
+Sort: Ordina
 Speed: Velocità
-'Speed & cadence sensor': 'Speed & cadence sensor'
-'Speed sensor': 'Speed sensor'
+'Speed & cadence sensor': 'Sensore di velocità e cadenza'
+'Speed sensor': 'Sensore di velocità'
 Splits: Intertempi
-'Sport type': 'Sport type'
+'Sport type': 'Tipo di sport'
 'Sport variety': 'Varietà sportiva'
 Squash: Squash
-Stage: Stage
-Stages: Stages
+Stage: Tappa
+Stages: Tappe
 'Stair Stepper': 'Stepper a gradini'
 'Stand Up Paddling': 'Stand up paddle'
 'Start times': 'Orari di partenza'
 'Stats per weekday': 'Statistiche giornaliere'
-Status: Status
+Status: Stato
 'Streak started on {date}': 'Serie iniziata il {date}'
 Streaks: Serie
-Strong: Strong
+Strong: Forte
 Sun: Dom
-Sun.: Sun.
+Sun.: Dom.
 Surfing: Surf
-System: System
+System: Sistema
 'TSB (Form)': 'TSB (Forma)'
 'TSB positive in': 'TSB positivo tra'
 'Table Tennis': 'Tennis tavolo'
 'Taper sweet-spot (+15)': 'Zona ideale di tapering (+15)'
-Target: Target
+Target: Obiettivo
 'Team Sports': 'Sport di squadra'
-Temperature: Temperature
-'Temperature sensor': 'Temperature sensor'
+Temperature: Temperatura
+'Temperature sensor': 'Sensore di temperatura'
 Tennis: Tennis
-"That's 1.5 times the distance to the edge of space": "That's 1.5 times the distance to the edge of space"
-"That's 100 days of commitment, triple digits!": "That's 100 days of commitment, triple digits!"
-"That's 2 activities per week for nearly 5 years": "That's 2 activities per week for nearly 5 years"
-"That's 2 full days of non-stop activity": "That's 2 full days of non-stop activity"
-"That's 2 full years of daily activity, incredible!": "That's 2 full years of daily activity, incredible!"
-"That's 2 months without missing a day": "That's 2 months without missing a day"
-"That's 2 months without stopping": "That's 2 months without stopping"
-"That's 250 days, over two thirds of a year": "That's 250 days, over two thirds of a year"
-"That's 3 activities per week for nearly 5 years": "That's 3 activities per week for nearly 5 years"
-"That's 3 weeks straight, they say it takes 21 days to build a habit": "That's 3 weeks straight, they say it takes 21 days to build a habit"
-"That's 4 months of unbroken daily activity": "That's 4 months of unbroken daily activity"
-"That's 45 days, halfway to a full quarter": "That's 45 days, halfway to a full quarter"
-"That's 5 months, nearly half a year without a rest day": "That's 5 months, nearly half a year without a rest day"
-"That's 500 days, well beyond a year of daily activity": "That's 500 days, well beyond a year of daily activity"
-"That's a full day of non-stop movement": "That's a full day of non-stop movement"
-"That's a full fortnight of daily activity": "That's a full fortnight of daily activity"
-"That's a full month of non-stop activity": "That's a full month of non-stop activity"
-"That's a full month without a rest day": "That's a full month without a rest day"
-"That's a full quarter of daily activity": "That's a full quarter of daily activity"
-"That's a full week of daily activity": "That's a full week of daily activity"
-"That's a full week of non-stop movement": "That's a full week of non-stop movement"
-"That's a full year of daily activity": "That's a full year of daily activity"
-"That's about 3.5 months of continuous movement": "That's about 3.5 months of continuous movement"
-"That's about one activity per week for a year": "That's about one activity per week for a year"
-"That's about one activity per week for half a year": "That's about one activity per week for half a year"
-"That's about one activity per week for two months": "That's about one activity per week for two months"
-"That's almost 2 activities per week for a year": "That's almost 2 activities per week for a year"
-"That's almost 21 days of continuous movement": "That's almost 21 days of continuous movement"
-"That's almost 3 activities per week for 7 years": "That's almost 3 activities per week for 7 years"
-"That's an activity almost every day for 27 years": "That's an activity almost every day for 27 years"
-"That's an activity every day for almost 7 years": "That's an activity every day for almost 7 years"
-"That's an activity every day for nearly 11 years": "That's an activity every day for nearly 11 years"
-"That's an activity every day for nearly 14 years": "That's an activity every day for nearly 14 years"
-"That's an activity every day for over 20 years": "That's an activity every day for over 20 years"
-"That's an activity every day for over 8 years": "That's an activity every day for over 8 years"
-"That's climbing Mount Everest twice": "That's climbing Mount Everest twice"
-"That's climbing to the edge of space and back 5 times": "That's climbing to the edge of space and back 5 times"
-"That's cruising altitude of a commercial airplane": "That's cruising altitude of a commercial airplane"
-"That's deeper than the deepest known cave on Earth": "That's deeper than the deepest known cave on Earth"
-"That's five times around the Earth": "That's five times around the Earth"
-"That's half a year without skipping a single day": "That's half a year without skipping a single day"
-"That's higher than Felix Baumgartner's space jump": "That's higher than Felix Baumgartner's space jump"
-"That's higher than the International Space Station's orbit": "That's higher than the International Space Station's orbit"
-"That's higher than the summit of Mont Blanc": "That's higher than the summit of Mont Blanc"
-"That's more than 10 days of non-stop movement": "That's more than 10 days of non-stop movement"
-"That's more than 10 months of continuous movement": "That's more than 10 months of continuous movement"
-"That's more than 2 Eiffel Towers stacked up": "That's more than 2 Eiffel Towers stacked up"
-"That's more than 2.5 times around the Earth": "That's more than 2.5 times around the Earth"
-"That's more than 4 days of continuous activity": "That's more than 4 days of continuous activity"
-"That's more than 4 months of non-stop activity": "That's more than 4 months of non-stop activity"
-"That's more than 41 days of non-stop movement": "That's more than 41 days of non-stop movement"
-"That's more than 5 activities per week for 7 years": "That's more than 5 activities per week for 7 years"
-"That's more than 8 times the height of Mount Everest": "That's more than 8 times the height of Mount Everest"
-"That's more than a full year of non-stop movement": "That's more than a full year of non-stop movement"
-"That's more than halfway around the Earth": "That's more than halfway around the Earth"
-"That's more than halfway to the ISS": "That's more than halfway to the ISS"
-"That's more than the circumference of Mars": "That's more than the circumference of Mars"
-"That's more than the distance from Earth to the Moon": "That's more than the distance from Earth to the Moon"
-"That's nearly 3 months of non-stop activity": "That's nearly 3 months of non-stop activity"
-"That's nearly 4 activities per week for 7 years": "That's nearly 4 activities per week for 7 years"
-"That's nearly 5 activities per week for a year": "That's nearly 5 activities per week for a year"
-"That's nearly 7 months of non-stop activity": "That's nearly 7 months of non-stop activity"
-"That's nearly climbing Mount Everest 3 times": "That's nearly climbing Mount Everest 3 times"
-"That's nearly the altitude of the International Space Station": "That's nearly the altitude of the International Space Station"
-"That's nearly twice around the Earth": "That's nearly twice around the Earth"
-"That's nearly twice the altitude of the International Space Station": "That's nearly twice the altitude of the International Space Station"
-"That's over 5.5 months of continuous movement": "That's over 5.5 months of continuous movement"
-"That's roughly a quarter of the way around the Earth": "That's roughly a quarter of the way around the Earth"
-"That's roughly the diameter of Jupiter": "That's roughly the diameter of Jupiter"
-"That's roughly the diameter of Neptune": "That's roughly the diameter of Neptune"
-"That's roughly the distance from London to Perth": "That's roughly the distance from London to Perth"
-"That's roughly the distance from Madrid to Barcelona": "That's roughly the distance from Madrid to Barcelona"
-"That's roughly the distance light travels in one second": "That's roughly the distance light travels in one second"
-"That's roughly the length of France": "That's roughly the length of France"
-"That's roughly the length of the Danube river": "That's roughly the length of the Danube river"
-"That's roughly the length of the island of Jamaica": "That's roughly the length of the island of Jamaica"
-"That's taller than the Empire State Building": "That's taller than the Empire State Building"
-"That's the altitude of a satellite in low Earth orbit": "That's the altitude of a satellite in low Earth orbit"
-"That's the circumference of the Earth": "That's the circumference of the Earth"
-"That's the distance from Earth to the Moon": "That's the distance from Earth to the Moon"
-"That's the distance to the edge of space, straight up": "That's the distance to the edge of space, straight up"
-"That's the edge of space, the Kármán line": "That's the edge of space, the Kármán line"
-"That's the height of Mount Everest": "That's the height of Mount Everest"
-"That's the height of the Eiffel Tower": "That's the height of the Eiffel Tower"
-"That's the length of the Great Wall of China": "That's the length of the Great Wall of China"
-"That's three quarters of the way around the Earth": "That's three quarters of the way around the Earth"
-"That's {number} days of at least {distance}": "That's {number} days of at least {distance}"
-"That's {percentage}% of all countries 🌍": "That's {percentage}% of all countries 🌍"
-'The Eddington number in the context of cycling or running is defined as the maximum number E such that the athlete has covered at least E km on at least E days.': 'The Eddington number in the context of cycling or running is defined as the maximum number E such that the athlete has covered at least E km on at least E days.'
-'The largest connected group of cluster tiles': 'The largest connected group of cluster tiles'
-'The largest square of visited tiles': 'The largest square of visited tiles'
-"The page you're looking for doesn't exist or may have been moved.": "The page you're looking for doesn't exist or may have been moved."
-Theme: Theme
+"That's 1.5 times the distance to the edge of space": 'È 1,5 volte la distanza dal confine dello spazio'
+"That's 100 days of commitment, triple digits!": 'Sono 100 giorni di impegno, tre cifre!'
+"That's 2 activities per week for nearly 5 years": 'Sono 2 attività a settimana per quasi 5 anni'
+"That's 2 full days of non-stop activity": 'Sono 2 giorni interi di attività senza sosta'
+"That's 2 full years of daily activity, incredible!": 'Sono 2 anni interi di attività quotidiana, incredibile!'
+"That's 2 months without missing a day": 'Sono 2 mesi senza saltare un giorno'
+"That's 2 months without stopping": 'Sono 2 mesi senza fermarsi'
+"That's 250 days, over two thirds of a year": 'Sono 250 giorni, più di due terzi di un anno'
+"That's 3 activities per week for nearly 5 years": 'Sono 3 attività a settimana per quasi 5 anni'
+"That's 3 weeks straight, they say it takes 21 days to build a habit": "Sono 3 settimane di fila, si dice che servano 21 giorni per creare un'abitudine"
+"That's 4 months of unbroken daily activity": 'Sono 4 mesi ininterrotti di attività quotidiana'
+"That's 45 days, halfway to a full quarter": 'Sono 45 giorni, a metà strada verso un trimestre intero'
+"That's 5 months, nearly half a year without a rest day": 'Sono 5 mesi, quasi metà anno senza un giorno di riposo'
+"That's 500 days, well beyond a year of daily activity": 'Sono 500 giorni, ben oltre un anno di attività quotidiana'
+"That's a full day of non-stop movement": 'È un giorno intero di movimento senza sosta'
+"That's a full fortnight of daily activity": 'Sono due settimane intere di attività quotidiana'
+"That's a full month of non-stop activity": 'È un mese intero di attività senza sosta'
+"That's a full month without a rest day": 'È un mese intero senza un giorno di riposo'
+"That's a full quarter of daily activity": 'È un trimestre intero di attività quotidiana'
+"That's a full week of daily activity": 'È una settimana intera di attività quotidiana'
+"That's a full week of non-stop movement": 'È una settimana intera di movimento senza sosta'
+"That's a full year of daily activity": 'È un anno intero di attività quotidiana'
+"That's about 3.5 months of continuous movement": 'Sono circa 3,5 mesi di movimento continuo'
+"That's about one activity per week for a year": "È circa un'attività a settimana per un anno"
+"That's about one activity per week for half a year": "È circa un'attività a settimana per sei mesi"
+"That's about one activity per week for two months": "È circa un'attività a settimana per due mesi"
+"That's almost 2 activities per week for a year": 'Sono quasi 2 attività a settimana per un anno'
+"That's almost 21 days of continuous movement": 'Sono quasi 21 giorni di movimento continuo'
+"That's almost 3 activities per week for 7 years": 'Sono quasi 3 attività a settimana per 7 anni'
+"That's an activity almost every day for 27 years": "È un'attività quasi ogni giorno per 27 anni"
+"That's an activity every day for almost 7 years": "È un'attività al giorno per quasi 7 anni"
+"That's an activity every day for nearly 11 years": "È un'attività al giorno per quasi 11 anni"
+"That's an activity every day for nearly 14 years": "È un'attività al giorno per quasi 14 anni"
+"That's an activity every day for over 20 years": "È un'attività al giorno per oltre 20 anni"
+"That's an activity every day for over 8 years": "È un'attività al giorno per oltre 8 anni"
+"That's climbing Mount Everest twice": 'È come scalare il Monte Everest due volte'
+"That's climbing to the edge of space and back 5 times": 'È come salire fino al confine dello spazio e tornare 5 volte'
+"That's cruising altitude of a commercial airplane": 'È la quota di crociera di un aereo di linea'
+"That's deeper than the deepest known cave on Earth": 'È più della profondità della grotta più profonda conosciuta sulla Terra'
+"That's five times around the Earth": 'Sono cinque giri intorno alla Terra'
+"That's half a year without skipping a single day": 'È metà anno senza saltare un solo giorno'
+"That's higher than Felix Baumgartner's space jump": 'È più in alto del salto dallo spazio di Felix Baumgartner'
+"That's higher than the International Space Station's orbit": "È più in alto dell'orbita della Stazione Spaziale Internazionale"
+"That's higher than the summit of Mont Blanc": 'È più in alto della vetta del Monte Bianco'
+"That's more than 10 days of non-stop movement": 'Sono più di 10 giorni di movimento senza sosta'
+"That's more than 10 months of continuous movement": 'Sono più di 10 mesi di movimento continuo'
+"That's more than 2 Eiffel Towers stacked up": "È più di 2 Torri Eiffel una sopra l'altra"
+"That's more than 2.5 times around the Earth": 'Sono più di 2,5 giri intorno alla Terra'
+"That's more than 4 days of continuous activity": 'Sono più di 4 giorni di attività continua'
+"That's more than 4 months of non-stop activity": 'Sono più di 4 mesi di attività senza sosta'
+"That's more than 41 days of non-stop movement": 'Sono più di 41 giorni di movimento senza sosta'
+"That's more than 5 activities per week for 7 years": 'Sono più di 5 attività a settimana per 7 anni'
+"That's more than 8 times the height of Mount Everest": "È più di 8 volte l'altezza del Monte Everest"
+"That's more than a full year of non-stop movement": 'È più di un anno intero di movimento senza sosta'
+"That's more than halfway around the Earth": 'È più di mezzo giro intorno alla Terra'
+"That's more than halfway to the ISS": 'È più di metà strada verso la ISS'
+"That's more than the circumference of Mars": 'È più della circonferenza di Marte'
+"That's more than the distance from Earth to the Moon": 'È più della distanza dalla Terra alla Luna'
+"That's nearly 3 months of non-stop activity": 'Sono quasi 3 mesi di attività senza sosta'
+"That's nearly 4 activities per week for 7 years": 'Sono quasi 4 attività a settimana per 7 anni'
+"That's nearly 5 activities per week for a year": 'Sono quasi 5 attività a settimana per un anno'
+"That's nearly 7 months of non-stop activity": 'Sono quasi 7 mesi di attività senza sosta'
+"That's nearly climbing Mount Everest 3 times": 'È quasi come scalare il Monte Everest 3 volte'
+"That's nearly the altitude of the International Space Station": "È quasi l'altitudine della Stazione Spaziale Internazionale"
+"That's nearly twice around the Earth": 'Sono quasi due giri intorno alla Terra'
+"That's nearly twice the altitude of the International Space Station": "È quasi il doppio dell'altitudine della Stazione Spaziale Internazionale"
+"That's over 5.5 months of continuous movement": 'Sono oltre 5,5 mesi di movimento continuo'
+"That's roughly a quarter of the way around the Earth": 'È circa un quarto di giro intorno alla Terra'
+"That's roughly the diameter of Jupiter": 'È circa il diametro di Giove'
+"That's roughly the diameter of Neptune": 'È circa il diametro di Nettuno'
+"That's roughly the distance from London to Perth": 'È circa la distanza da Londra a Perth'
+"That's roughly the distance from Madrid to Barcelona": 'È circa la distanza da Madrid a Barcellona'
+"That's roughly the distance light travels in one second": 'È circa la distanza che la luce percorre in un secondo'
+"That's roughly the length of France": 'È circa la lunghezza della Francia'
+"That's roughly the length of the Danube river": 'È circa la lunghezza del Danubio'
+"That's roughly the length of the island of Jamaica": "È circa la lunghezza dell'isola di Giamaica"
+"That's taller than the Empire State Building": "È più alto dell'Empire State Building"
+"That's the altitude of a satellite in low Earth orbit": "È l'altitudine di un satellite in orbita terrestre bassa"
+"That's the circumference of the Earth": 'È la circonferenza della Terra'
+"That's the distance from Earth to the Moon": 'È la distanza dalla Terra alla Luna'
+"That's the distance to the edge of space, straight up": 'È la distanza dal confine dello spazio, in linea verticale'
+"That's the edge of space, the Kármán line": 'È il confine dello spazio, la linea di Kármán'
+"That's the height of Mount Everest": "È l'altezza del Monte Everest"
+"That's the height of the Eiffel Tower": "È l'altezza della Torre Eiffel"
+"That's the length of the Great Wall of China": 'È la lunghezza della Grande Muraglia cinese'
+"That's three quarters of the way around the Earth": 'Sono tre quarti di giro intorno alla Terra'
+"That's {number} days of at least {distance}": 'Sono {number} giorni da almeno {distance}'
+"That's {percentage}% of all countries 🌍": 'È il {percentage}% di tutti i paesi 🌍'
+'The Eddington number in the context of cycling or running is defined as the maximum number E such that the athlete has covered at least E km on at least E days.': "Il numero di Eddington, nel contesto del ciclismo o della corsa, è definito come il numero massimo E tale per cui l'atleta ha percorso almeno E km in almeno E giorni."
+'The largest connected group of cluster tiles': 'Il gruppo connesso più grande di tessere del cluster'
+'The largest square of visited tiles': 'Il quadrato più grande di tessere visitate'
+"The page you're looking for doesn't exist or may have been moved.": 'La pagina che cerchi non esiste o potrebbe essere stata spostata.'
+Theme: Tema
 'These badges are dynamically created. You can use them in any &lt;img&gt; tag': 'Questi badge sono generati dinamicamente. Puoi usarli in qualsiasi tag &lt;img&gt;'
-'These components are not installed on any gear at the moment.': 'These components are not installed on any gear at the moment.'
+'These components are not installed on any gear at the moment.': 'Al momento questi componenti non sono installati su nessuna attrezzatura.'
 Thinking...: Elaborazione...
 'This chart summarizes how you train. Each axis reflects a different normalized training habit, so higher values mean stronger emphasis.': 'Questo grafico riassume come ti alleni. Ogni asse riflette una diversa abitudine di allenamento normalizzata, quindi valori più alti indicano un’enfasi maggiore.'
 'This feature is currently disabled': 'Questa funzionalità è attualmente disattivata'
-'This month': 'This month'
-'This week': 'This week'
+'This month': 'Questo mese'
+'This week': 'Questa settimana'
 Thu: Gio
-Thu.: Thu.
-Tiles: Tiles
-'Tiles visited for the first time in this activity': 'Tiles visited for the first time in this activity'
+Thu.: Gio.
+Tiles: Tessere
+'Tiles visited for the first time in this activity': 'Tessere visitate per la prima volta in questa attività'
 Time: Tempo
-'Time in gear': 'Time in gear'
-'Time in zone': 'Time in zone'
+'Time in gear': 'Tempo per rapporto'
+'Time in zone': 'Tempo in zona'
 'Times completed': 'Volte completate'
-Title: Title
-'To enable it, configure this in the admin panel': 'To enable it, configure this in the admin panel'
+Title: Titolo
+'To enable it, configure this in the admin panel': 'Per abilitarla, configurala nel pannello di amministrazione'
 'Toggle sidebar': 'Mostra/Nascondi barra laterale'
 'Top 10': 'Primi 10'
 'Total distance per month': 'Distanza totale per mese'
 'Total elevation per month': 'Dislivello totale per mese'
 'Total hours spent per gear': 'Ore totali per attrezzatura'
 'Total hours spent per sport type': 'Ore totali per tipo di sport'
-'Total moving time per month': 'Total moving time per month'
-'Total time': 'Total time'
-'Trail Run': 'Trail Run'
+'Total moving time per month': 'Tempo totale in movimento per mese'
+'Total time': 'Tempo totale'
+'Trail Run': 'Corsa trail'
 'Trail Runs': 'Corse trail'
 'Training 4–5 days every week scores higher than doing everything in one or two days.': 'Allenarsi 4–5 giorni ogni settimana ottiene un punteggio più alto rispetto a concentrare tutto in uno o due giorni.'
 'Training Impulse - Training load metric that accounts for intensity and duration.': 'Training Impulse - metrica del carico di allenamento che tiene conto di intensità e durata.'
@@ -617,67 +617,67 @@ Title: Title
 'Training Stress Balance (Form) – The difference between fitness (CTL) and fatigue (ATL). Reflects how ready you are to perform.': 'Training Stress Balance (Forma) – differenza tra forma (CTL) e fatica (ATL). Indica quanto sei pronto a rendere al meglio.'
 'Training goals': 'Obiettivi di allenamento'
 'Training load is accumulating, recovery days are important': 'Il carico di allenamento si sta accumulando, i giorni di recupero sono importanti'
-Trip: Trip
+Trip: Viaggio
 Tue: Mar
-Tue.: Tue.
-Type: Type
-'Unchanged compared to yesterday': 'Unchanged compared to yesterday'
+Tue.: Mar.
+Type: Tipo
+'Unchanged compared to yesterday': 'Invariato rispetto a ieri'
 Unspecified: 'Non specificato'
-'Upcoming maintenance': 'Upcoming maintenance'
-'Upcoming numbers': 'Upcoming numbers'
-Usage: Usage
+'Upcoming maintenance': 'Prossime manutenzioni'
+'Upcoming numbers': 'Prossimi numeri'
+Usage: Utilizzo
 'User badge': 'Badge utente'
-'Velo Mobile': 'Velo Mobile'
+'Velo Mobile': Velomobile
 'Velo Mobiles': Velomobili
 'Very high': 'Molto alto'
-'Very strong': 'Very strong'
-'Very weak': 'Very weak'
+'Very strong': 'Molto forte'
+'Very weak': 'Molto debole'
 'View all': 'Vedi tutto'
 'View details': 'Vedi dettagli'
-'View this month': 'View this month'
-'Virtual Ride': 'Virtual Ride'
+'View this month': 'Vedi questo mese'
+'Virtual Ride': 'Uscita virtuale'
 'Virtual Rides': 'Uscite virtuali'
 'Virtual Row': 'Canottaggio virtuale'
-'Virtual Run': 'Virtual Run'
+'Virtual Run': 'Corsa virtuale'
 'Virtual Runs': 'Corse virtuali'
 'Virtual workout assistant': 'Assistente virtuale agli allenamenti'
 'Visited tiles': 'Tessere visitate'
-Volleyball: Volleyball
+Volleyball: Pallavolo
 Volume: Volume
-Wakeboarding: Wakeboarding
-Walk: Walk
-Walking: Walking
+Wakeboarding: Wakeboard
+Walk: Passeggiata
+Walking: Camminata
 Walks: Passeggiate
 'Water Sports': 'Sport acquatici'
-'Waxing the chain...': 'Waxing the chain...'
+'Waxing the chain...': 'Stiamo cerando la catena...'
 'We detected following issues': 'Abbiamo rilevato i seguenti problemi'
-"We've been busy! Check out what's new and read about any breaking changes before you update.": "We've been busy! Check out what's new and read about any breaking changes before you update."
-Weak: Weak
-Weather: Weather
+"We've been busy! Check out what's new and read about any breaking changes before you update.": 'Ci siamo dati da fare! Scopri le novità e leggi le eventuali modifiche non retrocompatibili prima di aggiornare.'
+Weak: Debole
+Weather: Meteo
 Wed: Mer
-Wed.: Wed.
-Weekly: Weekly
+Wed.: Mer.
+Weekly: Settimanale
 'Weekly Strain': 'Sforzo settimanale'
 'Weekly Strain - Product of weekly training load and monotony. Overall training stress.': 'Sforzo settimanale - prodotto tra il carico settimanale e la monotonia. Indica lo stress complessivo.'
 'Weekly TRIMP': 'TRIMP settimanale'
 'Weekly stats': 'Statistiche settimanali'
-Weight: Weight
+Weight: Peso
 'Weight Training': 'Allenamento con i pesi'
 'Weight history': 'Storico peso'
 Wheelchair: 'Sedia a rotelle'
 'Wind Surf': Windsurf
 'Winter Sports': 'Sport invernali'
-'With others': 'With others'
+'With others': 'In compagnia'
 Workout: Allenamento
 'Workout assistant': 'Assistente allenamento'
 'Workout type': 'Tipo di allenamento'
-World: World
+World: Mondo
 Year: Anno
-Yearly: Yearly
+Yearly: Annuale
 'Yearly stats': 'Statistiche annuali'
-'Yes': 'Yes'
+'Yes': Sì
 Yoga: Yoga
-"You weren't alone out there": "You weren't alone out there"
+"You weren't alone out there": 'Non eri da solo là fuori'
 'Your Dreeve badge': 'Il tuo badge Dreeve'
 'Your PB badge': 'Il tuo badge record personale'
 'Your badge(s)': 'I tuoi badge'
@@ -689,27 +689,27 @@ Z3: Z3
 Z4: Z4
 'Z4-5 (High)': 'Z4-5 (Alto)'
 Z5: Z5
-'Zone 1': 'Zone 1'
-'Zone 2': 'Zone 2'
-'Zone 3': 'Zone 3'
-'Zone 4': 'Zone 4'
-'Zone 5': 'Zone 5'
+'Zone 1': 'Zona 1'
+'Zone 2': 'Zona 2'
+'Zone 3': 'Zona 3'
+'Zone 4': 'Zona 4'
+'Zone 5': 'Zona 5'
 'Zwift stats': 'Statistiche Zwift'
-'Zwift world': 'Zwift world'
+'Zwift world': 'Mondo Zwift'
 activities: attività
 and: e
 avg: media
 bpm: bpm
 compare: confronta
-countries: countries
-day(s): day(s)
+countries: paesi
+day(s): giorno/i
 days: giorni
 'days needed for next Eddington': 'Giorni necessari per il prossimo Eddington'
-'days to reach {n}': 'days to reach {n}'
-'every {interval}': 'every {interval}'
+'days to reach {n}': 'giorni per raggiungere {n}'
+'every {interval}': 'ogni {interval}'
 hours: ore
 hrs: ore
-humidity: humidity
+humidity: umidità
 'last {numberOfDays} days': 'ultimi {numberOfDays} giorni'
 max: max
 min: min
@@ -717,20 +717,20 @@ months: mesi
 more: altro
 n/a: n/d
 never: mai
-'of your activities': 'of your activities'
+'of your activities': 'delle tue attività'
 'on': il
 per: per
 'per activity': 'per attività'
 'per hour': 'per ora'
 'reached Eddington number {number}': 'raggiunto numero di Eddington {number}'
 rpm: rpm
-'since {date}': 'since {date}'
+'since {date}': 'dal {date}'
 to: a
 total: totale
-watts: watts
+watts: watt
 weeks: settimane
 workouts: allenamenti
-'{amount} left': '{amount} left'
+'{amount} left': '{amount} rimanenti'
 '{daysSinceLastTagged} days': '{daysSinceLastTagged} giorni'
 '{days} consecutive days of activity': '{days} giorni consecutivi di attività'
 '{hoursSinceLastTagged} hours': '{hoursSinceLastTagged} ore'
@@ -738,15 +738,15 @@ workouts: allenamenti
 '{maintenanceTaskLabel} every {interval}': '{maintenanceTaskLabel} ogni {interval}'
 '{numberOfActivities} activities': '{numberOfActivities} attività'
 '{numberOfActivities} activities in {year}': '{numberOfActivities} attività nel {year}'
-'{numberOfDays} days': '{numberOfDays} days'
-'{numberOfDays}-day rolling window': '{numberOfDays}-day rolling window'
+'{numberOfDays} days': '{numberOfDays} giorni'
+'{numberOfDays}-day rolling window': 'Finestra mobile di {numberOfDays} giorni'
 '{numberOfMonths} months': '{numberOfMonths} mesi'
-'{numberOfRestDays} rest days': '{numberOfRestDays} rest days'
-'{numberOfResults} photos': '{numberOfResults} photos'
-'{numberOfResults} results': '{numberOfResults} results'
-'{numberOfResults} routes': '{numberOfResults} routes'
-'{numberOfRoutes} nearby route(s)': '{numberOfRoutes} nearby route(s)'
-'{numberOfTiles} new tile(s)': '{numberOfTiles} new tile(s)'
+'{numberOfRestDays} rest days': '{numberOfRestDays} giorni di riposo'
+'{numberOfResults} photos': '{numberOfResults} foto'
+'{numberOfResults} results': '{numberOfResults} risultati'
+'{numberOfResults} routes': '{numberOfResults} percorsi'
+'{numberOfRoutes} nearby route(s)': '{numberOfRoutes} percorso/i nelle vicinanze'
+'{numberOfTiles} new tile(s)': '{numberOfTiles} nuova/e tessera/e'
 '{numberOfWeeks} weeks': '{numberOfWeeks} settimane'
 '{threshold} hours using {gearName}': '{threshold} ore usando {gearName}'
 '{threshold} total distance using {gearName}': '{threshold} distanza totale usando {gearName}'
