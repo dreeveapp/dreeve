@@ -145,7 +145,6 @@ Configured: Konfiguriert
 'Cron expression': Cron-Ausdruck
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron-Ausdruck, der angibt, wann die Aktion ausgeführt werden soll, z. B. führt '0 14 * * *' sie jeden Tag um 14:00 Uhr aus. Siehe crontab.guru für Hilfe."
 Custom: Benutzerdefiniert
-'Cycling, running and walking segments match every sport type in their group. Other segments only match the selected sport type.': 'Cycling, running and walking segments match every sport type in their group. Other segments only match the selected sport type.'
 Daemon: Daemon
 'Dashboard layout': Dashboard-Layout
 'Date & time': 'Datum & Zeit'
@@ -233,6 +232,7 @@ Filename: Dateiname
 Filter: Filter
 'First name': Vorname
 'Fixed value': 'Fester Wert'
+'For cycling, running and walking, the segment also matches every other sport type in the same group (for example, Run also matches Trail Run). For any other sport, it only matches the selected sport type.': 'For cycling, running and walking, the segment also matches every other sport type in the same group (for example, Run also matches Trail Run). For any other sport, it only matches the selected sport type.'
 Friday: Freitag
 From: Von
 'Gear "{gearId}" is attached to one of your components, but does not exist. It will be ignored.': 'Die Ausrüstung "{gearId}" ist mit einer deiner Komponenten verknüpft, existiert aber nicht. Sie wird ignoriert.'
