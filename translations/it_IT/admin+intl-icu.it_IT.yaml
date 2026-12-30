@@ -1,733 +1,733 @@
-24-hour: 24-hour
-'<link>Shoutrrr</link> notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.': '<link>Shoutrrr</link> notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.'
-'A backfill is already queued. It runs on the next import cycle, within five minutes.': 'A backfill is already queued. It runs on the next import cycle, within five minutes.'
-'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.': 'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.'
-'A rule applies': 'A rule applies'
-AI: AI
-'AI provider': 'AI provider'
+24-hour: '24 ore'
+'<link>Shoutrrr</link> notification service URLs (e.g. discord://token@id, telegram://token@telegram/?channels=channel). Leave empty to disable notifications entirely.': 'URL dei servizi di notifica <link>Shoutrrr</link> (ad es. discord://token@id, telegram://token@telegram/?channels=channel). Lascia vuoto per disattivare del tutto le notifiche.'
+'A backfill is already queued. It runs on the next import cycle, within five minutes.': "Un'applicazione retroattiva è già in coda. Verrà eseguita al prossimo ciclo di importazione, entro cinque minuti."
+'A backup is created automatically every night. Read more in {linkOpen}the documentation{linkClose}.': 'Ogni notte viene creato automaticamente un backup. Maggiori informazioni nella {linkOpen}documentazione{linkClose}.'
+'A rule applies': 'Si applica una regola'
+AI: IA
+'AI provider': 'Provider IA'
 AM/PM: AM/PM
-'API access': 'API access'
-'API key': 'API key'
-Access: Access
-Actions: Actions
-'Actions that run automatically at regular intervals.': 'Actions that run automatically at regular intervals.'
-Active: Active
-'Activities scanned': 'Activities scanned'
-'Activities to skip during import': 'Activities to skip during import'
-'Activities to update': 'Activities to update'
-'Activities will appear here once they are imported.': 'Activities will appear here once they are imported.'
-Activity: Activity
-'Activity ID': 'Activity ID'
-'Activity collection management': 'Activity collection management'
-'Activity description': 'Activity description'
-'Activity management': 'Activity management'
-'Activity name': 'Activity name'
-'Activity visibilities to import': 'Activity visibilities to import'
-Add: Add
-'Add Eddington': 'Add Eddington'
-'Add FTP': 'Add FTP'
-'Add a component to start tracking maintenance.': 'Add a component to start tracking maintenance.'
-'Add a row for every period the component was fitted. Leave the end date empty while it is still fitted.': 'Add a row for every period the component was fitted. Leave the end date empty while it is still fitted.'
-'Add a rule to start automating your activity details.': 'Add a rule to start automating your activity details.'
-'Add a widget': 'Add a widget'
-'Add action': 'Add action'
-'Add activities': 'Add activities'
-'Add activity': 'Add activity'
-'Add all activities between two dates, both included.': 'Add all activities between two dates, both included.'
-'Add automation rule': 'Add automation rule'
-'Add challenge': 'Add challenge'
-'Add collection': 'Add collection'
-'Add command': 'Add command'
-'Add component': 'Add component'
-'Add condition': 'Add condition'
-'Add gear': 'Add gear'
-'Add goal': 'Add goal'
-'Add installation': 'Add installation'
-'Add max heart rate': 'Add max heart rate'
-'Add resting heart rate': 'Add resting heart rate'
-'Add rule': 'Add rule'
-'Add segment': 'Add segment'
-'Add service': 'Add service'
-'Add task': 'Add task'
-'Add tile layer': 'Add tile layer'
-'Add weight': 'Add weight'
-'Add widget': 'Add widget'
-'Add {fit}, {tcx} or {gpx} files. They are processed every few minutes.': 'Add {fit}, {tcx} or {gpx} files. They are processed every few minutes.'
-Adding...: Adding...
-Admin: Admin
-'Admin panel': 'Admin panel'
-'Admin username': 'Admin username'
-'Advanced (per-date & per-sport-type overrides)': 'Advanced (per-date & per-sport-type overrides)'
-'Age-based estimate': 'Age-based estimate'
-'All associated maintenance tasks and logs will be removed. This action cannot be undone.': 'All associated maintenance tasks and logs will be removed. This action cannot be undone.'
-'All efforts on this segment are deleted as well. This action cannot be undone.': 'All efforts on this segment are deleted as well. This action cannot be undone.'
-'All sport types': 'All sport types'
-'All sport types must belong to the same activity type.': 'All sport types must belong to the same activity type.'
-'Allow visitors to download original activity files': 'Allow visitors to download original activity files'
-'Allowed IP addresses for the admin panel': 'Allowed IP addresses for the admin panel'
-'Allowed users': 'Allowed users'
-'Any IP address': 'Any IP address'
-'Any gear assigned to the activity will be removed.': 'Any gear assigned to the activity will be removed.'
-'App URL': 'App URL'
-'App subtitle': 'App subtitle'
-'App update available notification': 'App update available notification'
-Appearance: Appearance
-'Application errors': 'Application errors'
-Applied: Applied
+'API access': 'Accesso API'
+'API key': 'Chiave API'
+Access: Accesso
+Actions: Azioni
+'Actions that run automatically at regular intervals.': 'Azioni eseguite automaticamente a intervalli regolari.'
+Active: Attiva
+'Activities scanned': 'Attività analizzate'
+'Activities to skip during import': "Attività da saltare durante l'importazione"
+'Activities to update': 'Attività da aggiornare'
+'Activities will appear here once they are imported.': 'Le attività appariranno qui una volta importate.'
+Activity: Attività
+'Activity ID': 'ID attività'
+'Activity collection management': 'Gestione raccolte di attività'
+'Activity description': 'Descrizione attività'
+'Activity management': 'Gestione attività'
+'Activity name': 'Nome attività'
+'Activity visibilities to import': 'Visibilità delle attività da importare'
+Add: Aggiungi
+'Add Eddington': 'Aggiungi Eddington'
+'Add FTP': 'Aggiungi FTP'
+'Add a component to start tracking maintenance.': 'Aggiungi un componente per iniziare a monitorare la manutenzione.'
+'Add a row for every period the component was fitted. Leave the end date empty while it is still fitted.': 'Aggiungi una riga per ogni periodo in cui il componente è stato montato. Lascia vuota la data di fine finché è ancora montato.'
+'Add a rule to start automating your activity details.': 'Aggiungi una regola per iniziare ad automatizzare i dettagli delle tue attività.'
+'Add a widget': 'Aggiungi un widget'
+'Add action': 'Aggiungi azione'
+'Add activities': 'Aggiungi attività'
+'Add activity': 'Aggiungi attività'
+'Add all activities between two dates, both included.': 'Aggiungi tutte le attività comprese tra due date, estremi inclusi.'
+'Add automation rule': 'Aggiungi regola di automazione'
+'Add challenge': 'Aggiungi sfida'
+'Add collection': 'Aggiungi raccolta'
+'Add command': 'Aggiungi comando'
+'Add component': 'Aggiungi componente'
+'Add condition': 'Aggiungi condizione'
+'Add gear': 'Aggiungi attrezzatura'
+'Add goal': 'Aggiungi obiettivo'
+'Add installation': 'Aggiungi installazione'
+'Add max heart rate': 'Aggiungi frequenza cardiaca massima'
+'Add resting heart rate': 'Aggiungi frequenza cardiaca a riposo'
+'Add rule': 'Aggiungi regola'
+'Add segment': 'Aggiungi segmento'
+'Add service': 'Aggiungi servizio'
+'Add task': 'Aggiungi intervento'
+'Add tile layer': 'Aggiungi livello di tessere'
+'Add weight': 'Aggiungi peso'
+'Add widget': 'Aggiungi widget'
+'Add {fit}, {tcx} or {gpx} files. They are processed every few minutes.': 'Aggiungi file {fit}, {tcx} o {gpx}. Vengono elaborati ogni pochi minuti.'
+Adding...: 'Aggiunta in corso...'
+Admin: Amministrazione
+'Admin panel': 'Pannello di amministrazione'
+'Admin username': 'Nome utente amministratore'
+'Advanced (per-date & per-sport-type overrides)': 'Avanzate (personalizzazioni per data e per tipo di sport)'
+'Age-based estimate': "Stima basata sull'età"
+'All associated maintenance tasks and logs will be removed. This action cannot be undone.': 'Tutti gli interventi e le voci di manutenzione associati verranno rimossi. Questa azione non può essere annullata.'
+'All efforts on this segment are deleted as well. This action cannot be undone.': 'Verranno eliminati anche tutti gli sforzi su questo segmento. Questa azione non può essere annullata.'
+'All sport types': 'Tutti i tipi di sport'
+'All sport types must belong to the same activity type.': 'Tutti i tipi di sport devono appartenere allo stesso tipo di attività.'
+'Allow visitors to download original activity files': 'Consenti ai visitatori di scaricare i file originali delle attività'
+'Allowed IP addresses for the admin panel': 'Indirizzi IP consentiti per il pannello di amministrazione'
+'Allowed users': 'Utenti consentiti'
+'Any IP address': 'Qualsiasi indirizzo IP'
+'Any gear assigned to the activity will be removed.': "L'attrezzatura assegnata all'attività verrà rimossa."
+'App URL': "URL dell'app"
+'App subtitle': "Sottotitolo dell'app"
+'App update available notification': "Notifica di aggiornamento dell'app disponibile"
+Appearance: Aspetto
+'Application errors': "Errori dell'applicazione"
+Applied: Applicata
 Apply: Applica
-'Apply to existing activities': 'Apply to existing activities'
-'Are you sure you want to delete the import of {name}?': 'Are you sure you want to delete the import of {name}?'
-'Are you sure you want to delete the {component} component?': 'Are you sure you want to delete the {component} component?'
-'Are you sure you want to delete the {rule} rule?': 'Are you sure you want to delete the {rule} rule?'
-'Are you sure you want to delete {count} activities?': 'Are you sure you want to delete {count} activities?'
-'Are you sure you want to delete {name}?': 'Are you sure you want to delete {name}?'
-'Are you sure you want to delete {task} on {component} for {gear}, performed on {date}?': 'Are you sure you want to delete {task} on {component} for {gear}, performed on {date}?'
-'Are you sure you want to dismiss the trip of {dates}?': 'Are you sure you want to dismiss the trip of {dates}?'
-'Are you sure you want to remove the {widget} widget?': 'Are you sure you want to remove the {widget} widget?'
-'Assign gear': 'Assign gear'
-Athlete: Athlete
-'Athlete settings': 'Athlete settings'
-'Attached to': 'Attached to'
-'Automatically fill in gear, commute, sport type and more on newly imported activities. Rules run top to bottom, and can also be applied to activities you already imported.': 'Automatically fill in gear, commute, sport type and more on newly imported activities. Rules run top to bottom, and can also be applied to activities you already imported.'
-'Automation rules': 'Automation rules'
-'Automation rules are only available in file import mode': 'Automation rules are only available in file import mode'
-'Available tokens': 'Available tokens'
-'Average cadence': 'Average cadence'
-'Average heart rate (bpm)': 'Average heart rate (bpm)'
-'Average power': 'Average power'
-'Back to app': 'Back to app'
-'Back to the admin panel': 'Back to the admin panel'
-Backups: Backups
-'Base URI': 'Base URI'
-'Before you can use the app, we need to know a few things about you. These are used to calculate your heart rate zones and training load. You can fine-tune all other settings later on.': 'Before you can use the app, we need to know a few things about you. These are used to calculate your heart rate zones and training load. You can fine-tune all other settings later on.'
-Birthday: Birthday
-'Bundle your activities into trips and events.': 'Bundle your activities into trips and events.'
-'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.': 'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.'
-'CA certificate': 'CA certificate'
-'CLI output': 'CLI output'
-'Calculate energy (kJ)': 'Calculate energy (kJ)'
-Cancel: Cancel
-'Challenge name': 'Challenge name'
-'Changes still need to be processed before they appear on the app': 'Changes still need to be processed before they appear on the app'
-'Changes to these settings only take effect after you restart the daemon container.': 'Changes to these settings only take effect after you restart the daemon container.'
-'Chat commands': 'Chat commands'
-'Check interval (minutes)': 'Check interval (minutes)'
-'Choose the order the metrics are shown in.': 'Choose the order the metrics are shown in.'
-Clear: Clear
-'Clear filters': 'Clear filters'
-'Click the map to set the center, or drag the marker to fine-tune it.': 'Click the map to set the center, or drag the marker to fine-tune it.'
-'Click the map to set the location, or drag the marker to fine-tune it.': 'Click the map to set the location, or drag the marker to fine-tune it.'
-'Client ID': 'Client ID'
+'Apply to existing activities': 'Applica alle attività esistenti'
+'Are you sure you want to delete the import of {name}?': "Vuoi davvero eliminare l'importazione di {name}?"
+'Are you sure you want to delete the {component} component?': 'Vuoi davvero eliminare il componente {component}?'
+'Are you sure you want to delete the {rule} rule?': 'Vuoi davvero eliminare la regola {rule}?'
+'Are you sure you want to delete {count} activities?': 'Vuoi davvero eliminare {count} attività?'
+'Are you sure you want to delete {name}?': 'Vuoi davvero eliminare {name}?'
+'Are you sure you want to delete {task} on {component} for {gear}, performed on {date}?': 'Vuoi davvero eliminare {task} su {component} per {gear}, con data {date}?'
+'Are you sure you want to dismiss the trip of {dates}?': 'Vuoi davvero ignorare il viaggio del {dates}?'
+'Are you sure you want to remove the {widget} widget?': 'Vuoi davvero rimuovere il widget {widget}?'
+'Assign gear': 'Assegna attrezzatura'
+Athlete: Atleta
+'Athlete settings': 'Impostazioni atleta'
+'Attached to': 'Collegato a'
+'Automatically fill in gear, commute, sport type and more on newly imported activities. Rules run top to bottom, and can also be applied to activities you already imported.': "Compila automaticamente attrezzatura, spostamento quotidiano, tipo di sport e altro nelle nuove attività importate. Le regole vengono eseguite dall'alto verso il basso e possono essere applicate anche alle attività già importate."
+'Automation rules': 'Regole di automazione'
+'Automation rules are only available in file import mode': 'Le regole di automazione sono disponibili solo in modalità di importazione da file'
+'Available tokens': 'Token disponibili'
+'Average cadence': 'Cadenza media'
+'Average heart rate (bpm)': 'Frequenza cardiaca media (bpm)'
+'Average power': 'Potenza media'
+'Back to app': "Torna all'app"
+'Back to the admin panel': 'Torna al pannello di amministrazione'
+Backups: Backup
+'Base URI': 'URI di base'
+'Before you can use the app, we need to know a few things about you. These are used to calculate your heart rate zones and training load. You can fine-tune all other settings later on.': "Prima di poter usare l'app, abbiamo bisogno di alcune informazioni su di te. Servono a calcolare le tue zone di frequenza cardiaca e il carico di allenamento. Potrai regolare tutte le altre impostazioni in seguito."
+Birthday: 'Data di nascita'
+'Bundle your activities into trips and events.': 'Riunisci le tue attività in viaggi ed eventi.'
+'By default only you can download the original FIT, TCX or GPX file from an activity page. Original files can contain more detail than the page shows.': "Per impostazione predefinita solo tu puoi scaricare il file FIT, TCX o GPX originale dalla pagina di un'attività. I file originali possono contenere più dettagli di quelli mostrati nella pagina."
+'CA certificate': 'Certificato CA'
+'CLI output': 'Output CLI'
+'Calculate energy (kJ)': 'Calcola energia (kJ)'
+Cancel: Annulla
+'Challenge name': 'Nome della sfida'
+'Changes still need to be processed before they appear on the app': "Le modifiche devono ancora essere elaborate prima di apparire nell'app"
+'Changes to these settings only take effect after you restart the daemon container.': 'Le modifiche a queste impostazioni hanno effetto solo dopo il riavvio del container daemon.'
+'Chat commands': 'Comandi della chat'
+'Check interval (minutes)': 'Intervallo di controllo (minuti)'
+'Choose the order the metrics are shown in.': "Scegli l'ordine in cui vengono mostrate le metriche."
+Clear: Cancella
+'Clear filters': 'Cancella filtri'
+'Click the map to set the center, or drag the marker to fine-tune it.': 'Fai clic sulla mappa per impostare il centro o trascina il marcatore per regolarlo con precisione.'
+'Click the map to set the location, or drag the marker to fine-tune it.': 'Fai clic sulla mappa per impostare la posizione o trascina il marcatore per regolarla con precisione.'
+'Client ID': 'ID client'
 'Client secret': 'Client secret'
-Close: Close
-Collections: Collections
-Command: Command
-Commute: Commute
-Component: Component
-'Conditions are combined with AND.': 'Conditions are combined with AND.'
-'Confidence: {confidence} · {distance}. {reasoning}': 'Confidence: {confidence} · {distance}. {reasoning}'
-Configuration: Configuration
-Configure: Configure
-'Configure the Eddington numbers to calculate. You can show up to two in the dashboard widget.': 'Configure the Eddington numbers to calculate. You can show up to two in the dashboard widget.'
-'Configure {widget}': 'Configure {widget}'
-Configured: Configured
-'Configured via an environment variable and cannot be changed here.': 'Configured via an environment variable and cannot be changed here.'
-'Configured via environment variables and cannot be changed here.': 'Configured via environment variables and cannot be changed here.'
-'Connected sensors': 'Connected sensors'
-'Connects Dreeve to an AI provider for the features you enable.': 'Connects Dreeve to an AI provider for the features you enable.'
-'Continues to next rule': 'Continues to next rule'
-'Copy this API key': 'Copy this API key'
-'Copy this MCP key': 'Copy this MCP key'
-'Cover image': 'Cover image'
-'Create collection': 'Create collection'
-'Created on': 'Created on'
-'Creates a backup of the database and storage files in the backups folder.': 'Creates a backup of the database and storage files in the backups folder.'
-'Cron expression': 'Cron expression'
-"Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help."
-Custom: Custom
+Close: Chiudi
+Collections: Raccolte
+Command: Comando
+Commute: 'Spostamento quotidiano'
+Component: Componente
+'Conditions are combined with AND.': 'Le condizioni vengono combinate con AND.'
+'Confidence: {confidence} · {distance}. {reasoning}': 'Affidabilità: {confidence} · {distance}. {reasoning}'
+Configuration: Configurazione
+Configure: Configura
+'Configure the Eddington numbers to calculate. You can show up to two in the dashboard widget.': 'Configura i numeri di Eddington da calcolare. Puoi mostrarne fino a due nel widget della schermata iniziale.'
+'Configure {widget}': 'Configura {widget}'
+Configured: Configurato
+'Configured via an environment variable and cannot be changed here.': "Configurato tramite una variabile d'ambiente, non può essere modificato qui."
+'Configured via environment variables and cannot be changed here.': "Configurato tramite variabili d'ambiente, non può essere modificato qui."
+'Connected sensors': 'Sensori collegati'
+'Connects Dreeve to an AI provider for the features you enable.': 'Collega Dreeve a un provider IA per le funzionalità che abiliti.'
+'Continues to next rule': 'Prosegue con la regola successiva'
+'Copy this API key': 'Copia questa chiave API'
+'Copy this MCP key': 'Copia questa chiave MCP'
+'Cover image': 'Immagine di copertina'
+'Create collection': 'Crea raccolta'
+'Created on': 'Creato il'
+'Creates a backup of the database and storage files in the backups folder.': 'Crea un backup del database e dei file di archiviazione nella cartella dei backup.'
+'Cron expression': 'Espressione cron'
+"Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Espressione cron che specifica quando eseguire l'azione, ad es. '0 14 * * *' la esegue ogni giorno alle 14:00. Consulta crontab.guru per assistenza."
+Custom: Personalizzato
 Daemon: Daemon
-'Dashboard layout': 'Dashboard layout'
-'Date & time': 'Date & time'
-'Date range': 'Date range'
-'Date range based': 'Date range based'
-'Define what needs doing and how often.': 'Define what needs doing and how often.'
-Delete: Delete
-'Delete activities': 'Delete activities'
-'Delete activity': 'Delete activity'
-'Delete automation rule': 'Delete automation rule'
-'Delete collection': 'Delete collection'
-'Delete component': 'Delete component'
-'Delete file import': 'Delete file import'
-'Delete gear': 'Delete gear'
-'Delete maintenance log': 'Delete maintenance log'
-'Delete segment': 'Delete segment'
-'Delete selected': 'Delete selected'
-'Deleting a rule does not revert changes it already made to activities. This action cannot be undone.': 'Deleting a rule does not revert changes it already made to activities. This action cannot be undone.'
-Deleting...: Deleting...
-Description: Description
-'Detailed instructions are available in <link>the documentation</link>.': 'Detailed instructions are available in <link>the documentation</link>.'
-Disabled: Disabled
-Dismiss: Dismiss
-'Dismiss suggestion': 'Dismiss suggestion'
-Dismissing...: Dismissing...
-Display: Display
-Distance: Distance
-'Do not download activity photos': 'Do not download activity photos'
-Done: Done
-'Download backup': 'Download backup'
-'Download log file': 'Download log file'
-'Download original file': 'Download original file'
-'Drag the start and end markers along the route to select the segment.': 'Drag the start and end markers along the route to select the segment.'
-'Drag to reorder': 'Drag to reorder'
-'Drag to set the order in which sport types are displayed throughout the app.': 'Drag to set the order in which sport types are displayed throughout the app.'
-Duplicate: Duplicate
-Duration: Duration
-'Each data point sums everything logged in the preceding number of days.': 'Each data point sums everything logged in the preceding number of days.'
-'Each period ends when the next one starts.': 'Each period ends when the next one starts.'
-Edit: Edit
-'Edit activity': 'Edit activity'
-'Edit automation rule': 'Edit automation rule'
-'Edit collection': 'Edit collection'
-'Edit component': 'Edit component'
-'Edit gear': 'Edit gear'
-'Edit maintenance log': 'Edit maintenance log'
-'Edit media': 'Edit media'
-'Edit recording device': 'Edit recording device'
-'Edit segment': 'Edit segment'
-Efforts: Efforts
-'Efforts are not calculated right away. Your activities are searched for this segment during the next import run, which runs every 5 minutes.': 'Efforts are not calculated right away. Your activities are searched for this segment during the next import run, which runs every 5 minutes.'
-Elevation: Elevation
-Enable: Enable
-'Enable AI integration': 'Enable AI integration'
-'Enable Strava webhooks': 'Enable Strava webhooks'
-'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.'
-Enabled: Enabled
-'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.'
-'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': 'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.'
+'Dashboard layout': 'Layout della schermata iniziale'
+'Date & time': 'Data e ora'
+'Date range': 'Intervallo di date'
+'Date range based': 'Basato su un intervallo di date'
+'Define what needs doing and how often.': 'Definisci cosa va fatto e con quale frequenza.'
+Delete: Elimina
+'Delete activities': 'Elimina attività'
+'Delete activity': 'Elimina attività'
+'Delete automation rule': 'Elimina regola di automazione'
+'Delete collection': 'Elimina raccolta'
+'Delete component': 'Elimina componente'
+'Delete file import': 'Elimina importazione file'
+'Delete gear': 'Elimina attrezzatura'
+'Delete maintenance log': 'Elimina voce di manutenzione'
+'Delete segment': 'Elimina segmento'
+'Delete selected': 'Elimina selezionati'
+'Deleting a rule does not revert changes it already made to activities. This action cannot be undone.': "L'eliminazione di una regola non annulla le modifiche già apportate alle attività. Questa azione non può essere annullata."
+Deleting...: 'Eliminazione in corso...'
+Description: Descrizione
+'Detailed instructions are available in <link>the documentation</link>.': 'Istruzioni dettagliate sono disponibili nella <link>documentazione</link>.'
+Disabled: Disabilitato
+Dismiss: Ignora
+'Dismiss suggestion': 'Ignora suggerimento'
+Dismissing...: 'Operazione in corso...'
+Display: Visualizzazione
+Distance: Distanza
+'Do not download activity photos': 'Non scaricare le foto delle attività'
+Done: Fatto
+'Download backup': 'Scarica backup'
+'Download log file': 'Scarica file di log'
+'Download original file': 'Scarica file originale'
+'Drag the start and end markers along the route to select the segment.': 'Trascina i marcatori di inizio e fine lungo il percorso per selezionare il segmento.'
+'Drag to reorder': 'Trascina per riordinare'
+'Drag to set the order in which sport types are displayed throughout the app.': "Trascina per impostare l'ordine in cui i tipi di sport vengono mostrati nell'app."
+Duplicate: Duplica
+Duration: Durata
+'Each data point sums everything logged in the preceding number of days.': 'Ogni punto somma tutto ciò che è stato registrato nel numero di giorni precedenti.'
+'Each period ends when the next one starts.': 'Ogni periodo termina quando inizia il successivo.'
+Edit: Modifica
+'Edit activity': 'Modifica attività'
+'Edit automation rule': 'Modifica regola di automazione'
+'Edit collection': 'Modifica raccolta'
+'Edit component': 'Modifica componente'
+'Edit gear': 'Modifica attrezzatura'
+'Edit maintenance log': 'Modifica voce di manutenzione'
+'Edit media': 'Modifica contenuti multimediali'
+'Edit recording device': 'Modifica dispositivo di registrazione'
+'Edit segment': 'Modifica segmento'
+Efforts: Sforzi
+'Efforts are not calculated right away. Your activities are searched for this segment during the next import run, which runs every 5 minutes.': 'Gli sforzi non vengono calcolati subito. Questo segmento verrà cercato nelle tue attività durante la prossima importazione, eseguita ogni 5 minuti.'
+Elevation: Dislivello
+Enable: Abilita
+'Enable AI integration': 'Abilita integrazione IA'
+'Enable Strava webhooks': 'Abilita i webhook di Strava'
+'Enable the local backup in the scheduled actions settings, or create one by hand as explained in {linkOpen}the documentation{linkClose}.': 'Abilita il backup locale nelle impostazioni delle azioni pianificate o creane uno manualmente come spiegato nella {linkOpen}documentazione{linkClose}.'
+Enabled: Abilitato
+'Enables "Mark", your personal workout assistant. Use caution when enabling this if your app is publicly accessible.': 'Abilita "Mark", il tuo assistente personale per gli allenamenti. Fai attenzione ad abilitarlo se la tua app è accessibile pubblicamente.'
+'Enables photo location suggestions with AI. Photos you ask a location suggestion for are sent to your AI provider.': "Abilita i suggerimenti sulla posizione delle foto con l'IA. Le foto per cui chiedi un suggerimento vengono inviate al tuo provider IA."
 Endpoint: Endpoint
-'Ends near': 'Ends near'
-'Ends near start': 'Ends near start'
-'Energy in kJ will be calculated from average power × moving time, for activities that do not already provide it.': 'Energy in kJ will be calculated from average power × moving time, for activities that do not already provide it.'
-'Enter an existing activity to preview which rules would apply and what they would change. Nothing is saved.': 'Enter an existing activity to preview which rules would apply and what they would change. Nothing is saved.'
-'Enter your password': 'Enter your password'
-'Enter your username': 'Enter your username'
-Every: Every
-'Exclude from': 'Exclude from'
-'Excluded activities are left out of these statistics, but still show up everywhere else.': 'Excluded activities are left out of these statistics, but still show up everywhere else.'
-'Excluded from': 'Excluded from'
+'Ends near': 'Termina vicino a'
+'Ends near start': 'Termina vicino alla partenza'
+'Energy in kJ will be calculated from average power × moving time, for activities that do not already provide it.': "L'energia in kJ verrà calcolata da potenza media × tempo in movimento, per le attività che non la forniscono già."
+'Enter an existing activity to preview which rules would apply and what they would change. Nothing is saved.': "Inserisci un'attività esistente per vedere in anteprima quali regole si applicherebbero e cosa cambierebbero. Non viene salvato nulla."
+'Enter your password': 'Inserisci la tua password'
+'Enter your username': 'Inserisci il tuo nome utente'
+Every: Ogni
+'Exclude from': 'Escludi da'
+'Excluded activities are left out of these statistics, but still show up everywhere else.': "Le attività escluse non rientrano in queste statistiche, ma restano visibili ovunque nel resto dell'app."
+'Excluded from': 'Esclusa da'
 FTP: FTP
-'FTP history (cycling)': 'FTP history (cycling)'
-'FTP history (running)': 'FTP history (running)'
-Failed: Failed
-Favourite: Favourite
-Female: Female
-'File exceeds {max} MB': 'File exceeds {max} MB'
-'File imports': 'File imports'
-'File imports are only available in file import mode': 'File imports are only available in file import mode'
-'File upload': 'File upload'
-'File upload is only available in file import mode': 'File upload is only available in file import mode'
-Filename: Filename
-'Fill in “Taken on” first.': 'Fill in “Taken on” first.'
-Filter: Filter
-'First name': 'First name'
-'Fixed value': 'Fixed value'
-Friday: Friday
-From: From
+'FTP history (cycling)': 'Storico FTP (ciclismo)'
+'FTP history (running)': 'Storico FTP (corsa)'
+Failed: 'Non riuscito'
+Favourite: Preferito
+Female: Femmina
+'File exceeds {max} MB': 'Il file supera {max} MB'
+'File imports': 'Importazioni file'
+'File imports are only available in file import mode': 'Le importazioni di file sono disponibili solo in modalità di importazione da file'
+'File upload': 'Caricamento file'
+'File upload is only available in file import mode': 'Il caricamento di file è disponibile solo in modalità di importazione da file'
+Filename: 'Nome file'
+'Fill in “Taken on” first.': 'Compila prima “Scattata il”.'
+Filter: Filtra
+'First name': Nome
+'Fixed value': 'Valore fisso'
+Friday: Venerdì
+From: Da
 'Gear "{gearId}" is attached to one of your components, but does not exist. It will be ignored.': 'L''attrezzatura "{gearId}" è collegata a uno dei tuoi componenti, ma non esiste. Verrà ignorata.'
-'Gear maintenance notification': 'Gear maintenance notification'
-'Gear management': 'Gear management'
-'Gear will appear here once you add them.': 'Gear will appear here once you add them.'
-Gender: Gender
-General: General
-'Generate an API key': 'Generate an API key'
-'Generate an MCP key': 'Generate an MCP key'
-'Go to first page': 'Go to first page'
-'Go to last page': 'Go to last page'
-'Go to next page': 'Go to next page'
-'Go to previous page': 'Go to previous page'
-'Go to scheduled actions': 'Go to scheduled actions'
-'Group activities into trips and events, and they will appear here.': 'Group activities into trips and events, and they will appear here.'
-'Group activity': 'Group activity'
-'Has images': 'Has images'
-'Has missing data': 'Has missing data'
-'Heatmap style': 'Heatmap style'
-'Heatmap viewport': 'Heatmap viewport'
-'Hide photos for sport types': 'Hide photos for sport types'
-'History of cycling FTP. Needed to calculate activity stress level.': 'History of cycling FTP. Needed to calculate activity stress level.'
-'History of running FTP. Needed to calculate activity stress level.': 'History of running FTP. Needed to calculate activity stress level.'
-'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.': 'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.'
-'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel': 'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel'
-Hours: Hours
-'How often (in minutes, between 1 and 60) queued webhook events are processed.': 'How often (in minutes, between 1 and 60) queued webhook events are processed.'
-If: If
-'If all of these match': 'If all of these match'
-"If you're not sure about your zones, leave these unchanged, the defaults are sensible. In relative mode the numbers are percentages of your max heart rate; in absolute mode they are actual bpm.": "If you're not sure about your zones, leave these unchanged, the defaults are sensible. In relative mode the numbers are percentages of your max heart rate; in absolute mode they are actual bpm."
-'Ignore retired gear': 'Ignore retired gear'
-Image: Image
-Images: Images
-Import: Import
-'Import Strava data': 'Import Strava data'
-'Import activities': 'Import activities'
-'Import behaviour': 'Import behaviour'
-'Import pending': 'Import pending'
-'Import segment details': 'Import segment details'
-'Import segment details so segment maps can be displayed. This needs an extra Strava API call per segment and increases import time significantly.': 'Import segment details so segment maps can be displayed. This needs an extra Strava API call per segment and increases import time significantly.'
-'Import source': 'Import source'
-'Import your activities first, then group them into collections.': 'Import your activities first, then group them into collections.'
-'Imported files will appear here once you upload them.': 'Imported files will appear here once you upload them.'
-'Imported from Strava': 'Imported from Strava'
-'Imports new Strava activities.': 'Imports new Strava activities.'
-'In collection': 'In collection'
-'Include retired gear': 'Include retired gear'
+'Gear maintenance notification': "Notifica di manutenzione dell'attrezzatura"
+'Gear management': 'Gestione attrezzatura'
+'Gear will appear here once you add them.': "L'attrezzatura apparirà qui una volta aggiunta."
+Gender: Genere
+General: Generale
+'Generate an API key': 'Genera una chiave API'
+'Generate an MCP key': 'Genera una chiave MCP'
+'Go to first page': 'Vai alla prima pagina'
+'Go to last page': "Vai all'ultima pagina"
+'Go to next page': 'Vai alla pagina successiva'
+'Go to previous page': 'Vai alla pagina precedente'
+'Go to scheduled actions': 'Vai alle azioni pianificate'
+'Group activities into trips and events, and they will appear here.': 'Raggruppa le attività in viaggi ed eventi e appariranno qui.'
+'Group activity': 'Attività di gruppo'
+'Has images': 'Contiene immagini'
+'Has missing data': 'Ha dati mancanti'
+'Heatmap style': 'Stile della mappa di calore'
+'Heatmap viewport': 'Area visibile della mappa di calore'
+'Hide photos for sport types': 'Nascondi le foto per i tipi di sport'
+'History of cycling FTP. Needed to calculate activity stress level.': "Storico dell'FTP nel ciclismo. Necessario per calcolare il livello di stress delle attività."
+'History of running FTP. Needed to calculate activity stress level.': "Storico dell'FTP nella corsa. Necessario per calcolare il livello di stress delle attività."
+'History of weight (in kg or pounds, depending on the appearance unit system). Needed to calculate relative w/kg.': 'Storico del peso (in kg o libbre, a seconda del sistema di unità impostato in Aspetto). Necessario per calcolare i w/kg relativi.'
+'Hold ctrl (⌘ on Mac) to zoom the map with the scroll wheel': 'Tieni premuto ctrl (⌘ su Mac) per ingrandire la mappa con la rotellina'
+Hours: Ore
+'How often (in minutes, between 1 and 60) queued webhook events are processed.': 'Con quale frequenza (in minuti, tra 1 e 60) vengono elaborati gli eventi webhook in coda.'
+If: Se
+'If all of these match': 'Se tutte queste corrispondono'
+"If you're not sure about your zones, leave these unchanged, the defaults are sensible. In relative mode the numbers are percentages of your max heart rate; in absolute mode they are actual bpm.": 'Se non hai certezze sulle tue zone, lasciale invariate: i valori predefiniti sono ragionevoli. In modalità relativa i numeri sono percentuali della tua frequenza cardiaca massima; in modalità assoluta sono bpm effettivi.'
+'Ignore retired gear': 'Ignora attrezzatura dismessa'
+Image: Immagine
+Images: Immagini
+Import: Importa
+'Import Strava data': 'Importa dati da Strava'
+'Import activities': 'Importa attività'
+'Import behaviour': "Comportamento dell'importazione"
+'Import pending': 'Importazione in attesa'
+'Import segment details': 'Importa dettagli dei segmenti'
+'Import segment details so segment maps can be displayed. This needs an extra Strava API call per segment and increases import time significantly.': "Importa i dettagli dei segmenti per poterne mostrare le mappe. Richiede una chiamata aggiuntiva all'API di Strava per ogni segmento e allunga notevolmente i tempi di importazione."
+'Import source': "Origine dell'importazione"
+'Import your activities first, then group them into collections.': 'Importa prima le tue attività, poi raggruppale in raccolte.'
+'Imported files will appear here once you upload them.': 'I file importati appariranno qui una volta caricati.'
+'Imported from Strava': 'Importato da Strava'
+'Imports new Strava activities.': 'Importa le nuove attività di Strava.'
+'In collection': 'Nella raccolta'
+'Include retired gear': 'Includi attrezzatura dismessa'
 Info: Info
-'Installed on': 'Installed on'
-Instance: Instance
-'Intro text': 'Intro text'
-'Invalid CSRF token.': 'Invalid CSRF token.'
-'Issuer URL': 'Issuer URL'
-'It will not be suggested again. Its activities are not deleted.': 'It will not be suggested again. Its activities are not deleted.'
-'Its activities are not deleted. This action cannot be undone.': 'Its activities are not deleted. This action cannot be undone.'
-Label: Label
-'Last name': 'Last name'
-Latitude: Latitude
-'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.': 'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.'
-'Leave all unchecked to import every visibility. ⚠️ Restricting this after activities have been imported deletes activities of excluded visibilities.': 'Leave all unchecked to import every visibility. ⚠️ Restricting this after activities have been imported deletes activities of excluded visibilities.'
-'Leave empty to include all sport types.': 'Leave empty to include all sport types.'
-'Leave empty to use the default title.': 'Leave empty to use the default title.'
-'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.': 'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.'
-'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.': 'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.'
-'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.': 'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.'
-'Loading the route...': 'Loading the route...'
-'Local backup': 'Local backup'
-Locale: Locale
-'Locate by time': 'Locate by time'
-Locating...: Locating...
-'Location set': 'Location set'
+'Installed on': 'Installato su'
+Instance: Istanza
+'Intro text': 'Testo introduttivo'
+'Invalid CSRF token.': 'Token CSRF non valido.'
+'Issuer URL': "URL dell'issuer"
+'It will not be suggested again. Its activities are not deleted.': 'Non verrà più suggerito. Le sue attività non vengono eliminate.'
+'Its activities are not deleted. This action cannot be undone.': 'Le sue attività non vengono eliminate. Questa azione non può essere annullata.'
+Label: Etichetta
+'Last name': Cognome
+Latitude: Latitudine
+'Leave all unchecked to import every sport type. ⚠️ Restricting this after activities have been imported deletes activities of excluded sport types.': 'Lascia tutto deselezionato per importare ogni tipo di sport. ⚠️ Se applichi una restrizione dopo aver importato delle attività, quelle dei tipi di sport esclusi verranno eliminate.'
+'Leave all unchecked to import every visibility. ⚠️ Restricting this after activities have been imported deletes activities of excluded visibilities.': 'Lascia tutto deselezionato per importare ogni visibilità. ⚠️ Se applichi una restrizione dopo aver importato delle attività, quelle con visibilità esclusa verranno eliminate.'
+'Leave empty to include all sport types.': 'Lascia vuoto per includere tutti i tipi di sport.'
+'Leave empty to use the default title.': 'Lascia vuoto per usare il titolo predefinito.'
+'Lets an AI assistant such as Claude or Cursor read your data through the MCP server. The key grants read access only, it cannot change anything.': "Permette a un assistente IA come Claude o Cursor di leggere i tuoi dati tramite il server MCP. La chiave concede solo l'accesso in lettura, non può modificare nulla."
+'Lets an external client access the API over HTTP. The key is the only thing guarding the API, so treat it like a password.': "Permette a un client esterno di accedere all'API via HTTP. La chiave è l'unica protezione dell'API, quindi trattala come una password."
+'Lets you log in to the admin panel through your own identity provider, next to the admin username and password.': 'Ti permette di accedere al pannello di amministrazione con il tuo provider di identità, oltre che con nome utente e password di amministratore.'
+'Loading the route...': 'Caricamento del percorso...'
+'Local backup': 'Backup locale'
+Locale: Lingua
+'Locate by time': "Localizza in base all'ora"
+Locating...: 'Localizzazione in corso...'
+'Location set': 'Posizione impostata'
 Log: Log
-'Log maintenance': 'Log maintenance'
-'Login attempts': 'Login attempts'
-Logs: Logs
-'Long date format': 'Long date format'
-Longitude: Longitude
-'MCP access': 'MCP access'
-'MCP key': 'MCP key'
-'Maintenance log': 'Maintenance log'
-'Maintenance logs will appear here once maintenance has been registered.': 'Maintenance logs will appear here once maintenance has been registered.'
-'Maintenance tasks': 'Maintenance tasks'
-Male: Male
-Manage: Manage
-'Map style': 'Map style'
-Maps: Maps
-'Mark as commute': 'Mark as commute'
-'Mark as group activity': 'Mark as group activity'
-Match: Match
-"Matches on the activity's finishing point.": "Matches on the activity's finishing point."
-"Matches on the activity's starting point.": "Matches on the activity's starting point."
-'Matches when any point of the route comes near the location.': 'Matches when any point of the route comes near the location.'
-'Matches when the activity finishes close to where it started.': 'Matches when the activity finishes close to where it started.'
-'Matching activities': 'Matching activities'
-'Max heart rate': 'Max heart rate'
-'Max heart rate (bpm)': 'Max heart rate (bpm)'
-'Max heart rate formula': 'Max heart rate formula'
-Message: Message
-'Metric display order': 'Metric display order'
-Metrics: Metrics
-Minutes: Minutes
-Mode: Mode
-Model: Model
-Monday: Monday
-'More pages': 'More pages'
-'Most recent activities (cards)': 'Most recent activities (cards)'
-'Most recent activities (list)': 'Most recent activities (list)'
-'Moving time': 'Moving time'
-'No activities added yet.': 'No activities added yet.'
-'No activities imported yet.': 'No activities imported yet.'
-'No activities match the current filters.': 'No activities match the current filters.'
-'No activity found for that ID.': 'No activity found for that ID.'
-'No automation rules yet.': 'No automation rules yet.'
-'No backups yet.': 'No backups yet.'
-'No collections added yet.': 'No collections added yet.'
-'No components yet.': 'No components yet.'
-'No date': 'No date'
-'No file imports match the current filters.': 'No file imports match the current filters.'
-'No files imported yet.': 'No files imported yet.'
-'No gears added yet.': 'No gears added yet.'
-'No location': 'No location'
-'No logs yet.': 'No logs yet.'
-'No maintenance logs yet.': 'No maintenance logs yet.'
-'No recording devices yet.': 'No recording devices yet.'
-'No rule applies': 'No rule applies'
-'No rules selected yet.': 'No rules selected yet.'
-'No segments added yet.': 'No segments added yet.'
-'No segments match the current filters.': 'No segments match the current filters.'
-'No sport types selected': 'No sport types selected'
-'No suggestions found.': 'No suggestions found.'
-'No unit': 'No unit'
-'Normal date format': 'Normal date format'
-'Not configured': 'Not configured'
-'Not configured, API access is disabled': 'Not configured, API access is disabled'
-'Not configured, MCP server is disabled': 'Not configured, MCP server is disabled'
-'Not fitted': 'Not fitted'
-Notes: Notes
-'Notification services': 'Notification services'
-Notifications: Notifications
-'Notify me when an import has run': 'Notify me when an import has run'
-'Number of activities to display': 'Number of activities to display'
-'Number of challenges to display': 'Number of challenges to display'
-'Number of days to display': 'Number of days to display'
-'Number of milestones to display': 'Number of milestones to display'
-'Number of months to display': 'Number of months to display'
-'Number of new activities to process per import': 'Number of new activities to process per import'
-'Number of tasks to display': 'Number of tasks to display'
-'Number of weeks to display': 'Number of weeks to display'
-'Number of widgets of this type you already have configured.': 'Number of widgets of this type you already have configured.'
-'Number of years to display': 'Number of years to display'
-'Only available with: {providers}.': 'Only available with: {providers}.'
-'Only show activities with a map': 'Only show activities with a map'
-'Only the last 512 KB of this log file is shown.': 'Only the last 512 KB of this log file is shown.'
-"Oops, looks like you've wandered off the map! 🗺️": "Oops, looks like you've wandered off the map! 🗺️"
-Operator: Operator
-'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.'
-'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.': 'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.'
-'Optional subtitle': 'Optional subtitle'
-'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': 'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.'
-'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': 'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.'
-'Optional. Leave empty to always apply this goal.': 'Optional. Leave empty to always apply this goal.'
-'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.': 'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.'
-'PHP date format documentation': 'PHP date format documentation'
-'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.'
-'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.'
-'PHP date format for short dates, e.g. d-m-y renders to 01-01-25.': 'PHP date format for short dates, e.g. d-m-y renders to 01-01-25.'
-'Parts you track maintenance for, eg: chains, cassettes, brake pads...': 'Parts you track maintenance for, eg: chains, cassettes, brake pads...'
-'Passes near': 'Passes near'
+'Log maintenance': 'Registra manutenzione'
+'Login attempts': 'Tentativi di accesso'
+Logs: Log
+'Long date format': 'Formato data esteso'
+Longitude: Longitudine
+'MCP access': 'Accesso MCP'
+'MCP key': 'Chiave MCP'
+'Maintenance log': 'Registro di manutenzione'
+'Maintenance logs will appear here once maintenance has been registered.': 'Le voci di manutenzione appariranno qui una volta registrata una manutenzione.'
+'Maintenance tasks': 'Interventi di manutenzione'
+Male: Maschio
+Manage: Gestisci
+'Map style': 'Stile della mappa'
+Maps: Mappe
+'Mark as commute': 'Segna come spostamento quotidiano'
+'Mark as group activity': 'Segna come attività di gruppo'
+Match: Corrispondenza
+"Matches on the activity's finishing point.": "Confronta il punto di arrivo dell'attività."
+"Matches on the activity's starting point.": "Confronta il punto di partenza dell'attività."
+'Matches when any point of the route comes near the location.': 'Corrisponde quando un punto qualsiasi del percorso passa vicino alla posizione.'
+'Matches when the activity finishes close to where it started.': "Corrisponde quando l'attività termina vicino al punto in cui è iniziata."
+'Matching activities': 'Attività corrispondenti'
+'Max heart rate': 'Frequenza cardiaca massima'
+'Max heart rate (bpm)': 'Frequenza cardiaca massima (bpm)'
+'Max heart rate formula': 'Formula della frequenza cardiaca massima'
+Message: Messaggio
+'Metric display order': 'Ordine di visualizzazione delle metriche'
+Metrics: Metriche
+Minutes: Minuti
+Mode: Modalità
+Model: Modello
+Monday: Lunedì
+'More pages': 'Altre pagine'
+'Most recent activities (cards)': 'Attività più recenti (schede)'
+'Most recent activities (list)': 'Attività più recenti (elenco)'
+'Moving time': 'Tempo in movimento'
+'No activities added yet.': 'Nessuna attività ancora aggiunta.'
+'No activities imported yet.': 'Nessuna attività ancora importata.'
+'No activities match the current filters.': 'Nessuna attività corrisponde ai filtri attuali.'
+'No activity found for that ID.': 'Nessuna attività trovata per questo ID.'
+'No automation rules yet.': 'Ancora nessuna regola di automazione.'
+'No backups yet.': 'Ancora nessun backup.'
+'No collections added yet.': 'Nessuna raccolta ancora aggiunta.'
+'No components yet.': 'Ancora nessun componente.'
+'No date': 'Nessuna data'
+'No file imports match the current filters.': 'Nessuna importazione di file corrisponde ai filtri attuali.'
+'No files imported yet.': 'Nessun file ancora importato.'
+'No gears added yet.': 'Nessuna attrezzatura ancora aggiunta.'
+'No location': 'Nessuna posizione'
+'No logs yet.': 'Ancora nessun log.'
+'No maintenance logs yet.': 'Ancora nessuna voce di manutenzione.'
+'No recording devices yet.': 'Ancora nessun dispositivo di registrazione.'
+'No rule applies': 'Non si applica nessuna regola'
+'No rules selected yet.': 'Nessuna regola ancora selezionata.'
+'No segments added yet.': 'Nessun segmento ancora aggiunto.'
+'No segments match the current filters.': 'Nessun segmento corrisponde ai filtri attuali.'
+'No sport types selected': 'Nessun tipo di sport selezionato'
+'No suggestions found.': 'Nessun suggerimento trovato.'
+'No unit': 'Nessuna unità'
+'Normal date format': 'Formato data normale'
+'Not configured': 'Non configurato'
+'Not configured, API access is disabled': "Non configurato, l'accesso API è disabilitato"
+'Not configured, MCP server is disabled': 'Non configurato, il server MCP è disabilitato'
+'Not fitted': 'Non montato'
+Notes: Note
+'Notification services': 'Servizi di notifica'
+Notifications: Notifiche
+'Notify me when an import has run': "Avvisami quando è stata eseguita un'importazione"
+'Number of activities to display': 'Numero di attività da mostrare'
+'Number of challenges to display': 'Numero di sfide da mostrare'
+'Number of days to display': 'Numero di giorni da mostrare'
+'Number of milestones to display': 'Numero di traguardi da mostrare'
+'Number of months to display': 'Numero di mesi da mostrare'
+'Number of new activities to process per import': 'Numero di nuove attività da elaborare per importazione'
+'Number of tasks to display': 'Numero di interventi da mostrare'
+'Number of weeks to display': 'Numero di settimane da mostrare'
+'Number of widgets of this type you already have configured.': 'Numero di widget di questo tipo che hai già configurato.'
+'Number of years to display': 'Numero di anni da mostrare'
+'Only available with: {providers}.': 'Disponibile solo con: {providers}.'
+'Only show activities with a map': 'Mostra solo le attività con una mappa'
+'Only the last 512 KB of this log file is shown.': 'Vengono mostrati solo gli ultimi 512 KB di questo file di log.'
+"Oops, looks like you've wandered off the map! 🗺️": 'Ops, sembra che tu sia finito fuori dalla mappa! 🗺️'
+Operator: Operatore
+'Optional YAML for date-range and sport-type specific zones. Leave empty unless you know you need it.': 'YAML facoltativo per zone specifiche per intervallo di date e tipo di sport. Lascia vuoto a meno che tu non sappia di averne bisogno.'
+'Optional link to your profile picture, shown in the nav bar. A square image is recommended. Leave empty to disable.': "Link facoltativo alla tua immagine del profilo, mostrata nella barra di navigazione. Si consiglia un'immagine quadrata. Lascia vuoto per disattivare."
+'Optional subtitle': 'Sottotitolo facoltativo'
+'Optional subtitle to display in the navbar. Useful for distinguishing between multiple instances of the app. Leave empty to disable.': "Sottotitolo facoltativo da mostrare nella barra di navigazione. Utile per distinguere più istanze dell'app. Lascia vuoto per disattivare."
+'Optional. Any activity recorded before this date will not be imported. Leave empty to disable. ⚠️ Changing this after activities have been imported will delete activities recorded before this date.': 'Facoltativo. Le attività registrate prima di questa data non verranno importate. Lascia vuoto per disattivare. ⚠️ Se modifichi questo valore dopo aver importato delle attività, quelle registrate prima di questa data verranno eliminate.'
+'Optional. Leave empty to always apply this goal.': 'Facoltativo. Lascia vuoto per applicare sempre questo obiettivo.'
+'Optional. Pace is calculated from this distance and the elapsed time, instead of the recorded distance.': "Facoltativo. L'andatura viene calcolata da questa distanza e dal tempo trascorso, invece che dalla distanza registrata."
+'PHP date format documentation': 'documentazione del formato data PHP'
+'PHP date format for long dates, e.g. F j, Y renders to January 1, 2025.': 'Formato data PHP per le date estese, ad es. F j, Y produce January 1, 2025.'
+'PHP date format for normal dates, e.g. d-m-Y renders to 01-01-2025.': 'Formato data PHP per le date normali, ad es. d-m-Y produce 01-01-2025.'
+'PHP date format for short dates, e.g. d-m-y renders to 01-01-25.': 'Formato data PHP per le date brevi, ad es. d-m-y produce 01-01-25.'
+'Parts you track maintenance for, eg: chains, cassettes, brake pads...': 'Parti di cui monitori la manutenzione, ad es. catene, cassette, pastiglie dei freni...'
+'Passes near': 'Passa vicino a'
 Password: Password
-'Paste the value above, separated by a comma from any keys you want to keep.': 'Paste the value above, separated by a comma from any keys you want to keep.'
-'Performed on': 'Performed on'
-'Photo location suggestions': 'Photo location suggestions'
-'Photos attached to your Strava activities will not be downloaded or stored on disk. Photos that were downloaded before are kept.': 'Photos attached to your Strava activities will not be downloaded or stored on disk. Photos that were downloaded before are kept.'
-'Photos of the selected sport types are excluded from the photo gallery.': 'Photos of the selected sport types are excluded from the photo gallery.'
-'Pick a device you already recorded with, or type a new name.': 'Pick a device you already recorded with, or type a new name.'
-'Pick an activity to select the segment on its route.': 'Pick an activity to select the segment on its route.'
-'Pick the rules you want to apply to see which activities would change.': 'Pick the rules you want to apply to see which activities would change.'
-Places: Places
-'Polyline color': 'Polyline color'
-'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under <link>Security</link>.': 'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under <link>Security</link>.'
-'Preview selection': 'Preview selection'
-'Processed on': 'Processed on'
-'Profile picture URL': 'Profile picture URL'
+'Paste the value above, separated by a comma from any keys you want to keep.': 'Incolla il valore qui sopra, separato da una virgola dalle chiavi che vuoi mantenere.'
+'Performed on': 'Eseguita il'
+'Photo location suggestions': 'Suggerimenti sulla posizione delle foto'
+'Photos attached to your Strava activities will not be downloaded or stored on disk. Photos that were downloaded before are kept.': 'Le foto allegate alle tue attività Strava non verranno scaricate né salvate su disco. Le foto già scaricate vengono mantenute.'
+'Photos of the selected sport types are excluded from the photo gallery.': 'Le foto dei tipi di sport selezionati sono escluse dalla galleria fotografica.'
+'Pick a device you already recorded with, or type a new name.': 'Scegli un dispositivo con cui hai già registrato o digita un nuovo nome.'
+'Pick an activity to select the segment on its route.': "Scegli un'attività per selezionare il segmento sul suo percorso."
+'Pick the rules you want to apply to see which activities would change.': 'Scegli le regole da applicare per vedere quali attività cambierebbero.'
+Places: Luoghi
+'Polyline color': 'Colore della polilinea'
+'Prefer your own AI client, such as Claude or Cursor? Connect it to the MCP server instead, under <link>Security</link>.': 'Preferisci usare il tuo client IA, come Claude o Cursor? Collegalo invece al server MCP, in <link>Sicurezza</link>.'
+'Preview selection': 'Anteprima della selezione'
+'Processed on': 'Elaborato il'
+'Profile picture URL': "URL dell'immagine del profilo"
 Provider: Provider
-Queued: Queued
-Queueing...: Queueing...
-'Race distance': 'Race distance'
-Radius: Radius
-'Recording device': 'Recording device'
-'Recording device management': 'Recording device management'
-'Recording devices will appear here once activities have been imported.': 'Recording devices will appear here once activities have been imported.'
-'Recreate your containers': 'Recreate your containers'
-'Redirect URI': 'Redirect URI'
-'Register maintenance': 'Register maintenance'
-'Register this URL as the redirect URI with your identity provider.': 'Register this URL as the redirect URI with your identity provider.'
-'Remember me for {days} days': 'Remember me for {days} days'
-Remove: Remove
-'Remove Eddington': 'Remove Eddington'
-'Remove action': 'Remove action'
-'Remove challenge': 'Remove challenge'
-'Remove command': 'Remove command'
-'Remove condition': 'Remove condition'
-'Remove gear': 'Remove gear'
-'Remove goal': 'Remove goal'
-'Remove installation': 'Remove installation'
-'Remove task': 'Remove task'
-'Remove tile layer': 'Remove tile layer'
-'Remove widget': 'Remove widget'
-Removing...: Removing...
-'Render the map tiles in greyscale': 'Render the map tiles in greyscale'
-"Reorder widgets and set each widget's width.": "Reorder widgets and set each widget's width."
-'Require a login for the entire app': 'Require a login for the entire app'
-'Require a login for the entire app, not just the admin panel. Recommended when your instance is reachable from the internet, which it has to be for the Strava webhook.': 'Require a login for the entire app, not just the admin panel. Recommended when your instance is reachable from the internet, which it has to be for the Strava webhook.'
-'Reset dashboard to default': 'Reset dashboard to default'
-'Reset to default': 'Reset to default'
-Resetting...: Resetting...
-'Resting heart rate': 'Resting heart rate'
-'Resting heart rate (bpm)': 'Resting heart rate (bpm)'
-'Resting heart rate formula': 'Resting heart rate formula'
-'Restrict to date range': 'Restrict to date range'
-Retired: Retired
-'Retired components keep their history, but are hidden and no longer tracked.': 'Retired components keep their history, but are hidden and no longer tracked.'
-'Retry weather and reverse geocoding': 'Retry weather and reverse geocoding'
-'Return to app': 'Return to app'
-Ride: Ride
-'Rolling window (days)': 'Rolling window (days)'
-Rules: Rules
-'Rules to apply': 'Rules to apply'
-Saturday: Saturday
-Save: Save
-'Save and add activities': 'Save and add activities'
-'Save settings': 'Save settings'
-Saved: Saved
-Saving...: Saving...
-'Scheduled actions': 'Scheduled actions'
-'Search and add a single activity to the collection.': 'Search and add a single activity to the collection.'
-'Search by name, date or activity ID': 'Search by name, date or activity ID'
-Seconds: Seconds
-Security: Security
-'See the {phpDateFormat}.': 'See the {phpDateFormat}.'
-'Segment management': 'Segment management'
-'Segments will appear here once you create them from one of your activities.': 'Segments will appear here once you create them from one of your activities.'
-'Select a component first...': 'Select a component first...'
-'Select a component…': 'Select a component…'
-'Select all': 'Select all'
-'Select at least one activity.': 'Select at least one activity.'
-'Select at least one rule.': 'Select at least one rule.'
-'Select at least one sensor.': 'Select at least one sensor.'
-'Select at least one sport type.': 'Select at least one sport type.'
-'Select at least one weekday.': 'Select at least one weekday.'
-'Select gear or component': 'Select gear or component'
-'Select gear...': 'Select gear...'
-'Select sensors': 'Select sensors'
-'Select sport types': 'Select sport types'
-'Select the serviced gear…': 'Select the serviced gear…'
-'Sends a notification after every import.': 'Sends a notification after every import.'
-'Sends a notification when a new app version is available. Requires a configured notification service.': 'Sends a notification when a new app version is available. Requires a configured notification service.'
-'Sends a notification when gear maintenance is due. Requires a configured notification service.': 'Sends a notification when gear maintenance is due. Requires a configured notification service.'
-Sensors: Sensors
-'Sensors are only recorded for activities imported from FIT files. Activities from Strava, GPX or TCX never match this condition.': 'Sensors are only recorded for activities imported from FIT files. Activities from Strava, GPX or TCX never match this condition.'
-'Separate several keys with a comma, so each integration can have its own key.': 'Separate several keys with a comma, so each integration can have its own key.'
-'Serial number, size, where you bought it, ...': 'Serial number, size, where you bought it, ...'
-Services: Services
-'Set description': 'Set description'
-'Set its status to Retired instead to hide it from your active gear.': 'Set its status to Retired instead to hide it from your active gear.'
-'Set name': 'Set name'
-'Set recording device': 'Set recording device'
-'Set sport type': 'Set sport type'
-'Set through the {envVar} environment variable and cannot be changed here.': 'Set through the {envVar} environment variable and cannot be changed here.'
-'Set workout type': 'Set workout type'
-'Set {envVar} in your {envFile} file': 'Set {envVar} in your {envFile} file'
-Settings: Settings
-'Short date format': 'Short date format'
-'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': 'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.'
-'Show in dashboard widget': 'Show in dashboard widget'
-'Show options': 'Show options'
-'Show password': 'Show password'
-'Showing {first} - {last} of {total}': 'Showing {first} - {last} of {total}'
-"Shows a map of the collection's routes on the overview instead of the cover image.": "Shows a map of the collection's routes on the overview instead of the cover image."
-'Sign in': 'Sign in'
-'Sign in to the admin panel': 'Sign in to the admin panel'
-'Sign in with single sign-on': 'Sign in with single sign-on'
-'Sign out': 'Sign out'
-'Signing in...': 'Signing in...'
+Queued: 'In coda'
+Queueing...: 'Accodamento in corso...'
+'Race distance': 'Distanza di gara'
+Radius: Raggio
+'Recording device': 'Dispositivo di registrazione'
+'Recording device management': 'Gestione dispositivi di registrazione'
+'Recording devices will appear here once activities have been imported.': 'I dispositivi di registrazione appariranno qui una volta importate le attività.'
+'Recreate your containers': 'Ricrea i tuoi container'
+'Redirect URI': 'URI di reindirizzamento'
+'Register maintenance': 'Registra manutenzione'
+'Register this URL as the redirect URI with your identity provider.': 'Registra questo URL come URI di reindirizzamento presso il tuo provider di identità.'
+'Remember me for {days} days': 'Ricordami per {days} giorni'
+Remove: Rimuovi
+'Remove Eddington': 'Rimuovi Eddington'
+'Remove action': 'Rimuovi azione'
+'Remove challenge': 'Rimuovi sfida'
+'Remove command': 'Rimuovi comando'
+'Remove condition': 'Rimuovi condizione'
+'Remove gear': 'Rimuovi attrezzatura'
+'Remove goal': 'Rimuovi obiettivo'
+'Remove installation': 'Rimuovi installazione'
+'Remove task': 'Rimuovi intervento'
+'Remove tile layer': 'Rimuovi livello di tessere'
+'Remove widget': 'Rimuovi widget'
+Removing...: 'Rimozione in corso...'
+'Render the map tiles in greyscale': 'Mostra le tessere della mappa in scala di grigi'
+"Reorder widgets and set each widget's width.": 'Riordina i widget e imposta la larghezza di ciascuno.'
+'Require a login for the entire app': "Richiedi l'accesso per l'intera app"
+'Require a login for the entire app, not just the admin panel. Recommended when your instance is reachable from the internet, which it has to be for the Strava webhook.': "Richiedi l'accesso per l'intera app, non solo per il pannello di amministrazione. Consigliato quando la tua istanza è raggiungibile da internet, cosa necessaria per il webhook di Strava."
+'Reset dashboard to default': 'Ripristina la schermata iniziale predefinita'
+'Reset to default': 'Ripristina valori predefiniti'
+Resetting...: 'Ripristino in corso...'
+'Resting heart rate': 'Frequenza cardiaca a riposo'
+'Resting heart rate (bpm)': 'Frequenza cardiaca a riposo (bpm)'
+'Resting heart rate formula': 'Formula della frequenza cardiaca a riposo'
+'Restrict to date range': 'Limita a un intervallo di date'
+Retired: Dismesso
+'Retired components keep their history, but are hidden and no longer tracked.': 'I componenti dismessi conservano il loro storico, ma vengono nascosti e non sono più monitorati.'
+'Retry weather and reverse geocoding': 'Riprova meteo e geocodifica inversa'
+'Return to app': "Torna all'app"
+Ride: 'Uscita in bici'
+'Rolling window (days)': 'Finestra mobile (giorni)'
+Rules: Regole
+'Rules to apply': 'Regole da applicare'
+Saturday: Sabato
+Save: Salva
+'Save and add activities': 'Salva e aggiungi attività'
+'Save settings': 'Salva impostazioni'
+Saved: Salvato
+Saving...: 'Salvataggio in corso...'
+'Scheduled actions': 'Azioni pianificate'
+'Search and add a single activity to the collection.': 'Cerca e aggiungi una singola attività alla raccolta.'
+'Search by name, date or activity ID': 'Cerca per nome, data o ID attività'
+Seconds: Secondi
+Security: Sicurezza
+'See the {phpDateFormat}.': 'Consulta la {phpDateFormat}.'
+'Segment management': 'Gestione segmenti'
+'Segments will appear here once you create them from one of your activities.': 'I segmenti appariranno qui una volta creati da una delle tue attività.'
+'Select a component first...': 'Seleziona prima un componente...'
+'Select a component…': 'Seleziona un componente…'
+'Select all': 'Seleziona tutto'
+'Select at least one activity.': "Seleziona almeno un'attività."
+'Select at least one rule.': 'Seleziona almeno una regola.'
+'Select at least one sensor.': 'Seleziona almeno un sensore.'
+'Select at least one sport type.': 'Seleziona almeno un tipo di sport.'
+'Select at least one weekday.': 'Seleziona almeno un giorno della settimana.'
+'Select gear or component': 'Seleziona attrezzatura o componente'
+'Select gear...': 'Seleziona attrezzatura...'
+'Select sensors': 'Seleziona sensori'
+'Select sport types': 'Seleziona tipi di sport'
+'Select the serviced gear…': "Seleziona l'attrezzatura sottoposta a manutenzione…"
+'Sends a notification after every import.': 'Invia una notifica dopo ogni importazione.'
+'Sends a notification when a new app version is available. Requires a configured notification service.': "Invia una notifica quando è disponibile una nuova versione dell'app. Richiede un servizio di notifica configurato."
+'Sends a notification when gear maintenance is due. Requires a configured notification service.': "Invia una notifica quando è prevista la manutenzione dell'attrezzatura. Richiede un servizio di notifica configurato."
+Sensors: Sensori
+'Sensors are only recorded for activities imported from FIT files. Activities from Strava, GPX or TCX never match this condition.': 'I sensori vengono registrati solo per le attività importate da file FIT. Le attività da Strava, GPX o TCX non soddisfano mai questa condizione.'
+'Separate several keys with a comma, so each integration can have its own key.': 'Separa più chiavi con una virgola, così ogni integrazione può avere la propria.'
+'Serial number, size, where you bought it, ...': "Numero di serie, taglia, dove l'hai acquistata, ..."
+Services: Servizi
+'Set description': 'Imposta descrizione'
+'Set its status to Retired instead to hide it from your active gear.': 'Imposta invece il suo stato su Dismesso per nasconderla dalla tua attrezzatura attiva.'
+'Set name': 'Imposta nome'
+'Set recording device': 'Imposta dispositivo di registrazione'
+'Set sport type': 'Imposta tipo di sport'
+'Set through the {envVar} environment variable and cannot be changed here.': "Impostato tramite la variabile d'ambiente {envVar}, non può essere modificato qui."
+'Set workout type': 'Imposta tipo di allenamento'
+'Set {envVar} in your {envFile} file': 'Imposta {envVar} nel tuo file {envFile}'
+Settings: Impostazioni
+'Short date format': 'Formato data breve'
+'Shortcuts a user can pick in the workout assistant. Do not prefix the command with a slash.': "Scorciatoie che un utente può scegliere nell'assistente allenamento. Non anteporre una barra al comando."
+'Show in dashboard widget': 'Mostra nel widget della schermata iniziale'
+'Show options': 'Mostra opzioni'
+'Show password': 'Mostra password'
+'Showing {first} - {last} of {total}': '{first} - {last} di {total}'
+"Shows a map of the collection's routes on the overview instead of the cover image.": "Nella panoramica mostra una mappa dei percorsi della raccolta al posto dell'immagine di copertina."
+'Sign in': Accedi
+'Sign in to the admin panel': 'Accedi al pannello di amministrazione'
+'Sign in with single sign-on': 'Accedi con single sign-on'
+'Sign out': Esci
+'Signing in...': 'Accesso in corso...'
 'Single sign-on': 'Single sign-on'
-Size: Size
-'Skip activities recorded before': 'Skip activities recorded before'
-Skipped: Skipped
-'Skipped (an earlier rule stopped processing).': 'Skipped (an earlier rule stopped processing).'
-Source: Source
-'Sport type': 'Sport type'
-'Sport types': 'Sport types'
-'Sport types sorting order': 'Sport types sorting order'
-'Sport types to import': 'Sport types to import'
-'Sport types to include': 'Sport types to include'
-'Start date': 'Start date'
-'Start date and time': 'Start date and time'
-'Start hour of each period': 'Start hour of each period'
-'Starts near': 'Starts near'
-'Stop processing further rules when this rule matches': 'Stop processing further rules when this rule matches'
-'Stops after match': 'Stops after match'
-'Stops here': 'Stops here'
-'Strava API': 'Strava API'
-'Strava API credentials.': 'Strava API credentials.'
-'Strava API has rate limits, so we cap the number of new activities processed per import. 250 is a safe number.': 'Strava API has rate limits, so we cap the number of new activities processed per import. 250 is a safe number.'
-'Strava activity IDs to skip during import.': 'Strava activity IDs to skip during import.'
-'Strava client ID': 'Strava client ID'
-'Strava client secret': 'Strava client secret'
-'Strava import': 'Strava import'
-'Strava refresh token': 'Strava refresh token'
-'Strava webhooks': 'Strava webhooks'
-Subtitle: Subtitle
-Success: Success
-'Suggest with AI': 'Suggest with AI'
-Suggested: Suggested
-'Suggested trips': 'Suggested trips'
-Suggesting...: Suggesting...
-"Suggestions based on your activities that aren't in a collection yet.": "Suggestions based on your activities that aren't in a collection yet."
-Sunday: Sunday
-'Supported types': 'Supported types'
-System: System
-'Taken on': 'Taken on'
-Task: Task
-'Task name': 'Task name'
-Tasks: Tasks
-'Test automation rules': 'Test automation rules'
-'Test rules': 'Test rules'
-'The URL the app is hosted on.': 'The URL the app is hosted on.'
-'The activity started': 'The activity started'
-'The activity will be marked as a commute.': 'The activity will be marked as a commute.'
-'The activity will be marked as a group activity.': 'The activity will be marked as a group activity.'
-'The allowed IP addresses above do not apply to it, the key is the only access control there.': 'The allowed IP addresses above do not apply to it, the key is the only access control there.'
-'The average cadence': 'The average cadence'
-'The average heart rate': 'The average heart rate'
-'The average power': 'The average power'
-'The average speed': 'The average speed'
-'The backfill runs on the next import cycle, using the rules as they are configured at that moment. This cannot be undone.': 'The backfill runs on the next import cycle, using the rules as they are configured at that moment. This cannot be undone.'
-'The backups directory is not mounted as a volume. Backups will be lost when the container is recreated. See {linkOpen}the documentation{linkClose}.': 'The backups directory is not mounted as a volume. Backups will be lost when the container is recreated. See {linkOpen}the documentation{linkClose}.'
-'The calories burned': 'The calories burned'
-'The color of the routes drawn on every map. Accepts any valid CSS color, e.g. red, #FF0000 or rgb(255,0,0).': 'The color of the routes drawn on every map. Accepts any valid CSS color, e.g. red, #FF0000 or rgb(255,0,0).'
-'The current name of the activity': 'The current name of the activity'
-'The device used to record the activity': 'The device used to record the activity'
-'The distance': 'The distance'
-'The elapsed time': 'The elapsed time'
-'The elevation gain': 'The elevation gain'
-'The formula used to calculate your max heart rate. The default is Fox (220 − age).': 'The formula used to calculate your max heart rate. The default is Fox (220 − age).'
-'The formula used to calculate your resting heart rate. The default is an age-based estimate.': 'The formula used to calculate your resting heart rate. The default is an age-based estimate.'
-'The key lets an AI assistant read your data through the MCP server. It cannot change anything, but it does expose all of your activities, so treat it like a password.': 'The key lets an AI assistant read your data through the MCP server. It cannot change anything, but it does expose all of your activities, so treat it like a password.'
-'The key lets an external client access the API over HTTP. It is the only thing guarding the API, so treat it like a password.': 'The key lets an external client access the API over HTTP. It is the only thing guarding the API, so treat it like a password.'
-'The last zone has no upper bound.': 'The last zone has no upper bound.'
-'The locale used to render the app.': 'The locale used to render the app.'
-'The max heart rate': 'The max heart rate'
-'The max power': 'The max power'
-'The max speed': 'The max speed'
-'The moving time': 'The moving time'
-"The name is derived from the device recorded on your activities and can't be edited.": "The name is derived from the device recorded on your activities and can't be edited."
-'The name of the gear assigned to the activity': 'The name of the gear assigned to the activity'
-'The number of activities recorded with the gear': 'The number of activities recorded with the gear'
-"The page you're looking for doesn't exist or may have been moved.": "The page you're looking for doesn't exist or may have been moved."
-'The segment has been created. Its efforts will show up after the next import run.': 'The segment has been created. Its efforts will show up after the next import run.'
-'The sport type, e.g. "Walk" or "Trail Run"': 'The sport type, e.g. "Walk" or "Trail Run"'
-'The start date, optionally with a custom PHP date format': 'The start date, optionally with a custom PHP date format'
-'The tile layer URLs used to render the maps. Add more than one to stack them, for example to overlay place names on top of a satellite layer.': 'The tile layer URLs used to render the maps. Add more than one to stack them, for example to overlay place names on top of a satellite layer.'
-'The total distance ridden with the gear': 'The total distance ridden with the gear'
-'The type decides how the collection page is laid out.': 'The type decides how the collection page is laid out.'
-'The unit system used to render distances, elevations, temperatures, etc.': 'The unit system used to render distances, elevations, temperatures, etc.'
-'The viewport the heatmap opens on. Both the center and the zoom level are needed, leave them empty to auto-fit to your most active area.': 'The viewport the heatmap opens on. Both the center and the zoom level are needed, leave them empty to auto-fit to your most active area.'
-'The width of this widget needs to be configured on the dashboard settings page. It will not automatically scale based on the number of activities you configure.make tr': 'The width of this widget needs to be configured on the dashboard settings page. It will not automatically scale based on the number of activities you configure.make tr'
-'The workout type as set on Strava (Race, Workout or Long run), empty for most activities': 'The workout type as set on Strava (Race, Workout or Long run), empty for most activities'
-'The “Taken on” time falls outside this activity.': 'The “Taken on” time falls outside this activity.'
-'Then do this': 'Then do this'
-'These rules will be applied to your existing activities on the next import cycle.': 'These rules will be applied to your existing activities on the next import cycle.'
-'This action cannot be undone.': 'This action cannot be undone.'
-'This activity has no GPS data.': 'This activity has no GPS data.'
-'This collection has no activities yet.': 'This collection has no activities yet.'
-'This component is fitted to multiple gears, pick the one you serviced.': 'This component is fitted to multiple gears, pick the one you serviced.'
-'This location is far from the route, so the photo will not show on the activity map.': 'This location is far from the route, so the photo will not show on the activity map.'
-'This only removes the import record, the imported activity is kept.': 'This only removes the import record, the imported activity is kept.'
-'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'This page shows a different key every time it is opened, and only the one in your environment file is applied.'
-'This photo could not be read.': 'This photo could not be read.'
-"This value is imported from Strava and can't be edited here.": "This value is imported from Strava and can't be edited here."
-'This widget still needs to be configured.': 'This widget still needs to be configured.'
-'This will discard your current dashboard layout and restore the default widgets.': 'This will discard your current dashboard layout and restore the default widgets.'
-Thursday: Thursday
-'Tile layers': 'Tile layers'
-'Time format': 'Time format'
-'Time of day': 'Time of day'
-Title: Title
-To: To
-'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.': 'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.'
-"Tokens are replaced with the activity's values when the rule runs.": "Tokens are replaced with the activity's values when the rule runs."
-'Total size exceeds {max} MB': 'Total size exceeds {max} MB'
-'Track gear usage from your activities and stay on top of usage- and time-based maintenance.': 'Track gear usage from your activities and stay on top of usage- and time-based maintenance.'
-Tuesday: Tuesday
-'Turn gear maintenance tracking on or off.': 'Turn gear maintenance tracking on or off.'
-Type: Type
+Size: Dimensione
+'Skip activities recorded before': 'Salta le attività registrate prima del'
+Skipped: Saltato
+'Skipped (an earlier rule stopped processing).': "Saltata (una regola precedente ha interrotto l'elaborazione)."
+Source: Origine
+'Sport type': 'Tipo di sport'
+'Sport types': 'Tipi di sport'
+'Sport types sorting order': 'Ordinamento dei tipi di sport'
+'Sport types to import': 'Tipi di sport da importare'
+'Sport types to include': 'Tipi di sport da includere'
+'Start date': 'Data di inizio'
+'Start date and time': 'Data e ora di inizio'
+'Start hour of each period': 'Ora di inizio di ogni periodo'
+'Starts near': 'Inizia vicino a'
+'Stop processing further rules when this rule matches': "Interrompi l'elaborazione delle regole successive quando questa regola corrisponde"
+'Stops after match': 'Si ferma dopo la corrispondenza'
+'Stops here': 'Si ferma qui'
+'Strava API': 'API di Strava'
+'Strava API credentials.': "Credenziali dell'API di Strava."
+'Strava API has rate limits, so we cap the number of new activities processed per import. 250 is a safe number.': "L'API di Strava ha dei limiti di richieste, quindi limitiamo il numero di nuove attività elaborate per importazione. 250 è un numero sicuro."
+'Strava activity IDs to skip during import.': "ID delle attività Strava da saltare durante l'importazione."
+'Strava client ID': 'ID client Strava'
+'Strava client secret': 'Client secret Strava'
+'Strava import': 'Importazione da Strava'
+'Strava refresh token': 'Refresh token Strava'
+'Strava webhooks': 'Webhook di Strava'
+Subtitle: Sottotitolo
+Success: Riuscito
+'Suggest with AI': "Suggerisci con l'IA"
+Suggested: Suggerito
+'Suggested trips': 'Viaggi suggeriti'
+Suggesting...: 'Suggerimento in corso...'
+"Suggestions based on your activities that aren't in a collection yet.": 'Suggerimenti basati sulle tue attività che non fanno ancora parte di una raccolta.'
+Sunday: Domenica
+'Supported types': 'Tipi supportati'
+System: Sistema
+'Taken on': 'Scattata il'
+Task: Intervento
+'Task name': "Nome dell'intervento"
+Tasks: Interventi
+'Test automation rules': 'Prova le regole di automazione'
+'Test rules': 'Prova le regole'
+'The URL the app is hosted on.': "L'URL su cui è ospitata l'app."
+'The activity started': "L'attività è iniziata"
+'The activity will be marked as a commute.': "L'attività verrà segnata come spostamento quotidiano."
+'The activity will be marked as a group activity.': "L'attività verrà segnata come attività di gruppo."
+'The allowed IP addresses above do not apply to it, the key is the only access control there.': "Gli indirizzi IP consentiti qui sopra non si applicano in questo caso: la chiave è l'unico controllo di accesso."
+'The average cadence': 'La cadenza media'
+'The average heart rate': 'La frequenza cardiaca media'
+'The average power': 'La potenza media'
+'The average speed': 'La velocità media'
+'The backfill runs on the next import cycle, using the rules as they are configured at that moment. This cannot be undone.': "L'applicazione retroattiva viene eseguita al prossimo ciclo di importazione, con le regole così come sono configurate in quel momento. Non può essere annullata."
+'The backups directory is not mounted as a volume. Backups will be lost when the container is recreated. See {linkOpen}the documentation{linkClose}.': 'La cartella dei backup non è montata come volume. I backup andranno persi quando il container verrà ricreato. Consulta la {linkOpen}documentazione{linkClose}.'
+'The calories burned': 'Le calorie bruciate'
+'The color of the routes drawn on every map. Accepts any valid CSS color, e.g. red, #FF0000 or rgb(255,0,0).': 'Il colore dei percorsi disegnati su ogni mappa. Accetta qualsiasi colore CSS valido, ad es. red, #FF0000 o rgb(255,0,0).'
+'The current name of the activity': "Il nome attuale dell'attività"
+'The device used to record the activity': "Il dispositivo usato per registrare l'attività"
+'The distance': 'La distanza'
+'The elapsed time': 'Il tempo trascorso'
+'The elevation gain': 'Il dislivello positivo'
+'The formula used to calculate your max heart rate. The default is Fox (220 − age).': 'La formula usata per calcolare la tua frequenza cardiaca massima. Quella predefinita è Fox (220 − età).'
+'The formula used to calculate your resting heart rate. The default is an age-based estimate.': "La formula usata per calcolare la tua frequenza cardiaca a riposo. Quella predefinita è una stima basata sull'età."
+'The key lets an AI assistant read your data through the MCP server. It cannot change anything, but it does expose all of your activities, so treat it like a password.': 'La chiave permette a un assistente IA di leggere i tuoi dati tramite il server MCP. Non può modificare nulla, ma espone tutte le tue attività, quindi trattala come una password.'
+'The key lets an external client access the API over HTTP. It is the only thing guarding the API, so treat it like a password.': "La chiave permette a un client esterno di accedere all'API via HTTP. È l'unica protezione dell'API, quindi trattala come una password."
+'The last zone has no upper bound.': "L'ultima zona non ha un limite superiore."
+'The locale used to render the app.': "La lingua usata per mostrare l'app."
+'The max heart rate': 'La frequenza cardiaca massima'
+'The max power': 'La potenza massima'
+'The max speed': 'La velocità massima'
+'The moving time': 'Il tempo in movimento'
+"The name is derived from the device recorded on your activities and can't be edited.": 'Il nome deriva dal dispositivo registrato nelle tue attività e non può essere modificato.'
+'The name of the gear assigned to the activity': "Il nome dell'attrezzatura assegnata all'attività"
+'The number of activities recorded with the gear': "Il numero di attività registrate con l'attrezzatura"
+"The page you're looking for doesn't exist or may have been moved.": 'La pagina che cerchi non esiste o potrebbe essere stata spostata.'
+'The segment has been created. Its efforts will show up after the next import run.': 'Il segmento è stato creato. I suoi sforzi appariranno dopo la prossima importazione.'
+'The sport type, e.g. "Walk" or "Trail Run"': 'Il tipo di sport, ad es. "Passeggiata" o "Corsa trail"'
+'The start date, optionally with a custom PHP date format': 'La data di inizio, facoltativamente con un formato data PHP personalizzato'
+'The tile layer URLs used to render the maps. Add more than one to stack them, for example to overlay place names on top of a satellite layer.': 'Gli URL dei livelli di tessere usati per mostrare le mappe. Aggiungine più di uno per sovrapporli, ad esempio per mostrare i nomi dei luoghi sopra un livello satellitare.'
+'The total distance ridden with the gear': "La distanza totale percorsa con l'attrezzatura"
+'The type decides how the collection page is laid out.': "Il tipo determina l'impaginazione della raccolta."
+'The unit system used to render distances, elevations, temperatures, etc.': 'Il sistema di unità usato per mostrare distanze, dislivelli, temperature, ecc.'
+'The viewport the heatmap opens on. Both the center and the zoom level are needed, leave them empty to auto-fit to your most active area.': "L'area su cui si apre la mappa di calore. Servono sia il centro sia il livello di zoom; lasciali vuoti per adattarla automaticamente alla tua zona più attiva."
+'The width of this widget needs to be configured on the dashboard settings page. It will not automatically scale based on the number of activities you configure.make tr': 'La larghezza di questo widget va configurata nella pagina delle impostazioni della schermata iniziale. Non si adatta automaticamente al numero di attività configurato.'
+'The workout type as set on Strava (Race, Workout or Long run), empty for most activities': 'Il tipo di allenamento impostato su Strava (Gara, Allenamento o Corsa lunga), vuoto per la maggior parte delle attività'
+'The “Taken on” time falls outside this activity.': "L'orario di “Scattata il” non rientra in questa attività."
+'Then do this': 'Allora fai questo'
+'These rules will be applied to your existing activities on the next import cycle.': 'Queste regole verranno applicate alle tue attività esistenti al prossimo ciclo di importazione.'
+'This action cannot be undone.': 'Questa azione non può essere annullata.'
+'This activity has no GPS data.': 'Questa attività non ha dati GPS.'
+'This collection has no activities yet.': 'Questa raccolta non contiene ancora attività.'
+'This component is fitted to multiple gears, pick the one you serviced.': 'Questo componente è montato su più attrezzature, scegli quella su cui hai eseguito la manutenzione.'
+'This location is far from the route, so the photo will not show on the activity map.': "Questa posizione è lontana dal percorso, quindi la foto non apparirà sulla mappa dell'attività."
+'This only removes the import record, the imported activity is kept.': "Viene rimossa solo la voce di importazione, l'attività importata viene mantenuta."
+'This page shows a different key every time it is opened, and only the one in your environment file is applied.': 'Questa pagina mostra una chiave diversa ogni volta che viene aperta; viene applicata solo quella nel tuo file di ambiente.'
+'This photo could not be read.': 'Impossibile leggere questa foto.'
+"This value is imported from Strava and can't be edited here.": 'Questo valore è importato da Strava e non può essere modificato qui.'
+'This widget still needs to be configured.': 'Questo widget deve ancora essere configurato.'
+'This will discard your current dashboard layout and restore the default widgets.': 'Il layout attuale della schermata iniziale verrà eliminato e verranno ripristinati i widget predefiniti.'
+Thursday: Giovedì
+'Tile layers': 'Livelli di tessere'
+'Time format': 'Formato ora'
+'Time of day': 'Ora del giorno'
+Title: Titolo
+To: A
+'Token used to validate incoming Strava webhook requests. Required when webhooks are enabled.': 'Token usato per validare le richieste webhook in arrivo da Strava. Obbligatorio quando i webhook sono abilitati.'
+"Tokens are replaced with the activity's values when the rule runs.": "I token vengono sostituiti con i valori dell'attività quando la regola viene eseguita."
+'Total size exceeds {max} MB': 'La dimensione totale supera {max} MB'
+'Track gear usage from your activities and stay on top of usage- and time-based maintenance.': "Monitora l'utilizzo dell'attrezzatura a partire dalle tue attività e tieni sotto controllo la manutenzione basata su utilizzo e tempo."
+Tuesday: Martedì
+'Turn gear maintenance tracking on or off.': "Attiva o disattiva il monitoraggio della manutenzione dell'attrezzatura."
+Type: Tipo
 URL: URL
-'Unchecked activities are removed from the collection when you save.': 'Unchecked activities are removed from the collection when you save.'
-Unit: Unit
-'Unit system': 'Unit system'
-'Units & language': 'Units & language'
-'Unsupported file type': 'Unsupported file type'
-Until: Until
-'Unused gear': 'Unused gear'
-'Upload activity files': 'Upload activity files'
-'Upload failed': 'Upload failed'
-'Upload files': 'Upload files'
-Uploaded: Uploaded
-Uploading...: Uploading...
-'Use a different map style for the heatmap': 'Use a different map style for the heatmap'
-'Use the route map as cover': 'Use the route map as cover'
-'Used to calculate the training load of this activity': 'Used to calculate the training load of this activity'
-Username: Username
-'Verify token': 'Verify token'
-Version: Version
+'Unchecked activities are removed from the collection when you save.': 'Le attività deselezionate vengono rimosse dalla raccolta quando salvi.'
+Unit: Unità
+'Unit system': 'Sistema di unità'
+'Units & language': 'Unità e lingua'
+'Unsupported file type': 'Tipo di file non supportato'
+Until: 'Fino a'
+'Unused gear': 'Attrezzatura inutilizzata'
+'Upload activity files': 'Carica file di attività'
+'Upload failed': 'Caricamento non riuscito'
+'Upload files': 'Carica file'
+Uploaded: Caricato
+Uploading...: 'Caricamento in corso...'
+'Use a different map style for the heatmap': 'Usa uno stile di mappa diverso per la mappa di calore'
+'Use the route map as cover': 'Usa la mappa del percorso come copertina'
+'Used to calculate the training load of this activity': 'Usato per calcolare il carico di allenamento di questa attività'
+Username: 'Nome utente'
+'Verify token': 'Token di verifica'
+Version: Versione
 Warning: Avviso
-'Weather and reverse geocoding have been retrieved.': 'Weather and reverse geocoding have been retrieved.'
-'Weather and/or reverse geocoding could not be retrieved when this activity was imported.': 'Weather and/or reverse geocoding could not be retrieved when this activity was imported.'
-Webhooks: Webhooks
-Wednesday: Wednesday
-Weekday: Weekday
-Weekdays: Weekdays
-Weigh-ins: Weigh-ins
-'What is my FTP?': 'What is my FTP?'
-'What to import': 'What to import'
-"When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": "When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes."
-'When disabled, gear marked as retired is left out of the chart.': 'When disabled, gear marked as retired is left out of the chart.'
-'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'When disabled, scrolling over a map zooms it instead of scrolling the page.'
-'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'When disabled, the heatmap uses the same map style and tile layers as the other maps.'
-'When enabled, activities without a route, like indoor rides, are left out.': 'When enabled, activities without a route, like indoor rides, are left out.'
-"When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": "When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them."
-'When set, requests to the admin panel from any other IP address are rejected.': 'When set, requests to the admin panel from any other IP address are rejected.'
-'Where the activity started, use one of city, state or country': 'Where the activity started, use one of city, state or country'
-"Without a cover image, the first photo of the collection's activities is used.": "Without a cover image, the first photo of the collection's activities is used."
-'Workout type': 'Workout type'
-'You can add it back to your dashboard again later.': 'You can add it back to your dashboard again later.'
-'You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>.': 'You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>.'
-'You can select up to {max} images': 'You can select up to {max} images'
-"You're currently importing from the Strava API. Set <code>{importMode}</code> to upload activity files directly, without depending on Strava's API": "You're currently importing from the Strava API. Set <code>{importMode}</code> to upload activity files directly, without depending on Strava's API"
-'Your AI provider could not suggest a location: {error}': 'Your AI provider could not suggest a location: {error}'
-'Your AI provider could not tell where on the route this photo was taken.': 'Your AI provider could not tell where on the route this photo was taken.'
-'Your birthday. Needed to calculate heart rate zones.': 'Your birthday. Needed to calculate heart rate zones.'
-'Your changes have been saved.': 'Your changes have been saved.'
-'Your current IP address, as seen by Dreeve, is {ipAddress}.': 'Your current IP address, as seen by Dreeve, is {ipAddress}.'
-'Your gender. Used to determine activity training load.': 'Your gender. Used to determine activity training load.'
-'Your measured max heart rate, applied from the given date onwards.': 'Your measured max heart rate, applied from the given date onwards.'
-'Your measured resting heart rate, applied from the given date onwards.': 'Your measured resting heart rate, applied from the given date onwards.'
-Zone: Zone
-'Zoom level': 'Zoom level'
-'active days': 'active days'
-after: after
-'at least': 'at least'
-'at most': 'at most'
-'at or after': 'at or after'
-'at or before': 'at or before'
-before: before
-'calendar days': 'calendar days'
-contains: contains
+'Weather and reverse geocoding have been retrieved.': 'Meteo e geocodifica inversa sono stati recuperati.'
+'Weather and/or reverse geocoding could not be retrieved when this activity was imported.': "Non è stato possibile recuperare meteo e/o geocodifica inversa durante l'importazione di questa attività."
+Webhooks: Webhook
+Wednesday: Mercoledì
+Weekday: 'Giorno della settimana'
+Weekdays: 'Giorni della settimana'
+Weigh-ins: Pesate
+'What is my FTP?': 'Qual è la mia FTP?'
+'What to import': 'Cosa importare'
+"When checked, no further rules are processed once this rule matches. Uncheck to let later rules run as well. They may overwrite this rule's changes.": 'Se selezionato, non vengono elaborate altre regole una volta che questa corrisponde. Deseleziona per eseguire anche le regole successive, che potrebbero sovrascrivere le modifiche di questa regola.'
+'When disabled, gear marked as retired is left out of the chart.': "Se disabilitato, l'attrezzatura contrassegnata come dismessa viene esclusa dal grafico."
+'When disabled, scrolling over a map zooms it instead of scrolling the page.': 'Se disabilitato, scorrendo sopra una mappa si modifica lo zoom invece di scorrere la pagina.'
+'When disabled, the heatmap uses the same map style and tile layers as the other maps.': 'Se disabilitato, la mappa di calore usa lo stesso stile e gli stessi livelli di tessere delle altre mappe.'
+'When enabled, activities without a route, like indoor rides, are left out.': 'Se abilitato, le attività senza percorso, come le uscite indoor, vengono escluse.'
+"When enabled, gear marked as retired is skipped. Its components won't increase usage and no maintenance is tracked for them.": "Se abilitato, l'attrezzatura contrassegnata come dismessa viene saltata. L'utilizzo dei suoi componenti non aumenta e la loro manutenzione non viene monitorata."
+'When set, requests to the admin panel from any other IP address are rejected.': 'Se impostato, le richieste al pannello di amministrazione da qualsiasi altro indirizzo IP vengono rifiutate.'
+'Where the activity started, use one of city, state or country': "Dove è iniziata l'attività, usa uno tra city, state o country"
+"Without a cover image, the first photo of the collection's activities is used.": "Senza un'immagine di copertina viene usata la prima foto delle attività della raccolta."
+'Workout type': 'Tipo di allenamento'
+'You can add it back to your dashboard again later.': 'Potrai aggiungerlo di nuovo alla schermata iniziale in seguito.'
+'You can also copy files straight into the <code>{watchFolder}</code> folder, or <link>manually add an activity</link>.': "Puoi anche copiare i file direttamente nella cartella <code>{watchFolder}</code> oppure <link>aggiungere manualmente un'attività</link>."
+'You can select up to {max} images': 'Puoi selezionare fino a {max} immagini'
+"You're currently importing from the Strava API. Set <code>{importMode}</code> to upload activity files directly, without depending on Strava's API": "Al momento stai importando dall'API di Strava. Imposta <code>{importMode}</code> per caricare direttamente i file delle attività, senza dipendere dall'API di Strava"
+'Your AI provider could not suggest a location: {error}': 'Il tuo provider IA non è riuscito a suggerire una posizione: {error}'
+'Your AI provider could not tell where on the route this photo was taken.': 'Il tuo provider IA non è riuscito a capire in quale punto del percorso è stata scattata questa foto.'
+'Your birthday. Needed to calculate heart rate zones.': 'La tua data di nascita. Necessaria per calcolare le zone di frequenza cardiaca.'
+'Your changes have been saved.': 'Le tue modifiche sono state salvate.'
+'Your current IP address, as seen by Dreeve, is {ipAddress}.': 'Il tuo indirizzo IP attuale, come lo vede Dreeve, è {ipAddress}.'
+'Your gender. Used to determine activity training load.': 'Il tuo genere. Usato per determinare il carico di allenamento delle attività.'
+'Your measured max heart rate, applied from the given date onwards.': 'La tua frequenza cardiaca massima misurata, applicata dalla data indicata in poi.'
+'Your measured resting heart rate, applied from the given date onwards.': 'La tua frequenza cardiaca a riposo misurata, applicata dalla data indicata in poi.'
+Zone: Zona
+'Zoom level': 'Livello di zoom'
+'active days': 'giorni attivi'
+after: dopo
+'at least': almeno
+'at most': 'al massimo'
+'at or after': 'alle o dopo'
+'at or before': 'alle o prima'
+before: prima
+'calendar days': 'giorni di calendario'
+contains: contiene
 'discord://token@id': 'discord://token@id'
-'does not contain': 'does not contain'
-'eg: Commuter bike on short rides': 'eg: Commuter bike on short rides'
-'eg: Imported automatically': 'eg: Imported automatically'
-'eg: Morning commute': 'eg: Morning commute'
-'eg: commute': 'eg: commute'
-exactly: exactly
-'exactly at': 'exactly at'
+'does not contain': 'non contiene'
+'eg: Commuter bike on short rides': 'ad es. Bici da città nelle uscite brevi'
+'eg: Imported automatically': 'ad es. Importata automaticamente'
+'eg: Morning commute': 'ad es. Tragitto mattutino'
+'eg: commute': 'ad es. tragitto'
+exactly: esattamente
+'exactly at': 'esattamente alle'
 ftp: ftp
-'greater than': 'greater than'
-high: high
-'hours used': 'hours used'
-is: is
-'is none of': 'is none of'
-'is not': 'is not'
-'is one of': 'is one of'
-'kilometers used': 'kilometers used'
-'less than': 'less than'
-low: low
-'max {max} MB each': 'max {max} MB each'
-medium: medium
-'miles used': 'miles used'
-minutes: minutes
-'on': 'on'
-'on or after': 'on or after'
-'on or before': 'on or before'
-or: or
-'outside radius': 'outside radius'
-then: then
-'within radius': 'within radius'
-'{count} files ready to upload': '{count} files ready to upload'
-'{count} files uploaded': '{count} files uploaded'
-'{count} images selected': '{count} images selected'
-'{count} key(s) configured': '{count} key(s) configured'
-'{count} rules apply': '{count} rules apply'
-'{envVar} is set, but it is not a key this app generated, so API access stays disabled. Generate a new one and replace it.': '{envVar} is set, but it is not a key this app generated, so API access stays disabled. Generate a new one and replace it.'
-'{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.': '{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.'
-'{label} (copy)': '{label} (copy)'
-"{name} can't be deleted because it is still linked to activities, maintenance or automation rules.": "{name} can't be deleted because it is still linked to activities, maintenance or automation rules."
-'{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files': '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files'
-'{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images': '{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images'
+'greater than': 'maggiore di'
+high: alta
+'hours used': 'ore di utilizzo'
+is: è
+'is none of': 'non è nessuno tra'
+'is not': 'non è'
+'is one of': 'è uno tra'
+'kilometers used': 'chilometri percorsi'
+'less than': 'minore di'
+low: bassa
+'max {max} MB each': 'max {max} MB ciascuna'
+medium: media
+'miles used': 'miglia percorse'
+minutes: minuti
+'on': il
+'on or after': 'il giorno stesso o dopo'
+'on or before': 'il giorno stesso o prima'
+or: o
+'outside radius': 'fuori dal raggio'
+then: allora
+'within radius': 'entro il raggio'
+'{count} files ready to upload': '{count} file pronti per il caricamento'
+'{count} files uploaded': '{count} file caricati'
+'{count} images selected': '{count} immagini selezionate'
+'{count} key(s) configured': '{count} chiave/i configurata/e'
+'{count} rules apply': 'Si applicano {count} regole'
+'{envVar} is set, but it is not a key this app generated, so API access stays disabled. Generate a new one and replace it.': "{envVar} è impostata, ma non è una chiave generata da questa app, quindi l'accesso API resta disabilitato. Generane una nuova e sostituiscila."
+'{envVar} is set, but it is not a key this app generated, so the MCP server stays disabled. Generate a new one and replace it.': '{envVar} è impostata, ma non è una chiave generata da questa app, quindi il server MCP resta disabilitato. Generane una nuova e sostituiscila.'
+'{label} (copy)': '{label} (copia)'
+"{name} can't be deleted because it is still linked to activities, maintenance or automation rules.": '{name} non può essere eliminato perché è ancora collegato ad attività, manutenzione o regole di automazione.'
+'{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose files': '{strongOpen}Trascina{strongClose} o {strongOpen}sfoglia{strongClose} per scegliere i file'
+'{strongOpen}Drag & drop{strongClose} or {strongOpen}browse{strongClose} to choose images': '{strongOpen}Trascina{strongClose} o {strongOpen}sfoglia{strongClose} per scegliere le immagini'
