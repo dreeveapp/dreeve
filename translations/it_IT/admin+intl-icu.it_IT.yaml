@@ -145,6 +145,7 @@ Configured: Configurato
 'Cron expression': 'Espressione cron'
 "Cron expression specifying when the action should run, e.g. '0 14 * * *' runs every day at 14:00. See crontab.guru for help.": "Espressione cron che specifica quando eseguire l'azione, ad es. '0 14 * * *' la esegue ogni giorno alle 14:00. Consulta crontab.guru per assistenza."
 Custom: Personalizzato
+'Cycling, running and walking segments match every sport type in their group. Other segments only match the selected sport type.': 'Cycling, running and walking segments match every sport type in their group. Other segments only match the selected sport type.'
 Daemon: Daemon
 'Dashboard layout': 'Layout della schermata iniziale'
 'Date & time': 'Data e ora'
@@ -181,6 +182,7 @@ Done: Fatto
 'Drag to reorder': 'Trascina per riordinare'
 'Drag to set the order in which sport types are displayed throughout the app.': "Trascina per impostare l'ordine in cui i tipi di sport vengono mostrati nell'app."
 Duplicate: Duplica
+'Duplicate segment': 'Duplicate segment'
 Duration: Durata
 'Each data point sums everything logged in the preceding number of days.': 'Ogni punto somma tutto ciò che è stato registrato nel numero di giorni precedenti.'
 'Each period ends when the next one starts.': 'Ogni periodo termina quando inizia il successivo.'
@@ -476,6 +478,7 @@ Security: Sicurezza
 'Segments will appear here once you create them from one of your activities.': 'I segmenti appariranno qui una volta creati da una delle tue attività.'
 'Select a component first...': 'Seleziona prima un componente...'
 'Select a component…': 'Seleziona un componente…'
+'Select a sport type…': 'Select a sport type…'
 'Select all': 'Seleziona tutto'
 'Select at least one activity.': "Seleziona almeno un'attività."
 'Select at least one rule.': 'Seleziona almeno una regola.'
