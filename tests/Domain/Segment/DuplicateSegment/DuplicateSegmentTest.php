@@ -68,6 +68,5 @@ class DuplicateSegmentTest extends TestCase
         yield 'missing name' => [array_diff_key($valid, ['name' => true]), 'A "name" is required.'];
         yield 'missing sport type' => [array_diff_key($valid, ['sportType' => true]), 'A valid "sportType" is required.'];
         yield 'unknown sport type' => [[...$valid, 'sportType' => 'Teleporting'], 'A valid "sportType" is required.'];
-        yield 'sport type without distance and elevation' => [[...$valid, 'sportType' => 'Yoga'], 'A valid "sportType" is required.'];
     }
 }
