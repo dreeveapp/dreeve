@@ -50,6 +50,7 @@
                             singular: true,
                         } only %}
                     </select>
+                    <p class="description">{{ "Cycling, running and walking segments match every sport type in their group. Other segments only match the selected sport type."|trans({}, 'admin') }}</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <input type="checkbox" id="segment-is-favourite" name="isFavourite" value="true" {{ segment.isFavourite() ? 'checked' }}>
