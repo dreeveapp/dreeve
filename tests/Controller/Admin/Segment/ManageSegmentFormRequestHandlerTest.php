@@ -80,7 +80,8 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $form->filter('input[name="isFavourite"][checked]'));
         $this->assertSame($expectedRedirect, $form->attr('data-redirect'));
         $this->assertSame($expectedRedirect, $crawler->filter('a[aria-label="Close"]')->attr('href'));
-        $this->assertSame($expectedRedirect, $crawler->filter('.btn--secondary')->attr('href'));
+        $this->assertSame($expectedRedirect, $form->filter('a.btn--secondary')->last()->attr('href'));
+        $this->assertSame('/admin/segments/segment-1/duplicate', $form->filter('a.btn--secondary.me-auto')->attr('href'));
         $this->assertSame('/admin/segments/segment-1/delete', $form->filter('a.btn--danger')->attr('href'));
     }
 
