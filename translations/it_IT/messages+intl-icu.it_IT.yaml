@@ -191,7 +191,7 @@ Fitness: 'Forma fisica'
 Fri: Ven
 Fri.: Ven.
 'Front rings': 'Corone anteriori'
-'Front shifts': 'Cambiate anteriori'
+'Front shifts': 'Cambi di marcia anteriori'
 GAP: GAP
 Gap: Distacco
 Gear: Attrezzatura
@@ -400,7 +400,7 @@ Ranking: Classifica
 'Reached {threshold} total distance': 'Raggiunta distanza totale di {threshold}'
 'Reached {threshold} total elevation': 'Raggiunto dislivello totale di {threshold}'
 'Rear cogs': 'Pignoni posteriori'
-'Rear shifts': 'Cambiate posteriori'
+'Rear shifts': 'Cambi di marcia posteriori'
 'Recalculating your suffer score...': 'Stiamo ricalcolando il tuo punteggio di sofferenza...'
 Recent: Recenti
 'Recent effort': 'Sforzo recente'
@@ -440,7 +440,7 @@ Search: Cerca
 Segments: Segmenti
 Sep: Set
 Share: Condividi
-Shifting: Cambiate
+Shifting: 'Cambi di marcia'
 'Show all columns': 'Mostra tutte le colonne'
 'Show information': 'Mostra Informazione'
 'Show my location': 'Mostra la mia posizione'
