@@ -34,6 +34,10 @@ final readonly class DuplicateSegmentCommandHandler implements CommandHandler
             throw CouldNotProcessCommand::withReason('Segments imported from Strava cannot be duplicated.');
         }
 
+        if ($segment->getMatchingSportTypes()->has($command->getSportType())) {
+            throw CouldNotProcessCommand::withReason('The segment already matches this sport type.');
+        }
+
         $polyline = $segment->getPolyline();
         assert($polyline instanceof EncodedPolyline);
 

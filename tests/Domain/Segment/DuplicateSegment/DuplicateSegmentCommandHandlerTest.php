@@ -66,6 +66,23 @@ class DuplicateSegmentCommandHandlerTest extends ContainerTestCase
         $this->assertEquals($original, $this->getContainer()->get(SegmentRepository::class)->find(SegmentId::fromUnprefixed('1')));
     }
 
+    public function testHandleThrowsForASportTypeTheSegmentAlreadyMatches(): void
+    {
+        $this->getContainer()->get(SegmentRepository::class)->add(SegmentBuilder::fromDefaults()
+            ->withSegmentId(SegmentId::fromUnprefixed('1'))
+            ->withSportType(SportType::WALK)
+            ->withType(SegmentType::CUSTOM)
+            ->build());
+
+        $this->expectExceptionObject(CouldNotProcessCommand::withReason('The segment already matches this sport type.'));
+
+        $this->commandBus->dispatch(DuplicateSegment::fromPayload(Input::from([
+            'segmentId' => 'segment-1',
+            'name' => 'Kwaremont',
+            'sportType' => 'Hike',
+        ])));
+    }
+
     public function testHandleThrowsForAnImportedSegment(): void
     {
         $this->getContainer()->get(SegmentRepository::class)->add(SegmentBuilder::fromDefaults()

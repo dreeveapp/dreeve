@@ -71,9 +71,10 @@ final readonly class ManageSegmentFormRequestHandler
             throw new NotFoundHttpException('Segments imported from Strava cannot be duplicated');
         }
 
+        $matchingSportTypes = $segment->getMatchingSportTypes();
         $sportTypes = [];
         foreach ($this->settingsRepository->appearance()->getSportTypesSortingOrder() as $sportType) {
-            if ($sportType->getActivityType()->supportsDistanceAndElevation()) {
+            if ($sportType->getActivityType()->supportsDistanceAndElevation() && !$matchingSportTypes->has($sportType)) {
                 $sportTypes[] = $sportType;
             }
         }
