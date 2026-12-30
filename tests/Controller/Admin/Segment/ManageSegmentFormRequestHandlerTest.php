@@ -110,7 +110,7 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
         $this->assertCount(1, $form->filter('select[name="sportType"] option[value="Handcycle"]'));
         $this->assertCount(0, $form->filter('select[name="sportType"] option[value="Ride"]'));
         $this->assertCount(0, $form->filter('select[name="sportType"] option[value="GravelRide"]'));
-        $this->assertStringContainsString('Cycling, running and walking segments match every sport type in their group.', $form->filter('p.description')->text());
+        $this->assertStringContainsString('For cycling, running and walking, the segment also matches every other sport type in the same group', $form->filter('p.description')->text());
         $this->assertCount(1, $crawler->filter('head link[rel="stylesheet"][href*="libraries/leaflet/leaflet.min.css"]'));
         $this->assertStringContainsString('leafletConfig: {"polylineColor"', $crawler->filter('body script:not([src])')->text());
         $map = Json::decode((string) $form->filter('[data-leaflet]')->attr('data-leaflet'));
