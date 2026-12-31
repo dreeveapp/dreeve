@@ -22,7 +22,7 @@
   <a href="#-showcase">Showcase</a> •
   <a href="#-documentation">Docs</a> •
   <a href="https://discord.gg/p4zpZyCHNc">Discord</a> •
-  <a href="https://dreeve.app/stickers">Free stickers</a>
+  <a href="https://dreeve.app/add-your-city">Put your city on the map</a>
 </p>
 
 <p align="center">
