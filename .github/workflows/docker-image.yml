@@ -105,6 +105,11 @@ jobs:
           images: |
             ${{ inputs.registries != 'ghcr' && 'robiningelbrecht/dreeve' || '' }}
             ghcr.io/${{ github.repository }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag,priority=1000
+            type=semver,pattern=v{{major}}.{{minor}}
+            type=semver,pattern=v{{major}}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
