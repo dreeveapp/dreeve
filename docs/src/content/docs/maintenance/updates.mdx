@@ -19,3 +19,17 @@ When a new version of the app is released, pull the latest Docker image:
 * **Backup before updates**: always run `app:backup:create` before upgrading. See [Backup & restore](/maintenance/backup-and-restore/).
 * **Check the release notes**: check the [changelog](https://github.com/dreeveapp/dreeve/releases) to see whether there are any breaking changes.
 :::
+
+## Image tags
+
+The Docker image is published under several tags, the examples below are for version `v5.9.9`:
+
+| Tag      | What it follows                              |
+|----------|----------------------------------------------|
+| `latest` | Every release, including new major versions. |
+| `v5`     | Every v5 release.                            |
+| `v5.9`   | Only patch releases of v5.9.                 |
+| `v5.9.9` | Never changes.                               |
+
+If you update automatically, use the major tag, because a new major version may need manual steps.
+Use the same tag for the `app` and the `daemon` container.
