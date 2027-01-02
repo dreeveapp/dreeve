@@ -31,27 +31,27 @@ final readonly class CachePolicy
 
     public function noStore(): self
     {
-        return clone ($this, ['noStore' => true]);
+        return clone($this, ['noStore' => true]);
     }
 
     public function revalidate(): self
     {
-        return clone ($this, ['revalidate' => true]);
+        return clone($this, ['revalidate' => true]);
     }
 
     public function revalidateWithEtag(string $etag): self
     {
-        return clone ($this, ['revalidate' => true, 'etag' => $etag]);
+        return clone($this, ['revalidate' => true, 'etag' => $etag]);
     }
 
     public function maxAge(Duration $maxAge): self
     {
-        return clone ($this, ['maxAge' => $maxAge]);
+        return clone($this, ['maxAge' => $maxAge]);
     }
 
     public function immutable(): self
     {
-        return clone ($this, ['immutable' => true]);
+        return clone($this, ['immutable' => true]);
     }
 
     /**

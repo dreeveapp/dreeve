@@ -140,7 +140,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withLabel(Name $label): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'label' => $label,
         ]);
         if ((string) $this->label !== (string) $label) {
@@ -157,7 +157,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withInstallations(GearComponentInstallations $installations): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'installations' => $installations,
         ]);
         if ($this->installations != $installations) {
@@ -174,7 +174,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withMediaItemId(?MediaItemId $mediaItemId): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'mediaItemId' => $mediaItemId,
         ]);
         if ((string) $this->mediaItemId !== (string) $mediaItemId) {
@@ -191,7 +191,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withMediaItem(?MediaItem $mediaItem): self
     {
-        return clone ($this, [
+        return clone($this, [
             'mediaItem' => $mediaItem,
         ]);
     }
@@ -203,7 +203,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withPurchasePrice(?Money $purchasePrice): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'purchasePrice' => $purchasePrice,
         ]);
         $isUnchanged = $this->purchasePrice instanceof Money && $purchasePrice instanceof Money
@@ -223,7 +223,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withIsRetired(bool $isRetired): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'isRetired' => $isRetired,
         ]);
         if ($this->isRetired !== $isRetired) {
@@ -240,7 +240,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withNotes(?string $notes): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'notes' => $notes,
         ]);
         if ($this->notes !== $notes) {
@@ -257,7 +257,7 @@ final class GearComponent implements \JsonSerializable
 
     public function withMaintenanceTasks(MaintenanceTasks $maintenanceTasks): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'maintenanceTasks' => $maintenanceTasks,
         ]);
         if ($this->maintenanceTasks != $maintenanceTasks) {

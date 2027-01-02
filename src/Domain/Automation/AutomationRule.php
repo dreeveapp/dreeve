@@ -90,7 +90,7 @@ final readonly class AutomationRule
 
     public function withLabel(string $label): self
     {
-        return clone ($this, [
+        return clone($this, [
             'label' => $label,
         ]);
     }
@@ -102,7 +102,7 @@ final readonly class AutomationRule
 
     public function withIsEnabled(bool $isEnabled): self
     {
-        return clone ($this, [
+        return clone($this, [
             'isEnabled' => $isEnabled,
         ]);
     }
@@ -114,7 +114,7 @@ final readonly class AutomationRule
 
     public function withStopProcessing(bool $stopProcessing): self
     {
-        return clone ($this, [
+        return clone($this, [
             'stopProcessing' => $stopProcessing,
         ]);
     }
@@ -126,7 +126,7 @@ final readonly class AutomationRule
 
     public function withSortOrder(int $sortOrder): self
     {
-        return clone ($this, [
+        return clone($this, [
             'sortOrder' => $sortOrder,
         ]);
     }
@@ -138,7 +138,7 @@ final readonly class AutomationRule
 
     public function withConditions(ConfiguredConditions $conditions): self
     {
-        return clone ($this, [
+        return clone($this, [
             'conditions' => $conditions,
         ]);
     }
@@ -150,7 +150,7 @@ final readonly class AutomationRule
 
     public function withActions(ConfiguredActions $actions): self
     {
-        return clone ($this, [
+        return clone($this, [
             'actions' => $actions,
         ]);
     }

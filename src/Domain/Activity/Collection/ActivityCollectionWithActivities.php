@@ -77,7 +77,7 @@ final class ActivityCollectionWithActivities
 
     public function withCoverMediaItem(?MediaItem $coverMediaItem): self
     {
-        return clone ($this, [
+        return clone($this, [
             'coverMediaItem' => $coverMediaItem,
         ]);
     }

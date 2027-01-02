@@ -112,7 +112,7 @@ final class MediaItem
 
     public function withCoordinate(?Coordinate $coordinate): self
     {
-        $mediaItem = clone ($this, [
+        $mediaItem = clone($this, [
             'coordinate' => $coordinate,
         ]);
         $mediaItem->recordOnlyOnce(new MediaItemWasUpdated($this->mediaItemId));
@@ -122,7 +122,7 @@ final class MediaItem
 
     public function withTakenOn(?SerializableDateTime $takenOn): self
     {
-        $mediaItem = clone ($this, [
+        $mediaItem = clone($this, [
             'takenOn' => $takenOn,
         ]);
         $mediaItem->recordOnlyOnce(new MediaItemWasUpdated($this->mediaItemId));

@@ -107,7 +107,7 @@ final class Challenge implements SupportsAITooling
 
     public function withLocalLogo(string $path): self
     {
-        return clone ($this, [
+        return clone($this, [
             'localLogoUrl' => $path,
         ]);
     }

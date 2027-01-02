@@ -145,7 +145,7 @@ final class Gear implements SupportsAITooling
 
     public function withName(string $name): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'name' => $name,
         ]);
         if ($this->name !== $name) {
@@ -245,7 +245,7 @@ final class Gear implements SupportsAITooling
 
     public function withIsRetired(bool $isRetired): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'isRetired' => $isRetired,
         ]);
         if ($this->isRetired !== $isRetired) {
@@ -272,7 +272,7 @@ final class Gear implements SupportsAITooling
 
     public function withMediaItemId(?MediaItemId $mediaItemId): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'mediaItemId' => $mediaItemId,
         ]);
         if ((string) $this->mediaItemId !== (string) $mediaItemId) {
@@ -289,7 +289,7 @@ final class Gear implements SupportsAITooling
 
     public function withMediaItem(?MediaItem $mediaItem): self
     {
-        return clone ($this, [
+        return clone($this, [
             'mediaItem' => $mediaItem,
         ]);
     }
@@ -301,7 +301,7 @@ final class Gear implements SupportsAITooling
 
     public function withActivityTypes(ActivityTypes $activityTypes): self
     {
-        return clone ($this, [
+        return clone($this, [
             'activityTypes' => $activityTypes,
         ]);
     }
@@ -313,7 +313,7 @@ final class Gear implements SupportsAITooling
 
     public function withMainActivityType(?ActivityType $mainActivityType): self
     {
-        return clone ($this, [
+        return clone($this, [
             'mainActivityType' => $mainActivityType,
         ]);
     }
@@ -325,7 +325,7 @@ final class Gear implements SupportsAITooling
 
     public function withPurchasePrice(Money $purchasePrice): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'purchasePrice' => $purchasePrice,
         ]);
         if (!$this->purchasePrice?->equals($purchasePrice)) {
@@ -342,7 +342,7 @@ final class Gear implements SupportsAITooling
 
     public function withNotes(?string $notes): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'notes' => $notes,
         ]);
         if ($this->notes !== $notes) {

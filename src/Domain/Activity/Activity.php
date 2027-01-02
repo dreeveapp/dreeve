@@ -371,7 +371,7 @@ final class Activity
 
     public function withStartDateTime(SerializableDateTime $startDateTime): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'startDateTime' => $startDateTime,
         ]));
     }
@@ -388,7 +388,7 @@ final class Activity
 
     public function withWorldType(WorldType $worldType): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'worldType' => $worldType,
         ]));
     }
@@ -405,7 +405,7 @@ final class Activity
 
     public function withSportType(SportType $sportType): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'sportType' => $sportType,
         ]));
     }
@@ -417,7 +417,7 @@ final class Activity
 
     public function withStartingCoordinate(?Coordinate $coordinate): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'startingCoordinate' => $coordinate,
         ]));
     }
@@ -435,14 +435,14 @@ final class Activity
     public function withGear(
         ?GearId $gearId = null,
     ): self {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'gearId' => $gearId,
         ]));
     }
 
     public function withoutGear(): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'gearId' => null,
         ]));
     }
@@ -461,7 +461,7 @@ final class Activity
 
     public function withWeather(?Weather $weather): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'weather' => Json::encode($weather),
         ]));
     }
@@ -473,7 +473,7 @@ final class Activity
 
     public function withMediaItemIds(MediaItemIds $mediaItemIds): self
     {
-        $clone = clone ($this, [
+        $clone = clone($this, [
             'mediaItemIds' => $mediaItemIds,
         ]);
 
@@ -501,7 +501,7 @@ final class Activity
 
     public function withName(ActivityName $name): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'name' => $name,
         ]));
     }
@@ -513,7 +513,7 @@ final class Activity
 
     public function withDescription(?string $description): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'description' => $description,
         ]));
     }
@@ -525,7 +525,7 @@ final class Activity
 
     public function withDistance(Kilometer $distance): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'distance' => $distance,
         ]));
     }
@@ -542,7 +542,7 @@ final class Activity
 
     public function withElevation(Meter $elevation): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'elevation' => $elevation,
         ]));
     }
@@ -554,7 +554,7 @@ final class Activity
 
     public function withDescent(?Meter $descent): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'descent' => $descent,
         ]));
     }
@@ -566,7 +566,7 @@ final class Activity
 
     public function withCalories(?int $calories): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'calories' => $calories,
         ]));
     }
@@ -578,7 +578,7 @@ final class Activity
 
     public function withKilojoules(?int $kilojoules): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'kilojoules' => $kilojoules,
         ]));
     }
@@ -600,7 +600,7 @@ final class Activity
 
     public function withAverageSpeed(KmPerHour $averageSpeed): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'averageSpeed' => $averageSpeed,
         ]));
     }
@@ -627,7 +627,7 @@ final class Activity
 
     public function withMaxSpeed(KmPerHour $maxSpeed): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'maxSpeed' => $maxSpeed,
         ]));
     }
@@ -644,7 +644,7 @@ final class Activity
 
     public function withAverageHeartRate(?int $averageHeartRate): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'averageHeartRate' => $averageHeartRate,
         ]));
     }
@@ -656,7 +656,7 @@ final class Activity
 
     public function withMaxHeartRate(?int $maxHeartRate): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'maxHeartRate' => $maxHeartRate,
         ]));
     }
@@ -678,7 +678,7 @@ final class Activity
 
     public function withMovingTimeInSeconds(int $movingTimeInSeconds): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'movingTimeInSeconds' => $movingTimeInSeconds,
         ]));
     }
@@ -695,7 +695,7 @@ final class Activity
 
     public function withElapsedTimeInSeconds(int $elapsedTimeInSeconds): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'elapsedTimeInSeconds' => $elapsedTimeInSeconds,
         ]));
     }
@@ -717,7 +717,7 @@ final class Activity
 
     public function withPolyline(?string $polyline): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'polyline' => $polyline,
         ]));
     }
@@ -729,7 +729,7 @@ final class Activity
 
     public function withDeviceName(?string $deviceName): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'deviceName' => $deviceName,
         ]));
     }
@@ -755,7 +755,7 @@ final class Activity
 
     public function withCommute(bool $isCommute): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'isCommute' => $isCommute,
         ]));
     }
@@ -767,7 +767,7 @@ final class Activity
 
     public function withGroupActivity(bool $isGroupActivity): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'isGroupActivity' => $isGroupActivity,
         ]));
     }
@@ -779,7 +779,7 @@ final class Activity
 
     public function withWorkoutType(?WorkoutType $workoutType): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'workoutType' => $workoutType,
         ]));
     }
@@ -791,7 +791,7 @@ final class Activity
 
     public function withWorkoutRpe(?WorkoutRpe $workoutRpe): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'workoutRpe' => $workoutRpe,
         ]));
     }
@@ -808,7 +808,7 @@ final class Activity
 
     public function withWorkoutFeel(?int $workoutFeel): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'workoutFeel' => $workoutFeel,
         ]));
     }
@@ -820,7 +820,7 @@ final class Activity
 
     public function withExcludedFrom(ActivityExclusions $excludedFrom): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'excludedFrom' => $excludedFrom,
         ]));
     }
@@ -866,7 +866,7 @@ final class Activity
 
     public function withRouteGeography(RouteGeography $routeGeography): self
     {
-        return $this->recordUpdate(clone ($this, [
+        return $this->recordUpdate(clone($this, [
             'routeGeography' => $routeGeography,
         ]));
     }
