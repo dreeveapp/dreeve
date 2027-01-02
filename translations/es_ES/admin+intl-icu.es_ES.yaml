@@ -140,6 +140,7 @@ Configured: Configurado
 'Copy this MCP key': 'Copiar esta clave MCP'
 'Cover image': 'Imagen de portada'
 'Create collection': 'Crear colección'
+'Create segment': 'Create segment'
 'Created on': 'Creada el'
 'Creates a backup of the database and storage files in the backups folder.': 'Crea una copia de seguridad de la base de datos y de los archivos de almacenamiento en la carpeta de copias de seguridad.'
 'Cron expression': 'Expresión cron'

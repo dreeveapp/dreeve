@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Page;
 
+use App\Domain\Activity\ActivityId;
+use App\Domain\Activity\Stream\ActivityStreamRepository;
+use App\Domain\Activity\Stream\StreamType;
 use App\Domain\Import\ImportMode;
 use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\SegmentRepository;
 use App\Domain\Segment\SegmentType;
 use App\Tests\Controller\Admin\AdminWebTestCase;
+use App\Tests\Domain\Activity\Stream\ActivityStreamBuilder;
 use App\Tests\Domain\Segment\SegmentBuilder;
 use App\Tests\ProvideTestData;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -73,6 +77,34 @@ class AdminLinkTest extends AdminWebTestCase
         $this->client->loginUser($this->adminUser());
         $this->client->request('GET', '/segments/segment-custom');
         $this->assertStringNotContainsString('admin/segments/segment-custom/edit', (string) $this->client->getResponse()->getContent());
+    }
+
+    public function testItOnlyRendersTheCreateSegmentLinkForActivitiesWithGpsDataInFileImportMode(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        $this->provideFullTestSet();
+        $this->getContainer()->get(ActivityStreamRepository::class)->add(ActivityStreamBuilder::fromDefaults()
+            ->withActivityId(ActivityId::fromUnprefixed('9756441741'))
+            ->withStreamType(StreamType::LAT_LNG)
+            ->withData([[51.0, 4.0], [51.001, 4.0]])
+            ->build());
+
+        $this->client->request('GET', '/activities/activity-9756441741');
+        $this->assertStringNotContainsString('admin/segments/add', (string) $this->client->getResponse()->getContent());
+
+        $this->client->loginUser($this->adminUser());
+        $this->client->request('GET', '/activities/activity-9756441741');
+        $this->assertStringContainsString('admin/segments/add?activityId=activity-9756441741&redirectTo=%2Factivities%2Factivity-9756441741', (string) $this->client->getResponse()->getContent());
+
+        $this->client->request('GET', '/activities/activity-9830227112');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringNotContainsString('admin/segments/add', (string) $this->client->getResponse()->getContent());
+
+        $this->withImportMode(ImportMode::STRAVA_API);
+        $this->client->loginUser($this->adminUser());
+        $this->client->request('GET', '/activities/activity-9756441741');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringNotContainsString('admin/segments/add', (string) $this->client->getResponse()->getContent());
     }
 
     /**

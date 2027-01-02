@@ -9,6 +9,15 @@
             'label': activity.getName()|ellipses(50)
         }], 'disableMargin': true} %}
     <div class="flex shrink-0 items-center gap-2">
+        {%~ if importMode.isFiles() and hasGpxLink %}
+            {% include 'html/navigation/admin-edit-link.html.twig' with {
+                path: 'admin/segments/add?activityId=' ~ activity.getId(),
+                redirectTo: 'activities/' ~ activity.getId(),
+                title: "Create a segment from this activity"|trans,
+                label: "Create segment"|trans({}, 'admin'),
+                icon: 'plus'
+            } %}
+        {% endif %}
         {% include 'html/navigation/admin-edit-link.html.twig' with {
             path: 'admin/activities/' ~ activity.getId() ~ '/edit',
             redirectTo: 'activities/' ~ activity.getId(),
