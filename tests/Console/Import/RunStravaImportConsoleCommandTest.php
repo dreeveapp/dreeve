@@ -120,7 +120,7 @@ class RunStravaImportConsoleCommandTest extends ConsoleCommandTestCase
     {
         $this->getConnection()->executeStatement(
             'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
-            ['keyId' => 'importData', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
+            ['keyId' => 'import_data', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
         );
 
         $command = $this->getCommandInApplication(RunStravaImportConsoleCommand::NAME);

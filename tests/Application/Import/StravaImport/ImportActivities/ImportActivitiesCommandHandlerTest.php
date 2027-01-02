@@ -119,8 +119,8 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
         $this->assertFileSystemWrites($this->getContainer()->get('file.storage'));
 
         $locks = $this->getConnection()->executeQuery('SELECT keyId, keyExpiration FROM LockKey')->fetchAllKeyValue();
-        $this->assertSame(['importData'], array_keys($locks));
-        $this->assertGreaterThan(1, $locks['importData']);
+        $this->assertSame(['import_data'], array_keys($locks));
+        $this->assertGreaterThan(1, $locks['import_data']);
         $this->assertSame(
             [
                 ['activityId' => 'activity-2', 'streamType' => 'watts'],
@@ -354,8 +354,8 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
         $this->assertMatchesTextSnapshot($output);
 
         $locks = $this->getConnection()->executeQuery('SELECT keyId, keyExpiration FROM LockKey')->fetchAllKeyValue();
-        $this->assertSame(['importData'], array_keys($locks));
-        $this->assertGreaterThan(1, $locks['importData']);
+        $this->assertSame(['import_data'], array_keys($locks));
+        $this->assertGreaterThan(1, $locks['import_data']);
     }
 
     public function testHandleWithTooManyActivitiesToProcessInOneImport(): void
@@ -376,8 +376,8 @@ class ImportActivitiesCommandHandlerTest extends ContainerTestCase
         $this->assertMatchesTextSnapshot($output);
 
         $locks = $this->getConnection()->executeQuery('SELECT keyId, keyExpiration FROM LockKey')->fetchAllKeyValue();
-        $this->assertSame(['importData'], array_keys($locks));
-        $this->assertGreaterThan(1, $locks['importData']);
+        $this->assertSame(['import_data'], array_keys($locks));
+        $this->assertGreaterThan(1, $locks['import_data']);
 
         $this->assertEquals(
             2,

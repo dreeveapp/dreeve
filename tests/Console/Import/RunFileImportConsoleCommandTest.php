@@ -117,7 +117,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
         $this->watchStorage->write('watch/ride.fit', 'raw-fit-bytes');
         $this->getConnection()->executeStatement(
             'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
-            ['keyId' => 'importData', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
+            ['keyId' => 'import_data', 'keyToken' => 'otherToken', 'keyExpiration' => 4102444800]
         );
 
         $command = $this->getCommandInApplication(RunFileImportConsoleCommand::NAME);
@@ -167,7 +167,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
 
         $row = $this->getConnection()->fetchOne(
             'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
-            ['keyId' => 'importData']
+            ['keyId' => 'import_data']
         );
         $this->assertFalse($row, 'Expected the import data lock to be released');
     }
@@ -199,7 +199,7 @@ class RunFileImportConsoleCommandTest extends ConsoleCommandTestCase
         $this->assertSame('OH NO ERROR', $thrown?->getMessage());
         $row = $this->getConnection()->fetchOne(
             'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
-            ['keyId' => 'importData']
+            ['keyId' => 'import_data']
         );
         $this->assertFalse($row, 'Expected the import data lock to be released');
     }

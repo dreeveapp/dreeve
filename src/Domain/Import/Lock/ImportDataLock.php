@@ -13,7 +13,7 @@ use Time\Duration;
 
 final class ImportDataLock
 {
-    private const string LOCK_NAME = 'importData';
+    private const string LOCK_NAME = 'import_data';
 
     private readonly SymfonyLockKey $key;
     private readonly SharedLockInterface $lock;

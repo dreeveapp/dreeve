@@ -25,7 +25,7 @@ class ImportDataLockTest extends ContainerTestCase
             $this->importDataLock->acquire();
         } catch (ImportDataLockIsAlreadyAcquired $exception) {
         }
-        $this->assertSame('Lock "importData" is already acquired.', $exception?->getMessage());
+        $this->assertSame('Lock "import_data" is already acquired.', $exception?->getMessage());
 
         $this->expectExceptionObject(new ImportDataLockIsAlreadyAcquired());
 
@@ -43,7 +43,7 @@ class ImportDataLockTest extends ContainerTestCase
         $this->otherImportDataLock->release();
         $this->assertSame($tokenAfterTakeover, $this->getConnection()->fetchOne('SELECT keyToken FROM LockKey'));
 
-        $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "importData" is not held by this process'));
+        $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "import_data" is not held by this process'));
 
         $this->otherImportDataLock->heartbeat();
     }
@@ -57,13 +57,13 @@ class ImportDataLockTest extends ContainerTestCase
 
         $this->assertGreaterThan(
             1,
-            $this->getConnection()->fetchOne('SELECT keyExpiration FROM LockKey WHERE keyId = :keyId', ['keyId' => 'importData']),
+            $this->getConnection()->fetchOne('SELECT keyExpiration FROM LockKey WHERE keyId = :keyId', ['keyId' => 'import_data']),
         );
     }
 
     public function testHeartBeatWithUnexistingLock(): void
     {
-        $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "importData" is not held by this process'));
+        $this->expectExceptionObject(new \RuntimeException('Cannot heartbeat: lock "import_data" is not held by this process'));
 
         $this->importDataLock->heartbeat();
     }
@@ -80,7 +80,7 @@ class ImportDataLockTest extends ContainerTestCase
         }
 
         $this->assertSame(
-            'Cannot heartbeat: lock "importData" is not held by this process',
+            'Cannot heartbeat: lock "import_data" is not held by this process',
             $exception?->getMessage(),
         );
         $this->assertSame($rowBeforeHeartbeat, $this->getConnection()->fetchAllAssociative('SELECT * FROM LockKey'));
