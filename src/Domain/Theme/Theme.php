@@ -10,6 +10,7 @@ use App\Infrastructure\Exception\EntityNotFound;
 use App\Infrastructure\KeyValue\Key;
 use App\Infrastructure\KeyValue\KeyValueStore;
 use App\Infrastructure\Serialization\Json;
+use App\Infrastructure\ValueObject\Time\SerializableDateTime;
 use App\Infrastructure\ValueObject\Time\Year;
 use Symfony\Contracts\Service\ResetInterface;
 
@@ -63,10 +64,10 @@ final class Theme implements ResetInterface
         return $this->getChartColors()->forGear($gearId) ?? $this->fallbackColor((string) $gearId);
     }
 
-    public static function getColorForYear(Year $year): string
+    public static function getColorForYear(Year $year, SerializableDateTime $now): string
     {
         $colors = self::defaultChartColors();
-        $yearsAgo = abs(((int) date('Y')) - $year->toInt());
+        $yearsAgo = abs($now->getYear() - $year->toInt());
 
         return $colors[$yearsAgo % count($colors)];
     }
