@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Admin\Segment;
 
+use App\Domain\Activity\ActivityId;
+use App\Domain\Activity\ActivityRepository;
+use App\Domain\Activity\ActivityWithRawData;
 use App\Domain\Import\ImportMode;
 use App\Domain\Segment\SegmentId;
 use App\Domain\Segment\SegmentRepository;
@@ -12,6 +15,7 @@ use App\Infrastructure\Serialization\Json;
 use App\Infrastructure\ValueObject\Geography\EncodedPolyline;
 use App\Infrastructure\ValueObject\String\Name;
 use App\Tests\Controller\Admin\AdminWebTestCase;
+use App\Tests\Domain\Activity\ActivityBuilder;
 use App\Tests\Domain\Segment\SegmentBuilder;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -30,6 +34,9 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
         $form = $crawler->filter('form[data-dispatch-command="add-custom-segment"]');
         $this->assertCount(1, $form);
         $this->assertStringEndsWith('/admin/segments', (string) $form->attr('data-redirect'));
+        $this->assertSame('', $form->filter('#segment-activity')->attr('value'));
+        $this->assertSame('/admin/segments', $crawler->filter('a[aria-label="Close"]')->attr('href'));
+        $this->assertSame('/admin/segments', $form->filter('a.btn--secondary')->attr('href'));
         $this->assertStringEndsWith('/admin/activities/search', (string) $form->filter('#segment-activity')->attr('data-autocomplete-url'));
         $this->assertCount(1, $form->filter('input[type="hidden"][name="startIndex"]'));
         $this->assertCount(1, $form->filter('input[type="hidden"][name="endIndex"]'));
@@ -46,6 +53,39 @@ class ManageSegmentFormRequestHandlerTest extends AdminWebTestCase
         $this->assertEquals(1000, $options['distanceInMetersPerUnit']);
         $this->assertEquals(1, $options['elevationInMetersPerUnit']);
         $this->assertCount(1, $picker->filter('[data-route-range-picker-chart]'));
+    }
+
+    public function testRendersTheAddFormPrefilledWithTheActivity(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        $this->getContainer()->get(ActivityRepository::class)->add(ActivityWithRawData::fromState(
+            ActivityBuilder::fromDefaults()
+                ->withActivityId(ActivityId::fromUnprefixed('1'))
+                ->withName('Morning Ride')
+                ->build(),
+            [],
+        ));
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/segments/add?activityId=activity-1&redirectTo='.urlencode('/activities/activity-1'));
+
+        $this->assertResponseIsSuccessful();
+        $form = $crawler->filter('form[data-dispatch-command="add-custom-segment"]');
+        $this->assertSame('Morning Ride (activity-1)', $form->filter('#segment-activity')->attr('value'));
+        $this->assertSame('/activities/activity-1', $crawler->filter('a[aria-label="Close"]')->attr('href'));
+        $this->assertSame('/activities/activity-1', $form->filter('a.btn--secondary')->attr('href'));
+        $this->assertSame('/admin/segments', $form->attr('data-redirect'));
+    }
+
+    public function testRendersAnEmptyAddFormForAnUnknownActivity(): void
+    {
+        $this->withImportMode(ImportMode::FILES);
+        $this->client->loginUser($this->adminUser());
+
+        $crawler = $this->client->request('GET', '/admin/segments/add?activityId=activity-unknown');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame('', $crawler->filter('#segment-activity')->attr('value'));
     }
 
     public function testItIsNotAvailableInStravaApiMode(): void

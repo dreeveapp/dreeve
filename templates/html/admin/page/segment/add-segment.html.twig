@@ -10,7 +10,8 @@
     </script>
 {% endblock %}
 {% block main %}
-    {% embed 'html/admin/component/modal.html.twig' with {closeUrl: relativeUrl(path('admin_manage_segment_overview')), modalSize: 'max-w-3xl'} %}
+    {% set closeUrl = redirectUrl(relativeUrl(path('admin_manage_segment_overview'))) %}
+    {% embed 'html/admin/component/modal.html.twig' with {closeUrl: closeUrl, modalSize: 'max-w-3xl'} %}
         {% block title %}{{ "Add segment"|trans({}, 'admin') }}{% endblock %}
         {% block body %}
             <form data-dispatch-command="{{ dispatchCommand }}" data-redirect="{{ relativeUrl(path('admin_manage_segment_overview')) }}" class="flex flex-col gap-4">
@@ -31,7 +32,7 @@
                 </div>
                 <div>
                     <label for="segment-activity">{{ "Activity"|trans({}, 'admin') }}</label>
-                    <input type="text" id="segment-activity" name="activityId"
+                    <input type="text" id="segment-activity" name="activityId" value="{{ activityReference }}"
                            placeholder="{{ "Search by name, date or activity ID"|trans({}, 'admin') }}"
                            autocomplete="off" spellcheck="false"
                            data-autocomplete-url="{{ relativeUrl(path('admin_activity_search')) }}"
@@ -63,7 +64,7 @@
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 border-t border-gray-200 pt-4">
-                    <a href="{{ relativeUrl(path('admin_manage_segment_overview')) }}" type="button" class="btn--secondary">{{ "Cancel"|trans({}, 'admin') }}</a>
+                    <a href="{{ closeUrl }}" type="button" class="btn--secondary">{{ "Cancel"|trans({}, 'admin') }}</a>
                     <button type="submit" data-has-loading-state class="group btn--primary">
                         <span class="label">{{ "Save"|trans({}, 'admin') }}</span>
                         <span class="label--loading">{{ "Saving..."|trans({}, 'admin') }}</span>
