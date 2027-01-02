@@ -18,20 +18,12 @@ class SystemDaemonTest extends ContainerTestCase
 
     public function testClearStaleCronLocksRemovesLeftoverLocks(): void
     {
-        $this->getConnection()->executeStatement(
-            'INSERT INTO LockKey (keyId, keyToken, keyExpiration) VALUES (:keyId, :keyToken, :keyExpiration)',
-            ['keyId' => 'importData', 'keyToken' => 'killed-cron-process', 'keyExpiration' => 4102444800]
-        );
+        $this->getContainer()->get(ImportDataLock::class)->acquire();
+        $this->assertSame(1, $this->getConnection()->fetchOne('SELECT COUNT(*) FROM LockKey'));
 
         $this->systemDaemon->clearStaleCronLocks();
 
-        $this->assertFalse(
-            $this->getConnection()->fetchOne(
-                'SELECT keyToken FROM LockKey WHERE keyId = :keyId',
-                ['keyId' => 'importData']
-            ),
-            'Stale lock "importData" should have been cleared on daemon startup'
-        );
+        $this->assertSame(0, $this->getConnection()->fetchOne('SELECT COUNT(*) FROM LockKey'));
     }
 
     #[\Override]
