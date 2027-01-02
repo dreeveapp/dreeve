@@ -90,7 +90,7 @@ final readonly class ActivityStream implements SupportsAITooling
             return $this;
         }
 
-        return clone ($this, [
+        return clone($this, [
             'data' => Math::movingAverage($this->data, $windowSize),
         ]);
     }

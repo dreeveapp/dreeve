@@ -239,7 +239,7 @@ final class Segment implements SupportsAITooling
 
     public function withBestEffort(?SegmentEffort $segmentEffort): self
     {
-        return clone ($this, [
+        return clone($this, [
             'bestEffort' => $segmentEffort,
         ]);
     }
@@ -251,7 +251,7 @@ final class Segment implements SupportsAITooling
 
     public function withNumberOfTimesRidden(int $numberOfTimesRidden): self
     {
-        return clone ($this, [
+        return clone($this, [
             'numberOfTimesRidden' => $numberOfTimesRidden,
         ]);
     }
@@ -263,7 +263,7 @@ final class Segment implements SupportsAITooling
 
     public function withLastEffortDate(?SerializableDateTime $lastEffortDate): self
     {
-        return clone ($this, [
+        return clone($this, [
             'lastEffortDate' => $lastEffortDate,
         ]);
     }
@@ -279,7 +279,7 @@ final class Segment implements SupportsAITooling
             return $this;
         }
 
-        $segment = clone ($this, [
+        $segment = clone($this, [
             'isFavourite' => $isFavourite,
         ]);
         $segment->recordOnlyOnce(new SegmentWasUpdated($this->segmentId));
@@ -293,7 +293,7 @@ final class Segment implements SupportsAITooling
             return $this;
         }
 
-        $segment = clone ($this, [
+        $segment = clone($this, [
             'name' => $name,
         ]);
         $segment->recordOnlyOnce(new SegmentWasUpdated($this->segmentId));
@@ -318,7 +318,7 @@ final class Segment implements SupportsAITooling
 
     public function flagDetailsAsImported(): self
     {
-        return clone ($this, [
+        return clone($this, [
             'detailsHaveBeenImported' => true,
         ]);
     }
@@ -330,7 +330,7 @@ final class Segment implements SupportsAITooling
 
     public function withPolyline(?EncodedPolyline $polyline): self
     {
-        return clone ($this, [
+        return clone($this, [
             'polyline' => $polyline,
         ]);
     }

@@ -44,21 +44,21 @@ final readonly class ActivityImportContext
 
     public function withActivity(Activity $activity): self
     {
-        return clone ($this, [
+        return clone($this, [
             'activity' => $activity,
         ]);
     }
 
     public function withStreams(ActivityStreams $streams): self
     {
-        return clone ($this, [
+        return clone($this, [
             'streams' => $streams,
         ]);
     }
 
     public function withStreamsWereImported(): self
     {
-        return clone ($this, [
+        return clone($this, [
             'streamsWereImported' => true,
         ]);
     }

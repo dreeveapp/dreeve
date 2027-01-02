@@ -46,35 +46,35 @@ final readonly class ActivityImportContext
 
     public function withActivity(Activity $activity): self
     {
-        return clone ($this, [
+        return clone($this, [
             'activity' => $activity,
         ]);
     }
 
     public function withStreams(ActivityStreams $streams): self
     {
-        return clone ($this, [
+        return clone($this, [
             'streams' => $streams,
         ]);
     }
 
     public function withLaps(ActivityLaps $laps): self
     {
-        return clone ($this, [
+        return clone($this, [
             'laps' => $laps,
         ]);
     }
 
     public function withDrivetrainUsages(ActivityDrivetrainUsages $drivetrainUsages): self
     {
-        return clone ($this, [
+        return clone($this, [
             'drivetrainUsages' => $drivetrainUsages,
         ]);
     }
 
     public function withFile(RawActivityFile $file): self
     {
-        return clone ($this, [
+        return clone($this, [
             'file' => $file,
         ]);
     }

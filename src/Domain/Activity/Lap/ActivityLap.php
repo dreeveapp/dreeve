@@ -147,7 +147,7 @@ final readonly class ActivityLap implements SupportsAITooling
 
     public function withActivityId(ActivityId $activityId): self
     {
-        return clone ($this, [
+        return clone($this, [
             'activityId' => $activityId,
         ]);
     }

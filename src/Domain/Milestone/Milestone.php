@@ -64,7 +64,7 @@ final readonly class Milestone implements \JsonSerializable
 
     public function withSportType(?SportType $sportType): self
     {
-        return clone ($this, [
+        return clone($this, [
             'sportType' => $sportType,
         ]);
     }
@@ -76,7 +76,7 @@ final readonly class Milestone implements \JsonSerializable
 
     public function withActivityId(ActivityId $activityId): self
     {
-        return clone ($this, [
+        return clone($this, [
             'activityId' => $activityId,
         ]);
     }
@@ -93,7 +93,7 @@ final readonly class Milestone implements \JsonSerializable
 
     public function withPrevious(?PreviousMilestone $previous): self
     {
-        return clone ($this, [
+        return clone($this, [
             'previous' => $previous,
         ]);
     }
@@ -105,7 +105,7 @@ final readonly class Milestone implements \JsonSerializable
 
     public function withFunComparison(?FunComparison $funComparison): self
     {
-        return clone ($this, [
+        return clone($this, [
             'funComparison' => $funComparison,
         ]);
     }

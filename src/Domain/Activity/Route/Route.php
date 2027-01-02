@@ -131,7 +131,7 @@ final readonly class Route implements \JsonSerializable
         UnitSystem $unitSystem,
         DateAndTimeFormat $dateAndTimeFormat,
     ): self {
-        return clone ($this, [
+        return clone($this, [
             'unitSystem' => $unitSystem,
             'dateAndTimeFormat' => $dateAndTimeFormat,
         ]);
@@ -139,7 +139,7 @@ final readonly class Route implements \JsonSerializable
 
     public function withRelativeActivityUri(string $uri): self
     {
-        return clone ($this, [
+        return clone($this, [
             'relativeActivityUri' => $uri,
         ]);
     }

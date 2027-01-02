@@ -119,7 +119,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'name' => $name,
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
@@ -138,7 +138,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'description' => $description,
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
@@ -157,7 +157,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'type' => $type,
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
@@ -180,7 +180,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'raceDistance' => $raceDistance?->toFloat(),
             'raceDistanceUnit' => $raceDistance?->getSymbol(),
         ]);
@@ -213,7 +213,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'activityIds' => $activityIds,
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
@@ -232,7 +232,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'coverMediaItemId' => $coverMediaItemId,
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));
@@ -247,7 +247,7 @@ final class ActivityCollection
 
     public function withCoverMediaItem(?MediaItem $coverMediaItem): self
     {
-        return clone ($this, [
+        return clone($this, [
             'coverMediaItem' => $coverMediaItem,
         ]);
     }
@@ -263,7 +263,7 @@ final class ActivityCollection
             return $this;
         }
 
-        $activityCollection = clone ($this, [
+        $activityCollection = clone($this, [
             'useRouteMapAsCover' => $useRouteMapAsCover,
         ]);
         $activityCollection->recordOnlyOnce(new ActivityCollectionWasUpdated($this->activityCollectionId));

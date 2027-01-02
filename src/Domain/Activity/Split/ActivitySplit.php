@@ -198,7 +198,7 @@ final readonly class ActivitySplit implements SupportsAITooling
 
     public function withGapPace(SecPerKm $gapPace): self
     {
-        return clone ($this, [
+        return clone($this, [
             'gapPaceInSecondsPerKm' => $gapPace,
         ]);
     }

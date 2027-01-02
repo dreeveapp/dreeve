@@ -52,7 +52,7 @@ final class Ftp
             return $this;
         }
 
-        return clone ($this, [
+        return clone($this, [
             'athleteWeightInKg' => $athleteWeight,
         ]);
     }
