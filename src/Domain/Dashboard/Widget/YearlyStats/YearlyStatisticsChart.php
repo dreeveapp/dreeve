@@ -122,7 +122,10 @@ final readonly class YearlyStatisticsChart
                 'smooth' => true,
                 'showSymbol' => false,
                 'itemStyle' => [
-                    'color' => Theme::getColorForYear($year),
+                    'color' => Theme::getColorForYear(
+                        year: $year,
+                        now: $this->now,
+                    ),
                 ],
                 'data' => $data,
             ];
